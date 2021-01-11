@@ -1,0 +1,183 @@
+package com.enel.ipscan;
+
+import java.util.List;
+import java.io.IOException;
+import java.time.LocalDate;
+
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.annotation.ServletSecurity;
+
+import org.apache.http.client.HttpClient;
+import org.apache.http.HttpResponse;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.client.methods.HttpPut;
+
+import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+
+import com.google.gson.JsonObject;
+
+// MICROSERVIZIO COEFFICIENTI CORRETTIVI
+import vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativa;
+import vdm.namespaces.inscanindicerischio.Coefficienti;
+import vdm.services.DefaultInSCANIndiceRischioService;
+
+// MICROSERVIZIO CONTROLLI
+import vdm.namespaces.inscancontrolli.ListaUnitaOperative; 
+import vdm.services.DefaultInSCANControlliService;
+
+// MICROSERVIZIO  MOTORE DI CALCOLO 
+import vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE;
+import vdm.namespaces.inscanmotorecalcolo.SafetyIndexEnel;
+import vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUO;
+import vdm.services.DefaultInSCANMotoreCalcoloService;
+
+
+@WebServlet("/calcoloSafetyAnnuiUE")
+@ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
+public class calcoloSafetyAnnuiUE extends HttpServlet {
+
+	 String unitaOperativa	= "";
+	 int    numeroOperai    = 0;
+	 float  safetyIndex     = 0f;
+	 float  valore_VFEi     = 0f;
+	 
+	 private String sJobOutput			= "";
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		// Recupero i parametri di lancio del JOB
+		String sJobID			= this.getHeaderParam(request, "x-sap-job-id");
+		String sJobScheduleID	= this.getHeaderParam(request, "x-sap-job-schedule-id");
+		String sJobRunID		= this.getHeaderParam(request, "x-sap-job-run-id");
+		String sSchedulerHost	= this.getHeaderParam(request, "x-sap-scheduler-host");
+		String sRunAt			= this.getHeaderParam(request, "x-sap-run-at");
+		
+		sJobOutput			=  "";
+		
+        DefaultInSCANControlliService        servizioControlli 			      = new DefaultInSCANControlliService();
+		DefaultInSCANMotoreCalcoloService    servizioMotoreDiCalcolo 		  = new DefaultInSCANMotoreCalcoloService();
+        
+        // Calcolo la data odierna
+		String anno		= String.valueOf( LocalDate.now().getYear() );
+		String mese		= String.valueOf( String.format("%02d", LocalDate.now().getMonthValue()) );
+		String giorno	= String.valueOf( String.format("%02d", LocalDate.now().getDayOfMonth()) );
+		String data 	= anno + mese + giorno;
+			          
+		try {
+
+			  // Recupero tutte le unità operative che hanno controlli
+			  final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli.getAllListaUnitaOperative()
+			        .select().execute(new ErpConfigContext("destinazioneControlli"));
+			
+			listaUnitaOperative.forEach( list -> {
+			  	try {
+			  		
+				  	unitaOperativa = "";
+					numeroOperai    = 0;
+					safetyIndex     = 0f;
+					valore_VFEi     = 0f;
+
+					unitaOperativa = list.getUnita_operativa();
+					
+					// Recupero valore Safety Index Enel (ISI) di quella UO
+					
+					final List<SafetyIndexEnel> safetyIndexEnel = servizioMotoreDiCalcolo.getAllSafetyIndexEnel().select()
+					      .filter(SafetyIndexEnel.UNITA_OPERATIVA.eq(unitaOperativa))
+						  .execute(new ErpConfigContext("destinazioneMotore"));
+					
+					safetyIndexEnel.forEach( valore -> { safetyIndex  = Float.valueOf(valore.getSafetyIndex().toString());});
+						  
+					// Recupero valore Numero degli operativi della UO	
+					
+					final List<NumeroOperativiUO> listNumeroOperai = servizioMotoreDiCalcolo.getAllNumeroOperativiUO().select()
+					      .filter(NumeroOperativiUO.UNITA_OPERATIVA.eq(unitaOperativa))
+						  .execute(new ErpConfigContext("destinazioneMotore"));
+					
+					listNumeroOperai.forEach( numero -> { numeroOperai  = numero.getNumeroOperai();});
+						  
+					// Calcolo la metà del numero degli operativi
+					 
+					 float  fNm = (numeroOperai / (2 + 0f));
+					 
+					 // Calcolo il numero minimo di controlli Safety per UO
+					 
+					 valore_VFEi = fNm * ( 6 - ( 5 * safetyIndex / 100 ) );
+					 
+					 sJobOutput += "UO: " +  unitaOperativa + " - Target Safety: " + valore_VFEi + "\n";
+					 
+					//--------------------------------- SALVATAGGIO DB
+					
+					SafetyIndexAnnuiUE nuovoValoreVFEi = new SafetyIndexAnnuiUE();
+					
+					nuovoValoreVFEi.setUnitaOperativa(String.valueOf(unitaOperativa));				
+					nuovoValoreVFEi.setDataEstrazionea(String.valueOf(data));		
+					nuovoValoreVFEi.setSafetyIndexUO(String.valueOf(valore_VFEi));             
+	
+					try {
+						//Nuovo inserimento
+						sJobOutput += "Inizio inserimento \n";
+						new DefaultInSCANMotoreCalcoloService().createSafetyIndexAnnuiUE(nuovoValoreVFEi).execute(new ErpConfigContext("destinazioneMotore"));	
+						sJobOutput += "Inserimento OK \n";
+					}
+					catch (Exception e) {
+						try {
+							sJobOutput += "Inizio modifica \n" ;
+							new DefaultInSCANMotoreCalcoloService().updateSafetyIndexAnnuiUE(nuovoValoreVFEi)
+							.modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+							sJobOutput += "Modifica OK \n";
+						} catch (ODataException ODataException1)  {
+							// --- 
+						}
+					}
+					
+			  	}
+			  	catch (ODataException ODataException2)  {
+					// --- 
+				}
+			});
+
+// --- --- --- --- GESTIONE JOB ASINCRONO	
+
+			// Creo la stringa di update
+			String jobToUpdate = "/scheduler/jobs/" + sJobID + "/schedules/" + sJobScheduleID + "/runs/" + sJobRunID;
+			
+			// Preparo il body della chiamata di aggiornamento dello stato del JOB
+			JsonObject requestBodyJSON = new JsonObject();
+			requestBodyJSON.addProperty("success", true);
+			requestBodyJSON.addProperty("message", sJobOutput );
+			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
+			
+			// Preparo l'header della chimata di aggiornamento dello stato del JOB
+			HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+			HttpPut putRequest = new HttpPut(jobToUpdate);
+			putRequest.addHeader("content-type", "application/json");
+			putRequest.setEntity(requestBodyToString);
+			
+			response.setStatus(202);
+			
+			// Cambio lo stato della schedulazione al termine del JOB
+			HttpResponse postResponse = httpClient.execute(putRequest);
+			
+// --- --- --- --- FINE GESTIONE JOB ASINCRONO	
+		
+			
+		} catch (ODataException erroreCalcolo) {
+		
+		}
+	}
+	
+// -------------------------------------------------------------------------------------
+
+	private String getHeaderParam(HttpServletRequest request, String valore) {
+        return request.getHeader(valore);
+    }
+
+}

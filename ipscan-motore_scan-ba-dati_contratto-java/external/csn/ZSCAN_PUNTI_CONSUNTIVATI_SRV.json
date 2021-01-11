@@ -1,0 +1,78 @@
+{
+    "version": {
+        "csn": "1.0"
+    },
+    "definitions": {
+        "ZSCAN_PUNTI_CONSUNTIVATI_SRV.puntiConsuntivatiPreventivati": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "Lcl": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "GAcq": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "Contratto": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "ImpEsec": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "GMerci": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 9
+                },
+                "Srvpos": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 18
+                },
+                "Anno": {
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "Mese": {
+                    "type": "cds.String",
+                    "length": 2
+                },
+                "Area": {
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "Zona": {
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "Unoper": {
+                    "type": "cds.String",
+                    "length": 8
+                },
+                "PPrev": {
+                    "type": "cds.Decimal",
+                    "precision": 13,
+                    "scale": 3
+                },
+                "PCons": {
+                    "type": "cds.Decimal",
+                    "precision": 13,
+                    "scale": 3
+                },
+                "VCons": {
+                    "type": "cds.Decimal",
+                    "precision": 16,
+                    "scale": 3
+                }
+            }
+        }
+    }
+}

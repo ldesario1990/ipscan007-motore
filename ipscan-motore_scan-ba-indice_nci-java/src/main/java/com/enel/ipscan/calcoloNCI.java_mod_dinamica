@@ -1,0 +1,325 @@
+package com.enel.ipscan;
+
+import java.util.List;
+
+import com.enel.ipscan.bean.IndiceNCI;
+import com.enel.ipscan.bean.IndiciNCI;
+import com.enel.ipscan.utils.Utility;
+import com.google.gson.Gson;
+import java.io.IOException;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.annotation.ServletSecurity;
+
+import org.apache.http.client.HttpClient;
+import org.apache.http.HttpResponse;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.client.methods.HttpPut;
+
+import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext; 
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+
+import com.google.gson.JsonObject;
+
+// MICROSERVIZIO CONTROLLI
+import vdm.namespaces.inscancontrolli.SoggettiControllati; 
+import vdm.namespaces.inscancontrolli.Controllo; 
+import vdm.namespaces.inscancontrolli.Testata_Template; 
+import vdm.namespaces.inscancontrolli.Posizione_Template; 
+import vdm.services.DefaultInSCANControlliService;
+
+// MICROSERVIZIO COEFFICIENTI CORRETTIVI
+import vdm.namespaces.inscanindicerischio.Coefficienti; 
+import vdm.services.DefaultInSCANIndiceRischioService;
+
+// MICROSERVIZIO DI SALVATAGGIO MOTORE DI CALCOLO - INDICI
+import vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita;
+import vdm.namespaces.inscanmotorecalcolo.NonConformityIndex;
+import vdm.services.DefaultInSCANMotoreCalcoloService;
+
+@WebServlet("/calcoloNCI")
+@ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
+public class calcoloNCI extends HttpServlet {
+	
+	private static final long serialVersionUID = 1L;
+	
+	private float coeffG = 0.000f, coeffGG = 0.000f, coeffGR = 0.000f;
+	
+	private String sJobOutput = "";
+
+// ----- MAIN
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		response.setContentType("application/json");
+		response.setCharacterEncoding("UTF-8");
+		
+		// Recupero i parametri di lancio del JOB
+		String sJobID			= this.getHeaderParam(request, "x-sap-job-id");
+		String sJobScheduleID	= this.getHeaderParam(request, "x-sap-job-schedule-id");
+		String sJobRunID		= this.getHeaderParam(request, "x-sap-job-run-id");
+		String sSchedulerHost	= this.getHeaderParam(request, "x-sap-scheduler-host");
+		String sRunAt			= this.getHeaderParam(request, "x-sap-run-at");
+		
+		String[] codTipoRischi = {"EL", "HT", "MR"};
+		
+		sJobOutput = "";
+		
+		try {
+			
+	// ----- DICHIARAZIONE DEI SERVIZI
+			
+			// Dichiarazione del servizio recupero coefficienti correttivi
+			DefaultInSCANIndiceRischioService servizioCoefficientiCorrettivi = new DefaultInSCANIndiceRischioService();
+			
+			// Dichiarazione del servizio CONTROLLI
+			DefaultInSCANControlliService servizioControlli = new DefaultInSCANControlliService();
+
+	// ----- LOGICA ESECUTIVA
+			List<Coefficienti> listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
+				.filter(Coefficienti.ID_COEFF.eq("coeffG").or(Coefficienti.ID_COEFF.eq("coeffGG").or(Coefficienti.ID_COEFF.eq("coeffGR"))))
+				.select().execute(new ErpConfigContext("destinazioneCoefficienti"));
+			listaCoefficienti.forEach( coefficiente -> {
+					if(coefficiente.getId_Coeff().equals("coeffG"))
+						coeffG  = Float.valueOf(coefficiente.getValore().toString());
+					if(coefficiente.getId_Coeff().equals("coeffGG"))
+						coeffGG  = Float.valueOf(coefficiente.getValore().toString());
+					if(coefficiente.getId_Coeff().equals("coeffGR"))
+						coeffGR  = Float.valueOf(coefficiente.getValore().toString());
+				}
+			);
+
+			// Recupero i soggetti controllati (IMPRESE)
+			final List<SoggettiControllati> listaSoggettiControllati = servizioControlli.getAllSoggettiControllati()
+				.filter(SoggettiControllati.SOGGETTO_CONTROLLO.ne(""))
+				.select().execute(new ErpConfigContext("destinazioneControlli")); 
+		
+			// Per ogni soggetto controllato (impresa)
+			listaSoggettiControllati.forEach( soggettoControllato -> {
+				
+				sJobOutput += "Impresa: " + soggettoControllato.getSoggetto_controllo() + "\n";
+				
+				//faccio una INIT massiva al fine di rendere il tutto dinamico in futuro
+				IndiciNCI indici = new IndiciNCI();
+				indici.indiciNCI.put("NCI", new IndiceNCI());
+				for(int i=0; i<codTipoRischi.length; i++){
+					indici.indiciNCI.put(codTipoRischi[i], new IndiceNCI());
+				}
+				
+				// Leggo i controlli in stato AUTORIZZATO
+				try {
+					
+					final List<Controllo> listaControlli = servizioControlli.getAllControllo().select()
+						.filter(Controllo.STATO_CONTROLLO.eq("AU"))
+						.filter(Controllo.SOGGETTO_CONTROLLO.eq(soggettoControllato.getSoggetto_controllo()))
+						.execute(new ErpConfigContext("destinazioneControlli"));
+					
+					// Per ogni controllo leggo le testate delle checklist (template) rilevanti ai fini del calcolo dell NCI
+					listaControlli.forEach( controllo -> {
+							
+							try {
+							
+								final List<Testata_Template> listaTestataTemplate = servizioControlli.getAllTestata_Template().select()
+									.filter(Testata_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
+									.filter(Testata_Template.CALCOLO_NC.eq("Y"))
+									.execute(new ErpConfigContext("destinazioneControlli"));
+									
+								listaTestataTemplate.forEach( testataTemplateRilevante -> {
+									
+										indici.indiciNCI.get("NCI").sommaG += testataTemplateRilevante.getNum_G();
+										indici.indiciNCI.get("NCI").sommaGG += testataTemplateRilevante.getNum_GG();
+										indici.indiciNCI.get("NCI").sommaGR += testataTemplateRilevante.getNum_GR();
+										
+										// Con la coppia controllo/checklist recupero tutte le risposte diverse da NA (non applicabile)
+										// e le sommo in un totalizzatore di tutte le risposte ( spaccato per soggetto controllato (totale risposte per calcolo NCI) )
+										
+										try {
+									
+											final List<Posizione_Template> listaRisposte = servizioControlli.getAllPosizione_Template().select()
+												.filter(Posizione_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
+												.filter(Posizione_Template.ID_TEMPLATE.eq(testataTemplateRilevante.getIdTemplate()))
+												.filter(Posizione_Template.RISPOSTA.ne("na"))
+												.execute(new ErpConfigContext("destinazioneControlli"));
+												
+											//totRisposte += listaRisposte.size();
+											indici.indiciNCI.get("NCI").totRisposte += listaRisposte.size();
+											
+											// Uso tutte le risposte per il calcolo dell' indice di non conformità per rischio specifico
+											
+											listaRisposte.forEach( risposta -> {
+												if(Utility.checkIsActive(codTipoRischi, risposta.getTipoRischio()))
+													switch( risposta.getPesoDomanda() ){
+												
+												// gestione irregolarità GRAVI	
+														case "G":
+															if ( risposta.getRisposta().equals("no") ) {
+																indici.indiciNCI.get(risposta.getTipoRischio()).sommaG++;
+															}
+															indici.indiciNCI.get(risposta.getTipoRischio()).totRisposte++;
+															break;
+															
+												// gestione irregolarità GRAVISSIME	
+														case "GG":
+															if ( risposta.getRisposta().equals("no") ) {
+																indici.indiciNCI.get(risposta.getTipoRischio()).sommaGG++;
+															}
+															indici.indiciNCI.get(risposta.getTipoRischio()).totRisposte++;
+															break;
+
+												// gestione irregolarità RILEVANTI															
+														case "GR":
+															
+															if ( risposta.getRisposta().equals("no") ) {
+																indici.indiciNCI.get(risposta.getTipoRischio()).sommaGR++;
+															}
+															indici.indiciNCI.get(risposta.getTipoRischio()).totRisposte++;
+															break;
+													}
+												}
+											);
+											
+										} 
+										catch (ODataException erroreOdata) {
+											erroreOdata.printStackTrace();
+										}
+											
+									}
+								);
+								
+							} 
+							catch (ODataException erroreOdata) {
+								erroreOdata.printStackTrace();
+							}
+								
+						}
+					);
+
+	// INDICE DI NON CONFORMITA' NCI GLOBALE
+	
+					if ( indici.indiciNCI.get("NCI").totRisposte > 0 ) { 
+						//nciSoggettoControllato = ( (sommaG * coeffG) + (sommaGG * coeffGG) + (sommaGR * coeffGR) )/(totRisposte + 0.000f);
+						indici.indiciNCI.get("NCI").nciSoggettoControllato = Utility.evaluateNciSoggettoControllato(indici.indiciNCI.get("NCI"), coeffG, coeffGG, coeffGR);
+					}
+					else { 
+						indici.indiciNCI.get("NCI").nciSoggettoControllato = 0.000f; 
+					}
+					
+					sJobOutput += "Irregolarità Gravi: " + indici.indiciNCI.get("NCI").sommaG + "\n";
+					sJobOutput += "Irregolarità Gravissime: " + indici.indiciNCI.get("NCI").sommaGG + "\n";
+					sJobOutput += "Irregolarità Rilevanti: " + indici.indiciNCI.get("NCI").sommaGR + "\n";
+					sJobOutput += "Totale risposte: " + indici.indiciNCI.get("NCI").totRisposte + "\n";
+					
+	// INDICE DI NON CONFORMITA' NCI PER  RISCHIO SPECIFICO
+	
+					for(int i=0; i<codTipoRischi.length; i++){
+						
+						if ( indici.indiciNCI.get(codTipoRischi[i]).totRisposte > 0 ) { 
+							indici.indiciNCI.get(codTipoRischi[i]).nciSoggettoControllato = Utility.evaluateNciSoggettoControllato(indici.indiciNCI.get(codTipoRischi[i]), coeffG, coeffGG, coeffGR);
+							indici.indiciNCI.get(codTipoRischi[i]).NCRischio = Utility.evaluateNCRischio(indici.indiciNCI.get(codTipoRischi[i]));
+						}
+						else { 
+							indici.indiciNCI.get(codTipoRischi[i]).nciSoggettoControllato = 0.000f; 
+						}
+						sJobOutput += "NCI "+codTipoRischi+": " + indici.indiciNCI.get(codTipoRischi[i]).nciSoggettoControllato + "\n";
+					}
+					
+	// ----- SALVATAGGIO DEI DATI A DB
+					for(int i=0; i<codTipoRischi.length; i++){
+						
+						NonConformityIndex indiciNCIRischio = new NonConformityIndex();
+						try {
+							indiciNCIRischio.setSoggetto_controllo( soggettoControllato.getSoggetto_controllo() );
+							indiciNCIRischio.setRagioneSociale(soggettoControllato.getRagione_sociale());
+							indiciNCIRischio.setTipo( soggettoControllato.getTipo() );
+							indiciNCIRischio.setCodTipoIndice(codTipoRischi[i]);
+							indiciNCIRischio.setIndice( Utility.roundToDecimalPosix(indici.indiciNCI.get(codTipoRischi[i]).nciSoggettoControllato, "8") );
+							indiciNCIRischio.setNumG((int)indici.indiciNCI.get(codTipoRischi[i]).sommaG);
+							indiciNCIRischio.setNumGG((int)indici.indiciNCI.get(codTipoRischi[i]).sommaGG);
+							indiciNCIRischio.setNumGR((int)indici.indiciNCI.get(codTipoRischi[i]).sommaGR);
+							indiciNCIRischio.setNCRischio( Utility.roundToDecimalPosix(indici.indiciNCI.get(codTipoRischi[i]).NCRischio, "8") );
+							new DefaultInSCANMotoreCalcoloService().createNonConformityIndex(indiciNCIRischio).execute(new ErpConfigContext("destinazioneMotore")); 
+							
+							sJobOutput += "Insert EL: OK!\n";
+						}
+						catch (Exception e) {
+							new DefaultInSCANMotoreCalcoloService().updateNonConformityIndex(indiciNCIRischio).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+							sJobOutput += "Update EL: OK!\n";
+						}
+					
+					}
+	
+					IndiciNonConformita indiciNCI = new IndiciNonConformita();
+					try {
+						
+						indiciNCI.setSoggetto_controllo( soggettoControllato.getSoggetto_controllo() );
+						indiciNCI.setTipo( soggettoControllato.getTipo() );
+
+						indiciNCI.setIndiceNCI( Utility.roundToDecimalPosix(indici.indiciNCI.get("NCI").nciSoggettoControllato, "8") );
+						indiciNCI.setNumG( (int)indici.indiciNCI.get("NCI").sommaG );		
+						indiciNCI.setNumGG((int)indici.indiciNCI.get("NCI").sommaGG);		
+						indiciNCI.setNumGR((int)indici.indiciNCI.get("NCI").sommaGR);
+						indiciNCI.setTotRisposte((int)indici.indiciNCI.get("NCI").totRisposte);
+						
+						new DefaultInSCANMotoreCalcoloService().createIndiciNonConformita(indiciNCI).execute(new ErpConfigContext("destinazioneMotore")); 
+						
+						sJobOutput += "Insert NCI: OK!\n";
+					}
+					catch (Exception e) {
+						new DefaultInSCANMotoreCalcoloService().updateIndiciNonConformita(indiciNCI).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+						sJobOutput += "Update NCI: OK!\n";
+					}
+						
+				} 
+				catch (ODataException erroreOdata) {
+					erroreOdata.printStackTrace();
+				}
+				
+			});
+			
+// --- --- --- --- GESTIONE JOB ASINCRONO	
+
+			// Creo la stringa di update
+			String jobToUpdate = "/scheduler/jobs/" + sJobID + "/schedules/" + sJobScheduleID + "/runs/" + sJobRunID;
+			
+			// Preparo il body della chiamata di aggiornamento dello stato del JOB
+			JsonObject requestBodyJSON = new JsonObject();
+			requestBodyJSON.addProperty("success", true);
+			requestBodyJSON.addProperty("message", sJobOutput );
+			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
+			
+			// Preparo l'header della chimata di aggiornamento dello stato del JOB
+			HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+			HttpPut putRequest = new HttpPut(jobToUpdate);
+			putRequest.addHeader("content-type", "application/json");
+			putRequest.setEntity(requestBodyToString);
+			
+			response.setStatus(202);
+			
+			// Cambio lo stato della schedulazione al termine del JOB
+			HttpResponse postResponse = httpClient.execute(putRequest);
+			
+// --- --- --- --- FINE GESTIONE JOB ASINCRONO	
+	
+		}
+		
+		catch (Exception e) {
+			e.printStackTrace();
+			// ---
+		}
+		
+	}
+	
+// -------------------------------------------------------------------------------------
+
+	private String getHeaderParam(HttpServletRequest request, String valore) {
+        return request.getHeader(valore);
+    }
+
+}

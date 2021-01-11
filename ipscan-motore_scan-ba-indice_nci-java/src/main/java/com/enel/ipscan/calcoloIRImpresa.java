@@ -1,0 +1,855 @@
+package com.enel.ipscan;
+
+import java.util.List;
+import java.util.ArrayList;
+import java.time.LocalDate;
+import java.io.IOException;
+
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.annotation.ServletSecurity;
+import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+import javax.servlet.ServletException;
+
+import org.apache.http.client.HttpClient;
+import org.apache.http.HttpResponse;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.client.methods.HttpPut;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.HttpEntity;
+import org.apache.http.util.EntityUtils;
+
+import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext; 
+import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.Order;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+// MICROSERVIZIO CANTIERI
+import vdm.namespaces.inscancantieri.Cantiere;
+import vdm.namespaces.inscancantieri.AttivitaCantiere;
+import vdm.services.DefaultInSCANCantieriService;
+
+// MICROSERVIZIO MOTORE CALCOLO
+import vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita; 
+import vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti; 
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresa; 
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresaRischioSpec; 
+import vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni; 
+import vdm.services.DefaultInSCANMotoreCalcoloService;
+	
+// MICROSERVIZIO COEFFICIENTI CORRETTIVI
+import vdm.namespaces.inscanindicerischio.Coefficienti; 
+import vdm.namespaces.inscanindicerischio.AttivitaRischio;
+import vdm.namespaces.inscanindicerischio.Impianto;
+import vdm.services.DefaultInSCANIndiceRischioService;
+
+@WebServlet("/calcoloIRImpresa")
+@ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
+public class calcoloIRImpresa extends HttpServlet {
+	
+	private static final long serialVersionUID = 1L;
+	
+	private int oreTimeout = 2;
+	
+	private String sJobOutput			= "";
+	
+	// I Addendo
+	private float valoreNCIImpresa		= 0.00f;
+	private float nciMax				= 0.00f;
+	
+	// II Addendo
+	private float coeffCorrettivoEL 	= 0.00f;
+	private float coeffCorrettivoHT 	= 0.00f;
+	//private float coeffCorrettivoUTS	= 0.00f;
+	private float coeffCorrettivoMR		= 0.00f;
+	private float presenzaEL			= 0.00f;
+	private float presenzaHT			= 0.00f; 
+	//private float presenzaUTS			= 0.00f;
+	private float presenzaMR			= 0.00f;
+	private float valoreNCIEL			= 0.00f;
+	private float valoreNCIHT			= 0.00f;
+	//private float valoreNCIUTS			= 0.00f;
+	private float valoreNCIMR			= 0.00f;
+	
+	// III Addendo
+	private float valoreNCIPreposto 	= 0.00f;
+	
+	// V Addendo
+	private float friContractor			= 0.00f;
+
+	// VII
+	private float indicePreposto		= 0.00f;
+	private float indiceMax				= 0.00f;
+	
+	// VIII
+	private float iMaxEL				= 0.00f;
+	private float iMaxHT				= 0.00f;
+	//private float iMaxUTS 				= 0.00f;
+	private float iMaxMR 				= 0.00f;
+	
+	// IX
+	private float fMaxImpianto			= 0.00f;
+	
+	// X
+	private float fDurataCantiere		= 0.00f;
+	
+// ------------------------------------------------------------------------------------------------------------------------------	
+	
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		response.setContentType("application/json");
+		response.setCharacterEncoding("UTF-8");
+		
+		// Setto il timeout della servlet
+		HttpSession session = request.getSession();
+		session.setMaxInactiveInterval( oreTimeout * 60 * 60);
+
+		// Recupero i parametri di lancio del JOB
+		String sJobID			= this.getHeaderParam(request, "x-sap-job-id");
+		String sJobScheduleID	= this.getHeaderParam(request, "x-sap-job-schedule-id");
+		String sJobRunID		= this.getHeaderParam(request, "x-sap-job-run-id");
+		// String sSchedulerHost	= this.getHeaderParam(request, "x-sap-scheduler-host");
+		// String sRunAt			= this.getHeaderParam(request, "x-sap-run-at");
+
+		DefaultInSCANCantieriService		servizioCantieri				= new DefaultInSCANCantieriService();
+		DefaultInSCANMotoreCalcoloService	servizioMotore					= new DefaultInSCANMotoreCalcoloService();
+		DefaultInSCANIndiceRischioService	servizioCoefficientiCorrettivi	= new DefaultInSCANIndiceRischioService();
+		
+		HttpClient oHttpClientSiteID = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneSiteID"));
+		
+		// Calcolo la data odierna
+		String anno		= String.valueOf( LocalDate.now().getYear() );
+		String mese		= String.valueOf( String.format("%02d", LocalDate.now().getMonthValue()) );
+		String giorno	= String.valueOf( String.format("%02d", LocalDate.now().getDayOfMonth()) );
+		String oggi 	= anno + mese + giorno;
+		
+		float friMAX = 0.00f;
+		
+		sJobOutput = "";
+		
+		try {
+
+			// Estraggo tutti i cantieri IMPRESA
+			
+			final List<Cantiere> listaCantieri = servizioCantieri.getAllCantiere().select()
+				.filter(Cantiere.STATO.ne("CH"))
+				.filter(Cantiere.TIPO.eq("I"))
+				.execute(new ErpConfigContext("destinazioneCantieri"));
+				
+			// Estraggo tutti i coefficienti dell'indice di rischio dal DB
+			List<Coefficienti> listaCoefficienti = this.leggiTabellaCoefficientiDB();
+			
+			float coeffCorrettivo1	= this.leggiCoefficienteInternal(listaCoefficienti, "Add1IndRischioI");
+			
+			float coeffCorrettivo2		= this.leggiCoefficienteInternal(listaCoefficienti, "Add2IndRischioI");
+			float Add2IndRischioI_EL	= this.leggiCoefficienteInternal(listaCoefficienti, "Add2IndRischioI_EL");
+			float Add2IndRischioI_HT	= this.leggiCoefficienteInternal(listaCoefficienti, "Add2IndRischioI_HT");
+			//float Add2IndRischioI_UTS	= this.leggiCoefficienteInternal(listaCoefficienti, "Add2IndRischioI_UTS");
+			float Add2IndRischioI_MR	= this.leggiCoefficienteInternal(listaCoefficienti, "Add2IndRischioI_MR");
+			
+			float coeffCorrettivo3	= this.leggiCoefficienteInternal(listaCoefficienti, "Add3IndRischioI");
+			float coeffCorrettivo4	= this.leggiCoefficienteInternal(listaCoefficienti, "Add4IndRischioI");
+			float coeffCorrettivo5	= this.leggiCoefficienteInternal(listaCoefficienti, "Add5IndRischioI");
+			
+			float coeffCorrettivo6	= this.leggiCoefficienteInternal(listaCoefficienti, "Add6IndRischioI");
+			float PesoInfortunioEL	= this.leggiCoefficienteInternal(listaCoefficienti, "PesoInfortunioEL");
+			float PesoInfortunioHT	= this.leggiCoefficienteInternal(listaCoefficienti, "PesoInfortunioHT");
+			float PesoInfortunioMR  = this.leggiCoefficienteInternal(listaCoefficienti, "PesoInfortunioMR");
+			
+			float coeffCorrettivo7	= this.leggiCoefficienteInternal(listaCoefficienti, "Add7IndRischioI");
+			float coeffCorrettivo8	= this.leggiCoefficienteInternal(listaCoefficienti, "Add8IndRischioI");
+			float coeffCorrettivo9	= this.leggiCoefficienteInternal(listaCoefficienti, "Add9IndRischioI");
+			
+			float coeffCorrettivo10	= this.leggiCoefficienteInternal(listaCoefficienti, "Add10IndRischioI");
+			float sogliadurata		= this.leggiCoefficienteInternal(listaCoefficienti, "sogliadurata");
+			float coeffDurataMin	= this.leggiCoefficienteInternal(listaCoefficienti, "coeffDurataMin");
+			float coeffDurataMax	= this.leggiCoefficienteInternal(listaCoefficienti, "coeffDurataMax");
+
+			// Per ogni cantiere calcolo l'indice di rischio	
+			
+			for ( int indexCantiere = 0; indexCantiere < listaCantieri.size(); indexCantiere++ ) {
+				
+				float indiceDiRischioFinale = 0.00f;
+				float addendo1  			= 0.00f;
+				float addendo2  			= 0.00f;
+				float addendo3  			= 0.00f;
+				float addendo4  			= 0.00f;
+				float addendo5  			= 0.00f;
+				float addendo6  			= 0.00f;
+				float addendo7  			= 0.00f;
+				float addendo8  			= 0.00f;
+				float addendo9  			= 0.00f;
+				float addendo10  			= 0.00f;
+				float addendo11  			= 0.00f;
+				
+				try {
+					
+					Cantiere cantiereDaModificare = new Cantiere();
+					cantiereDaModificare.setId_cantiere(listaCantieri.get(indexCantiere).getId_cantiere());
+					
+					sJobOutput += "Cantiere: " + listaCantieri.get(indexCantiere).getId_cantiere() + "\n";
+					
+// ------ COEFFICIENTE 1
+
+					float coeffCorrettivo	= coeffCorrettivo1;
+					valoreNCIImpresa		= 0.00f;
+					valoreNCIEL				= 0.00f;
+					valoreNCIHT				= 0.00f;
+					//valoreNCIUTS			= 0.00f;
+					valoreNCIMR			= 0.00f;
+					nciMax					= 0.00f;
+					addendo1				= 0.00f;
+					
+					// Leggo l'indice di non conformità per l'impresa
+			
+					List<IndiciNonConformita> listaNCIImpresa = servizioMotore.getAllIndiciNonConformita().select()
+					.filter(IndiciNonConformita.SOGGETTO_CONTROLLO.eq( listaCantieri.get(indexCantiere).getImpresa_esecutrice_lavori() ))
+					.execute(new ErpConfigContext("destinazioneMotore"));
+					
+					listaNCIImpresa.forEach( nciImpresa -> { 
+						valoreNCIImpresa  = Float.valueOf(nciImpresa.getIndiceNCI()); 
+						valoreNCIEL  = Float.valueOf(nciImpresa.getNCRischioEL());
+						valoreNCIHT  = Float.valueOf(nciImpresa.getNCRischioHT());
+						//valoreNCIUTS = Float.valueOf(nciImpresa.getNCRischioUTS());
+						valoreNCIMR = Float.valueOf(nciImpresa.getNCRischioUTS());
+					} );
+
+					// Leggo il massimo NCI in tabella per le imprese
+					
+					List<IndiciNonConformita> listaNCIMaggiore = servizioMotore.getAllIndiciNonConformita().top(1)
+					.orderBy(IndiciNonConformita.INDICE_NCI, Order.DESC).filter(IndiciNonConformita.TIPO.eq("I"))
+					.execute(new ErpConfigContext("destinazioneMotore"));
+					
+					listaNCIMaggiore.forEach( NCIMaggiore -> { nciMax  = Float.valueOf(NCIMaggiore.getIndiceNCI()); } );
+					
+					// Calcolo il primo coefficiente
+					if ( Float.valueOf(nciMax) > 0 ) {
+						addendo1 = coeffCorrettivo * ( valoreNCIImpresa / nciMax );
+					}
+					
+					if ( String.valueOf(addendo1).length() > 10 ) {
+						cantiereDaModificare.setCoefficiente1(String.valueOf(addendo1).substring(0,10));
+					}
+					else {
+						cantiereDaModificare.setCoefficiente1(String.valueOf(addendo1));
+					}
+					sJobOutput += addendo1 + "\n";
+					indiceDiRischioFinale += addendo1;
+
+// ------ COEFFICIENTE 2
+
+					coeffCorrettivo				= 0.00f;
+					coeffCorrettivoEL			= 0.00f;
+					coeffCorrettivoHT			= 0.00f;
+					//coeffCorrettivoUTS			= 0.00f;
+					coeffCorrettivoMR			= 0.00f;
+					presenzaEL					= 0.00f;
+					presenzaHT					= 0.00f; 
+					//presenzaUTS					= 0.00f;
+					presenzaMR					= 0.00f;
+					
+					addendo2					= 0.00f;
+					
+					iMaxEL						= 0.00f; 
+					iMaxHT						= 0.00f; 
+					//iMaxUTS 					= 0.00f;
+					iMaxMR 					= 0.00f;
+					
+					fMaxImpianto				= 0.00f;
+				
+					coeffCorrettivo 	= coeffCorrettivo2;
+					coeffCorrettivoEL	= Add2IndRischioI_EL;
+					coeffCorrettivoHT	= Add2IndRischioI_HT;
+					//coeffCorrettivoUTS	= Add2IndRischioI_UTS;
+					coeffCorrettivoMR	= Add2IndRischioI_MR;
+					
+					// Leggo le attività dichiarate attive sul cantiere
+					// Tutte se il cantiere e proposto, solo quelle selezionate dal preposto se è da aperto in poi
+					List<AttivitaCantiere> listaAttiviaCantiere = new ArrayList<>();
+					
+					if ( listaCantieri.get(indexCantiere).getStato().equals("SC") ) {
+						listaAttiviaCantiere = servizioCantieri.getAllAttivitaCantiere().select()
+						.filter(AttivitaCantiere.ID_CANTIERE.eq( listaCantieri.get(indexCantiere).getId_cantiere()) )
+						.execute(new ErpConfigContext("destinazioneCantieri"));
+					}
+					else {
+						listaAttiviaCantiere = servizioCantieri.getAllAttivitaCantiere().select()
+						.filter(AttivitaCantiere.ID_CANTIERE.eq( listaCantieri.get(indexCantiere).getId_cantiere()) )
+						.filter(AttivitaCantiere.SELEZIONATO_PREPOSTO.eq("X"))
+						.execute(new ErpConfigContext("destinazioneCantieri"));
+					}
+					
+					// Per ogni attività leggo i rischi specifici per determinare se presenti o meno sul cantiere
+			
+					listaAttiviaCantiere.forEach( attivitaCantiere -> {
+						try {
+							
+							List<AttivitaRischio> listaAttivitaRischio = 
+								servizioCoefficientiCorrettivi.getAllAttivitaRischio().select()
+								.filter(AttivitaRischio.ID_ATTIVITA.eq(attivitaCantiere.getCodice_attivita()))
+								.execute(new ErpConfigContext("destinazioneCoefficienti"));
+								
+							listaAttivitaRischio.forEach( attivitaRischio -> {
+								if ( Float.valueOf(attivitaRischio.getPesoRischio()) > 0 ) {
+								
+								// Rischio Elettrico
+									if ( attivitaRischio.getIdRischio().equals("EL") )	 { 
+										presenzaEL  = 1.00f; 
+										if ( Float.valueOf(attivitaRischio.getPesoRischio()) > iMaxEL) {
+											iMaxEL = attivitaRischio.getPesoRischio();
+										}
+									}
+									
+								// Rischio Caduta dall'alto
+									else if ( attivitaRischio.getIdRischio().equals("HT")  ) { 
+										presenzaHT  = 1.00f; 
+										if ( Float.valueOf(attivitaRischio.getPesoRischio()) > iMaxHT) {
+											iMaxHT = attivitaRischio.getPesoRischio();
+										}
+									}
+								
+								// Rischio Urto - Taglio - Schiacciamento
+									//else if ( attivitaRischio.getIdRischio().equals("UTS") ) {
+									else if ( attivitaRischio.getIdRischio().equals("MR") ) { 
+										//presenzaUTS = 1.00f;
+										presenzaMR = 1.00f; 
+										//if ( Float.valueOf(attivitaRischio.getPesoRischio()) > iMaxUTS) {
+										if ( Float.valueOf(attivitaRischio.getPesoRischio()) > iMaxMR) {
+											//iMaxUTS = attivitaRischio.getPesoRischio();
+											iMaxMR = attivitaRischio.getPesoRischio();
+										}
+									}
+									
+								}
+							});
+							
+							// Richiamo SITE ID con la sede tecnica per verificare la presenza di un indice di rischio per l'impianto
+							
+							String sIR = "";
+							
+							try {
+								
+								String sSedeTecnica = attivitaCantiere.getSedeTecnica();
+								String serviceURLsiteID = "/" + sSedeTecnica;
+								
+								HttpGet getSiteID = new HttpGet(serviceURLsiteID);
+								HttpResponse responseSiteID = oHttpClientSiteID.execute(getSiteID);
+							
+								// Recupero la response
+								HttpEntity siteIDEntity = responseSiteID.getEntity();
+								String entityToString = EntityUtils.toString(siteIDEntity);
+							
+								// Se la response è diversa da KO recupero il valore dell'indice di rischio da siteID
+								if ( !entityToString.equals("KO") ) {
+									JsonObject jsonObjSiteID = (JsonObject) new JsonParser().parse(entityToString);
+									sIR = jsonObjSiteID.get("iri").getAsString();
+								}
+								
+							}	
+							catch (Exception e) {
+								// --- 
+							}	
+							
+							// Se siteID non risponde correttamente oppure non ha un indice per l'impianto, recupero l'indice di rischio dall'anagrafica SCAN
+							if ( sIR.equals("") ) {
+								
+								// Per ogni attività leggo l'impianto e trovo quello con rischio maggiore
+								List<Impianto> listaImpianti = servizioCoefficientiCorrettivi.getAllImpianto().select()
+									.filter(Impianto.TIPOLOGIA_IMPIANTO.eq(attivitaCantiere.getTipologiaImpianto()))
+									.filter(Impianto.SEZIONE.eq(attivitaCantiere.getSezione()))
+									.filter(Impianto.PARTE.eq(attivitaCantiere.getParte()))
+									.execute(new ErpConfigContext("destinazioneCoefficienti"));
+									
+								listaImpianti.forEach( impianto -> {
+									if ( Float.valueOf(impianto.getRischio()) > fMaxImpianto ) { 
+										fMaxImpianto = Float.valueOf(impianto.getRischio());
+									}
+								});
+								
+							}
+							// Se siteID ha restituito un valore di indice di rischio per l'impianto verifico se è il maggiore fra tutti
+							else {
+								if ( ( Float.valueOf(sIR) * 100 ) > fMaxImpianto ) {
+									fMaxImpianto = ( Float.valueOf(sIR) * 100 );
+								}
+							}
+							
+						} catch (Exception e) {
+							// ---
+						}
+					});
+					
+					// Calcolo il secondo coefficiente
+		
+					addendo2 = coeffCorrettivo * ( 
+						(presenzaEL  * coeffCorrettivoEL  * valoreNCIEL) + 
+						(presenzaHT  * coeffCorrettivoHT  * valoreNCIHT) + 
+						//(presenzaUTS * coeffCorrettivoUTS * valoreNCIUTS)
+						(presenzaMR * coeffCorrettivoMR * valoreNCIMR) 
+					);
+					
+					if ( String.valueOf(addendo2).length() > 10 ) {
+						cantiereDaModificare.setCoefficiente2(String.valueOf(addendo2).substring(0,10));
+					}
+					else {
+						cantiereDaModificare.setCoefficiente2(String.valueOf(addendo2));
+					}
+					sJobOutput += addendo2 + "\n";
+					indiceDiRischioFinale += addendo2;
+
+// ------ COEFFICIENTE 3
+
+					coeffCorrettivo 	= 0.00f;
+					valoreNCIPreposto	= 0.00f;
+					valoreNCIEL			= 0.00f;
+					valoreNCIHT			= 0.00f;
+					//valoreNCIUTS		= 0.00f;
+					valoreNCIMR			= 0.00f;
+					nciMax				= 0.00f;
+					addendo3			= 0.00f;
+					
+					coeffCorrettivo = coeffCorrettivo3;
+					
+					// Leggo l'indice di non conformità per il preposto dell'impresa
+			
+					List<NonConformitaPreposti> listaNCIPreposti = servizioMotore.getAllNonConformitaPreposti().select()
+					.filter(NonConformitaPreposti.PREPOSTO.eq( listaCantieri.get(indexCantiere).getMatricola_preposto() ))
+					.execute(new ErpConfigContext("destinazioneMotore"));
+					
+					listaNCIPreposti.forEach( nciPreposto -> { 
+						valoreNCIPreposto  = Float.valueOf(nciPreposto.getNciPreposto()); 
+						valoreNCIEL  = Float.valueOf(nciPreposto.getNciEL());
+						valoreNCIHT  = Float.valueOf(nciPreposto.getNciHT());
+						//valoreNCIUTS = Float.valueOf(nciPreposto.getNciUTS());
+						valoreNCIMR = Float.valueOf(nciPreposto.getNciUTS());
+					} );
+					
+					List<NonConformitaPreposti> listaNCIMaggioreCoeff3 = servizioMotore.getAllNonConformitaPreposti().top(1)
+						.orderBy(NonConformitaPreposti.NCI_PREPOSTO, Order.DESC)
+						.filter(NonConformitaPreposti.TIPO.eq("I"))
+						.filter(NonConformitaPreposti.DATA.eq(oggi))
+						.execute(new ErpConfigContext("destinazioneMotore"));
+						
+					listaNCIMaggioreCoeff3.forEach( NCIMaggiore -> { nciMax  = Float.valueOf(NCIMaggiore.getNciPreposto()); } );
+						
+					// Calcolo il terzo coefficiente
+			
+					if ( Float.valueOf(nciMax) > 0 ) {
+						addendo3 = coeffCorrettivo * ( valoreNCIPreposto / nciMax );
+					}
+					
+					if ( String.valueOf(addendo3).length() > 10 ) {
+						cantiereDaModificare.setCoefficiente3(String.valueOf(addendo3).substring(0,10));
+					}
+					else {
+						cantiereDaModificare.setCoefficiente3(String.valueOf(addendo3));
+					}
+					sJobOutput += addendo3 + "\n";
+					indiceDiRischioFinale += addendo3;
+					
+// --- COEFFICIENTE 4
+
+					coeffCorrettivo				= 0.00f;
+					addendo4					= 0.00f;
+					
+					coeffCorrettivo = coeffCorrettivo4;
+
+					// Calcolo il quarto coefficiente
+		
+					addendo4 = coeffCorrettivo * ( 
+						(presenzaEL  * coeffCorrettivoEL  * valoreNCIEL) + 
+						(presenzaHT  * coeffCorrettivoHT  * valoreNCIHT) + 
+						//(presenzaUTS * coeffCorrettivoUTS * valoreNCIUTS)
+						(presenzaMR * coeffCorrettivoMR * valoreNCIMR) 
+					);
+					
+					if ( String.valueOf(addendo4).length() > 10 ) {
+						cantiereDaModificare.setCoefficiente4(String.valueOf(addendo4).substring(0,10));
+					}
+					else {
+						cantiereDaModificare.setCoefficiente4(String.valueOf(addendo4));
+					}
+					sJobOutput += addendo4 + "\n";
+					indiceDiRischioFinale += addendo4;
+					
+// --- COEFFICIENTE 5
+
+					coeffCorrettivo				= 0.00f;
+					friContractor				= 0.00f;
+					friMAX						= 0.00f;
+					addendo5					= 0.00f;
+					
+					coeffCorrettivo = coeffCorrettivo5;
+
+					// Recupero la frequenza degli infortuni dell' impresa (CONTRACTOR) (leggo il valore più recente)
+			
+					List<FrequenzaInfortuniImpresa> listaFRI = servizioMotore.getAllFrequenzaInfortuniImpresa().top(1)
+					.filter(FrequenzaInfortuniImpresa.SOGGETTO_CONTROLLO.eq( listaCantieri.get(indexCantiere).getImpresa_esecutrice_lavori() ))
+					.orderBy(FrequenzaInfortuniImpresa.DATA, Order.DESC)
+					.execute(new ErpConfigContext("destinazioneMotore"));
+					
+					listaFRI.forEach( record -> { friContractor  = Float.valueOf(record.getValoreFRi()); });
+					
+					// Recupero la peggiore impresa della giornata
+			
+					listaFRI = servizioMotore.getAllFrequenzaInfortuniImpresa()
+						.filter(FrequenzaInfortuniImpresa.DATA.eq(oggi))
+						.execute(new ErpConfigContext("destinazioneMotore"));
+						
+					for (int i = 0; i < listaFRI.size(); i++){
+						if ( Float.valueOf( listaFRI.get(i).getValoreFRi() ) > friMAX ) {
+							friMAX  = Float.valueOf( listaFRI.get(i).getValoreFRi() );
+						}	
+					}
+					
+					// Calcolo il quinto coefficiente
+					
+					if ( friMAX > 0 ) {
+						addendo5 = 	coeffCorrettivo * ( friContractor / friMAX );
+					}
+					
+					if ( String.valueOf(addendo5).length() > 10 ) {
+						cantiereDaModificare.setCoefficiente5(String.valueOf(addendo5).substring(0,10));
+					}
+					else {
+						cantiereDaModificare.setCoefficiente5(String.valueOf(addendo5));
+					}
+					sJobOutput += addendo5 + "\n";
+					indiceDiRischioFinale += addendo5;
+					
+// --- COEFFICIENTE 6
+
+					coeffCorrettivo				= 0.00f;
+					addendo6					= 0.00f;
+					
+					// Recupero dei coefficienti
+					coeffCorrettivo	= coeffCorrettivo6;
+					float fPesoInfortunioEL	= PesoInfortunioEL;
+					float fPesoInfortunioHT	= PesoInfortunioHT;
+					float fPesoInfortunioMR = PesoInfortunioMR;
+
+					// Se presente il rischio ELETTRICO recupero il tasso di frequenza infortuni EL e il peggiore di giornata	
+					if ( Float.valueOf(presenzaEL) > 0 ) {
+						addendo6 += fPesoInfortunioEL * this.leggiFRiRischioSpecifico( listaCantieri.get(indexCantiere).getImpresa_esecutrice_lavori() , "EL");
+					}
+					
+					// Se presente il rischio CADUTA DALL'ALTO recupero il tasso di frequenza infortuni HT e il peggiore di giornata
+					if ( Float.valueOf(presenzaHT) > 0 ) {
+						addendo6 += fPesoInfortunioHT * this.leggiFRiRischioSpecifico( listaCantieri.get(indexCantiere).getImpresa_esecutrice_lavori() , "HT");
+					}
+					// Se presente il rischio MECCANICO recupero il tasso di frequenza infortuni MR e il peggiore di giornata
+					if ( Float.valueOf(presenzaMR) > 0 ) {
+						addendo6 += fPesoInfortunioMR * this.leggiFRiRischioSpecifico( listaCantieri.get(indexCantiere).getImpresa_esecutrice_lavori() , "MR");
+					}
+					
+					addendo6 = coeffCorrettivo * addendo6;
+					
+					if ( String.valueOf(addendo6).length() > 10 ) {
+						cantiereDaModificare.setCoefficiente6(String.valueOf(addendo6).substring(0,10));
+					}
+					else {
+						cantiereDaModificare.setCoefficiente6(String.valueOf(addendo6));
+					}
+					sJobOutput += addendo6 + "\n";
+					indiceDiRischioFinale += addendo6;
+					
+// --- COEFFICIENTE 7
+		    	
+					coeffCorrettivo = 0.00f;
+					indicePreposto	= 0.00f;
+					indiceMax		= 0.00f;
+					addendo7		= 0.00f;
+					
+					coeffCorrettivo	= coeffCorrettivo7;
+					
+					// Leggo l'indice di rischio infortuni del preposto
+			
+					List<IndiceRischioInfortuni> listaIndiceRischioInfortuni = servizioMotore.getAllIndiceRischioInfortuni().select()
+					.filter(IndiceRischioInfortuni.SOGGETTO_CONTROLLO.eq( listaCantieri.get(indexCantiere).getMatricola_preposto() )).execute(new ErpConfigContext("destinazioneMotore"));
+					listaIndiceRischioInfortuni.forEach( item -> {
+						indicePreposto  = Float.valueOf(item.getIndiceDiRischio());
+					});
+					
+					// Leggo il preposto col massimo indice di rischio infortuni
+			
+					List<IndiceRischioInfortuni> massimoIndiceRischioInfortuni = servizioMotore.getAllIndiceRischioInfortuni().select()
+					.filter(IndiceRischioInfortuni.DATA.eq(oggi)).execute(new ErpConfigContext("destinazioneMotore"));
+					
+					massimoIndiceRischioInfortuni.forEach( item -> {
+						if ( Float.valueOf(item.getIndiceDiRischio()) > indiceMax ) {
+							indiceMax  = Float.valueOf(item.getIndiceDiRischio());
+						}
+					});
+					
+					if ( Float.valueOf(indiceMax) > 0 ) {
+						addendo7 = 	indicePreposto / indiceMax ;
+					}
+					
+					addendo7 = coeffCorrettivo * addendo7;
+					
+					if ( String.valueOf(addendo7).length() > 10 ) {
+						cantiereDaModificare.setCoefficiente7(String.valueOf(addendo7).substring(0,10));
+					}
+					else {
+						cantiereDaModificare.setCoefficiente7(String.valueOf(addendo7));
+					}
+					sJobOutput += addendo7 + "\n";
+					indiceDiRischioFinale += addendo7;
+					
+// --- COEFFICIENTE 8 --- ATTIVITA'
+
+					coeffCorrettivo = 0.00f;
+					addendo8		= 0.00f;
+					
+					coeffCorrettivo	= coeffCorrettivo8;
+					
+					//addendo8 = coeffCorrettivo * ( ( iMaxEL + iMaxHT + iMaxUTS ) / (300 + 0f) );
+					addendo8 = coeffCorrettivo * ( ( iMaxEL + iMaxHT + iMaxMR ) / (300 + 0f) );
+					
+					if ( String.valueOf(addendo8).length() > 10 ) {
+						cantiereDaModificare.setCoefficiente8(String.valueOf(addendo8).substring(0,10));
+					}
+					else {
+						cantiereDaModificare.setCoefficiente8(String.valueOf(addendo8));
+					}
+					sJobOutput += addendo8 + "\n";
+					indiceDiRischioFinale += addendo8;
+					
+// --- COEFFICIENTE 9 --- IMPIANTO
+
+					coeffCorrettivo = 0.00f;
+					addendo9		= 0.00f;
+					
+					coeffCorrettivo	= coeffCorrettivo9;
+					
+					addendo9 = coeffCorrettivo * ( fMaxImpianto / (100 + 0f) );
+					
+					if ( String.valueOf(addendo9).length() > 10 ) {
+						cantiereDaModificare.setCoefficiente9(String.valueOf(addendo9).substring(0,10));
+					}
+					else {
+						cantiereDaModificare.setCoefficiente9(String.valueOf(addendo9));
+					}
+					sJobOutput += addendo9 + "\n";
+					indiceDiRischioFinale += addendo9;
+					
+// --- COEFFICIENTE 10 --- DURATA
+
+					coeffCorrettivo = 0.00f;
+					fDurataCantiere = 0.00f;
+					addendo10		= 0.00f;
+
+					// Coefficiente correttivo
+					coeffCorrettivo			= coeffCorrettivo10;
+
+					fDurataCantiere = Float.valueOf(listaCantieri.get(indexCantiere).getDurata_cantiere());
+					
+					if ( Float.valueOf(fDurataCantiere * 60) >= Float.valueOf(sogliadurata) ) {
+						addendo10 = coeffDurataMax;
+					} else {
+						addendo10 = coeffDurataMin;
+					}
+					
+					addendo10 = coeffCorrettivo * addendo10;
+					
+					if ( String.valueOf(addendo10).length() > 10 ) {
+						cantiereDaModificare.setCoefficiente10(String.valueOf(addendo10).substring(0,10));
+					}
+					else {
+						cantiereDaModificare.setCoefficiente10(String.valueOf(addendo10));
+					}
+					sJobOutput += addendo10 + "\n";
+					indiceDiRischioFinale += addendo10;
+					
+// --- COEFFICIENTE 11
+
+					coeffCorrettivo = 0.00f;
+					addendo11		= 0.00f;
+					
+					addendo11 = coeffCorrettivo * addendo11;
+					
+					cantiereDaModificare.setCoefficiente11(String.valueOf(addendo11));
+					sJobOutput += addendo11 + "\n";
+					indiceDiRischioFinale += addendo11;
+					
+// --- INDICE DI RISCHIO
+
+					if ( String.valueOf(indiceDiRischioFinale).length() > 10 ) {
+						cantiereDaModificare.setIndice_rischio(String.valueOf(indiceDiRischioFinale).substring(0,10));
+					}
+					else {
+						cantiereDaModificare.setIndice_rischio(String.valueOf(indiceDiRischioFinale));
+					}
+					
+					// MODIFICA CANTIERE
+					new DefaultInSCANCantieriService().updateCantiere(cantiereDaModificare).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
+
+					sJobOutput += "IR: " + String.valueOf(indiceDiRischioFinale) + "\n";
+ 	
+				}
+
+				catch (ODataException erroreLetturaServizio) { }
+		    	
+			};
+			
+// --- --- --- --- GESTIONE JOB ASINCRONO	
+
+			// Creo la stringa di update
+			String jobToUpdate = "/scheduler/jobs/" + sJobID + "/schedules/" + sJobScheduleID + "/runs/" + sJobRunID;
+			
+			// Preparo il body della chiamata di aggiornamento dello stato del JOB
+			JsonObject requestBodyJSON = new JsonObject();
+			requestBodyJSON.addProperty("success", true);
+			requestBodyJSON.addProperty("message", sJobOutput );
+			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
+			
+			// Preparo l'header della chimata di aggiornamento dello stato del JOB
+			HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+			HttpPut putRequest = new HttpPut(jobToUpdate);
+			putRequest.addHeader("content-type", "application/json");
+			putRequest.setEntity(requestBodyToString);
+			
+			response.setStatus(202);
+			
+			// Cambio lo stato della schedulazione al termine del JOB
+			HttpResponse postResponse = httpClient.execute(putRequest);
+			
+// --- --- --- --- FINE GESTIONE JOB ASINCRONO	
+			
+		}
+		catch (ODataException erroreLetturaServizio) {
+			// ---
+		}
+
+		
+	}
+	
+// -------------------------------------------------------------------------------------
+
+	private float leggiFRiRischioSpecifico (String soggettoControllo, String rischioSpecifico) {
+		
+		float fFRiOut	= 0f;
+		float fFrh		= 0f;
+		float fFriMAX	= 0f;
+		int i = 0;
+		
+		try {
+		
+			DefaultInSCANMotoreCalcoloService servizioMotoreCalcolo = new DefaultInSCANMotoreCalcoloService();
+			
+			String anno		= String.valueOf( LocalDate.now().getYear() );
+			String mese		= String.valueOf( String.format("%02d", LocalDate.now().getMonthValue()) );
+			String giorno	= String.valueOf( String.format("%02d", LocalDate.now().getDayOfMonth()) );
+			String oggi 	= anno + mese + giorno;
+		
+			// Leggo la frequenza infortuni su rischio specifico dell' impresa
+			List<FrequenzaInfortuniImpresaRischioSpec> listaFRiRischioSpecifico = servizioMotoreCalcolo.getAllFrequenzaInfortuniImpresaRischioSpec()
+				.filter(FrequenzaInfortuniImpresaRischioSpec.SOGGETTO_CONTROLLO.eq(soggettoControllo))
+				.filter(FrequenzaInfortuniImpresaRischioSpec.RISCHIO_SPECIFICO.eq(rischioSpecifico))
+				.filter(FrequenzaInfortuniImpresaRischioSpec.DATA.eq(oggi))
+				.select().execute(new ErpConfigContext("destinazioneMotore"));
+
+			for (i = 0; i < listaFRiRischioSpecifico.size(); i++  ) {
+				fFrh  = Float.valueOf(listaFRiRischioSpecifico.get(i).getValoreFRi());	
+			};
+
+			// Leggo il massimo degli infortuni su rischio specifico di oggi
+			List<FrequenzaInfortuniImpresaRischioSpec> listaFRiRischioSpecifico2 = servizioMotoreCalcolo.getAllFrequenzaInfortuniImpresaRischioSpec()
+				.filter(FrequenzaInfortuniImpresaRischioSpec.RISCHIO_SPECIFICO.eq(rischioSpecifico))
+				.filter(FrequenzaInfortuniImpresaRischioSpec.DATA.eq(oggi))
+				.select().execute(new ErpConfigContext("destinazioneMotore"));
+			
+			for (i = 0; i < listaFRiRischioSpecifico2.size(); i++  ) {
+				if ( Float.valueOf(listaFRiRischioSpecifico2.get(i).getValoreFRi()) > fFriMAX ) {
+					fFriMAX  = Float.valueOf(listaFRiRischioSpecifico2.get(i).getValoreFRi());	
+				}
+			};
+			
+			// Calcolo il rapporto
+			if ( fFriMAX > 0 ) {
+				fFRiOut = fFrh / ( fFriMAX + 0f);
+			}
+			
+		}
+		catch (ODataException erroreLetturaServizio) {
+			// --- 
+		} 
+		
+		return fFRiOut;
+		
+	}
+
+// -------------------------------------------------------------------------------------
+
+	private String getHeaderParam(HttpServletRequest request, String valore) {
+        return request.getHeader(valore);
+    }
+    
+// -------------------------------------------------------------------------------------
+
+	private List<Coefficienti> leggiTabellaCoefficientiDB () {
+		
+		// Dichiarazione dei servizi
+		DefaultInSCANIndiceRischioService	servizioCoefficientiCorrettivi	= new DefaultInSCANIndiceRischioService();
+		
+		List<Coefficienti> listaCoefficienti = new ArrayList<>();
+		
+		try {
+		
+			listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
+			.filter(
+				Coefficienti.ID_COEFF.eq("Add1IndRischioI")
+				.or(Coefficienti.ID_COEFF.eq("Add2IndRischioI"))
+				.or(Coefficienti.ID_COEFF.eq("Add2IndRischioI_EL"))
+				.or(Coefficienti.ID_COEFF.eq("Add2IndRischioI_HT"))
+				//.or(Coefficienti.ID_COEFF.eq("Add2IndRischioI_UTS"))
+				.or(Coefficienti.ID_COEFF.eq("Add2IndRischioI_MR"))
+				.or(Coefficienti.ID_COEFF.eq("Add3IndRischioI"))
+				.or(Coefficienti.ID_COEFF.eq("Add4IndRischioI"))
+				.or(Coefficienti.ID_COEFF.eq("Add5IndRischioI"))
+				.or(Coefficienti.ID_COEFF.eq("Add6IndRischioI"))
+				.or(Coefficienti.ID_COEFF.eq("PesoInfortunioEL"))
+				.or(Coefficienti.ID_COEFF.eq("PesoInfortunioHT"))
+				.or(Coefficienti.ID_COEFF.eq("PesoInfortunioMR"))
+				.or(Coefficienti.ID_COEFF.eq("Add7IndRischioI"))
+				.or(Coefficienti.ID_COEFF.eq("Add8IndRischioI"))
+				.or(Coefficienti.ID_COEFF.eq("Add9IndRischioI"))
+				.or(Coefficienti.ID_COEFF.eq("Add10IndRischioI"))
+				.or(Coefficienti.ID_COEFF.eq("sogliadurata"))
+				.or(Coefficienti.ID_COEFF.eq("coeffDurataMin"))
+				.or(Coefficienti.ID_COEFF.eq("coeffDurataMax"))
+			)
+			.select().execute(new ErpConfigContext("destinazioneCoefficienti"));
+
+		}	
+		catch (ODataException erroreLetturaServizio) {
+			// --- 
+		} 
+		
+		return listaCoefficienti;
+	}
+	
+	private float leggiCoefficienteInternal (List<Coefficienti> tabellaCoefficienti, String chiaveRicerca ) {
+		
+		float fValoreCoefficiente	= 0.00f;
+
+		// Loop sulle righe lette da DB
+		for (int i = 0; i < tabellaCoefficienti.size(); i++ ) {
+			// Se trovo la chiave desiderata
+			if ( tabellaCoefficienti.get(i).getId_Coeff().equals(chiaveRicerca) ) {
+				// Restituisco il valore del campo
+				fValoreCoefficiente = Float.valueOf(tabellaCoefficienti.get(i).getValore().toString());
+			}
+		}
+		
+		return fValoreCoefficiente;
+	}
+
+}

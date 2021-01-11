@@ -1,0 +1,164 @@
+{
+    "version": {
+        "csn": "1.0"
+    },
+    "definitions": {
+        "ServizioInfortuni.Rischio_AIDA": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "codiceAida": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "codiceScan": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "lingua": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "descrizione": {
+                    "type": "cds.LargeString"
+                },
+                "contatore": {
+                    "type": "cds.Integer"
+                }
+            }
+        },
+        "ServizioInfortuni.Storico_Infortuni": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "ID_INFORTUNIO": {
+                    "key": true,
+                    "type": "cds.LargeString"
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "INFORTUNATO": {
+                    "type": "cds.LargeString"
+                },
+                "CF_INFORTUNATO": {
+                    "type": "cds.LargeString"
+                },
+                "APPARTENENZA": {
+                    "type": "cds.String",
+                    "length": 25
+                },
+                "N_CONTRATTO": {
+                    "type": "cds.LargeString"
+                },
+                "CF_PREPOSTO": {
+                    "type": "cds.LargeString"
+                },
+                "DATA_INF": {
+                    "type": "cds.LargeString"
+                },
+                "GRAVITA": {
+                    "type": "cds.String",
+                    "length": 13
+                },
+                "HR_PREPOSTO": {
+                    "type": "cds.LargeString"
+                },
+                "PREPOSTO": {
+                    "type": "cds.String",
+                    "length": 30
+                },
+                "AREA": {
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "ZONA": {
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "P_IVA_CF": {
+                    "type": "cds.String",
+                    "length": 30
+                },
+                "R_SOCIALE": {
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "CODICE_UA": {
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "GG_PRIMA_PROGNOSI": {
+                    "type": "cds.LargeString"
+                },
+                "ID_AIDA": {
+                    "type": "cds.LargeString"
+                },
+                "STATO": {
+                    "type": "cds.LargeString"
+                },
+                "GG_ASSENZA": {
+                    "type": "cds.LargeString"
+                }
+            }
+        },
+        "ServizioInfortuni.ViewInfortuniPreposto": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "PREPOSTO": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 30
+                },
+                "GRAVITA": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 13
+                },
+                "COUNT_GRAVITA": {
+                    "type": "cds.Integer"
+                }
+            }
+        },
+        "ServizioInfortuni.ViewPrepostiConInfortuni": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "PREPOSTO": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 30
+                }
+            }
+        }
+    }
+}

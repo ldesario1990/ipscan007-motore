@@ -1,0 +1,452 @@
+{
+    "version": {
+        "csn": "1.0"
+    },
+    "definitions": {
+        "ZSCA_SMARTCONTROL_SRV.AREA": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "Werks": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "Mandt": {
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "Name1": {
+                    "type": "cds.String",
+                    "length": 30
+                }
+            }
+        },
+        "ZSCA_SMARTCONTROL_SRV.ZONA": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "Iwerk": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "Ingrp": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "Mandt": {
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "Innam": {
+                    "type": "cds.String",
+                    "length": 18
+                }
+            }
+        },
+        "ZSCA_SMARTCONTROL_SRV.UOPER": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "Spras": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 1
+                },
+                "ZzgaRe": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "ZzcLav": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 8
+                },
+                "Zzeknam": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 18
+                },
+                "Mandt": {
+                    "type": "cds.String",
+                    "length": 3
+                }
+            }
+        },
+        "ZSCA_SMARTCONTROL_SRV.CFT": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "Werks": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "Mandt": {
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "Ingrp": {
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "Stand": {
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "Ktext": {
+                    "type": "cds.String",
+                    "length": 40
+                }
+            }
+        },
+        "ZSCA_SMARTCONTROL_SRV.FILE_DOWNLOAD": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "Flag": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 1
+                },
+                "EFile": {
+                    "key": true,
+                    "type": "cds.LargeString"
+                },
+                "EReturnCode": {
+                    "type": "cds.String",
+                    "length": 1
+                },
+                "EDescription": {
+                    "type": "cds.String",
+                    "length": 70
+                },
+                "EDati": {
+                    "type": "cds.LargeString"
+                }
+            }
+        },
+        "ZSCA_SMARTCONTROL_SRV.FILE_UPLOAD": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "EFile": {
+                    "key": true,
+                    "type": "cds.LargeString"
+                },
+                "MIMEType": {
+                    "type": "cds.LargeString"
+                },
+                "EReturnCode": {
+                    "type": "cds.String",
+                    "length": 1
+                },
+                "EDescription": {
+                    "type": "cds.String",
+                    "length": 70
+                }
+            }
+        },
+        "ZSCA_SMARTCONTROL_SRV.Odm": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "InOrder": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 12
+                },
+                "ImpresaEsecD": {
+                    "type": "cds.String",
+                    "length": 30
+                },
+                "OrderidTestata": {
+                    "type": "cds.String",
+                    "length": 12
+                },
+                "ImpresaAf": {
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "OuOrderid": {
+                    "type": "cds.String",
+                    "length": 12
+                },
+                "ImpresaAfD": {
+                    "type": "cds.String",
+                    "length": 30
+                },
+                "OuOrderidD": {
+                    "type": "cds.String",
+                    "length": 40
+                },
+                "Lcl": {
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "OuSedeTecnica": {
+                    "type": "cds.String",
+                    "length": 30
+                },
+                "LclItem": {
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "OuSedeTecnicaD": {
+                    "type": "cds.String",
+                    "length": 40
+                },
+                "OuEquipment": {
+                    "type": "cds.String",
+                    "length": 18
+                },
+                "OuEquipmentD": {
+                    "type": "cds.String",
+                    "length": 40
+                },
+                "OuAssemblaggio": {
+                    "type": "cds.String",
+                    "length": 18
+                },
+                "OuAssemblaggioD": {
+                    "type": "cds.String",
+                    "length": 40
+                },
+                "OuSuperiorOrderid": {
+                    "type": "cds.String",
+                    "length": 12
+                },
+                "OuCft": {
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "OuCftD": {
+                    "type": "cds.String",
+                    "length": 40
+                },
+                "OuRegione": {
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "OuRegioneD": {
+                    "type": "cds.String",
+                    "length": 14
+                },
+                "OuTipologia": {
+                    "type": "cds.String",
+                    "length": 30
+                },
+                "OuTipologiaD": {
+                    "type": "cds.String",
+                    "length": 30
+                },
+                "OuParte": {
+                    "type": "cds.String",
+                    "length": 30
+                },
+                "OuParteD": {
+                    "type": "cds.String",
+                    "length": 30
+                },
+                "OuSezione": {
+                    "type": "cds.String",
+                    "length": 30
+                },
+                "OuSezioneD": {
+                    "type": "cds.String",
+                    "length": 30
+                },
+                "OuCdlResp": {
+                    "type": "cds.String",
+                    "length": 8
+                },
+                "OuCdlRespD": {
+                    "type": "cds.String",
+                    "length": 40
+                },
+                "Operazione": {
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "Attivita": {
+                    "type": "cds.String",
+                    "length": 7
+                },
+                "AttivitaD": {
+                    "type": "cds.String",
+                    "length": 40
+                },
+                "MatlGroup": {
+                    "type": "cds.String",
+                    "length": 9
+                },
+                "MatlGroupD": {
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "Agreement": {
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "AgmtItem": {
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "ImpresaEsec": {
+                    "type": "cds.String",
+                    "length": 10
+                }
+            }
+        },
+        "ZSCA_SMARTCONTROL_SRV.CONTRATTI": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "ContrAperti": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 1
+                },
+                "Konnr": {
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "Zzobjsint": {
+                    "type": "cds.String",
+                    "length": 60
+                },
+                "Bstyp": {
+                    "type": "cds.String",
+                    "length": 1
+                },
+                "Bsart": {
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "Batxt": {
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "Ekorg": {
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "Werks": {
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "Zzzona": {
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "Lifnr": {
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "Ktokk": {
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "Name1": {
+                    "type": "cds.String",
+                    "length": 35
+                },
+                "Kdatb": {
+                    "type": "cds.Timestamp"
+                },
+                "Kdate": {
+                    "type": "cds.Timestamp"
+                }
+            }
+        },
+        "ZSCA_SMARTCONTROL_SRV.MONITORING": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "Ebeln": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "Zzobjsint": {
+                    "type": "cds.String",
+                    "length": 60
+                },
+                "Ekorg": {
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "Bsart": {
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "Batxt": {
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "Lifnr": {
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "Ktokk": {
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "Name1": {
+                    "type": "cds.String",
+                    "length": 35
+                },
+                "Kdatb": {
+                    "type": "cds.Timestamp"
+                },
+                "Kdate": {
+                    "type": "cds.Timestamp"
+                }
+            }
+        },
+        "ZSCA_SMARTCONTROL_SRV.FORNITORE": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "Lifnr": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "Descr": {
+                    "type": "cds.String",
+                    "length": 35
+                },
+                "Piva": {
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "Zzvmdcui": {
+                    "type": "cds.String",
+                    "length": 10
+                }
+            }
+        },
+        "ZSCA_SMARTCONTROL_SRV.numeroOperai": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "Objid": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 8
+                },
+                "Zzclav": {
+                    "type": "cds.String",
+                    "length": 8
+                },
+                "CountOperai": {
+                    "type": "cds.Integer"
+                }
+            }
+        }
+    }
+}

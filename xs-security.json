@@ -1,0 +1,68 @@
+{
+  "xsappname": "IPSCAN-MOTORE_SCAN-BA",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of called application",
+   
+  "scopes": [
+    {
+      "name": "uaa.user",
+      "description": "UAA"
+    },
+    
+    {
+      "name": "$XSAPPNAME.MotoreScanRun_SC",
+      "description": "Abilitazione per il run del motore SCAN"
+    },
+    
+    {
+      "name": "$XSAPPNAME.MotoreScanDisplay_SC",
+      "description": "Abilitazione DISPLAY"
+    },
+    
+    {
+      "name": "$XSAPPNAME.MotoreScanMatchingIndex_SC",
+      "description": "Abilitazione utilizzo Matching Index"
+    },
+    
+    {
+		"name": "$XSAPPNAME.JOBSCHEDULER",
+		"description": "Job Scheduler Scope",
+		"grant-as-authority-to-apps": [
+			"$XSSERVICENAME(job-ipscan-motorescan-ba)",
+			"$XSAPPNAME(application, uaa-ipscan-motorescan-job)"
+		]
+	}
+    
+  ],
+  
+  "role-templates": [
+    {
+      "name": "MotoreScanRun_RT",
+      "description": "Abilitazione per il run del motore SCAN",
+      "scope-references": [
+    	"uaa.user",
+        "$XSAPPNAME.MotoreScanRun_SC"
+      ]
+    },
+    
+	{
+		"name": "MotoreScanDisplay_RT",
+		"description": "Abilitazione DISPLAY",
+		"scope-references": [
+			"uaa.user",
+			"$XSAPPNAME.MotoreScanDisplay_SC"
+		]
+	},
+	
+	{
+		"name": "MotoreScanMatchingIndex_RT",
+		"description": "Abilitazione Matching Index",
+		"scope-references": [
+			"uaa.user",
+			"$XSAPPNAME.MotoreScanMatchingIndex_SC"
+		]
+	}
+	
+  ]
+  
+}

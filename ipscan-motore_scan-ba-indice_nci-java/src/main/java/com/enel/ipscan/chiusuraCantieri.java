@@ -1,0 +1,128 @@
+package com.enel.ipscan;
+
+import java.util.List;
+import java.io.IOException;
+import java.time.LocalDate;
+
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.annotation.ServletSecurity;
+import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.ServletException;
+
+import org.apache.http.client.HttpClient;
+import org.apache.http.HttpResponse;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.client.methods.HttpPut;
+
+import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext; 
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+
+import com.google.gson.JsonObject;
+
+// MICROSERVIZIO CANTIERI
+import vdm.namespaces.inscancantieri.Cantiere;
+import vdm.services.DefaultInSCANCantieriService;
+
+@WebServlet("/chiusuraCantieri")
+@ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
+public class chiusuraCantieri extends HttpServlet {
+	
+	private static final long serialVersionUID	= 1L;
+	private String sJobOutput					= "";
+	
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		response.setContentType("application/json");
+		response.setCharacterEncoding("UTF-8");
+		
+		// Recupero i parametri di lancio del JOB
+		String sJobID			= this.getHeaderParam(request, "x-sap-job-id");
+		String sJobScheduleID	= this.getHeaderParam(request, "x-sap-job-schedule-id");
+		String sJobRunID		= this.getHeaderParam(request, "x-sap-job-run-id");
+		String sSchedulerHost	= this.getHeaderParam(request, "x-sap-scheduler-host");
+		String sRunAt			= this.getHeaderParam(request, "x-sap-run-at");
+		
+		sJobOutput = "";
+		
+		DefaultInSCANCantieriService servizioCantieri = new DefaultInSCANCantieriService();
+		
+		try {
+			
+			// Calcolo la data odierna
+			String anno		= String.valueOf( LocalDate.now().getYear() );
+			String mese		= String.valueOf( String.format("%02d", LocalDate.now().getMonthValue()) );
+			String giorno	= String.valueOf( String.format("%02d", LocalDate.now().getDayOfMonth()) );
+			String sOggi 	= anno + mese + giorno;
+			
+			// Estraggo tutti i cantieri da chiudere
+			final List<Cantiere> listaCantieri = servizioCantieri.getAllCantiere().select()
+				.filter(Cantiere.STATO.ne("CH"))
+				.execute(new ErpConfigContext("destinazioneCantieri"));
+				
+			listaCantieri.forEach( cantiere -> {
+				
+				// Se il cantiere ha come data pianificata un valore minore o uguale ad oggi allora lo chiudo
+				// Non verranno chiusi cantieri pianificati nel futuro
+				if ( Integer.parseInt(cantiere.getData_pianificata()) <= Integer.parseInt(sOggi) ) {
+			
+					cantiere.setStato("CH");
+					
+					// MODIFICO LO STATO DEL CANTIERE
+					try {
+						new DefaultInSCANCantieriService().updateCantiere(cantiere).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
+						response.getWriter().write("Cantiere " + cantiere.getId_cantiere() + " chiuso. \n");
+					}
+					catch (ODataException erroreUpdate) {
+						sJobOutput += "Errore durante la chiusura del cantiere " + cantiere.getId_cantiere() + "\n";
+					}
+					catch (IOException e) {
+						// ---
+					}
+					
+				}
+					
+		    	
+			});
+		
+// --- --- --- --- GESTIONE JOB ASINCRONO	
+
+			// Creo la stringa di update
+			String jobToUpdate = "/scheduler/jobs/" + sJobID + "/schedules/" + sJobScheduleID + "/runs/" + sJobRunID;
+			
+			// Preparo il body della chiamata di aggiornamento dello stato del JOB
+			JsonObject requestBodyJSON = new JsonObject();
+			requestBodyJSON.addProperty("success", true);
+			requestBodyJSON.addProperty("message", sJobOutput );
+			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
+			
+			// Preparo l'header della chimata di aggiornamento dello stato del JOB
+			HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+			HttpPut putRequest = new HttpPut(jobToUpdate);
+			putRequest.addHeader("content-type", "application/json");
+			putRequest.setEntity(requestBodyToString);
+			
+			response.setStatus(202);
+			
+			// Cambio lo stato della schedulazione al termine del JOB
+			HttpResponse postResponse = httpClient.execute(putRequest);
+			
+// --- --- --- --- FINE GESTIONE JOB ASINCRONO	
+			
+		}
+		
+		catch (Exception e) { }
+		
+	}
+	
+// -------------------------------------------------------------------------------------
+
+	private String getHeaderParam(HttpServletRequest request, String valore) {
+        return request.getHeader(valore);
+    }
+
+}

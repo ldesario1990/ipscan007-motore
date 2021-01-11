@@ -1,0 +1,452 @@
+/* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+	La servlet verrà richiamata da CRUSCOTTO CANTIERI  una volta selezionato un cantiere 
+	per calcolare il MatchIndex dei controllori associati a quel cantiere
+	
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
+
+package ipscan.motore.scan.ba.matching.index;
+
+import java.io.IOException;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.ArrayList;
+import java.math.BigDecimal;
+
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.annotation.ServletSecurity;
+import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.ServletException;
+
+import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.Order;
+
+import ipscan.motore.scan.ba.matching.index.utils.Utility;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonArray;
+import com.google.gson.Gson;
+
+// MICROSERVIZIO CANTIERI
+import vdm.namespaces.inscancantieri.Cantiere;
+import vdm.namespaces.inscancantieri.AttivitaCantiere;
+import vdm.namespaces.inscancantieri.ViewMatchingIndex;
+import vdm.namespaces.inscancantieri.PeriodiIndisponibilita;
+import vdm.services.DefaultInSCANCantieriService;
+
+// MICROSERVIZIO COEFFICIENTI CORRETTIVI
+import vdm.namespaces.inscanindicerischio.Coefficienti;
+import vdm.namespaces.inscanindicerischio.AttivitaRischio;
+import vdm.services.DefaultInSCANIndiceRischioService;
+
+// MICROSERVIZIO MOTORE
+import vdm.services.DefaultInSCANMotoreCalcoloService;
+import vdm.namespaces.inscanmotorecalcolo.MatchingIndex;
+
+@WebServlet("/calcoloMatchingIndexCantiereSelezionato")
+@ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
+public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
+
+	private static final long serialVersionUID = 1L;
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+
+		response.setContentType("application/json");
+		response.setCharacterEncoding("UTF-8");
+
+		// Recupero parametri di input
+		String sIdCantiere = request.getParameter("id_cantiere");
+
+		// Calcolo la data odierna
+		String sAnno = String.valueOf(LocalDate.now().getYear());
+		String mese = String.valueOf(String.format("%02d", LocalDate.now().getMonthValue()));
+		String giorno = String.valueOf(String.format("%02d", LocalDate.now().getDayOfMonth()));
+		String sOggi = sAnno + mese + giorno;
+
+		JsonObject jsonOut = new JsonObject();
+		JsonArray arrayOut = new JsonArray();
+
+		try {
+
+			DefaultInSCANCantieriService servizioCantieri = new DefaultInSCANCantieriService();
+			DefaultInSCANIndiceRischioService servizioCoefficientiCorrettivi = new DefaultInSCANIndiceRischioService();
+
+			// Recupero i coefficienti parametrici del Detection Rate
+
+			List<Coefficienti> listaCoefficienti = this._leggiTabellaCoefficientiDB();
+			float fDetectionRateRS = this._leggiCoefficiente(listaCoefficienti, "detectionRateRS");
+			float fDetectionRateContr = this._leggiCoefficiente(listaCoefficienti, "detectionRateContr");
+
+			// Recupero tutti i controllori da esaminare
+
+			// Controllori abilitati al dispatching automatico
+			List<ViewMatchingIndex> listaControlloriTOT = servizioCantieri.getAllViewMatchingIndex()
+					.orderBy(ViewMatchingIndex.USER, Order.ASC).select()
+					.execute(new ErpConfigContext("destinazioneCantieri"));
+
+			// Leggo tutte le indisponibilità
+			List<PeriodiIndisponibilita> tPeriodiIndisponibilita = servizioCantieri.getAllPeriodiIndisponibilita()
+					.filter(PeriodiIndisponibilita.DELETED.ne("X"))
+					.execute(new ErpConfigContext("destinazioneCantieri"));
+
+			// Creo una lista con i soli controllori abilitati al dispactching che non si
+			// sono dichiarati indisponibili
+			List<ViewMatchingIndex> listaControllori = this._controllaDisponibilita(listaControlloriTOT,
+					tPeriodiIndisponibilita, sOggi);
+
+			jsonOut.addProperty("Controllori", listaControllori.size());
+
+			// Recupero il cantiere tramite IdCantiere recuperato in input
+
+			List<Cantiere> listaCantieri = servizioCantieri.getAllCantiere().select()
+					.filter(Cantiere.ID_CANTIERE.eq(sIdCantiere)).execute(new ErpConfigContext("destinazioneCantieri"));
+
+			jsonOut.addProperty("Cantieri", sIdCantiere);
+
+			for (int iCantieri = 0; iCantieri < listaCantieri.size(); iCantieri++) {
+
+				Cantiere oCantiere = new Cantiere();
+				oCantiere = listaCantieri.get(iCantieri);
+
+				// Leggo le attività dichiarate attive sul cantiere
+				// Tutte se il cantiere e proposto, solo quelle selezionate dal preposto se è da
+				// aperto in poi
+
+				List<AttivitaCantiere> listaAttiviaCantiere = new ArrayList<>();
+
+				if (oCantiere.getStato().equals("SC")) {
+					listaAttiviaCantiere = servizioCantieri.getAllAttivitaCantiere().select()
+							.filter(AttivitaCantiere.ID_CANTIERE.eq(oCantiere.getId_cantiere()))
+							.execute(new ErpConfigContext("destinazioneCantieri"));
+				} else {
+					listaAttiviaCantiere = servizioCantieri.getAllAttivitaCantiere().select()
+							.filter(AttivitaCantiere.ID_CANTIERE.eq(oCantiere.getId_cantiere()))
+							.filter(AttivitaCantiere.SELEZIONATO_PREPOSTO.eq("X"))
+							.execute(new ErpConfigContext("destinazioneCantieri"));
+				}
+
+				// Per ogni attività leggo i rischi specifici per determinare se presenti o meno
+				// sul cantiere
+
+				int presenzaEL = 0;
+				int presenzaHT = 0;
+				//int presenzaUTS = 0;
+				int presenzaMR = 0;
+
+				for (int iAttivitaCantiere = 0; iAttivitaCantiere < listaAttiviaCantiere.size(); iAttivitaCantiere++) {
+
+					List<AttivitaRischio> listaAttivitaRischio = servizioCoefficientiCorrettivi.getAllAttivitaRischio()
+							.select()
+							.filter(AttivitaRischio.ID_ATTIVITA
+									.eq(listaAttiviaCantiere.get(iAttivitaCantiere).getCodice_attivita()))
+							.execute(new ErpConfigContext("destinazioneCoefficienti"));
+
+					for (int iAttivitaRischio = 0; iAttivitaRischio < listaAttivitaRischio.size(); iAttivitaRischio++) {
+						if (Float.valueOf(listaAttivitaRischio.get(iAttivitaRischio).getPesoRischio()) > 0) {
+							// Presenza Rischio Elettrico
+							if (listaAttivitaRischio.get(iAttivitaRischio).getIdRischio().equals("EL")) {
+								presenzaEL = 1;
+							}
+							// Presenza Rischio Caduta dall'alto
+							else if (listaAttivitaRischio.get(iAttivitaRischio).getIdRischio().equals("HT")) {
+								presenzaHT = 1;
+							}
+							// Presenza Rischio Urto - Taglio - Schiacciamento
+							//else if (listaAttivitaRischio.get(iAttivitaRischio).getIdRischio().equals("UTS")) {
+							else if (listaAttivitaRischio.get(iAttivitaRischio).getIdRischio().equals("MR")) {
+								//presenzaUTS = 1;
+								presenzaMR = 1;
+							}
+						}
+					}
+					;
+
+				}
+				;
+
+				// Per ogni cantiere calcolo il matching index
+
+				//arrayOut.addAll(this._calcolaMatchingIndex(oCantiere, presenzaEL, presenzaHT, presenzaUTS,
+				arrayOut.addAll(this._calcolaMatchingIndex(oCantiere, presenzaEL, presenzaHT, presenzaMR,
+						listaControllori, fDetectionRateRS, fDetectionRateContr, sOggi));
+
+			}
+
+		} catch (ODataException e) {
+		}
+
+		jsonOut.add("MatchingIndex", arrayOut);
+		response.getWriter().write(new Gson().toJson(jsonOut));
+
+	}
+
+	// -------------------------------------------------------------------------------------
+	// UTILITY
+
+	private List<Coefficienti> _leggiTabellaCoefficientiDB() {
+
+		// Dichiarazione dei servizi
+		DefaultInSCANIndiceRischioService servizioCoefficientiCorrettivi = new DefaultInSCANIndiceRischioService();
+
+		List<Coefficienti> listaCoefficienti = new ArrayList<>();
+
+		try {
+
+			listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
+					.filter(Coefficienti.ID_COEFF.eq("detectionRateRS")
+							.or(Coefficienti.ID_COEFF.eq("detectionRateContr")))
+					.select().execute(new ErpConfigContext("destinazioneCoefficienti"));
+
+		} catch (ODataException erroreLetturaServizio) {
+			// ---
+		}
+
+		return listaCoefficienti;
+	}
+
+	private float _leggiCoefficiente(List<Coefficienti> tabellaCoefficienti, String chiaveRicerca) {
+
+		float fValoreCoefficiente = 0.00f;
+
+		// Loop sulle righe lette da DB
+		for (int i = 0; i < tabellaCoefficienti.size(); i++) {
+			// Se trovo la chiave desiderata
+			if (tabellaCoefficienti.get(i).getId_Coeff().equals(chiaveRicerca)) {
+				// Restituisco il valore del campo
+				fValoreCoefficiente = Float.valueOf(tabellaCoefficienti.get(i).getValore().toString());
+			}
+		}
+
+		return fValoreCoefficiente;
+	}
+	// Funzione che dati tutti i controllori abilitati al matching index /
+	// dispatching automatico
+	// Restituisce solo quelli disponibili da calendario controllore
+
+	private List<ViewMatchingIndex> _controllaDisponibilita(List<ViewMatchingIndex> controlloriTOT,
+			List<PeriodiIndisponibilita> tPeriodiIndisponibilita, String sOggi) {
+		List<ViewMatchingIndex> listaControllori = new ArrayList<>();
+		int iPeriodo = 0;
+		boolean aggiungi = false;
+		for (int iControllore = 0; iControllore < controlloriTOT.size(); iControllore++) {
+			aggiungi = true;
+			for (iPeriodo = 0; iPeriodo < tPeriodiIndisponibilita.size(); iPeriodo++) {
+				if (Integer.parseInt(tPeriodiIndisponibilita.get(iPeriodo).getInizioValidita()) <= Integer
+						.parseInt(sOggi)
+						&& Integer.parseInt(tPeriodiIndisponibilita.get(iPeriodo).getFineValidita()) >= Integer
+								.parseInt(sOggi)) {
+					if (tPeriodiIndisponibilita.get(iPeriodo).getUser()
+							.equals(controlloriTOT.get(iControllore).getUser())) {
+						aggiungi = false;
+						// break;
+						/*
+						 * // appena vedo che il controllore è indisponibile per uno dei periodi
+						 * coinvolti, passo direttamente a controllare il prossimo controllore
+						 * iControllore += 1; iPeriodo = 0;
+						 */ }
+				}
+			}
+			if (aggiungi)
+				listaControllori.add(controlloriTOT.get(iControllore));
+			/*
+			 * if (iPeriodo == tPeriodiIndisponibilita.size())
+			 * listaControllori.add(controlloriTOT.get(iControllore));
+			 */ }
+		return listaControllori;
+	}
+
+	// Funzione richiamata per ogni cantiere
+	// Per ogni cantiere esamino tutti i controllori per calcolare il matching index
+
+	//private JsonArray _calcolaMatchingIndex(Cantiere oCantiere, int presenzaEL, int presenzaHT, int presenzaUTS,
+	private JsonArray _calcolaMatchingIndex(Cantiere oCantiere, int presenzaEL, int presenzaHT, int presenzaMR,
+			List<ViewMatchingIndex> listaControllori, float fDetectionRateRS, float fDetectionRateContr, String sOggi) {
+
+		JsonArray arrayOut = new JsonArray();
+		String controlloreInLinea = "";
+
+		for (int i = 0; i < listaControllori.size(); i++) {
+
+			// Recupero tutte le altre entry della tabella listaControllori dove compare il
+			// controllore
+			// Ci saranno per ogni controllore 3 righe (EL-HT-MR (ex UTS)) per ogni ambito a cui è
+			// associato
+			// Se non è associato a nessun ambito ci saranno solo 3 righe (EL-HT-MR)
+
+			List<ViewMatchingIndex> controlloriAssociati = new ArrayList<>();
+			for (int iListaControllori = 0; iListaControllori < listaControllori.size(); iListaControllori++) {
+				if (listaControllori.get(iListaControllori).getUser().equals(listaControllori.get(i).getUser())) {
+					controlloriAssociati.add(listaControllori.get(iListaControllori));
+				}
+			}
+
+			// Verifico se il controllore può fare controlli su quel cantiere analizzando
+			// tutte le entry
+			// Caso 1 -> la sua unità operativa coincide con quella del cantiere
+			// Caso 2 -> il suo Ambito di competenza coincide con quello del cantiere alla
+			// data odierna
+
+			Boolean bAbilitatoControllo = false;
+			for (int i2 = 0; i2 < controlloriAssociati.size(); i2++) {
+				/*if (controlloriAssociati.get(i2).getUO_Controllore().equals(oCantiere.getUnita_operativa())
+						|| (controlloriAssociati.get(i2).getUO_Ambito().equals(oCantiere.getUnita_operativa())*/
+				if ((controlloriAssociati.get(i2).getUO_Ambito().equals(oCantiere.getUnita_operativa())
+								&& Integer.parseInt(controlloriAssociati.get(i2).getData_Inizio()) <= Integer
+										.parseInt(sOggi)
+								&& Integer.parseInt(controlloriAssociati.get(i2).getData_Fine()) >= Integer
+										.parseInt(sOggi))) {
+					bAbilitatoControllo = true;
+				}
+			}
+
+			// Se sto analizzando un controllore diverso dal precedente (il controllo farà
+			// calcolare il matching index una volta per controllore)
+
+			if (!controlloreInLinea.equals(listaControllori.get(i).getUser())) {
+
+				float fMatchingIndex = 0f;
+
+				JsonObject objectOut = new JsonObject();
+				objectOut.addProperty("IDCantiere", oCantiere.getId_cantiere());
+				objectOut.addProperty("idControllore", listaControllori.get(i).getUser());
+
+				// Salvo il nuovo controllore in analisi
+
+				controlloreInLinea = listaControllori.get(i).getUser();
+
+				// Se il controllore è abilitato a fare controlli in quella UO
+
+				if (bAbilitatoControllo) {
+					objectOut.addProperty("Abilitato:", "Y");
+					// Recupero il Detection Rate Globale del controllore (sia Enel che Impresa)
+
+					String sDetectionRateEnel = listaControllori.get(i).getNCIEnel();
+					String sDetectionRateImpresa = listaControllori.get(i).getNCIContractor();
+
+					// Recupero il Detection Rate del controllore per rischio specifico (sia Enel
+					// che Impresa)
+
+					String sDetectionRateELEnel = "0";
+					String sDetectionRateELImpresa = "0";
+					String sDetectionRateHTEnel = "0";
+					String sDetectionRateHTImpresa = "0";
+					//String sDetectionRateUTSEnel = "0";
+					String sDetectionRateMREnel = "0";
+					//String sDetectionRateUTSImpresa = "0";
+					String sDetectionRateMRImpresa = "0";
+
+					for (int i3 = 0; i3 < controlloriAssociati.size(); i3++) {
+
+						if (controlloriAssociati.get(i3).getCodRischio().equals("EL")) {
+							sDetectionRateELEnel = controlloriAssociati.get(i3).getNCIRischioSpecificoE();
+							sDetectionRateELImpresa = controlloriAssociati.get(i3).getNCIRischioSpecificoC();
+						} else if (controlloriAssociati.get(i3).getCodRischio().equals("HT")) {
+							sDetectionRateHTEnel = controlloriAssociati.get(i3).getNCIRischioSpecificoE();
+							sDetectionRateHTImpresa = controlloriAssociati.get(i3).getNCIRischioSpecificoC();
+						//} else if (controlloriAssociati.get(i3).getCodRischio().equals("UTS")) {
+						} else if (controlloriAssociati.get(i3).getCodRischio().equals("MR")) {
+							//sDetectionRateUTSEnel = controlloriAssociati.get(i3).getNCIRischioSpecificoE();
+							sDetectionRateMREnel = controlloriAssociati.get(i3).getNCIRischioSpecificoE();
+							//sDetectionRateUTSImpresa = controlloriAssociati.get(i3).getNCIRischioSpecificoC();
+							sDetectionRateMRImpresa = controlloriAssociati.get(i3).getNCIRischioSpecificoC();
+						}
+
+					}
+
+					// Considero i detection rate in base al tipo di cantiere
+
+					float fNCk = 0;
+					float fDetectionRateEL = 0;
+					float fDetectionRateHT = 0;
+					//float fDetectionRateUTS = 0;
+					float fDetectionRateMR = 0;
+
+					// Cantiere ENEL
+
+					if (oCantiere.getTipo().equals("E")) {
+						fNCk = Utility.convertStringToFloat(sDetectionRateEnel);
+						fDetectionRateEL = Utility.convertStringToFloat(sDetectionRateELEnel);
+						fDetectionRateHT = Utility.convertStringToFloat(sDetectionRateHTEnel);
+						//fDetectionRateUTS = Utility.convertStringToFloat(sDetectionRateUTSEnel);
+						fDetectionRateMR = Utility.convertStringToFloat(sDetectionRateMREnel);
+					}
+
+					// Cantiere IMPRESA
+
+					else if (oCantiere.getTipo().equals("I")) {
+						fNCk = Utility.convertStringToFloat(sDetectionRateImpresa);
+						fDetectionRateEL = Utility.convertStringToFloat(sDetectionRateELImpresa);
+						fDetectionRateHT = Utility.convertStringToFloat(sDetectionRateHTImpresa);
+						//fDetectionRateUTS = Utility.convertStringToFloat(sDetectionRateUTSImpresa);
+						fDetectionRateMR = Utility.convertStringToFloat(sDetectionRateMRImpresa);
+					}
+
+					// Calcolo il MATCHING INDEX
+
+					float indiceRischioCantiere = Utility.convertStringToFloat(oCantiere.getIndice_rischio());
+					float fContributoControllore = Float.valueOf((fDetectionRateContr * fNCk));
+					float fContributoRischioSpecifico = Float
+							.valueOf(fDetectionRateRS * ((presenzaEL * fDetectionRateEL)
+									//+ (presenzaHT * fDetectionRateHT) + (presenzaUTS * fDetectionRateUTS)));
+									+ (presenzaHT * fDetectionRateHT) + (presenzaMR * fDetectionRateMR)));
+					float fNumeratoreFattoreMerito = 100 * (fContributoControllore + fContributoRischioSpecifico);
+					float fDenominatoreFattoreMerito = 1;
+
+					fMatchingIndex = indiceRischioCantiere
+							* (fNumeratoreFattoreMerito / (fDenominatoreFattoreMerito + 0f));
+				
+					
+					// SALVO IL MATCHING INDEX A DB
+					MatchingIndex nuovoMatchingIndex = new MatchingIndex();
+					nuovoMatchingIndex.setIdCantiere(oCantiere.getId_cantiere());
+					nuovoMatchingIndex.setIdControllore(listaControllori.get(i).getUser());
+					nuovoMatchingIndex.setMatchingIndex(BigDecimal.valueOf(fMatchingIndex));
+	
+					try {
+						new DefaultInSCANMotoreCalcoloService().createMatchingIndex(nuovoMatchingIndex)
+								.execute(new ErpConfigContext("destinazioneMotore"));
+					} catch (ODataException e1) {
+						try {
+							new DefaultInSCANMotoreCalcoloService().updateMatchingIndex(nuovoMatchingIndex)
+									.modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+						} catch (ODataException e2) {
+						}
+					}
+				} else { //stampo a log che l'ambito territoriale del controllore non corrisponde al cantiere E NON SALVO IL RECORD A DB
+					objectOut.addProperty("Abilitato:", "N");
+				}
+
+				objectOut.addProperty("matchingIndex", fMatchingIndex);
+				arrayOut.add(objectOut);
+
+				/*
+				// SALVO IL MATCHING INDEX A DB -> lo salvo SOLO SE IL CONTROLLORE è ABILITATO ALLE UOPER DEL CANTIERE, altrimenti NO
+				MatchingIndex nuovoMatchingIndex = new MatchingIndex();
+				nuovoMatchingIndex.setIdCantiere(oCantiere.getId_cantiere());
+				nuovoMatchingIndex.setIdControllore(listaControllori.get(i).getUser());
+				nuovoMatchingIndex.setMatchingIndex(BigDecimal.valueOf(fMatchingIndex));
+
+				try {
+					new DefaultInSCANMotoreCalcoloService().createMatchingIndex(nuovoMatchingIndex)
+							.execute(new ErpConfigContext("destinazioneMotore"));
+				} catch (ODataException e1) {
+					try {
+						new DefaultInSCANMotoreCalcoloService().updateMatchingIndex(nuovoMatchingIndex)
+								.modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+					} catch (ODataException e2) {
+					}
+				}*/
+
+			}
+		}
+
+		return arrayOut;
+
+	}
+
+}

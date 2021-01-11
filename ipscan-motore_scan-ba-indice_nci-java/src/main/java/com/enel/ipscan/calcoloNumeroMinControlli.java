@@ -1,0 +1,357 @@
+package com.enel.ipscan;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.ArrayList;
+import java.time.LocalDate;
+import com.google.gson.Gson;
+
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.ServletException;
+
+import org.apache.http.client.HttpClient;
+import org.apache.http.HttpResponse;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.client.methods.HttpPut;
+
+import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+
+import com.google.gson.JsonObject;
+
+// MICROSERVIZIO CRUSCOTTO CANTIERI
+import vdm.namespaces.inscancantieri.FrequenzaIspezioniMG;
+import vdm.services.DefaultInSCANCantieriService;
+
+// MICROSERVIZIO CRUSCOTTO CONTROLLI
+import vdm.namespaces.inscancontrolli.Controllo;
+import vdm.services.DefaultInSCANControlliService;
+
+// MICROSERVIZIO CONTRATTI
+import vdm.namespaces.inscancontratti.ViewPuntiConsuntivatiPerContratto;
+import vdm.namespaces.inscancontratti.ContrattiGruppoMerci;
+import vdm.namespaces.inscancontratti.DatiCalcControlli;
+import vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto;
+import vdm.services.DefaultInSCANContrattiService;
+
+// MICROSERVIZIO COEFFICIENTI CORRETTIVI
+import vdm.namespaces.inscanindicerischio.Coefficienti;
+import vdm.services.DefaultInSCANIndiceRischioService;
+
+// MICROSERVIZIO MOTORE DI CALCOLO
+import vdm.namespaces.inscanmotorecalcolo.CqiImpresa;
+import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli;
+import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire;
+import vdm.namespaces.inscanmotorecalcolo.SafetyIndex;
+import vdm.services.DefaultInSCANMotoreCalcoloService;
+
+import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.annotation.ServletSecurity;
+
+@WebServlet("/calcoloNumeroMinControlli")
+@ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
+public class calcoloNumeroMinControlli extends HttpServlet {
+
+	private static final long serialVersionUID = 1L;
+
+	private int LCiPerGM = 0; // Frequenza minima di controlli per Gruppo Merceologico
+	private int LCiTotale = 0; // Frequenza minima di controlli per contratto
+	private float VLCi = 0f; // Numero minimo di controlli per tutto il contratto
+	private float nControlliEffettuati = 0f;
+	private float nControlliDaEseguire = 0f;
+	private String cqiContratto = "";
+	private float fCSI = 0f; // Contractor Safety Index
+	private float fVFCI = 0f; // Numero di controlli safety da effettuare
+
+	private String sJobOutput = "";
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+
+		response.setContentType("application/json");
+		response.setCharacterEncoding("UTF-8");
+
+		// Recupero i parametri di lancio del JOB
+		String sJobID = this.getHeaderParam(request, "x-sap-job-id");
+		String sJobScheduleID = this.getHeaderParam(request, "x-sap-job-schedule-id");
+		String sJobRunID = this.getHeaderParam(request, "x-sap-job-run-id");
+		String sSchedulerHost = this.getHeaderParam(request, "x-sap-scheduler-host");
+		String sRunAt = this.getHeaderParam(request, "x-sap-run-at");
+
+		sJobOutput = "";
+
+		// if ( request.getParameter("contractor") != "" &&
+		// request.getParameter("contractor") != null ) {
+		// sJobOutput = this.calcoloNumMinControlli(request.getParameter("contractor"));
+		// }
+		// else {
+		// sJobOutput += "ERRORE CHIAMATA calcoloNumMinControlli";
+		// }
+		sJobOutput = this.calcoloNumMinControlli();
+
+		// --- --- --- --- GESTIONE JOB ASINCRONO
+
+		// Creo la stringa di update
+		String jobToUpdate = "/scheduler/jobs/" + sJobID + "/schedules/" + sJobScheduleID + "/runs/" + sJobRunID;
+
+		// Preparo il body della chiamata di aggiornamento dello stato del JOB
+		JsonObject requestBodyJSON = new JsonObject();
+		requestBodyJSON.addProperty("success", true);
+		requestBodyJSON.addProperty("message", sJobOutput);
+		StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
+
+		// Preparo l'header della chimata di aggiornamento dello stato del JOB
+		HttpClient httpClient = HttpClientAccessor
+				.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+		HttpPut putRequest = new HttpPut(jobToUpdate);
+		putRequest.addHeader("content-type", "application/json");
+		putRequest.setEntity(requestBodyToString);
+
+		response.setStatus(202);
+
+		// Cambio lo stato della schedulazione al termine del JOB
+		HttpResponse postResponse = httpClient.execute(putRequest);
+
+		// --- --- --- --- FINE GESTIONE JOB ASINCRONO
+
+	}
+
+	// ----------------------------------------------------------------------------------------------------------------------------
+
+	private String calcoloNumMinControlli() {
+		
+		String VLCiEsito = "Esecuzione terminata.";
+
+// ----- DICHIARAZIONE DEI SERVIZI
+
+		DefaultInSCANContrattiService		servizioContratti		= new DefaultInSCANContrattiService();
+		DefaultInSCANMotoreCalcoloService	servizioMotoreCalcolo	= new DefaultInSCANMotoreCalcoloService();
+		DefaultInSCANControlliService		servizioControlli		= new DefaultInSCANControlliService();
+		DefaultInSCANCantieriService		servizioCantieri		= new DefaultInSCANCantieriService();
+		
+// ----- LOGICA
+		
+		
+		
+		final List<DatiCalcControlli> listaImpresaEsecutriceLavori = this.leggiTabellaDatiCalcControlli();
+				
+		for(DatiCalcControlli datiCalcControlli : listaImpresaEsecutriceLavori) {
+				
+			// Estraggo i punti consuntivati dell' impresa X prendendo tutti i suoi contratti
+			try {
+				
+				final List<ViewPuntiConsuntivatiPerContratto> listaContratti = servizioContratti.getAllViewPuntiConsuntivatiPerContratto()
+					.filter(ViewPuntiConsuntivatiPerContratto.IMPRESA_ESECUTRICE_LAVORI.eq(datiCalcControlli.getImpresa_esecutrice_lavori()))
+					.select().execute(new ErpConfigContext("destinazioneContratti")); 
+		
+				
+					
+				// Per ogni contratto recupero il CQI dell'impresa su quel contratto
+			
+				listaContratti.forEach( contratto -> {
+					try {
+						
+						// conterrà la frequenza minima di controlli per tutti i gruppi merceologici di quel contratto
+						LCiTotale = 0;
+						VLCi = 0f;
+						cqiContratto = "";
+						nControlliEffettuati = 0f;
+						nControlliDaEseguire = 0f;
+						fCSI = 0f;
+						fVFCI = 0f;
+						
+						// Recupero il CQI per un dato contratto
+						/*final List<CqiImpresa> listaCQI = servizioMotoreCalcolo.getAllCqiImpresa()
+							.filter(CqiImpresa.IMPRESA.eq(datiCalcControlli.getImpresa_esecutrice_lavori()))
+							.filter(CqiImpresa.CONTRATTO.eq(contratto.getContratto()))
+							.select().execute(new ErpConfigContext("destinazioneMotore")); 
+		
+						
+						if (!listaCQI.isEmpty()) {
+				
+						listaCQI.forEach( cqiPerContratto -> {
+							cqiContratto = cqiPerContratto.getCqi();	
+						});
+						
+						float cqiInt = Float.valueOf(cqiContratto) * 100;
+		
+						*/
+						
+						final List<Coefficienti> listaCoefficienti = this.leggiTabellaCoefficientiDB();
+						
+						// Per ogni contratto recupero tutti i gruppi merci associati
+						final List<ViewGruppoMerciPerContratto> listaGM = servizioContratti.getAllViewGruppoMerciPerContratto()
+							.filter(ViewGruppoMerciPerContratto.CONTRATTO.eq(contratto.getContratto()))
+							.select().execute(new ErpConfigContext("destinazioneContratti")); 
+		
+						
+							
+						// Per ogni gruppo merceologico estraggo la frequenza minima dei controlli
+						
+						double totConsuntivi = 0;
+						
+						for (int i = 0; i < listaGM.size(); i++ ) {
+							if (listaGM.get(i).getGruppoMerci().equals("TL415")){
+									totConsuntivi += Double.valueOf(listaGM.get(i).getPConsuntivati()) / this.getValueFromCoeff("GM_TL415", listaCoefficienti);
+									
+							}
+							
+							else if (listaGM.get(i).getGruppoMerci().equals("TL806")) {
+								if (listaGM.get(i).getPrestazione().equals("T00806")) {
+								    totConsuntivi += Double.valueOf(listaGM.get(i).getVConsuntivati()) /this.getValueFromCoeff("GM_T00806", listaCoefficienti);
+								}
+								else {
+									totConsuntivi +=  Double.valueOf(listaGM.get(i).getPConsuntivati())/this.getValueFromCoeff("GM_TL806", listaCoefficienti);
+								}
+							}
+								
+							else {
+								    totConsuntivi +=  Double.valueOf(listaGM.get(i).getPConsuntivati())/this.getValueFromCoeff("GM_OTHER", listaCoefficienti);
+							}
+			
+						}
+		
+						
+						
+			// STORY 483
+			
+						// Calcolo il numero minimo di controlli per tutto il contratto
+						//VLCi = contratto.getSommaValoreConsuntivati().floatValue() / (LCiTotale + 0.0f);
+						//VLCi = contratto.getSommaValoreConsuntivati().floatValue() / ((float)totConsuntivi);
+						//totConsuntivi = Math.ceil(totConsuntivi);
+						VLCi = ((float)totConsuntivi);
+						// Recupero il numero di controlli autorizzati fatti a quell'impresa su quel contratto
+						final List<Controllo> listaControlli = servizioControlli.getAllControllo()
+							.filter(Controllo.STATO_CONTROLLO.eq("AU"))
+							.filter(Controllo.SOGGETTO_CONTROLLO.eq(datiCalcControlli.getImpresa_esecutrice_lavori()))
+							.filter(Controllo.CONTRATTO.eq(contratto.getContratto()))
+							.select().execute(new ErpConfigContext("destinazioneControlli")); 
+		
+						
+							
+			// STORY 484
+						
+						nControlliEffettuati = listaControlli.size();
+						//nControlliDaEseguire = VLCi - nControlliEffettuati;
+						nControlliDaEseguire = VLCi - nControlliEffettuati;
+						// Inserisco a DB il numero di controlli ancora da effettuare
+						NumeroMinimoControlliDaEseguire numeroMinimoControlli = new NumeroMinimoControlliDaEseguire();
+						numeroMinimoControlli.setSoggetto_controllo(datiCalcControlli.getImpresa_esecutrice_lavori());
+						numeroMinimoControlli.setContratto(contratto.getContratto());
+						numeroMinimoControlli.setNumeroMinimoControlli(String.valueOf(Math.ceil(VLCi)));
+						numeroMinimoControlli.setControlliDaEseguire(String.valueOf(nControlliDaEseguire));
+		
+						
+						
+			// STORY 485
+						
+						// Leggo il safety index del contractor (impresa)
+						final List<SafetyIndex> listaSafetyIndex = servizioMotoreCalcolo.getAllSafetyIndex()
+							.filter(SafetyIndex.IMPRESA.eq(datiCalcControlli.getImpresa_esecutrice_lavori()))
+							.select().execute(new ErpConfigContext("destinazioneMotore")); 
+		
+						
+						
+						listaSafetyIndex.forEach( safetyIndexLine -> {
+							fCSI = Float.valueOf(safetyIndexLine.getSafetyIndex());
+						});	
+						
+						fVFCI = VLCi * ( 6 - 5 * fCSI / 100 );
+						fVFCI = (float) Math.ceil(fVFCI);
+						
+						numeroMinimoControlli.setControlliDaEseguireSafety(String.valueOf(fVFCI));
+						
+						try {
+							
+							new DefaultInSCANMotoreCalcoloService().createNumeroMinimoControlliDaEseguire(numeroMinimoControlli).execute(new ErpConfigContext("destinazioneMotore"));
+							
+						} 
+						catch (ODataException erroreCreazione) {
+							try {
+							
+								new DefaultInSCANMotoreCalcoloService().updateNumeroMinimoControlliDaEseguire(numeroMinimoControlli).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+							
+							}
+							catch (ODataException erroreUpdate) {
+								// --
+							}
+						}
+					  
+					}
+					catch (ODataException erroreCQI) {
+						// "Errore estrazione CQI"
+					} 
+				});
+				
+			}
+			catch (ODataException erroreOdata) {
+				VLCiEsito = "Errore estrazione punti.";
+			} 
+		}
+		return VLCiEsito;
+	}
+
+	// -------------------------------------------------------------------------------------
+
+	private String getHeaderParam(HttpServletRequest request, String valore) {
+		return request.getHeader(valore);
+	}
+
+	// ---------------------------------------------------------------------------------------
+	private List<DatiCalcControlli> leggiTabellaDatiCalcControlli() {
+
+		DefaultInSCANContrattiService datiCalcControlli = new DefaultInSCANContrattiService();
+
+		List<DatiCalcControlli> listaImpreseEsecutriceLavori = new ArrayList<>();
+
+		try {
+			listaImpreseEsecutriceLavori = datiCalcControlli.getAllDatiCalcControlli()
+					.filter(DatiCalcControlli.IMPRESA_ESECUTRICE_LAVORI.ne(""))
+					.select().execute(new ErpConfigContext("destinazioneContratti"));
+		} catch (ODataException erroreLetturaServizio) {
+			// ----
+		}
+
+		return listaImpreseEsecutriceLavori;
+	}
+
+	// ----------------------------------------------------------------------------------
+	public static double getValueFromCoeff(String idCoeff, List<Coefficienti> listaCoefficienti) {
+		try{
+			for (Coefficienti coeff : listaCoefficienti) {
+				if (coeff.getId_Coeff().equals(idCoeff))
+					return Double.valueOf("" + coeff.getValore());
+			}
+		}catch(Exception e){
+			
+		}
+		return 1;
+	}
+
+	// --------------------------------------------------------------------------------------
+	private List<Coefficienti> leggiTabellaCoefficientiDB() {
+
+		// Dichiarazione dei servizi
+		DefaultInSCANIndiceRischioService servizioCoefficientiCorrettivi = new DefaultInSCANIndiceRischioService();
+
+		List<Coefficienti> listaCoefficienti = new ArrayList<>();
+
+		try {
+
+			listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
+					.filter(Coefficienti.ID_TAB.eq("tab08")
+
+					).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
+
+		} catch (ODataException erroreLetturaServizio) {
+			// ---
+		}
+
+		return listaCoefficienti;
+	}
+}

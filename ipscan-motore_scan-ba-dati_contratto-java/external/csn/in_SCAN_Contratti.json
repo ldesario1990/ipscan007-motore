@@ -1,0 +1,371 @@
+{
+    "version": {
+        "csn": "1.0"
+    },
+    "definitions": {
+        "CatalogServiceCCN.CondizioniParticolari": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idContratto": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 12
+                },
+                "idCondizione": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "descrizioneCondizione": {
+                    "type": "cds.String",
+                    "length": 1000
+                }
+            }
+        },
+        "CatalogServiceCCN.Contratti": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idContratto": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 12
+                },
+                "oggettoSintetico": {
+                    "type": "cds.String",
+                    "length": 100
+                },
+                "idFornitore": {
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "descFornitore": {
+                    "type": "cds.String",
+                    "length": 100
+                },
+                "idTipoDocumento": {
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "descTipoDocumento": {
+                    "type": "cds.String",
+                    "length": 100
+                },
+                "inizioValidita": {
+                    "type": "cds.String",
+                    "length": 8
+                },
+                "fineValidita": {
+                    "type": "cds.String",
+                    "length": 8
+                },
+                "idOrgAcquisti": {
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "descOrgAcquisti": {
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "ContrattiTemplate": {
+                    "type": "cds.Association",
+                    "target": "CatalogServiceCCN.ContrattiTemplate",
+                    "cardinality": {
+                        "max": "*"
+                    }
+                },
+                "ContrattiGruppoMerci": {
+                    "type": "cds.Association",
+                    "target": "CatalogServiceCCN.ContrattiGruppoMerci",
+                    "cardinality": {
+                        "max": "*"
+                    }
+                }
+            }
+        },
+        "CatalogServiceCCN.ContrattiGruppoMerci": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idContratto": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 12
+                },
+                "idGruppoMerci": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "descrizioneGruppoMerci": {
+                    "type": "cds.String",
+                    "length": 20
+                }
+            }
+        },
+        "CatalogServiceCCN.ContrattiTemplate": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idContratto": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 12
+                },
+                "idTemplate": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "flag_Attivazione": {
+                    "type": "cds.String",
+                    "length": 1
+                }
+            }
+        },
+        "CatalogServiceCCN.DatiCalcControlli": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "mese": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 2
+                },
+                "anno": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "contratto": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "lcl": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "prestazione": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 18
+                },
+                "impresa_esecutrice_lavori": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "gruppo_acquisti": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "area": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 4
+                },
+                "zona": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "unitaOperativa": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 8
+                },
+                "gruppoMerci": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 9
+                },
+                "puntiPreventivati": {
+                    "type": "cds.Double"
+                },
+                "puntiConsuntivati": {
+                    "type": "cds.Double"
+                },
+                "valoreConsuntivati": {
+                    "type": "cds.Double"
+                }
+            }
+        },
+        "CatalogServiceCCN.viewPuntiConsuntivati": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "impresa_esecutrice_lavori": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "sommaPuntiPreventivati": {
+                    "type": "cds.Double"
+                },
+                "sommaPuntiConsuntivati": {
+                    "type": "cds.Double"
+                },
+                "sommaValoreConsuntivati": {
+                    "type": "cds.Double"
+                }
+            }
+        },
+        "CatalogServiceCCN.viewPuntiConsuntivatiPerContratto": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "impresa_esecutrice_lavori": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "contratto": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "sommaPuntiPreventivati": {
+                    "type": "cds.Double"
+                },
+                "sommaPuntiConsuntivati": {
+                    "type": "cds.Double"
+                },
+                "sommaValoreConsuntivati": {
+                    "type": "cds.Double"
+                }
+            }
+        },
+        "CatalogServiceCCN.viewTargetCLImpresa": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "contratto": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "impresa_esecutrice_lavori": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "pPreventivati": {
+                    "type": "cds.Double"
+                },
+                "pConsuntivati": {
+                    "type": "cds.Double"
+                },
+                "vConsuntivati": {
+                    "type": "cds.Double"
+                }
+            }
+        },
+        "CatalogServiceCCN.viewTargetCLImpresaAT": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "contratto": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "impresa_esecutrice_lavori": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "pPreventivati": {
+                    "type": "cds.Double"
+                },
+                "pConsuntivati": {
+                    "type": "cds.Double"
+                },
+                "vConsuntivati": {
+                    "type": "cds.Double"
+                }
+            }
+        },
+        "CatalogServiceCCN.viewTargetCLImpresaGlobale": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "contratto": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "impresa_esecutrice_lavori": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "targetCLGlobale": {
+                    "type": "cds.Double"
+                },
+                "targetPianteCorpo": {
+                    "type": "cds.Double"
+                },
+                "targetPianteMisura": {
+                    "type": "cds.Double"
+                },
+                "targetContrattiAT": {
+                    "type": "cds.Double"
+                }
+            }
+        },
+        "CatalogServiceCCN.viewTargetCLImpresaTaglioPianteCorpo": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "contratto": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "impresa_esecutrice_lavori": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "pPreventivati": {
+                    "type": "cds.Double"
+                },
+                "pConsuntivati": {
+                    "type": "cds.Double"
+                },
+                "vConsuntivati": {
+                    "type": "cds.Double"
+                }
+            }
+        },
+        "CatalogServiceCCN.viewTargetCLImpresaTaglioPianteMisura": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "contratto": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "impresa_esecutrice_lavori": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "pPreventivati": {
+                    "type": "cds.Double"
+                },
+                "pConsuntivati": {
+                    "type": "cds.Double"
+                },
+                "vConsuntivati": {
+                    "type": "cds.Double"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,88 @@
+ID: IPSCAN-MOTORE_SCAN-BA
+_schema-version: 3.2.0
+parameters:
+  enable-parallel-deployments: true
+version: 0.0.1
+modules:
+  - name: ipscan-motore_scan-ba-indice_nci-java
+    type: java
+    path: ipscan-motore_scan-ba-indice_nci-java
+    parameters:
+      memory: 1024M
+    provides:
+      - name: ipscan-motore_scan-ba-indice_nci-java_api
+        properties:
+          url: '${default-url}'
+    requires:
+      - name: uaa-ipscan-motore_scan-ba
+      - name: dest-ipscan-motore_scan-ba
+      - name: job-ipscan-motorescan-ba
+      - name: log-ipscan-motorescan-ba
+    properties:
+      ALLOW_MOCKED_AUTH_HEADER: true
+      SAP_JWT_TRUST_ACL: '[{"clientid" : "*", "identityzone" : "*"}]'
+  - name: ipscan-motore_scan-ba-dati_contratto-java
+    type: java
+    path: ipscan-motore_scan-ba-dati_contratto-java
+    parameters:
+      memory: 1024M
+    provides:
+      - name: ipscan-motore_scan-ba-dati_contratto-java_api
+        properties:
+          url: '${default-url}'
+    requires:
+      - name: uaa-ipscan-motore_scan-ba
+      - name: dest-ipscan-motore_scan-ba
+      - name: conn-ipscan-motore_scan-ba
+      - name: job-ipscan-motorescan-ba
+      - name: log-ipscan-motorescan-ba
+    properties:
+      ALLOW_MOCKED_AUTH_HEADER: true
+      SAP_JWT_TRUST_ACL: '[{"clientid" : "*", "identityzone" : "*"}]'
+  - name: ipscan-motore_scan-ba-matching_index-java
+    type: java
+    path: ipscan-motore_scan-ba-matching_index-java
+    parameters:
+      memory: 1024M
+    provides:
+      - name: ipscan-motore_scan-ba-matching_index-java_api
+        properties:
+          url: '${default-url}'
+    requires:
+      - name: uaa-ipscan-motore_scan-ba
+      - name: dest-ipscan-motore_scan-ba
+      - name: job-ipscan-motorescan-ba
+      - name: log-ipscan-motorescan-ba
+    properties:
+      ALLOW_MOCKED_AUTH_HEADER: true
+      SAP_JWT_TRUST_ACL: '[{"clientid" : "*", "identityzone" : "*"}]'
+resources:
+  - name: uaa-ipscan-motore_scan-ba
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service-plan: application
+      service: xsuaa
+      path: ./xs-security.json
+  - name: dest-ipscan-motore_scan-ba
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service-plan: lite
+      service: destination
+  - name: conn-ipscan-motore_scan-ba
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service-plan: lite
+      service: connectivity
+  - name: job-ipscan-motorescan-ba
+    parameters:
+      service-name: job-ipscan-motorescan-ba
+      service: jobscheduler
+      service-plan: standard
+      config:
+        enable-xsuaa-support: true
+    type: org.cloudfoundry.existing-service
+  - name: log-ipscan-motorescan-ba
+    parameters:
+      service-plan: lite
+      service: application-logs
+    type: org.cloudfoundry.managed-service

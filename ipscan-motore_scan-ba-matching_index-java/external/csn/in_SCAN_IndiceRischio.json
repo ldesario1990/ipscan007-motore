@@ -1,0 +1,922 @@
+{
+    "version": {
+        "csn": "1.0"
+    },
+    "definitions": {
+        "CatalogServiceCIR.Attivita": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idAttivita": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "descrizioneAttivita": {
+                    "type": "cds.String",
+                    "length": 50
+                },
+                "AttivitaRischio": {
+                    "type": "cds.Association",
+                    "target": "CatalogServiceCIR.AttivitaRischio",
+                    "cardinality": {
+                        "max": "*"
+                    }
+                }
+            }
+        },
+        "CatalogServiceCIR.AttivitaRischio": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idAttivita": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "idRischio": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "pesoRischio": {
+                    "type": "cds.Integer"
+                },
+                "Attivita": {
+                    "type": "cds.Association",
+                    "target": "CatalogServiceCIR.Attivita",
+                    "on": [
+                        {
+                            "ref": [
+                                "Attivita",
+                                "idAttivita"
+                            ]
+                        },
+                        "=",
+                        {
+                            "ref": [
+                                "idAttivita"
+                            ]
+                        }
+                    ]
+                },
+                "Rischio": {
+                    "type": "cds.Association",
+                    "target": "CatalogServiceCIR.Rischio",
+                    "on": [
+                        {
+                            "ref": [
+                                "Rischio",
+                                "idRischio"
+                            ]
+                        },
+                        "=",
+                        {
+                            "ref": [
+                                "idRischio"
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        "CatalogServiceCIR.Coefficienti": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "id_Tab": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "id_Coeff": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "descrizione": {
+                    "type": "cds.String",
+                    "length": 100
+                },
+                "valore": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "ordinamentoCampo": {
+                    "type": "cds.Integer"
+                }
+            }
+        },
+        "CatalogServiceCIR.CoefficientiCorrettivi": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idInserimento": {
+                    "key": true,
+                    "type": "cds.Integer"
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "coeffAttivita": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffImpianti": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffDurataMin": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffDurataMax": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffG": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffGG": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffGR": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "sogliaDurata": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffSafetyIndexSeveri": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffSafetyIndexSignificanti": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffSafetyIndexOrdinari": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo1IndiceRischioImpresa": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo2IndiceRischioImpresa": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo2IndiceRischioImpresaEL": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo2IndiceRischioImpresaHT": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo2IndiceRischioImpresaUTS": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo3IndiceRischioImpresa": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo3ParametroNCG": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo3ParametroNCGG": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo3ParametroNCR": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo4IndiceRischioImpresa": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo1IndiceRischioEnel": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo2IndiceRischioEnel": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo2IndiceRischioEnelEL": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo2IndiceRischioEnelHT": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo2IndiceRischioEnelUTS": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo3IndiceRischioEnel": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo4IndiceRischioEnel": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                }
+            }
+        },
+        "CatalogServiceCIR.CoefficientiUnitaOperativa": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "id_Tab": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "id_Coeff": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "descrizione": {
+                    "type": "cds.String",
+                    "length": 100
+                },
+                "valore": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                }
+            }
+        },
+        "CatalogServiceCIR.Impianto": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idImpianto": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "tipologiaImpianto": {
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "descrTipologia": {
+                    "type": "cds.String",
+                    "length": 50
+                },
+                "sezione": {
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "descrSezione": {
+                    "type": "cds.String",
+                    "length": 50
+                },
+                "parte": {
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "descrParte": {
+                    "type": "cds.String",
+                    "length": 50
+                },
+                "rischio": {
+                    "type": "cds.Integer"
+                }
+            }
+        },
+        "CatalogServiceCIR.Rischio": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idRischio": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "descrizioneRischio": {
+                    "type": "cds.String",
+                    "length": 50
+                },
+                "statoRischio": {
+                    "type": "cds.String",
+                    "length": 1
+                }
+            }
+        },
+        "CatalogServiceCIR.RischioSpecifico": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idRischioSpecifico": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "idRischio": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "lingua": {
+                    "type": "cds.String",
+                    "length": 2
+                },
+                "descrizioneRischioSpecifico": {
+                    "type": "cds.String",
+                    "length": 50
+                },
+                "Rischio": {
+                    "type": "cds.Association",
+                    "target": "CatalogServiceCIR.Rischio",
+                    "on": [
+                        {
+                            "ref": [
+                                "Rischio",
+                                "idRischio"
+                            ]
+                        },
+                        "=",
+                        {
+                            "ref": [
+                                "idRischio"
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        "CatalogServiceCIR.StoricoAttivitaRischio": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idAttivita": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "idRischio": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "data": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 8
+                },
+                "ora": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 6
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "pesoRischio": {
+                    "type": "cds.Integer"
+                },
+                "utente": {
+                    "type": "cds.String",
+                    "length": 12
+                },
+                "Attivita": {
+                    "type": "cds.Association",
+                    "target": "CatalogServiceCIR.Attivita",
+                    "on": [
+                        {
+                            "ref": [
+                                "Attivita",
+                                "idAttivita"
+                            ]
+                        },
+                        "=",
+                        {
+                            "ref": [
+                                "idAttivita"
+                            ]
+                        }
+                    ]
+                },
+                "Rischio": {
+                    "type": "cds.Association",
+                    "target": "CatalogServiceCIR.Rischio",
+                    "on": [
+                        {
+                            "ref": [
+                                "Rischio",
+                                "idRischio"
+                            ]
+                        },
+                        "=",
+                        {
+                            "ref": [
+                                "idRischio"
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        "CatalogServiceCIR.StoricoCoefficientiCorrettivi": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idInserimento": {
+                    "key": true,
+                    "type": "cds.Integer"
+                },
+                "data": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 8
+                },
+                "ora": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 6
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "coeffAttivita": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffImpianti": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffDurataMin": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffDurataMax": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffG": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffGG": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffGR": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "sogliaDurata": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffSafetyIndexSeveri": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffSafetyIndexSignificanti": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "coeffSafetyIndexOrdinari": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo1IndiceRischioImpresa": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo2IndiceRischioImpresa": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo2IndiceRischioImpresaEL": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo2IndiceRischioImpresaHT": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo2IndiceRischioImpresaUTS": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo3IndiceRischioImpresa": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo3ParametroNCG": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo3ParametroNCGG": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo3ParametroNCR": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo4IndiceRischioImpresa": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo1IndiceRischioEnel": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo2IndiceRischioEnel": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo2IndiceRischioEnelEL": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo2IndiceRischioEnelHT": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo2IndiceRischioEnelUTS": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo3IndiceRischioEnel": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "addendo4IndiceRischioEnel": {
+                    "type": "cds.Decimal",
+                    "precision": 10,
+                    "scale": 2
+                },
+                "utente": {
+                    "type": "cds.String",
+                    "length": 12
+                }
+            }
+        },
+        "CatalogServiceCIR.StoricoImpianto": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idImpianto": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 10
+                },
+                "data": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 8
+                },
+                "ora": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 6
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "tipologiaImpianto": {
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "descrTipologia": {
+                    "type": "cds.String",
+                    "length": 50
+                },
+                "sezione": {
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "descrSezione": {
+                    "type": "cds.String",
+                    "length": 50
+                },
+                "parte": {
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "descrParte": {
+                    "type": "cds.String",
+                    "length": 50
+                },
+                "rischio": {
+                    "type": "cds.Integer"
+                }
+            }
+        },
+        "CatalogServiceCIR.StoricoRischio": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idRischio": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "dataAttivazione": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 8
+                },
+                "oraAttivazione": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 6
+                },
+                "statoRischio": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 1
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "dataDisattivazione": {
+                    "type": "cds.String",
+                    "length": 8
+                },
+                "oraDisattivazione": {
+                    "type": "cds.String",
+                    "length": 6
+                },
+                "descrizioneRischio": {
+                    "type": "cds.String",
+                    "length": 50
+                },
+                "utenteCreazione": {
+                    "type": "cds.String",
+                    "length": 12
+                }
+            }
+        },
+        "CatalogServiceCIR.viewParte": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "parte": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "descrParte": {
+                    "type": "cds.String",
+                    "length": 50
+                }
+            }
+        },
+        "CatalogServiceCIR.viewSezione": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "sezione": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "descrSezione": {
+                    "type": "cds.String",
+                    "length": 50
+                }
+            }
+        },
+        "CatalogServiceCIR.viewTipologiaImpianti": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "tipologiaImpianto": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 5
+                },
+                "descrTipologia": {
+                    "type": "cds.String",
+                    "length": 50
+                }
+            }
+        }
+    }
+}

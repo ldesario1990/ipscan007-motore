@@ -1,0 +1,519 @@
+{
+    "version": {
+        "csn": "1.0"
+    },
+    "definitions": {
+        "CatalogServiceCCH.ConfigurazioneTemplate": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idTipologia": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "descrizione": {
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "flag_Enel": {
+                    "type": "cds.String",
+                    "length": 1
+                },
+                "flag_Impresa": {
+                    "type": "cds.String",
+                    "length": 1
+                }
+            }
+        },
+        "CatalogServiceCCH.DettaglioDomanda": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idDomanda": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "descrizioneDomanda": {
+                    "type": "cds.String",
+                    "length": 1000
+                }
+            }
+        },
+        "CatalogServiceCCH.Domanda": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idDomanda": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "numeroDomanda": {
+                    "type": "cds.Integer"
+                },
+                "testoDomanda": {
+                    "type": "cds.String",
+                    "length": 500
+                },
+                "pesoDomanda": {
+                    "type": "cds.String",
+                    "length": 25
+                },
+                "flagVendor": {
+                    "type": "cds.String",
+                    "length": 1
+                },
+                "tipoRischio": {
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "FlagRispNC": {
+                    "type": "cds.String",
+                    "length": 1
+                },
+                "DettaglioDomanda": {
+                    "type": "cds.Association",
+                    "target": "CatalogServiceCCH.DettaglioDomanda",
+                    "on": [
+                        {
+                            "ref": [
+                                "DettaglioDomanda",
+                                "idDomanda"
+                            ]
+                        },
+                        "=",
+                        {
+                            "ref": [
+                                "idDomanda"
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        "CatalogServiceCCH.Profilo": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idProfilo": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "descrizioneProfilo": {
+                    "type": "cds.String",
+                    "length": 50
+                }
+            }
+        },
+        "CatalogServiceCCH.Stato": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idStato": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 2
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "descrizione": {
+                    "type": "cds.String",
+                    "length": 40
+                }
+            }
+        },
+        "CatalogServiceCCH.Template": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idTemplate": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "descrizioneTemplate": {
+                    "type": "cds.String",
+                    "length": 50
+                },
+                "attivato": {
+                    "type": "cds.String",
+                    "length": 1
+                },
+                "inizioValidita": {
+                    "type": "cds.String",
+                    "length": 8
+                },
+                "fineValidita": {
+                    "type": "cds.String",
+                    "length": 8
+                },
+                "numeroElementi": {
+                    "type": "cds.Integer"
+                },
+                "eliminato": {
+                    "type": "cds.String",
+                    "length": 1
+                },
+                "statoTemplate": {
+                    "type": "cds.String",
+                    "length": 2
+                },
+                "statoSalvataggio": {
+                    "type": "cds.String",
+                    "length": 2
+                },
+                "calcoloNC": {
+                    "type": "cds.String",
+                    "length": 1
+                },
+                "calcoloCQI": {
+                    "type": "cds.String",
+                    "length": 1
+                },
+                "idTipologia": {
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "sicurezza": {
+                    "type": "cds.String",
+                    "length": 1
+                },
+                "TemplateDomanda": {
+                    "type": "cds.Association",
+                    "target": "CatalogServiceCCH.TemplateDomanda",
+                    "cardinality": {
+                        "max": "*"
+                    }
+                },
+                "TemplateProfiloAbilitato": {
+                    "type": "cds.Association",
+                    "target": "CatalogServiceCCH.TemplateProfilo",
+                    "cardinality": {
+                        "max": "*"
+                    }
+                },
+                "TipologiaControllo": {
+                    "type": "cds.Association",
+                    "target": "CatalogServiceCCH.TipologiaControllo",
+                    "on": [
+                        {
+                            "ref": [
+                                "TipologiaControllo",
+                                "idTipologia"
+                            ]
+                        },
+                        "=",
+                        {
+                            "ref": [
+                                "idTipologia"
+                            ]
+                        }
+                    ]
+                },
+                "TemplateGruppoMerci": {
+                    "type": "cds.Association",
+                    "target": "CatalogServiceCCH.TemplateGruppoMerci",
+                    "cardinality": {
+                        "max": "*"
+                    }
+                }
+            }
+        },
+        "CatalogServiceCCH.TemplateDomanda": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idTemplate": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "idDomanda": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "Domanda": {
+                    "type": "cds.Association",
+                    "target": "CatalogServiceCCH.Domanda",
+                    "on": [
+                        {
+                            "ref": [
+                                "Domanda",
+                                "idDomanda"
+                            ]
+                        },
+                        "=",
+                        {
+                            "ref": [
+                                "idDomanda"
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        "CatalogServiceCCH.TemplateGruppoMerci": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idTemplate": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "idGruppoMerci": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "descrizioneGruppoMerci": {
+                    "type": "cds.String",
+                    "length": 50
+                }
+            }
+        },
+        "CatalogServiceCCH.TemplateProfilo": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idTemplate": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "idProfilo": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "Profilo": {
+                    "type": "cds.Association",
+                    "target": "CatalogServiceCCH.Profilo",
+                    "on": [
+                        {
+                            "ref": [
+                                "Profilo",
+                                "idProfilo"
+                            ]
+                        },
+                        "=",
+                        {
+                            "ref": [
+                                "idProfilo"
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        "CatalogServiceCCH.TipologiaControllo": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idTipologia": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "descrizione": {
+                    "type": "cds.String",
+                    "length": 20
+                }
+            }
+        },
+        "CatalogServiceCCH.TipologiaPesoDomanda": {
+            "kind": "entity",
+            "@cds.persistence.skip": true,
+            "elements": {
+                "idTipologia": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "idPeso": {
+                    "key": true,
+                    "type": "cds.String",
+                    "length": 3
+                },
+                "modifiedAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdAt": {
+                    "type": "cds.Timestamp"
+                },
+                "createdBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "modifiedBy": {
+                    "type": "cds.String",
+                    "length": 255
+                },
+                "descrizionePeso": {
+                    "type": "cds.String",
+                    "length": 20
+                },
+                "TipologiaControllo": {
+                    "type": "cds.Association",
+                    "target": "CatalogServiceCCH.TipologiaControllo",
+                    "on": [
+                        {
+                            "ref": [
+                                "TipologiaControllo",
+                                "idTipologia"
+                            ]
+                        },
+                        "=",
+                        {
+                            "ref": [
+                                "idTipologia"
+                            ]
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}
