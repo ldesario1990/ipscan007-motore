@@ -121,7 +121,7 @@ public interface InSCANContrattiService
      * If no other path was provided via the {@link #withServicePath(String)} method, this is the default service path used to access the endpoint.
      * 
      */
-    String DEFAULT_SERVICE_PATH = "/v1/in_SCAN_Contratti";
+    String DEFAULT_SERVICE_PATH = "/v1/in_SCAN_Solution_Contratti";
 
     /**
      * Overrides the default service path and returns a new service instance with the specified service path. Also adjusts the respective entity URLs.
