@@ -85,26 +85,7 @@ public class AttivitaRischio
     }
     ;
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
-     * 
-     * @return
-     *     The modifiedAt contained in this entity.
-     */
-    @SerializedName("modifiedAt")
-    @JsonProperty("modifiedAt")
-    @Nullable
-    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
-    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
-    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
-    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
-    private ZonedDateTime modifiedAt;
-    /**
-     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
-     * 
-     */
-    public final static AttivitaRischioField<ZonedDateTime> MODIFIED_AT = new AttivitaRischioField<ZonedDateTime>("modifiedAt");
-    /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @return
      *     The createdAt contained in this entity.
@@ -139,6 +120,25 @@ public class AttivitaRischio
      */
     public final static AttivitaRischioField<String> CREATED_BY = new AttivitaRischioField<String>("createdBy");
     /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @return
+     *     The modifiedAt contained in this entity.
+     */
+    @SerializedName("modifiedAt")
+    @JsonProperty("modifiedAt")
+    @Nullable
+    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
+    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
+    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
+    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
+    private ZonedDateTime modifiedAt;
+    /**
+     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
+     * 
+     */
+    public final static AttivitaRischioField<ZonedDateTime> MODIFIED_AT = new AttivitaRischioField<ZonedDateTime>("modifiedAt");
+    /**
      * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>modifiedBy</b></p>
      * 
      * @return
@@ -154,6 +154,23 @@ public class AttivitaRischio
      * 
      */
     public final static AttivitaRischioField<String> MODIFIED_BY = new AttivitaRischioField<String>("modifiedBy");
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @return
+     *     The companyCode contained in this entity.
+     */
+    @Key
+    @SerializedName("companyCode")
+    @JsonProperty("companyCode")
+    @Nullable
+    @ODataField(odataName = "companyCode")
+    private String companyCode;
+    /**
+     * Use with available fluent helpers to apply the <b>companyCode</b> field to query operations.
+     * 
+     */
+    public final static AttivitaRischioField<String> COMPANY_CODE = new AttivitaRischioField<String>("companyCode");
     /**
      * (Key Field) Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>idAttivita</b></p>
      * 
@@ -216,26 +233,26 @@ public class AttivitaRischio
     @Setter(AccessLevel.NONE)
     private Attivita toAttivita;
     /**
-     * Navigation property <b>Rischio</b> for <b>AttivitaRischio</b> to single <b>Rischio</b>.
+     * Navigation property <b>joinRischio</b> for <b>AttivitaRischio</b> to single <b>JoinRischio</b>.
      * 
      */
-    @SerializedName("Rischio")
-    @JsonProperty("Rischio")
-    @ODataField(odataName = "Rischio")
+    @SerializedName("joinRischio")
+    @JsonProperty("joinRischio")
+    @ODataField(odataName = "joinRischio")
     @Nullable
     @Getter(AccessLevel.NONE)
     @Setter(AccessLevel.NONE)
-    private Rischio toRischio;
+    private JoinRischio toJoinRischio;
     /**
      * Use with available fluent helpers to apply the <b>Attivita</b> navigation property to query operations.
      * 
      */
     public final static AttivitaRischioOneToOneLink<Attivita> TO_ATTIVITA = new AttivitaRischioOneToOneLink<Attivita>("Attivita");
     /**
-     * Use with available fluent helpers to apply the <b>Rischio</b> navigation property to query operations.
+     * Use with available fluent helpers to apply the <b>joinRischio</b> navigation property to query operations.
      * 
      */
-    public final static AttivitaRischioOneToOneLink<Rischio> TO_RISCHIO = new AttivitaRischioOneToOneLink<Rischio>("Rischio");
+    public final static AttivitaRischioOneToOneLink<JoinRischio> TO_JOIN_RISCHIO = new AttivitaRischioOneToOneLink<JoinRischio>("joinRischio");
 
     /**
      * {@inheritDoc}
@@ -248,20 +265,7 @@ public class AttivitaRischio
     }
 
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
-     * 
-     * @param modifiedAt
-     *     The modifiedAt to set.
-     */
-    public void setModifiedAt(
-        @Nullable
-        final ZonedDateTime modifiedAt) {
-        rememberChangedField("modifiedAt", this.modifiedAt);
-        this.modifiedAt = modifiedAt;
-    }
-
-    /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @param createdAt
      *     The createdAt to set.
@@ -287,6 +291,19 @@ public class AttivitaRischio
     }
 
     /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @param modifiedAt
+     *     The modifiedAt to set.
+     */
+    public void setModifiedAt(
+        @Nullable
+        final ZonedDateTime modifiedAt) {
+        rememberChangedField("modifiedAt", this.modifiedAt);
+        this.modifiedAt = modifiedAt;
+    }
+
+    /**
      * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>modifiedBy</b></p>
      * 
      * @param modifiedBy
@@ -297,6 +314,19 @@ public class AttivitaRischio
         final String modifiedBy) {
         rememberChangedField("modifiedBy", this.modifiedBy);
         this.modifiedBy = modifiedBy;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @param companyCode
+     *     The companyCode to set.
+     */
+    public void setCompanyCode(
+        @Nullable
+        final String companyCode) {
+        rememberChangedField("companyCode", this.companyCode);
+        this.companyCode = companyCode;
     }
 
     /**
@@ -347,6 +377,7 @@ public class AttivitaRischio
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("companyCode", getCompanyCode());
         result.put("idAttivita", getIdAttivita());
         result.put("idRischio", getIdRischio());
         return result;
@@ -356,10 +387,11 @@ public class AttivitaRischio
     @Override
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
-        values.put("modifiedAt", getModifiedAt());
         values.put("createdAt", getCreatedAt());
         values.put("createdBy", getCreatedBy());
+        values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("companyCode", getCompanyCode());
         values.put("idAttivita", getIdAttivita());
         values.put("idRischio", getIdRischio());
         values.put("pesoRischio", getPesoRischio());
@@ -371,12 +403,6 @@ public class AttivitaRischio
         final Map<String, Object> values = Maps.newHashMap(inputValues);
         // simple properties
         {
-            if (values.containsKey("modifiedAt")) {
-                final Object value = values.remove("modifiedAt");
-                if ((value == null)||(!value.equals(getModifiedAt()))) {
-                    setModifiedAt(((ZonedDateTime) value));
-                }
-            }
             if (values.containsKey("createdAt")) {
                 final Object value = values.remove("createdAt");
                 if ((value == null)||(!value.equals(getCreatedAt()))) {
@@ -389,10 +415,22 @@ public class AttivitaRischio
                     setCreatedBy(((String) value));
                 }
             }
+            if (values.containsKey("modifiedAt")) {
+                final Object value = values.remove("modifiedAt");
+                if ((value == null)||(!value.equals(getModifiedAt()))) {
+                    setModifiedAt(((ZonedDateTime) value));
+                }
+            }
             if (values.containsKey("modifiedBy")) {
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("companyCode")) {
+                final Object value = values.remove("companyCode");
+                if ((value == null)||(!value.equals(getCompanyCode()))) {
+                    setCompanyCode(((String) value));
                 }
             }
             if (values.containsKey("idAttivita")) {
@@ -430,15 +468,15 @@ public class AttivitaRischio
                     toAttivita.fromMap(inputMap);
                 }
             }
-            if ((values).containsKey("Rischio")) {
-                final Object value = (values).remove("Rischio");
+            if ((values).containsKey("joinRischio")) {
+                final Object value = (values).remove("joinRischio");
                 if (value instanceof Map) {
-                    if (toRischio == null) {
-                        toRischio = new Rischio();
+                    if (toJoinRischio == null) {
+                        toJoinRischio = new JoinRischio();
                     }
                     @SuppressWarnings("unchecked")
                     final Map<String, Object> inputMap = ((Map<String, Object> ) value);
-                    toRischio.fromMap(inputMap);
+                    toJoinRischio.fromMap(inputMap);
                 }
             }
         }
@@ -536,8 +574,8 @@ public class AttivitaRischio
         if (toAttivita!= null) {
             (values).put("Attivita", toAttivita);
         }
-        if (toRischio!= null) {
-            (values).put("Rischio", toRischio);
+        if (toJoinRischio!= null) {
+            (values).put("joinRischio", toJoinRischio);
         }
         return values;
     }
@@ -562,7 +600,9 @@ public class AttivitaRischio
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("idAttivita=");
+        odataResourceUrl.append("companyCode=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(companyCode));
+        odataResourceUrl.append(",idAttivita=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(idAttivita));
         odataResourceUrl.append(",idRischio=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(idRischio));
@@ -622,82 +662,84 @@ public class AttivitaRischio
     }
 
     /**
-     * Fetches the <b>Rischio</b> entity (one to one) associated with this entity. This corresponds to the OData navigation property <b>Rischio</b>.
+     * Fetches the <b>JoinRischio</b> entity (one to one) associated with this entity. This corresponds to the OData navigation property <b>joinRischio</b>.
      * <p>
      * Please note: This method will not cache or persist the query results.
      * 
      * @return
-     *     The single associated <b>Rischio</b> entity, or {@code null} if an entity is not associated. 
+     *     The single associated <b>JoinRischio</b> entity, or {@code null} if an entity is not associated. 
      * @throws ODataException
      *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
      */
     @Nullable
-    public Rischio fetchRischio()
+    public JoinRischio fetchJoinRischio()
         throws ODataException
     {
         final ErpConfigContext erpConfigContext = getErpConfigContext();
         if (erpConfigContext == null) {
-            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type Rischio.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
+            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type JoinRischio.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("idAttivita=");
+        odataResourceUrl.append("companyCode=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(companyCode));
+        odataResourceUrl.append(",idAttivita=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(idAttivita));
         odataResourceUrl.append(",idRischio=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(idRischio));
         odataResourceUrl.append(")/");
-        odataResourceUrl.append("Rischio");
+        odataResourceUrl.append("joinRischio");
         final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();
         final ODataQuery query = builder.build();
         final ODataQueryResult result = query.execute(erpConfigContext);
-        final Rischio entity = result.as(Rischio.class);
+        final JoinRischio entity = result.as(JoinRischio.class);
         entity.attachToService(getServicePathForFetch(), erpConfigContext);
         return entity;
     }
 
     /**
-     * Retrieval of associated <b>Rischio</b> entity (one to one). This corresponds to the OData navigation property <b>Rischio</b>.
+     * Retrieval of associated <b>JoinRischio</b> entity (one to one). This corresponds to the OData navigation property <b>joinRischio</b>.
      * <p>
-     * If the navigation property <b>Rischio</b> of a queried <b>AttivitaRischio</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * If the navigation property <b>joinRischio</b> of a queried <b>AttivitaRischio</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
      * <p>
      * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
      * 
      * @return
-     *     List of associated <b>Rischio</b> entity.
+     *     List of associated <b>JoinRischio</b> entity.
      * @throws ODataException
      *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
      */
     @Nullable
-    public Rischio getRischioOrFetch()
+    public JoinRischio getJoinRischioOrFetch()
         throws ODataException
     {
-        if (toRischio == null) {
-            toRischio = fetchRischio();
+        if (toJoinRischio == null) {
+            toJoinRischio = fetchJoinRischio();
         }
-        return toRischio;
+        return toJoinRischio;
     }
 
     /**
-     * Retrieval of associated <b>Rischio</b> entity (one to one). This corresponds to the OData navigation property <b>Rischio</b>.
+     * Retrieval of associated <b>JoinRischio</b> entity (one to one). This corresponds to the OData navigation property <b>joinRischio</b>.
      * <p>
      * If the navigation property for an entity <b>AttivitaRischio</b> has not been resolved yet, this method will <b>not query</b> further information. Instead its <code>Optional</code> result state will be <code>empty</code>.
      * 
      * @return
-     *     If the information for navigation property <b>Rischio</b> is already loaded, the result will contain the <b>Rischio</b> entity. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
+     *     If the information for navigation property <b>joinRischio</b> is already loaded, the result will contain the <b>JoinRischio</b> entity. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
      */
     @Nonnull
-    public Optional<Rischio> getRischioIfPresent() {
-        return Optional.ofNullable(toRischio);
+    public Optional<JoinRischio> getJoinRischioIfPresent() {
+        return Optional.ofNullable(toJoinRischio);
     }
 
     /**
-     * Overwrites the associated <b>Rischio</b> entity for the loaded navigation property <b>Rischio</b>.
+     * Overwrites the associated <b>JoinRischio</b> entity for the loaded navigation property <b>joinRischio</b>.
      * 
      * @param value
-     *     New <b>Rischio</b> entity.
+     *     New <b>JoinRischio</b> entity.
      */
-    public void setRischio(final Rischio value) {
-        toRischio = value;
+    public void setJoinRischio(final JoinRischio value) {
+        toJoinRischio = value;
     }
 
 
@@ -708,7 +750,7 @@ public class AttivitaRischio
     public final static class AttivitaRischioBuilder {
 
         private Attivita toAttivita;
-        private Rischio toRischio;
+        private JoinRischio toJoinRischio;
 
         private AttivitaRischio.AttivitaRischioBuilder toAttivita(final Attivita value) {
             toAttivita = value;
@@ -728,22 +770,22 @@ public class AttivitaRischio
             return toAttivita(value);
         }
 
-        private AttivitaRischio.AttivitaRischioBuilder toRischio(final Rischio value) {
-            toRischio = value;
+        private AttivitaRischio.AttivitaRischioBuilder toJoinRischio(final JoinRischio value) {
+            toJoinRischio = value;
             return this;
         }
 
         /**
-         * Navigation property <b>Rischio</b> for <b>AttivitaRischio</b> to single <b>Rischio</b>.
+         * Navigation property <b>joinRischio</b> for <b>AttivitaRischio</b> to single <b>JoinRischio</b>.
          * 
          * @param value
-         *     The Rischio to build this AttivitaRischio with.
+         *     The JoinRischio to build this AttivitaRischio with.
          * @return
          *     This Builder to allow for a fluent interface.
          */
         @Nonnull
-        public AttivitaRischio.AttivitaRischioBuilder rischio(final Rischio value) {
-            return toRischio(value);
+        public AttivitaRischio.AttivitaRischioBuilder joinRischio(final JoinRischio value) {
+            return toJoinRischio(value);
         }
 
     }

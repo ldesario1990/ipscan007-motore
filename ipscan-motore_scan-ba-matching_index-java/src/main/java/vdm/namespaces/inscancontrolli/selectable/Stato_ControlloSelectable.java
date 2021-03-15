@@ -21,7 +21,7 @@ import vdm.namespaces.inscancontrolli.Stato_Controllo;
  * <li>{@link vdm.namespaces.inscancontrolli.Stato_Controllo#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Stato_Controllo#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Stato_Controllo#MODIFIED_BY MODIFIED_BY}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.Stato_Controllo#LINGUA LINGUA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Stato_Controllo#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Stato_Controllo#ID_STATO_CONTROLLO ID_STATO_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Stato_Controllo#DEFINIZIONE DEFINIZIONE}</li>
  * </ul>

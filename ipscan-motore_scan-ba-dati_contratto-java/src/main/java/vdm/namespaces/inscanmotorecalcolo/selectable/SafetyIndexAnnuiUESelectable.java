@@ -17,10 +17,11 @@ import vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE#UNITA_OPERATIVA UNITA_OPERATIVA}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE#DATA_ESTRAZIONEA DATA_ESTRAZIONEA}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE#SAFETY_INDEX_UO SAFETY_INDEX_UO}</li>

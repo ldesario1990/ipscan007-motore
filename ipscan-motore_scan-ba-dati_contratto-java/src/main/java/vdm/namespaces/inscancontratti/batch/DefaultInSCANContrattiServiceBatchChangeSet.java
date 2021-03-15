@@ -10,11 +10,17 @@ package vdm.namespaces.inscancontratti.batch;
 
 import javax.annotation.Nonnull;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.batch.BatchChangeSetFluentHelperBasic;
+import vdm.namespaces.inscancontratti.AssociazioneSchede;
 import vdm.namespaces.inscancontratti.CondizioniParticolari;
 import vdm.namespaces.inscancontratti.Contratti;
 import vdm.namespaces.inscancontratti.ContrattiGruppoMerci;
 import vdm.namespaces.inscancontratti.ContrattiTemplate;
 import vdm.namespaces.inscancontratti.DatiCalcControlli;
+import vdm.namespaces.inscancontratti.Descr_AssociazioneSchede;
+import vdm.namespaces.inscancontratti.StoricoContrattiTemplate;
+import vdm.namespaces.inscancontratti.ViewAssociazioneSchede;
+import vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto;
+import vdm.namespaces.inscancontratti.ViewImpreseAttive;
 import vdm.namespaces.inscancontratti.ViewPuntiConsuntivati;
 import vdm.namespaces.inscancontratti.ViewPuntiConsuntivatiPerContratto;
 import vdm.namespaces.inscancontratti.ViewTargetCLImpresa;
@@ -54,6 +60,42 @@ public class DefaultInSCANContrattiServiceBatchChangeSet
     @Override
     protected DefaultInSCANContrattiServiceBatchChangeSet getThis() {
         return this;
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet createAssociazioneSchede(
+        @Nonnull
+        final AssociazioneSchede associazioneSchede) {
+        return addRequestCreate(service::createAssociazioneSchede, associazioneSchede);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet updateAssociazioneSchede(
+        @Nonnull
+        final AssociazioneSchede associazioneSchede) {
+        return addRequestUpdate(service::updateAssociazioneSchede, associazioneSchede);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet deleteAssociazioneSchede(
+        @Nonnull
+        final AssociazioneSchede associazioneSchede) {
+        return addRequestDelete(service::deleteAssociazioneSchede, associazioneSchede);
     }
 
     /**
@@ -234,6 +276,186 @@ public class DefaultInSCANContrattiServiceBatchChangeSet
         @Nonnull
         final DatiCalcControlli datiCalcControlli) {
         return addRequestDelete(service::deleteDatiCalcControlli, datiCalcControlli);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet createDescr_AssociazioneSchede(
+        @Nonnull
+        final Descr_AssociazioneSchede descr_AssociazioneSchede) {
+        return addRequestCreate(service::createDescr_AssociazioneSchede, descr_AssociazioneSchede);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet updateDescr_AssociazioneSchede(
+        @Nonnull
+        final Descr_AssociazioneSchede descr_AssociazioneSchede) {
+        return addRequestUpdate(service::updateDescr_AssociazioneSchede, descr_AssociazioneSchede);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet deleteDescr_AssociazioneSchede(
+        @Nonnull
+        final Descr_AssociazioneSchede descr_AssociazioneSchede) {
+        return addRequestDelete(service::deleteDescr_AssociazioneSchede, descr_AssociazioneSchede);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet createStoricoContrattiTemplate(
+        @Nonnull
+        final StoricoContrattiTemplate storicoContrattiTemplate) {
+        return addRequestCreate(service::createStoricoContrattiTemplate, storicoContrattiTemplate);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet updateStoricoContrattiTemplate(
+        @Nonnull
+        final StoricoContrattiTemplate storicoContrattiTemplate) {
+        return addRequestUpdate(service::updateStoricoContrattiTemplate, storicoContrattiTemplate);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet deleteStoricoContrattiTemplate(
+        @Nonnull
+        final StoricoContrattiTemplate storicoContrattiTemplate) {
+        return addRequestDelete(service::deleteStoricoContrattiTemplate, storicoContrattiTemplate);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet createViewAssociazioneSchede(
+        @Nonnull
+        final ViewAssociazioneSchede viewAssociazioneSchede) {
+        return addRequestCreate(service::createViewAssociazioneSchede, viewAssociazioneSchede);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet updateViewAssociazioneSchede(
+        @Nonnull
+        final ViewAssociazioneSchede viewAssociazioneSchede) {
+        return addRequestUpdate(service::updateViewAssociazioneSchede, viewAssociazioneSchede);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet deleteViewAssociazioneSchede(
+        @Nonnull
+        final ViewAssociazioneSchede viewAssociazioneSchede) {
+        return addRequestDelete(service::deleteViewAssociazioneSchede, viewAssociazioneSchede);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet createViewGruppoMerciPerContratto(
+        @Nonnull
+        final ViewGruppoMerciPerContratto viewGruppoMerciPerContratto) {
+        return addRequestCreate(service::createViewGruppoMerciPerContratto, viewGruppoMerciPerContratto);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet updateViewGruppoMerciPerContratto(
+        @Nonnull
+        final ViewGruppoMerciPerContratto viewGruppoMerciPerContratto) {
+        return addRequestUpdate(service::updateViewGruppoMerciPerContratto, viewGruppoMerciPerContratto);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet deleteViewGruppoMerciPerContratto(
+        @Nonnull
+        final ViewGruppoMerciPerContratto viewGruppoMerciPerContratto) {
+        return addRequestDelete(service::deleteViewGruppoMerciPerContratto, viewGruppoMerciPerContratto);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet createViewImpreseAttive(
+        @Nonnull
+        final ViewImpreseAttive viewImpreseAttive) {
+        return addRequestCreate(service::createViewImpreseAttive, viewImpreseAttive);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet updateViewImpreseAttive(
+        @Nonnull
+        final ViewImpreseAttive viewImpreseAttive) {
+        return addRequestUpdate(service::updateViewImpreseAttive, viewImpreseAttive);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANContrattiServiceBatchChangeSet deleteViewImpreseAttive(
+        @Nonnull
+        final ViewImpreseAttive viewImpreseAttive) {
+        return addRequestDelete(service::deleteViewImpreseAttive, viewImpreseAttive);
     }
 
     /**

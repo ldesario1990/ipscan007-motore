@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.FrequenzaIspezioniMG;
  * <li>{@link vdm.namespaces.inscancantieri.FrequenzaIspezioniMG#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.FrequenzaIspezioniMG#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.FrequenzaIspezioniMG#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.FrequenzaIspezioniMG#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.FrequenzaIspezioniMG#GRUPPO_ATTIVITA GRUPPO_ATTIVITA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.FrequenzaIspezioniMG#CQ_IINF CQ_IINF}</li>
  * <li>{@link vdm.namespaces.inscancantieri.FrequenzaIspezioniMG#CQ_ISUP CQ_ISUP}</li>

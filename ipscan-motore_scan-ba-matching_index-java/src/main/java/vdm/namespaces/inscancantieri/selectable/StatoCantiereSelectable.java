@@ -21,7 +21,7 @@ import vdm.namespaces.inscancantieri.StatoCantiere;
  * <li>{@link vdm.namespaces.inscancantieri.StatoCantiere#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StatoCantiere#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StatoCantiere#MODIFIED_BY MODIFIED_BY}</li>
- * <li>{@link vdm.namespaces.inscancantieri.StatoCantiere#LINGUA LINGUA}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.StatoCantiere#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StatoCantiere#ID_STATO_CANTIERE ID_STATO_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StatoCantiere#DEFINIZIONE DEFINIZIONE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StatoCantiere#COLORE COLORE}</li>

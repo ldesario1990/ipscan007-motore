@@ -18,7 +18,6 @@ import vdm.namespaces.inscanindicerischio.ViewParte;
  * <p>Available instances:
  * <ul>
  * <li>{@link vdm.namespaces.inscanindicerischio.ViewParte#PARTE PARTE}</li>
- * <li>{@link vdm.namespaces.inscanindicerischio.ViewParte#DESCR_PARTE DESCR_PARTE}</li>
  * </ul>
  * 
  */

@@ -86,22 +86,6 @@ public class ViewSezione
      * 
      */
     public final static ViewSezioneField<String> SEZIONE = new ViewSezioneField<String>("sezione");
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrSezione</b></p>
-     * 
-     * @return
-     *     The descrSezione contained in this entity.
-     */
-    @SerializedName("descrSezione")
-    @JsonProperty("descrSezione")
-    @Nullable
-    @ODataField(odataName = "descrSezione")
-    private String descrSezione;
-    /**
-     * Use with available fluent helpers to apply the <b>descrSezione</b> field to query operations.
-     * 
-     */
-    public final static ViewSezioneField<String> DESCR_SEZIONE = new ViewSezioneField<String>("descrSezione");
 
     /**
      * {@inheritDoc}
@@ -126,19 +110,6 @@ public class ViewSezione
         this.sezione = sezione;
     }
 
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrSezione</b></p>
-     * 
-     * @param descrSezione
-     *     The descrSezione to set.
-     */
-    public void setDescrSezione(
-        @Nullable
-        final String descrSezione) {
-        rememberChangedField("descrSezione", this.descrSezione);
-        this.descrSezione = descrSezione;
-    }
-
     @Override
     protected String getEntityCollection() {
         return "viewSezione";
@@ -157,7 +128,6 @@ public class ViewSezione
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
         values.put("sezione", getSezione());
-        values.put("descrSezione", getDescrSezione());
         return values;
     }
 
@@ -170,12 +140,6 @@ public class ViewSezione
                 final Object value = values.remove("sezione");
                 if ((value == null)||(!value.equals(getSezione()))) {
                     setSezione(((String) value));
-                }
-            }
-            if (values.containsKey("descrSezione")) {
-                final Object value = values.remove("descrSezione");
-                if ((value == null)||(!value.equals(getDescrSezione()))) {
-                    setDescrSezione(((String) value));
                 }
             }
         }

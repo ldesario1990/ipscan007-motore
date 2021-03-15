@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.Modello_Sostegni;
  * <li>{@link vdm.namespaces.inscancantieri.Modello_Sostegni#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Modello_Sostegni#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Modello_Sostegni#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Modello_Sostegni#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Modello_Sostegni#ID_MODELLO ID_MODELLO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Modello_Sostegni#ID_SOSTEGNO ID_SOSTEGNO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Modello_Sostegni#ANNO_COSTRUZIONE ANNO_COSTRUZIONE}</li>

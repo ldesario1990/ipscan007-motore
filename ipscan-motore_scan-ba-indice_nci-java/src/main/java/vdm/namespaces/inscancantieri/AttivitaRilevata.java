@@ -18,6 +18,7 @@ import javax.annotation.Nullable;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -43,6 +44,7 @@ import lombok.Setter;
 import lombok.ToString;
 import org.apache.olingo.odata2.api.edm.EdmSimpleTypeKind;
 import vdm.namespaces.inscancantieri.field.AttivitaRilevataField;
+import vdm.namespaces.inscancantieri.link.AttivitaRilevataLink;
 import vdm.namespaces.inscancantieri.link.AttivitaRilevataOneToOneLink;
 import vdm.namespaces.inscancantieri.selectable.AttivitaRilevataSelectable;
 import vdm.services.InSCANCantieriService;
@@ -155,6 +157,23 @@ public class AttivitaRilevata
      */
     public final static AttivitaRilevataField<String> MODIFIED_BY = new AttivitaRilevataField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static AttivitaRilevataField<String> COMPANY_CODE = new AttivitaRilevataField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>id_AttivitaRilevata</b></p>
      * 
      * @return
@@ -188,22 +207,6 @@ public class AttivitaRilevata
      */
     public final static AttivitaRilevataField<String> ID_MACRO_ATTIVITA = new AttivitaRilevataField<String>("id_MacroAttivita");
     /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>desc_AttivitaRilevata</b></p>
-     * 
-     * @return
-     *     The desc_AttivitaRilevata contained in this entity.
-     */
-    @SerializedName("desc_AttivitaRilevata")
-    @JsonProperty("desc_AttivitaRilevata")
-    @Nullable
-    @ODataField(odataName = "desc_AttivitaRilevata")
-    private String desc_AttivitaRilevata;
-    /**
-     * Use with available fluent helpers to apply the <b>desc_AttivitaRilevata</b> field to query operations.
-     * 
-     */
-    public final static AttivitaRilevataField<String> DESC_ATTIVITA_RILEVATA = new AttivitaRilevataField<String>("desc_AttivitaRilevata");
-    /**
      * Constraints: Not nullable, Maximum length: 5 <p>Original property name from the Odata EDM: <b>profilo_Impresa</b></p>
      * 
      * @return
@@ -220,6 +223,16 @@ public class AttivitaRilevata
      */
     public final static AttivitaRilevataField<String> PROFILO_IMPRESA = new AttivitaRilevataField<String>("profilo_Impresa");
     /**
+     * Navigation property <b>toMacroAttivita</b> for <b>AttivitaRilevata</b> to multiple <b>Macro_Attivita</b>.
+     * 
+     */
+    @SerializedName("toMacroAttivita")
+    @JsonProperty("toMacroAttivita")
+    @ODataField(odataName = "toMacroAttivita")
+    @Getter(AccessLevel.NONE)
+    @Setter(AccessLevel.NONE)
+    private List<Macro_Attivita> toMacroAttivita;
+    /**
      * Navigation property <b>Macro_Attivita</b> for <b>AttivitaRilevata</b> to single <b>Macro_Attivita</b>.
      * 
      */
@@ -231,10 +244,15 @@ public class AttivitaRilevata
     @Setter(AccessLevel.NONE)
     private Macro_Attivita toMacro_Attivita;
     /**
+     * Use with available fluent helpers to apply the <b>toMacroAttivita</b> navigation property to query operations.
+     * 
+     */
+    public final static AttivitaRilevataLink<Macro_Attivita> TO_MACRO_ATTIVITA = new AttivitaRilevataLink<Macro_Attivita>("toMacroAttivita");
+    /**
      * Use with available fluent helpers to apply the <b>Macro_Attivita</b> navigation property to query operations.
      * 
      */
-    public final static AttivitaRilevataOneToOneLink<Macro_Attivita> TO_MACRO_ATTIVITA = new AttivitaRilevataOneToOneLink<Macro_Attivita>("Macro_Attivita");
+    public final static AttivitaRilevataOneToOneLink<Macro_Attivita> TO_MACRO_ATTIVITA_2 = new AttivitaRilevataOneToOneLink<Macro_Attivita>("Macro_Attivita");
 
     /**
      * {@inheritDoc}
@@ -299,6 +317,19 @@ public class AttivitaRilevata
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>id_AttivitaRilevata</b></p>
      * 
      * @param id_AttivitaRilevata
@@ -325,19 +356,6 @@ public class AttivitaRilevata
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>desc_AttivitaRilevata</b></p>
-     * 
-     * @param desc_AttivitaRilevata
-     *     The desc_AttivitaRilevata to set.
-     */
-    public void setDesc_AttivitaRilevata(
-        @Nullable
-        final String desc_AttivitaRilevata) {
-        rememberChangedField("desc_AttivitaRilevata", this.desc_AttivitaRilevata);
-        this.desc_AttivitaRilevata = desc_AttivitaRilevata;
-    }
-
-    /**
      * Constraints: Not nullable, Maximum length: 5 <p>Original property name from the Odata EDM: <b>profilo_Impresa</b></p>
      * 
      * @param profilo_Impresa
@@ -359,6 +377,7 @@ public class AttivitaRilevata
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("id_AttivitaRilevata", getId_AttivitaRilevata());
         return result;
     }
@@ -371,9 +390,9 @@ public class AttivitaRilevata
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("id_AttivitaRilevata", getId_AttivitaRilevata());
         values.put("id_MacroAttivita", getId_MacroAttivita());
-        values.put("desc_AttivitaRilevata", getDesc_AttivitaRilevata());
         values.put("profilo_Impresa", getProfilo_Impresa());
         return values;
     }
@@ -407,6 +426,12 @@ public class AttivitaRilevata
                     setModifiedBy(((String) value));
                 }
             }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
+                }
+            }
             if (values.containsKey("id_AttivitaRilevata")) {
                 final Object value = values.remove("id_AttivitaRilevata");
                 if ((value == null)||(!value.equals(getId_AttivitaRilevata()))) {
@@ -417,12 +442,6 @@ public class AttivitaRilevata
                 final Object value = values.remove("id_MacroAttivita");
                 if ((value == null)||(!value.equals(getId_MacroAttivita()))) {
                     setId_MacroAttivita(((String) value));
-                }
-            }
-            if (values.containsKey("desc_AttivitaRilevata")) {
-                final Object value = values.remove("desc_AttivitaRilevata");
-                if ((value == null)||(!value.equals(getDesc_AttivitaRilevata()))) {
-                    setDesc_AttivitaRilevata(((String) value));
                 }
             }
             if (values.containsKey("profilo_Impresa")) {
@@ -437,6 +456,33 @@ public class AttivitaRilevata
         }
         // navigation properties
         {
+            if ((values).containsKey("toMacroAttivita")) {
+                final Object value = (values).remove("toMacroAttivita");
+                if (value instanceof Iterable) {
+                    if (toMacroAttivita == null) {
+                        toMacroAttivita = Lists.newArrayList();
+                    } else {
+                        toMacroAttivita = Lists.newArrayList(toMacroAttivita);
+                    }
+                    int i = 0;
+                    for (Object item: ((Iterable<?> ) value)) {
+                        if (!(item instanceof Map)) {
+                            continue;
+                        }
+                        Macro_Attivita entity;
+                        if (toMacroAttivita.size()>i) {
+                            entity = toMacroAttivita.get(i);
+                        } else {
+                            entity = new Macro_Attivita();
+                            toMacroAttivita.add(entity);
+                        }
+                        i = (i + 1);
+                        @SuppressWarnings("unchecked")
+                        final Map<String, Object> inputMap = ((Map<String, Object> ) item);
+                        entity.fromMap(inputMap);
+                    }
+                }
+            }
             if ((values).containsKey("Macro_Attivita")) {
                 final Object value = (values).remove("Macro_Attivita");
                 if (value instanceof Map) {
@@ -540,10 +586,121 @@ public class AttivitaRilevata
     @Override
     protected Map<String, Object> toMapOfNavigationProperties() {
         final Map<String, Object> values = super.toMapOfNavigationProperties();
+        if (toMacroAttivita!= null) {
+            (values).put("toMacroAttivita", toMacroAttivita);
+        }
         if (toMacro_Attivita!= null) {
             (values).put("Macro_Attivita", toMacro_Attivita);
         }
         return values;
+    }
+
+    /**
+     * Fetches the <b>Macro_Attivita</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>toMacroAttivita</b>.
+     * <p>
+     * Please note: This method will not cache or persist the query results.
+     * 
+     * @return
+     *     List containing one or more associated <b>Macro_Attivita</b> entities. If no entities are associated then an empty list is returned. 
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<Macro_Attivita> fetchMacroAttivita()
+        throws ODataException
+    {
+        final ErpConfigContext erpConfigContext = getErpConfigContext();
+        if (erpConfigContext == null) {
+            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type Macro_Attivita.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
+        }
+        final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
+        odataResourceUrl.append("(");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_AttivitaRilevata=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_AttivitaRilevata));
+        odataResourceUrl.append(")/");
+        odataResourceUrl.append("toMacroAttivita");
+        final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();
+        final ODataQuery query = builder.build();
+        final ODataQueryResult result = query.execute(erpConfigContext);
+        final List<Macro_Attivita> entityList = result.asList(Macro_Attivita.class);
+        for (Macro_Attivita entity: entityList) {
+            entity.attachToService(getServicePathForFetch(), erpConfigContext);
+        }
+        return entityList;
+    }
+
+    /**
+     * Retrieval of associated <b>Macro_Attivita</b> entities (one to many). This corresponds to the OData navigation property <b>toMacroAttivita</b>.
+     * <p>
+     * If the navigation property <b>toMacroAttivita</b> of a queried <b>AttivitaRilevata</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @return
+     *     List of associated <b>Macro_Attivita</b> entities.
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<Macro_Attivita> getMacroAttivitaOrFetch()
+        throws ODataException
+    {
+        if (toMacroAttivita == null) {
+            toMacroAttivita = fetchMacroAttivita();
+        }
+        return toMacroAttivita;
+    }
+
+    /**
+     * Retrieval of associated <b>Macro_Attivita</b> entities (one to many). This corresponds to the OData navigation property <b>toMacroAttivita</b>.
+     * <p>
+     * If the navigation property for an entity <b>AttivitaRilevata</b> has not been resolved yet, this method will <b>not query</b> further information. Instead its <code>Optional</code> result state will be <code>empty</code>.
+     * 
+     * @return
+     *     If the information for navigation property <b>toMacroAttivita</b> is already loaded, the result will contain the <b>Macro_Attivita</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
+     */
+    @Nonnull
+    public Optional<List<Macro_Attivita>> getMacroAttivitaIfPresent() {
+        return Optional.ofNullable(toMacroAttivita);
+    }
+
+    /**
+     * Overwrites the list of associated <b>Macro_Attivita</b> entities for the loaded navigation property <b>toMacroAttivita</b>.
+     * <p>
+     * If the navigation property <b>toMacroAttivita</b> of a queried <b>AttivitaRilevata</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param value
+     *     List of <b>Macro_Attivita</b> entities.
+     */
+    public void setMacroAttivita(
+        @Nonnull
+        final List<Macro_Attivita> value) {
+        if (toMacroAttivita == null) {
+            toMacroAttivita = Lists.newArrayList();
+        }
+        toMacroAttivita.clear();
+        toMacroAttivita.addAll(value);
+    }
+
+    /**
+     * Adds elements to the list of associated <b>Macro_Attivita</b> entities. This corresponds to the OData navigation property <b>toMacroAttivita</b>.
+     * <p>
+     * If the navigation property <b>toMacroAttivita</b> of a queried <b>AttivitaRilevata</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param entity
+     *     Array of <b>Macro_Attivita</b> entities.
+     */
+    public void addMacroAttivita(Macro_Attivita... entity) {
+        if (toMacroAttivita == null) {
+            toMacroAttivita = Lists.newArrayList();
+        }
+        toMacroAttivita.addAll(Lists.newArrayList(entity));
     }
 
     /**
@@ -566,7 +723,9 @@ public class AttivitaRilevata
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_AttivitaRilevata=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_AttivitaRilevata=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_AttivitaRilevata));
         odataResourceUrl.append(")/");
         odataResourceUrl.append("Macro_Attivita");
@@ -630,7 +789,26 @@ public class AttivitaRilevata
      */
     public final static class AttivitaRilevataBuilder {
 
+        private List<Macro_Attivita> toMacroAttivita = Lists.newArrayList();
         private Macro_Attivita toMacro_Attivita;
+
+        private AttivitaRilevata.AttivitaRilevataBuilder toMacroAttivita(final List<Macro_Attivita> value) {
+            toMacroAttivita.addAll(value);
+            return this;
+        }
+
+        /**
+         * Navigation property <b>toMacroAttivita</b> for <b>AttivitaRilevata</b> to multiple <b>Macro_Attivita</b>.
+         * 
+         * @param value
+         *     The Macro_Attivitas to build this AttivitaRilevata with.
+         * @return
+         *     This Builder to allow for a fluent interface.
+         */
+        @Nonnull
+        public AttivitaRilevata.AttivitaRilevataBuilder macroAttivita(Macro_Attivita... value) {
+            return toMacroAttivita(Lists.newArrayList(value));
+        }
 
         private AttivitaRilevata.AttivitaRilevataBuilder toMacro_Attivita(final Macro_Attivita value) {
             toMacro_Attivita = value;

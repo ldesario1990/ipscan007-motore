@@ -32,12 +32,15 @@ public class DettaglioDomandaByKeyFluentHelper
      *     Service path to be used to fetch a single {@code DettaglioDomanda}
      * @param idDomanda
      *     
+     * @param language_key
+     *     
      */
     public DettaglioDomandaByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idDomanda) {
+        final String servicePath, final String idDomanda, final String language_key) {
         super(servicePath);
         this.key.put("idDomanda", idDomanda);
+        this.key.put("language_key", language_key);
     }
 
     @Override

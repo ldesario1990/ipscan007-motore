@@ -30,6 +30,8 @@ public class ContrattiGruppoMerciByKeyFluentHelper
      * 
      * @param servicePath
      *     Service path to be used to fetch a single {@code ContrattiGruppoMerci}
+     * @param language_key
+     *     
      * @param idContratto
      *     
      * @param idGruppoMerci
@@ -37,10 +39,11 @@ public class ContrattiGruppoMerciByKeyFluentHelper
      */
     public ContrattiGruppoMerciByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idContratto, final String idGruppoMerci) {
+        final String servicePath, final String idContratto, final String idGruppoMerci, final String language_key) {
         super(servicePath);
         this.key.put("idContratto", idContratto);
         this.key.put("idGruppoMerci", idGruppoMerci);
+        this.key.put("language_key", language_key);
     }
 
     @Override

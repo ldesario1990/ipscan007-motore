@@ -21,11 +21,12 @@ import vdm.namespaces.inscancantieri.AttivitaRilevata;
  * <li>{@link vdm.namespaces.inscancantieri.AttivitaRilevata#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AttivitaRilevata#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AttivitaRilevata#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.AttivitaRilevata#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AttivitaRilevata#ID_ATTIVITA_RILEVATA ID_ATTIVITA_RILEVATA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AttivitaRilevata#ID_MACRO_ATTIVITA ID_MACRO_ATTIVITA}</li>
- * <li>{@link vdm.namespaces.inscancantieri.AttivitaRilevata#DESC_ATTIVITA_RILEVATA DESC_ATTIVITA_RILEVATA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AttivitaRilevata#PROFILO_IMPRESA PROFILO_IMPRESA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AttivitaRilevata#TO_MACRO_ATTIVITA TO_MACRO_ATTIVITA}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.AttivitaRilevata#TO_MACRO_ATTIVITA_2 TO_MACRO_ATTIVITA_2}</li>
  * </ul>
  * 
  */

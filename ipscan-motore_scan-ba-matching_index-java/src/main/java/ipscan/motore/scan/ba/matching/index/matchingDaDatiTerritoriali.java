@@ -49,6 +49,7 @@ import javax.servlet.http.HttpServletResponse;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import ipscan.motore.scan.ba.matching.index.connection.DestSingleton;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
@@ -227,18 +228,21 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 							nuovoControllo.setNumero_operatori(String.valueOf(listaCantieri.get(i).getNumero_operatori()));
 							nuovoControllo.setTipoControllo(sTipoControllo);
 							nuovoControllo.setContratto(listaCantieri.get(i).getContratto());
-							nuovoControllo.setDescrizione_area(listaCantieri.get(i).getDescrizione_area());
-							nuovoControllo.setDescrizione_zona(listaCantieri.get(i).getDescrizione_zona());
-							nuovoControllo.setDescrizione_unita_operativa(listaCantieri.get(i).getDescrizione_unita_operativa());
+							//nuovoControllo.setDescrizione_area(listaCantieri.get(i).getDescrizione_area());
+							//nuovoControllo.setDescrizione_zona(listaCantieri.get(i).getDescrizione_zona());
+							//nuovoControllo.setDescrizione_unita_operativa(listaCantieri.get(i).getDescrizione_unita_operativa());
 							nuovoControllo.setRagione_sociale(listaCantieri.get(i).getRagione_sociale());
 							nuovoControllo.setMailAssegnatario(datiAssegnatario.get(1));
 							nuovoControllo.setOrdineControllo(1000);
 							nuovoControllo.setTipoCreazione("04");
 							nuovoControllo.setProfilo(oDatiControllore.get("Profilo"));
+							nuovoControllo.setLcl(listaCantieri.get(i).getLcl());
+							nuovoControllo.setCreatore("Auto");
 							
 							try{
 								oSpoolJob.addProperty("AVVIO SALVATAGGIO", "startSave");
-								new DefaultInSCANControlliService().createControlloDaPianificazione(nuovoControllo).execute( new ErpConfigContext("destinazioneControlli") );
+								new DefaultInSCANControlliService().createControlloDaPianificazione(nuovoControllo).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli") );
+								// new DefaultInSCANControlliService().createControlloDaPianificazione(nuovoControllo).execute( new ErpConfigContext("destinazioneControlli") );
 								oSpoolJob.addProperty(sIDControllo, "Creazione OK");
 								//oSpoolJob.addProperty(oDatiControllore.get("Profilo").toString(), "Profilo OK");
 								//nuovo try-catch per invio notifica push --> scrivere altro .java che gestisce l'invio della notifica, cui passare solo l'oggetto da sparare a SendNotificaServlet
@@ -276,7 +280,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 			
 			// Preparo l'header della chimata di aggiornamento dello stato del JOB
-			HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+			HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");
 			putRequest.setEntity(requestBodyToString);
@@ -323,7 +328,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 					.filter( Cantiere.ATTRIBUTO_CANTIERE.eq("00") )
 					.filter( Cantiere.DATA_PIANIFICATA.eq(sOggi) )
 					.orderBy(Cantiere.INDICE_RISCHIO, Order.DESC)
-					.execute( new ErpConfigContext("destinazioneCantieri") );
+					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+					// .execute( new ErpConfigContext("destinazioneCantieri") );
 			}
 			
 			// AREA valorizzata e ZONA vuota
@@ -338,7 +344,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 					.filter( Cantiere.ATTRIBUTO_CANTIERE.eq("00") )
 					.filter( Cantiere.DATA_PIANIFICATA.eq(sOggi) )
 					.orderBy(Cantiere.INDICE_RISCHIO, Order.DESC)
-					.execute( new ErpConfigContext("destinazioneCantieri") );
+					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+					// .execute( new ErpConfigContext("destinazioneCantieri") );
 			}
 			
 			// AREA vuota e ZONA valorizzata
@@ -353,7 +360,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 					.filter( Cantiere.ATTRIBUTO_CANTIERE.eq("00") )
 					.filter( Cantiere.DATA_PIANIFICATA.eq(sOggi) )
 					.orderBy(Cantiere.INDICE_RISCHIO, Order.DESC)
-					.execute( new ErpConfigContext("destinazioneCantieri") );
+					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+					// .execute( new ErpConfigContext("destinazioneCantieri") );
 			}
 			
 			// AREA vuota e ZONA vuota
@@ -367,7 +375,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 					.filter( Cantiere.ATTRIBUTO_CANTIERE.eq("00") )
 					.filter( Cantiere.DATA_PIANIFICATA.eq(sOggi) )
 					.orderBy(Cantiere.INDICE_RISCHIO, Order.DESC)
-					.execute( new ErpConfigContext("destinazioneCantieri") );
+					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+					// .execute( new ErpConfigContext("destinazioneCantieri") );
 			}
 			
 		} catch ( ODataException e ) {
@@ -397,14 +406,16 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 			listaControlloriOut = servizioCantieri.getAllControllori().select()
 				.filter( Controllori.STATO_CONTROLLORE.eq("DI") )
 				.filter( Controllori.FLAG_DISPATCHING.eq("X") )
-				.execute( new ErpConfigContext("destinazioneCantieri") );
+				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+				// .execute( new ErpConfigContext("destinazioneCantieri") );
 		} catch ( ODataException e ) {}
 
 		//Estraggo tutti i periodi di indisponibilità
 		try {
 			listaIndisponibilita = servizioCantieri.getAllPeriodiIndisponibilita().select()
 				.filter( PeriodiIndisponibilita.DELETED.ne("X") )
-				.execute( new ErpConfigContext("destinazioneCantieri") );
+				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+				// .execute( new ErpConfigContext("destinazioneCantieri") );
 		} catch ( ODataException e ) {
 			e.printStackTrace();
 		}
@@ -441,7 +452,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 			tabellaMatchingIndexOut = servizioMotore.getAllMatchingIndex().select()
 			.filter(MatchingIndex.ID_CANTIERE.eq(idCantiere))
 			.orderBy(MatchingIndex.MATCHING_INDEX, Order.DESC)
-			.execute( new ErpConfigContext("destinazioneMotore") );
+			.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+			// .execute( new ErpConfigContext("destinazioneMotore") );
 		} catch ( ODataException e ) {
 			e.printStackTrace();
 		}
@@ -545,7 +557,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
     	oggPerBody.addProperty("controllore", nuovoControllo.getControllore());
     	oggPerBody.addProperty("tipo", nuovoControllo.getTipo());
     	oggPerBody.addProperty("ragioneSociale", nuovoControllo.getRagione_sociale());
-    	oggPerBody.addProperty("uoperDescr", nuovoControllo.getDescrizione_unita_operativa());
+    	oggPerBody.addProperty("uoperDescr", nuovoControllo.getUnita_operativa());
     	oggPerBody.addProperty("indirizzo", nuovoControllo.getIndirizzo());
     	
     	arrayPerBody.add(oggPerBody);

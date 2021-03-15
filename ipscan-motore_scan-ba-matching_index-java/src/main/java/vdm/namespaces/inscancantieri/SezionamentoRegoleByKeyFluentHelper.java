@@ -31,6 +31,8 @@ public class SezionamentoRegoleByKeyFluentHelper
      * 
      * @param servicePath
      *     Service path to be used to fetch a single {@code SezionamentoRegole}
+     * @param company_code
+     *     
      * @param idSezionamento
      *     
      * @param idRegola
@@ -38,8 +40,9 @@ public class SezionamentoRegoleByKeyFluentHelper
      */
     public SezionamentoRegoleByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final UUID idSezionamento, final String idRegola) {
+        final String servicePath, final String company_code, final UUID idSezionamento, final String idRegola) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("idSezionamento", idSezionamento);
         this.key.put("idRegola", idRegola);
     }

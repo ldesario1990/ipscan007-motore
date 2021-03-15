@@ -9,6 +9,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.ServletException;
 import java.io.IOException;
 import com.google.gson.Gson;
+import com.enel.ipscan.connection.DestSingleton;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import java.time.LocalDate;
@@ -97,7 +98,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			final List<ViewCalcolo_Globale_Nck> listaCalcolo_Globale_Nck = servizioControlli.getAllViewCalcolo_Globale_Nck().select()
 				  .filter(ViewCalcolo_Globale_Nck.ID_CONTROLLORE.eq(controllore))
 				  .filter(ViewCalcolo_Globale_Nck.ANNO.eq(sAnno))
-				  .execute(new ErpConfigContext("destinazioneControlli"));
+				  .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+				  //.execute(new ErpConfigContext("destinazioneControlli"));
 				  
 			for (int i = 0; i < listaCalcolo_Globale_Nck.size(); i++ ) {
 				if(listaCalcolo_Globale_Nck.get(i).getNumRispNo().equals(0)){
@@ -111,7 +113,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			final List<ViewCalcolo_Nck> listaCalcolo_Nck = servizioControlli.getAllViewCalcolo_Nck().select()
 			    .filter(ViewCalcolo_Nck.ID_CONTROLLORE.eq(controllore))
 			    .filter(ViewCalcolo_Nck.ANNO.eq(sAnno))
-			    .execute(new ErpConfigContext("destinazioneControlli"));     
+			    .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));     
+			    // .execute(new ErpConfigContext("destinazioneControlli"));     
 			    
 			for (int i = 0; i < listaCalcolo_Nck.size(); i++ ) {
 				if (listaCalcolo_Nck.get(i).getTipo().equals("E")) {
@@ -144,7 +147,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			indiciNC.setNCIContractor(String.valueOf(Utility.roundToDecimalPosix(NckI, "8")));			
 			
 			try {
-				new DefaultInSCANCantieriService().updateControllori(indiciNC).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
+				new DefaultInSCANCantieriService().updateControllori(indiciNC).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+				// new DefaultInSCANCantieriService().updateControllori(indiciNC).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 				sRisposta = "ok" ;
 			}
 			catch (ODataException erroreUpdate) {
@@ -183,7 +187,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			      .filter(ViewCalcolo_Globale_Nckh.ID_CONTROLLORE.eq(controllore))
 			      .filter(ViewCalcolo_Globale_Nckh.ANNO.eq(sAnno))
 			      .filter(ViewCalcolo_Globale_Nckh.ID_TIPOLOGIA_RISCHIO.eq("EL"))
-			      .execute(new ErpConfigContext("destinazioneControlli"));
+			      .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+			      //.execute(new ErpConfigContext("destinazioneControlli"));
            
             for (int i = 0; i < listaCalcolo_Globale_Nckh.size(); i++ ) {
 				if(listaCalcolo_Globale_Nckh.get(i).getNumRispNo().equals(0)){
@@ -197,7 +202,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			final List<ViewCalcolo_Nckh> listaCalcolo_Nckh_EL = servizioControlli.getAllViewCalcolo_Nckh().select()
 			    .filter(ViewCalcolo_Nckh.ID_CONTROLLORE.eq(controllore))
 			    .filter(ViewCalcolo_Nckh.ANNO.eq(sAnno))
-			    .filter(ViewCalcolo_Nckh.ID_TIPOLOGIA_RISCHIO.eq("EL")).execute(new ErpConfigContext("destinazioneControlli"));     
+			    .filter(ViewCalcolo_Nckh.ID_TIPOLOGIA_RISCHIO.eq("EL")).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));     
+			    // .filter(ViewCalcolo_Nckh.ID_TIPOLOGIA_RISCHIO.eq("EL")).execute(new ErpConfigContext("destinazioneControlli"));     
 			    
 			for (int i = 0; i < listaCalcolo_Nckh_EL.size(); i++ ) {
 				if (listaCalcolo_Nckh_EL.get(i).getTipo().equals("I")) {
@@ -228,12 +234,14 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
             indiciNCh_EL.setNCIRischioSpecificoC(String.valueOf(Utility.roundToDecimalPosix(NckhI, "8")));
             
 			try {
-				new DefaultInSCANCantieriService().createControlloreRischioSpecifico(indiciNCh_EL).execute(new ErpConfigContext("destinazioneCantieri"));
+				new DefaultInSCANCantieriService().createControlloreRischioSpecifico(indiciNCh_EL).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+				// new DefaultInSCANCantieriService().createControlloreRischioSpecifico(indiciNCh_EL).execute(new ErpConfigContext("destinazioneCantieri"));
 			}
 			catch (ODataException erroreUpdate) {
 				erroreUpdate.printStackTrace();
 				try {
-					new DefaultInSCANCantieriService().updateControlloreRischioSpecifico(indiciNCh_EL).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
+					new DefaultInSCANCantieriService().updateControlloreRischioSpecifico(indiciNCh_EL).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+					// new DefaultInSCANCantieriService().updateControlloreRischioSpecifico(indiciNCh_EL).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 					sRisposta = "ok" ;
 				}
 				catch (ODataException errore) {
@@ -279,7 +287,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			      .filter(ViewCalcolo_Globale_Nckh.ANNO.eq(sAnno))
 			      //.filter(ViewCalcolo_Globale_Nckh.ID_TIPOLOGIA_RISCHIO.eq("UTS"))
 			      .filter(ViewCalcolo_Globale_Nckh.ID_TIPOLOGIA_RISCHIO.eq("MR"))
-			      .execute(new ErpConfigContext("destinazioneControlli"));
+			      .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+			      //.execute(new ErpConfigContext("destinazioneControlli"));
            
             
             for (int i = 0; i < listaCalcolo_Globale_Nckh.size(); i++ ) {
@@ -298,7 +307,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			    .filter(ViewCalcolo_Nckh.ID_CONTROLLORE.eq(controllore))
 				//.filter(ViewCalcolo_Nckh.ID_TIPOLOGIA_RISCHIO.eq("UTS"))
 				.filter(ViewCalcolo_Nckh.ID_TIPOLOGIA_RISCHIO.eq("MR"))
-			    .filter(ViewCalcolo_Nckh.ANNO.eq(sAnno)).execute(new ErpConfigContext("destinazioneControlli"));     
+			    .filter(ViewCalcolo_Nckh.ANNO.eq(sAnno)).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));     
+			    // .filter(ViewCalcolo_Nckh.ANNO.eq(sAnno)).execute(new ErpConfigContext("destinazioneControlli"));     
 			    
 			//for (int i = 0; i < listaCalcolo_Nckh_UTS.size(); i++ ) {
 			for (int i = 0; i < listaCalcolo_Nckh_MR.size(); i++ ) {
@@ -346,14 +356,16 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 				
 			try {
 				//new DefaultInSCANCantieriService().createControlloreRischioSpecifico(indiciNCh_UTS).execute(new ErpConfigContext("destinazioneCantieri"));
-				new DefaultInSCANCantieriService().createControlloreRischioSpecifico(indiciNCh_MR).execute(new ErpConfigContext("destinazioneCantieri"));
+				new DefaultInSCANCantieriService().createControlloreRischioSpecifico(indiciNCh_MR).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+				// new DefaultInSCANCantieriService().createControlloreRischioSpecifico(indiciNCh_MR).execute(new ErpConfigContext("destinazioneCantieri"));
 			}
 			catch (ODataException erroreUpdate) {
 				
 				erroreUpdate.printStackTrace();
 				try {
 					//new DefaultInSCANCantieriService().updateControlloreRischioSpecifico(indiciNCh_UTS).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
-					new DefaultInSCANCantieriService().updateControlloreRischioSpecifico(indiciNCh_MR).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
+					new DefaultInSCANCantieriService().updateControlloreRischioSpecifico(indiciNCh_MR).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+					// new DefaultInSCANCantieriService().updateControlloreRischioSpecifico(indiciNCh_MR).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 					sRisposta = "ok" ;
 				}
 				catch (ODataException errore) {
@@ -394,6 +406,7 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			      .filter(ViewCalcolo_Globale_Nckh.ANNO.eq(sAnno))
 			      .filter(ViewCalcolo_Globale_Nckh.ID_TIPOLOGIA_RISCHIO.eq("HT"))
 			      .execute(new ErpConfigContext("destinazioneControlli"));
+			      //.execute(new ErpConfigContext("destinazioneControlli"));
            
             for (int i = 0; i < listaCalcolo_Globale_Nckh.size(); i++ ) {
 				if(listaCalcolo_Globale_Nckh.get(i).getNumRispNo().equals(0)){
@@ -410,7 +423,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			    .filter(ViewCalcolo_Nckh.ID_CONTROLLORE.eq(controllore))
 			    .filter(ViewCalcolo_Nckh.ID_TIPOLOGIA_RISCHIO.eq("HT"))
 			    .filter(ViewCalcolo_Nckh.ANNO.eq(sAnno))
-			    .execute(new ErpConfigContext("destinazioneControlli"));     
+			    .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));     
+			    // .execute(new ErpConfigContext("destinazioneControlli"));     
 			    
 			for (int i = 0; i < listaCalcolo_Nckh_HT.size(); i++ ) {
 				if (listaCalcolo_Nckh_HT.get(i).getTipo().equals("I")) {
@@ -441,12 +455,14 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 	        indiciNCh_HT.setNCIRischioSpecificoC(String.valueOf(Utility.roundToDecimalPosix(NckhI_HT, "8")));
 				
 			try {
-				new DefaultInSCANCantieriService().createControlloreRischioSpecifico(indiciNCh_HT).execute(new ErpConfigContext("destinazioneCantieri"));
+				new DefaultInSCANCantieriService().createControlloreRischioSpecifico(indiciNCh_HT).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+				// new DefaultInSCANCantieriService().createControlloreRischioSpecifico(indiciNCh_HT).execute(new ErpConfigContext("destinazioneCantieri"));
 			}
 			catch (ODataException erroreUpdate) {
 				erroreUpdate.printStackTrace();
 				try {
-					new DefaultInSCANCantieriService().updateControlloreRischioSpecifico(indiciNCh_HT).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
+					new DefaultInSCANCantieriService().updateControlloreRischioSpecifico(indiciNCh_HT).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+					// new DefaultInSCANCantieriService().updateControlloreRischioSpecifico(indiciNCh_HT).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 					sRisposta = "ok" ;
 				}
 				catch (ODataException errore) {

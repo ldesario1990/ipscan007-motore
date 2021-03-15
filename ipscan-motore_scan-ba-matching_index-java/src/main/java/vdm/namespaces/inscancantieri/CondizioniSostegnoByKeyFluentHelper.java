@@ -35,11 +35,14 @@ public class CondizioniSostegnoByKeyFluentHelper
      *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code CondizioniSostegno}
+     * @param company_code
+     *     
      */
     public CondizioniSostegnoByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final UUID idSostegno, final String idCodice) {
+        final String servicePath, final String company_code, final UUID idSostegno, final String idCodice) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("idSostegno", idSostegno);
         this.key.put("idCodice", idCodice);
     }

@@ -13,14 +13,18 @@ import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.batch.FluentHelperBatchEn
 import vdm.namespaces.inscanmotorecalcolo.CqiImpresa;
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresa;
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresaRischioSpec;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec;
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa;
 import vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni;
 import vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita;
+import vdm.namespaces.inscanmotorecalcolo.MatchingIndex;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa;
+import vdm.namespaces.inscanmotorecalcolo.NonConformityIndex;
 import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli;
 import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire;
 import vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUO;
+import vdm.namespaces.inscanmotorecalcolo.OreLavorateUO;
 import vdm.namespaces.inscanmotorecalcolo.SafetyIndex;
 import vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE;
 import vdm.namespaces.inscanmotorecalcolo.SafetyIndexEnel;
@@ -34,6 +38,45 @@ public interface InSCANMotoreCalcoloServiceBatchChangeSet
     extends FluentHelperBatchEndChangeSet<InSCANMotoreCalcoloServiceBatch>
 {
 
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity and save it to the S/4HANA system.
+     * 
+     * @param nonConformityIndex
+     *     {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANMotoreCalcoloServiceBatchChangeSet createNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity and save it to the S/4HANA system.
+     * 
+     * @param nonConformityIndex
+     *     {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANMotoreCalcoloServiceBatchChangeSet updateNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity in the S/4HANA system.
+     * 
+     * @param nonConformityIndex
+     *     {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANMotoreCalcoloServiceBatchChangeSet deleteNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.CqiImpresa CqiImpresa} entity and save it to the S/4HANA system.
@@ -153,6 +196,45 @@ public interface InSCANMotoreCalcoloServiceBatchChangeSet
         final FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniImpresaRischioSpec);
 
     /**
+     * Create a new {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity and save it to the S/4HANA system.
+     * 
+     * @param frequenzaInfortuniUORischioSpec
+     *     {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANMotoreCalcoloServiceBatchChangeSet createFrequenzaInfortuniUORischioSpec(
+        @Nonnull
+        final FrequenzaInfortuniUORischioSpec frequenzaInfortuniUORischioSpec);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity and save it to the S/4HANA system.
+     * 
+     * @param frequenzaInfortuniUORischioSpec
+     *     {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANMotoreCalcoloServiceBatchChangeSet updateFrequenzaInfortuniUORischioSpec(
+        @Nonnull
+        final FrequenzaInfortuniUORischioSpec frequenzaInfortuniUORischioSpec);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity in the S/4HANA system.
+     * 
+     * @param frequenzaInfortuniUORischioSpec
+     *     {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANMotoreCalcoloServiceBatchChangeSet deleteFrequenzaInfortuniUORischioSpec(
+        @Nonnull
+        final FrequenzaInfortuniUORischioSpec frequenzaInfortuniUORischioSpec);
+
+    /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa FrequenzaInfortuniUnitaOperativa} entity and save it to the S/4HANA system.
      * 
      * @param frequenzaInfortuniUnitaOperativa
@@ -268,6 +350,45 @@ public interface InSCANMotoreCalcoloServiceBatchChangeSet
     InSCANMotoreCalcoloServiceBatchChangeSet deleteIndiciNonConformita(
         @Nonnull
         final IndiciNonConformita indiciNonConformita);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity and save it to the S/4HANA system.
+     * 
+     * @param matchingIndex
+     *     {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANMotoreCalcoloServiceBatchChangeSet createMatchingIndex(
+        @Nonnull
+        final MatchingIndex matchingIndex);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity and save it to the S/4HANA system.
+     * 
+     * @param matchingIndex
+     *     {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANMotoreCalcoloServiceBatchChangeSet updateMatchingIndex(
+        @Nonnull
+        final MatchingIndex matchingIndex);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity in the S/4HANA system.
+     * 
+     * @param matchingIndex
+     *     {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANMotoreCalcoloServiceBatchChangeSet deleteMatchingIndex(
+        @Nonnull
+        final MatchingIndex matchingIndex);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti NonConformitaPreposti} entity and save it to the S/4HANA system.
@@ -463,6 +584,45 @@ public interface InSCANMotoreCalcoloServiceBatchChangeSet
     InSCANMotoreCalcoloServiceBatchChangeSet deleteNumeroOperativiUO(
         @Nonnull
         final NumeroOperativiUO numeroOperativiUO);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity and save it to the S/4HANA system.
+     * 
+     * @param oreLavorateUO
+     *     {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANMotoreCalcoloServiceBatchChangeSet createOreLavorateUO(
+        @Nonnull
+        final OreLavorateUO oreLavorateUO);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity and save it to the S/4HANA system.
+     * 
+     * @param oreLavorateUO
+     *     {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANMotoreCalcoloServiceBatchChangeSet updateOreLavorateUO(
+        @Nonnull
+        final OreLavorateUO oreLavorateUO);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity in the S/4HANA system.
+     * 
+     * @param oreLavorateUO
+     *     {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANMotoreCalcoloServiceBatchChangeSet deleteOreLavorateUO(
+        @Nonnull
+        final OreLavorateUO oreLavorateUO);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.SafetyIndex SafetyIndex} entity and save it to the S/4HANA system.

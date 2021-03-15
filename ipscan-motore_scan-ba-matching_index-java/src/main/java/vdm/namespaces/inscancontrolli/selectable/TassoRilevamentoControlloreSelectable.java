@@ -21,6 +21,7 @@ import vdm.namespaces.inscancontrolli.TassoRilevamentoControllore;
  * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#ID_CONTROLLO ID_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#ID_CONTROLLORE ID_CONTROLLORE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#ID_TIPOLOGIA_RISCHIO ID_TIPOLOGIA_RISCHIO}</li>

@@ -21,6 +21,7 @@ import vdm.namespaces.inscanmotorecalcolo.MatchingIndex;
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex#ID_CONTROLLORE ID_CONTROLLORE}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex#MATCHING_INDEX MATCHING_INDEX}</li>

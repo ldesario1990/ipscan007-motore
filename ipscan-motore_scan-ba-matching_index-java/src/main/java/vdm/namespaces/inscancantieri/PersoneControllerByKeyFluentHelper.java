@@ -32,13 +32,16 @@ public class PersoneControllerByKeyFluentHelper
      *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code PersoneController}
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
      */
     public PersoneControllerByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_persona, final String id_cantiere) {
+        final String servicePath, final String company_code, final String id_persona, final String id_cantiere) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("id_persona", id_persona);
         this.key.put("id_cantiere", id_cantiere);
     }

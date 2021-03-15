@@ -34,13 +34,16 @@ public class PJE_RispByKeyFluentHelper
      *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code PJE_Risp}
+     * @param company_code
+     *     
      * @param codVoce
      *     
      */
     public PJE_RispByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idPJE, final String codSezione, final String codVoce) {
+        final String servicePath, final String company_code, final String idPJE, final String codSezione, final String codVoce) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("idPJE", idPJE);
         this.key.put("codSezione", codSezione);
         this.key.put("codVoce", codVoce);

@@ -21,6 +21,7 @@ import vdm.namespaces.inscancontrolli.ControlloPreChecklist;
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloPreChecklist#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloPreChecklist#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloPreChecklist#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ControlloPreChecklist#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloPreChecklist#ID_CONTROLLO ID_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloPreChecklist#ID_SEZIONE ID_SEZIONE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloPreChecklist#ID_RISPOSTA ID_RISPOSTA}</li>

@@ -21,10 +21,10 @@ import vdm.namespaces.inscancontrolli.Testata_TemplateQualita;
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateQualita#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateQualita#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateQualita#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateQualita#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateQualita#ID_CONTROLLO ID_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateQualita#ID_TEMPLATE ID_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateQualita#ID_TIPOLOGIA ID_TIPOLOGIA}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateQualita#DESCRIZIONE_TEMPLATE DESCRIZIONE_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateQualita#STATO_TEMPLATE STATO_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateQualita#UTENTE UTENTE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateQualita#DATA DATA}</li>

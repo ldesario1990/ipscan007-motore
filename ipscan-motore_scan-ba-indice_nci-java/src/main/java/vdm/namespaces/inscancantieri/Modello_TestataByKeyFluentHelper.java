@@ -33,11 +33,14 @@ public class Modello_TestataByKeyFluentHelper
      *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code Modello_Testata}
+     * @param company_code
+     *     
      */
     public Modello_TestataByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final UUID idModello) {
+        final String servicePath, final String company_code, final UUID idModello) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("idModello", idModello);
     }
 

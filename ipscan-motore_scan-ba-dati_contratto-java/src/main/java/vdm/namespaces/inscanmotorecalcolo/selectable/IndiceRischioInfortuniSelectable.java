@@ -17,10 +17,11 @@ import vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni#SOGGETTO_CONTROLLO SOGGETTO_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni#DATA DATA}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni#INDICE_DI_RISCHIO INDICE_DI_RISCHIO}</li>

@@ -24,6 +24,7 @@ import vdm.namespaces.inscancontrolli.SezioniPreChecklist;
  * <li>{@link vdm.namespaces.inscancontrolli.SezioniPreChecklist#ID_SEZIONE ID_SEZIONE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.SezioniPreChecklist#ID_RISPOSTA ID_RISPOSTA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.SezioniPreChecklist#DESCRIZIONE DESCRIZIONE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.SezioniPreChecklist#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * </ul>
  * 
  */

@@ -23,6 +23,7 @@ import vdm.namespaces.inscancontrolli.RisposteTemplateQualita;
  * <li>{@link vdm.namespaces.inscancontrolli.RisposteTemplateQualita#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.RisposteTemplateQualita#RISPOSTA RISPOSTA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.RisposteTemplateQualita#DESCRIZIONE_RISPOSTA DESCRIZIONE_RISPOSTA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.RisposteTemplateQualita#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * </ul>
  * 
  */

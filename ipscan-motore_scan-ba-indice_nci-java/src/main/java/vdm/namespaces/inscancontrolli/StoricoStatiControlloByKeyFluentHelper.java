@@ -28,6 +28,8 @@ public class StoricoStatiControlloByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscancontrolli.StoricoStatiControllo StoricoStatiControllo} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param stato
      *     
      * @param data
@@ -41,8 +43,9 @@ public class StoricoStatiControlloByKeyFluentHelper
      */
     public StoricoStatiControlloByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_controllo, final String stato, final String data, final String ora) {
+        final String servicePath, final String companyCode, final String id_controllo, final String stato, final String data, final String ora) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("id_controllo", id_controllo);
         this.key.put("stato", stato);
         this.key.put("data", data);

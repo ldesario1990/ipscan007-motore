@@ -17,9 +17,9 @@ import vdm.namespaces.inscanchecklist.TemplateProfilo;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanchecklist.TemplateProfilo#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TemplateProfilo#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TemplateProfilo#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.TemplateProfilo#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TemplateProfilo#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TemplateProfilo#ID_TEMPLATE ID_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TemplateProfilo#ID_PROFILO ID_PROFILO}</li>

@@ -177,6 +177,23 @@ public class ContrattiGruppoMerci
      */
     public final static ContrattiGruppoMerciField<String> ID_GRUPPO_MERCI = new ContrattiGruppoMerciField<String>("idGruppoMerci");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * 
+     * @return
+     *     The language_key contained in this entity.
+     */
+    @Key
+    @SerializedName("language_key")
+    @JsonProperty("language_key")
+    @Nullable
+    @ODataField(odataName = "language_key")
+    private String language_key;
+    /**
+     * Use with available fluent helpers to apply the <b>language_key</b> field to query operations.
+     * 
+     */
+    public final static ContrattiGruppoMerciField<String> LANGUAGE_KEY = new ContrattiGruppoMerciField<String>("language_key");
+    /**
      * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>descrizioneGruppoMerci</b></p>
      * 
      * @return
@@ -282,6 +299,19 @@ public class ContrattiGruppoMerci
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * 
+     * @param language_key
+     *     The language_key to set.
+     */
+    public void setLanguage_key(
+        @Nullable
+        final String language_key) {
+        rememberChangedField("language_key", this.language_key);
+        this.language_key = language_key;
+    }
+
+    /**
      * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>descrizioneGruppoMerci</b></p>
      * 
      * @param descrizioneGruppoMerci
@@ -305,6 +335,7 @@ public class ContrattiGruppoMerci
         final Map<String, Object> result = Maps.newHashMap();
         result.put("idContratto", getIdContratto());
         result.put("idGruppoMerci", getIdGruppoMerci());
+        result.put("language_key", getLanguage_key());
         return result;
     }
 
@@ -318,6 +349,7 @@ public class ContrattiGruppoMerci
         values.put("modifiedBy", getModifiedBy());
         values.put("idContratto", getIdContratto());
         values.put("idGruppoMerci", getIdGruppoMerci());
+        values.put("language_key", getLanguage_key());
         values.put("descrizioneGruppoMerci", getDescrizioneGruppoMerci());
         return values;
     }
@@ -361,6 +393,12 @@ public class ContrattiGruppoMerci
                 final Object value = values.remove("idGruppoMerci");
                 if ((value == null)||(!value.equals(getIdGruppoMerci()))) {
                     setIdGruppoMerci(((String) value));
+                }
+            }
+            if (values.containsKey("language_key")) {
+                final Object value = values.remove("language_key");
+                if ((value == null)||(!value.equals(getLanguage_key()))) {
+                    setLanguage_key(((String) value));
                 }
             }
             if (values.containsKey("descrizioneGruppoMerci")) {

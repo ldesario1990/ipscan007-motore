@@ -8,12 +8,15 @@
 
 package vdm.namespaces.inscancontratti;
 
+import java.time.ZonedDateTime;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.google.common.collect.Maps;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -69,6 +72,76 @@ public class DatiCalcControlli
 
     }
     ;
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * 
+     * @return
+     *     The createdAt contained in this entity.
+     */
+    @SerializedName("createdAt")
+    @JsonProperty("createdAt")
+    @Nullable
+    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
+    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
+    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
+    @ODataField(odataName = "createdAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
+    private ZonedDateTime createdAt;
+    /**
+     * Use with available fluent helpers to apply the <b>createdAt</b> field to query operations.
+     * 
+     */
+    public final static DatiCalcControlliField<ZonedDateTime> CREATED_AT = new DatiCalcControlliField<ZonedDateTime>("createdAt");
+    /**
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>createdBy</b></p>
+     * 
+     * @return
+     *     The createdBy contained in this entity.
+     */
+    @SerializedName("createdBy")
+    @JsonProperty("createdBy")
+    @Nullable
+    @ODataField(odataName = "createdBy")
+    private String createdBy;
+    /**
+     * Use with available fluent helpers to apply the <b>createdBy</b> field to query operations.
+     * 
+     */
+    public final static DatiCalcControlliField<String> CREATED_BY = new DatiCalcControlliField<String>("createdBy");
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @return
+     *     The modifiedAt contained in this entity.
+     */
+    @SerializedName("modifiedAt")
+    @JsonProperty("modifiedAt")
+    @Nullable
+    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
+    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
+    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
+    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
+    private ZonedDateTime modifiedAt;
+    /**
+     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
+     * 
+     */
+    public final static DatiCalcControlliField<ZonedDateTime> MODIFIED_AT = new DatiCalcControlliField<ZonedDateTime>("modifiedAt");
+    /**
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>modifiedBy</b></p>
+     * 
+     * @return
+     *     The modifiedBy contained in this entity.
+     */
+    @SerializedName("modifiedBy")
+    @JsonProperty("modifiedBy")
+    @Nullable
+    @ODataField(odataName = "modifiedBy")
+    private String modifiedBy;
+    /**
+     * Use with available fluent helpers to apply the <b>modifiedBy</b> field to query operations.
+     * 
+     */
+    public final static DatiCalcControlliField<String> MODIFIED_BY = new DatiCalcControlliField<String>("modifiedBy");
     /**
      * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>mese</b></p>
      * 
@@ -155,7 +228,7 @@ public class DatiCalcControlli
      */
     public final static DatiCalcControlliField<String> PRESTAZIONE = new DatiCalcControlliField<String>("prestazione");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>impresa_esecutrice_lavori</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>impresa_esecutrice_lavori</b></p>
      * 
      * @return
      *     The impresa_esecutrice_lavori contained in this entity.
@@ -316,6 +389,58 @@ public class DatiCalcControlli
     }
 
     /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * 
+     * @param createdAt
+     *     The createdAt to set.
+     */
+    public void setCreatedAt(
+        @Nullable
+        final ZonedDateTime createdAt) {
+        rememberChangedField("createdAt", this.createdAt);
+        this.createdAt = createdAt;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>createdBy</b></p>
+     * 
+     * @param createdBy
+     *     The createdBy to set.
+     */
+    public void setCreatedBy(
+        @Nullable
+        final String createdBy) {
+        rememberChangedField("createdBy", this.createdBy);
+        this.createdBy = createdBy;
+    }
+
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @param modifiedAt
+     *     The modifiedAt to set.
+     */
+    public void setModifiedAt(
+        @Nullable
+        final ZonedDateTime modifiedAt) {
+        rememberChangedField("modifiedAt", this.modifiedAt);
+        this.modifiedAt = modifiedAt;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>modifiedBy</b></p>
+     * 
+     * @param modifiedBy
+     *     The modifiedBy to set.
+     */
+    public void setModifiedBy(
+        @Nullable
+        final String modifiedBy) {
+        rememberChangedField("modifiedBy", this.modifiedBy);
+        this.modifiedBy = modifiedBy;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>mese</b></p>
      * 
      * @param mese
@@ -381,7 +506,7 @@ public class DatiCalcControlli
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>impresa_esecutrice_lavori</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>impresa_esecutrice_lavori</b></p>
      * 
      * @param impresa_esecutrice_lavori
      *     The impresa_esecutrice_lavori to set.
@@ -524,6 +649,10 @@ public class DatiCalcControlli
     @Override
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
+        values.put("createdAt", getCreatedAt());
+        values.put("createdBy", getCreatedBy());
+        values.put("modifiedAt", getModifiedAt());
+        values.put("modifiedBy", getModifiedBy());
         values.put("mese", getMese());
         values.put("anno", getAnno());
         values.put("contratto", getContratto());
@@ -546,6 +675,30 @@ public class DatiCalcControlli
         final Map<String, Object> values = Maps.newHashMap(inputValues);
         // simple properties
         {
+            if (values.containsKey("createdAt")) {
+                final Object value = values.remove("createdAt");
+                if ((value == null)||(!value.equals(getCreatedAt()))) {
+                    setCreatedAt(((ZonedDateTime) value));
+                }
+            }
+            if (values.containsKey("createdBy")) {
+                final Object value = values.remove("createdBy");
+                if ((value == null)||(!value.equals(getCreatedBy()))) {
+                    setCreatedBy(((String) value));
+                }
+            }
+            if (values.containsKey("modifiedAt")) {
+                final Object value = values.remove("modifiedAt");
+                if ((value == null)||(!value.equals(getModifiedAt()))) {
+                    setModifiedAt(((ZonedDateTime) value));
+                }
+            }
+            if (values.containsKey("modifiedBy")) {
+                final Object value = values.remove("modifiedBy");
+                if ((value == null)||(!value.equals(getModifiedBy()))) {
+                    setModifiedBy(((String) value));
+                }
+            }
             if (values.containsKey("mese")) {
                 final Object value = values.remove("mese");
                 if ((value == null)||(!value.equals(getMese()))) {

@@ -20,6 +20,7 @@ import vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita;
 import vdm.namespaces.inscanmotorecalcolo.MatchingIndex;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa;
+import vdm.namespaces.inscanmotorecalcolo.NonConformityIndex;
 import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli;
 import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire;
 import vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUO;
@@ -59,6 +60,42 @@ public class DefaultInSCANMotoreCalcoloServiceBatchChangeSet
     @Override
     protected DefaultInSCANMotoreCalcoloServiceBatchChangeSet getThis() {
         return this;
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANMotoreCalcoloServiceBatchChangeSet createNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex) {
+        return addRequestCreate(service::createNonConformityIndex, nonConformityIndex);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANMotoreCalcoloServiceBatchChangeSet updateNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex) {
+        return addRequestUpdate(service::updateNonConformityIndex, nonConformityIndex);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANMotoreCalcoloServiceBatchChangeSet deleteNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex) {
+        return addRequestDelete(service::deleteNonConformityIndex, nonConformityIndex);
     }
 
     /**

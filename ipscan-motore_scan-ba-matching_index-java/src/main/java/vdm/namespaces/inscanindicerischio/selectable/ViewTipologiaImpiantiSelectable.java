@@ -18,7 +18,6 @@ import vdm.namespaces.inscanindicerischio.ViewTipologiaImpianti;
  * <p>Available instances:
  * <ul>
  * <li>{@link vdm.namespaces.inscanindicerischio.ViewTipologiaImpianti#TIPOLOGIA_IMPIANTO TIPOLOGIA_IMPIANTO}</li>
- * <li>{@link vdm.namespaces.inscanindicerischio.ViewTipologiaImpianti#DESCR_TIPOLOGIA DESCR_TIPOLOGIA}</li>
  * </ul>
  * 
  */

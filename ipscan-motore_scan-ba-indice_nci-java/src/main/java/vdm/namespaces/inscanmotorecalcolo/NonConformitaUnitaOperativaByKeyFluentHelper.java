@@ -28,6 +28,8 @@ public class NonConformitaUnitaOperativaByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa NonConformitaUnitaOperativa} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code NonConformitaUnitaOperativa}
      * @param rischioSpecifico
@@ -37,8 +39,9 @@ public class NonConformitaUnitaOperativaByKeyFluentHelper
      */
     public NonConformitaUnitaOperativaByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String unitaOperativa, final String rischioSpecifico) {
+        final String servicePath, final String companyCode, final String unitaOperativa, final String rischioSpecifico) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("unitaOperativa", unitaOperativa);
         this.key.put("rischioSpecifico", rischioSpecifico);
     }

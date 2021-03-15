@@ -143,6 +143,23 @@ public class Testata_TemplateQualita
      */
     public final static Testata_TemplateQualitaField<String> MODIFIED_BY = new Testata_TemplateQualitaField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @return
+     *     The companyCode contained in this entity.
+     */
+    @Key
+    @SerializedName("companyCode")
+    @JsonProperty("companyCode")
+    @Nullable
+    @ODataField(odataName = "companyCode")
+    private String companyCode;
+    /**
+     * Use with available fluent helpers to apply the <b>companyCode</b> field to query operations.
+     * 
+     */
+    public final static Testata_TemplateQualitaField<String> COMPANY_CODE = new Testata_TemplateQualitaField<String>("companyCode");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>id_controllo</b></p>
      * 
      * @return
@@ -192,22 +209,6 @@ public class Testata_TemplateQualita
      * 
      */
     public final static Testata_TemplateQualitaField<String> ID_TIPOLOGIA = new Testata_TemplateQualitaField<String>("idTipologia");
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrizioneTemplate</b></p>
-     * 
-     * @return
-     *     The descrizioneTemplate contained in this entity.
-     */
-    @SerializedName("descrizioneTemplate")
-    @JsonProperty("descrizioneTemplate")
-    @Nullable
-    @ODataField(odataName = "descrizioneTemplate")
-    private String descrizioneTemplate;
-    /**
-     * Use with available fluent helpers to apply the <b>descrizioneTemplate</b> field to query operations.
-     * 
-     */
-    public final static Testata_TemplateQualitaField<String> DESCRIZIONE_TEMPLATE = new Testata_TemplateQualitaField<String>("descrizioneTemplate");
     /**
      * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>statoTemplate</b></p>
      * 
@@ -432,6 +433,19 @@ public class Testata_TemplateQualita
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @param companyCode
+     *     The companyCode to set.
+     */
+    public void setCompanyCode(
+        @Nullable
+        final String companyCode) {
+        rememberChangedField("companyCode", this.companyCode);
+        this.companyCode = companyCode;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>id_controllo</b></p>
      * 
      * @param id_controllo
@@ -468,19 +482,6 @@ public class Testata_TemplateQualita
         final String idTipologia) {
         rememberChangedField("idTipologia", this.idTipologia);
         this.idTipologia = idTipologia;
-    }
-
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrizioneTemplate</b></p>
-     * 
-     * @param descrizioneTemplate
-     *     The descrizioneTemplate to set.
-     */
-    public void setDescrizioneTemplate(
-        @Nullable
-        final String descrizioneTemplate) {
-        rememberChangedField("descrizioneTemplate", this.descrizioneTemplate);
-        this.descrizioneTemplate = descrizioneTemplate;
     }
 
     /**
@@ -622,6 +623,7 @@ public class Testata_TemplateQualita
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("companyCode", getCompanyCode());
         result.put("id_controllo", getId_controllo());
         result.put("idTemplate", getIdTemplate());
         return result;
@@ -635,10 +637,10 @@ public class Testata_TemplateQualita
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("companyCode", getCompanyCode());
         values.put("id_controllo", getId_controllo());
         values.put("idTemplate", getIdTemplate());
         values.put("idTipologia", getIdTipologia());
-        values.put("descrizioneTemplate", getDescrizioneTemplate());
         values.put("statoTemplate", getStatoTemplate());
         values.put("utente", getUtente());
         values.put("data", getData());
@@ -681,6 +683,12 @@ public class Testata_TemplateQualita
                     setModifiedBy(((String) value));
                 }
             }
+            if (values.containsKey("companyCode")) {
+                final Object value = values.remove("companyCode");
+                if ((value == null)||(!value.equals(getCompanyCode()))) {
+                    setCompanyCode(((String) value));
+                }
+            }
             if (values.containsKey("id_controllo")) {
                 final Object value = values.remove("id_controllo");
                 if ((value == null)||(!value.equals(getId_controllo()))) {
@@ -697,12 +705,6 @@ public class Testata_TemplateQualita
                 final Object value = values.remove("idTipologia");
                 if ((value == null)||(!value.equals(getIdTipologia()))) {
                     setIdTipologia(((String) value));
-                }
-            }
-            if (values.containsKey("descrizioneTemplate")) {
-                final Object value = values.remove("descrizioneTemplate");
-                if ((value == null)||(!value.equals(getDescrizioneTemplate()))) {
-                    setDescrizioneTemplate(((String) value));
                 }
             }
             if (values.containsKey("statoTemplate")) {

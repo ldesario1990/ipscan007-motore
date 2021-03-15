@@ -17,12 +17,13 @@ import vdm.namespaces.inscanchecklist.TemplateGruppoMerci;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanchecklist.TemplateGruppoMerci#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TemplateGruppoMerci#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TemplateGruppoMerci#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.TemplateGruppoMerci#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TemplateGruppoMerci#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TemplateGruppoMerci#ID_TEMPLATE ID_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TemplateGruppoMerci#ID_GRUPPO_MERCI ID_GRUPPO_MERCI}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.TemplateGruppoMerci#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TemplateGruppoMerci#DESCRIZIONE_GRUPPO_MERCI DESCRIZIONE_GRUPPO_MERCI}</li>
  * </ul>
  * 

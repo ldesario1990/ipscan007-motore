@@ -17,6 +17,10 @@ import vdm.namespaces.inscancontratti.Contratti;
  * 
  * <p>Available instances:
  * <ul>
+ * <li>{@link vdm.namespaces.inscancontratti.Contratti#CREATED_AT CREATED_AT}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.Contratti#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.Contratti#MODIFIED_AT MODIFIED_AT}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.Contratti#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontratti.Contratti#ID_CONTRATTO ID_CONTRATTO}</li>
  * <li>{@link vdm.namespaces.inscancontratti.Contratti#OGGETTO_SINTETICO OGGETTO_SINTETICO}</li>
  * <li>{@link vdm.namespaces.inscancontratti.Contratti#ID_FORNITORE ID_FORNITORE}</li>
@@ -27,6 +31,8 @@ import vdm.namespaces.inscancontratti.Contratti;
  * <li>{@link vdm.namespaces.inscancontratti.Contratti#FINE_VALIDITA FINE_VALIDITA}</li>
  * <li>{@link vdm.namespaces.inscancontratti.Contratti#ID_ORG_ACQUISTI ID_ORG_ACQUISTI}</li>
  * <li>{@link vdm.namespaces.inscancontratti.Contratti#DESC_ORG_ACQUISTI DESC_ORG_ACQUISTI}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.Contratti#GR_ACQUISTI GR_ACQUISTI}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.Contratti#FLAG_ATTIVO FLAG_ATTIVO}</li>
  * <li>{@link vdm.namespaces.inscancontratti.Contratti#TO_CONTRATTI_TEMPLATE TO_CONTRATTI_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscancontratti.Contratti#TO_CONTRATTI_GRUPPO_MERCI TO_CONTRATTI_GRUPPO_MERCI}</li>
  * </ul>

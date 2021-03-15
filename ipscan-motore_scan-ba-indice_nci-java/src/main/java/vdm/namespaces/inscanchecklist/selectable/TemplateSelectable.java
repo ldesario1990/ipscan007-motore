@@ -17,9 +17,9 @@ import vdm.namespaces.inscanchecklist.Template;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanchecklist.Template#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Template#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Template#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.Template#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Template#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Template#ID_TEMPLATE ID_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Template#DESCRIZIONE_TEMPLATE DESCRIZIONE_TEMPLATE}</li>
@@ -32,8 +32,10 @@ import vdm.namespaces.inscanchecklist.Template;
  * <li>{@link vdm.namespaces.inscanchecklist.Template#STATO_SALVATAGGIO STATO_SALVATAGGIO}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Template#CALCOLO_NC CALCOLO_NC}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Template#CALCOLO_CQI CALCOLO_CQI}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.Template#FLAG_ENEL FLAG_ENEL}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Template#ID_TIPOLOGIA ID_TIPOLOGIA}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Template#SICUREZZA SICUREZZA}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.Template#FLAG_RAGGRUPPAMENTO FLAG_RAGGRUPPAMENTO}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Template#TO_TEMPLATE_DOMANDA TO_TEMPLATE_DOMANDA}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Template#TO_TEMPLATE_PROFILO_ABILITATO TO_TEMPLATE_PROFILO_ABILITATO}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Template#TO_TIPOLOGIA_CONTROLLO TO_TIPOLOGIA_CONTROLLO}</li>

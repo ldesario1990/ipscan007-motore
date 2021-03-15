@@ -175,6 +175,22 @@ public class RisposteTemplateQualita
      * 
      */
     public final static RisposteTemplateQualitaField<String> DESCRIZIONE_RISPOSTA = new RisposteTemplateQualitaField<String>("descrizioneRisposta");
+    /**
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * 
+     * @return
+     *     The language_key contained in this entity.
+     */
+    @SerializedName("language_key")
+    @JsonProperty("language_key")
+    @Nullable
+    @ODataField(odataName = "language_key")
+    private String language_key;
+    /**
+     * Use with available fluent helpers to apply the <b>language_key</b> field to query operations.
+     * 
+     */
+    public final static RisposteTemplateQualitaField<String> LANGUAGE_KEY = new RisposteTemplateQualitaField<String>("language_key");
 
     /**
      * {@inheritDoc}
@@ -264,6 +280,19 @@ public class RisposteTemplateQualita
         this.descrizioneRisposta = descrizioneRisposta;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * 
+     * @param language_key
+     *     The language_key to set.
+     */
+    public void setLanguage_key(
+        @Nullable
+        final String language_key) {
+        rememberChangedField("language_key", this.language_key);
+        this.language_key = language_key;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "RisposteTemplateQualita";
@@ -287,6 +316,7 @@ public class RisposteTemplateQualita
         values.put("modifiedBy", getModifiedBy());
         values.put("risposta", getRisposta());
         values.put("descrizioneRisposta", getDescrizioneRisposta());
+        values.put("language_key", getLanguage_key());
         return values;
     }
 
@@ -329,6 +359,12 @@ public class RisposteTemplateQualita
                 final Object value = values.remove("descrizioneRisposta");
                 if ((value == null)||(!value.equals(getDescrizioneRisposta()))) {
                     setDescrizioneRisposta(((String) value));
+                }
+            }
+            if (values.containsKey("language_key")) {
+                final Object value = values.remove("language_key");
+                if ((value == null)||(!value.equals(getLanguage_key()))) {
+                    setLanguage_key(((String) value));
                 }
             }
         }

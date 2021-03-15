@@ -34,6 +34,12 @@ import vdm.namespaces.inscanchecklist.ProfiloCreateFluentHelper;
 import vdm.namespaces.inscanchecklist.ProfiloDeleteFluentHelper;
 import vdm.namespaces.inscanchecklist.ProfiloFluentHelper;
 import vdm.namespaces.inscanchecklist.ProfiloUpdateFluentHelper;
+import vdm.namespaces.inscanchecklist.Raggruppamento;
+import vdm.namespaces.inscanchecklist.RaggruppamentoByKeyFluentHelper;
+import vdm.namespaces.inscanchecklist.RaggruppamentoCreateFluentHelper;
+import vdm.namespaces.inscanchecklist.RaggruppamentoDeleteFluentHelper;
+import vdm.namespaces.inscanchecklist.RaggruppamentoFluentHelper;
+import vdm.namespaces.inscanchecklist.RaggruppamentoUpdateFluentHelper;
 import vdm.namespaces.inscanchecklist.Stato;
 import vdm.namespaces.inscanchecklist.StatoByKeyFluentHelper;
 import vdm.namespaces.inscanchecklist.StatoCreateFluentHelper;
@@ -179,11 +185,13 @@ public interface InSCANCheckListService
      * 
      * @param idDomanda
      *     
+     * @param language_key
+     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanchecklist.DettaglioDomanda DettaglioDomanda} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanchecklist.DettaglioDomandaByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    DettaglioDomandaByKeyFluentHelper getDettaglioDomandaByKey(final String idDomanda);
+    DettaglioDomandaByKeyFluentHelper getDettaglioDomandaByKey(final String idDomanda, final String language_key);
 
     /**
      * Create a new {@link vdm.namespaces.inscanchecklist.DettaglioDomanda DettaglioDomanda} entity and save it to the S/4HANA system.
@@ -297,11 +305,13 @@ public interface InSCANCheckListService
      * 
      * @param idProfilo
      *     
+     * @param language_key
+     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanchecklist.Profilo Profilo} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanchecklist.ProfiloByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    ProfiloByKeyFluentHelper getProfiloByKey(final String idProfilo);
+    ProfiloByKeyFluentHelper getProfiloByKey(final String idProfilo, final String language_key);
 
     /**
      * Create a new {@link vdm.namespaces.inscanchecklist.Profilo Profilo} entity and save it to the S/4HANA system.
@@ -343,6 +353,65 @@ public interface InSCANCheckListService
         final Profilo profilo);
 
     /**
+     * Fetch multiple {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanchecklist.RaggruppamentoFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    RaggruppamentoFluentHelper getAllRaggruppamento();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entity using key fields.
+     * 
+     * @param idRaggruppamento
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanchecklist.RaggruppamentoByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    RaggruppamentoByKeyFluentHelper getRaggruppamentoByKey(final String idRaggruppamento);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entity and save it to the S/4HANA system.
+     * 
+     * @param raggruppamento
+     *     {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entity. To perform execution, call the {@link vdm.namespaces.inscanchecklist.RaggruppamentoCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    RaggruppamentoCreateFluentHelper createRaggruppamento(
+        @Nonnull
+        final Raggruppamento raggruppamento);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entity and save it to the S/4HANA system.
+     * 
+     * @param raggruppamento
+     *     {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entity. To perform execution, call the {@link vdm.namespaces.inscanchecklist.RaggruppamentoUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    RaggruppamentoUpdateFluentHelper updateRaggruppamento(
+        @Nonnull
+        final Raggruppamento raggruppamento);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entity in the S/4HANA system.
+     * 
+     * @param raggruppamento
+     *     {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entity. To perform execution, call the {@link vdm.namespaces.inscanchecklist.RaggruppamentoDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    RaggruppamentoDeleteFluentHelper deleteRaggruppamento(
+        @Nonnull
+        final Raggruppamento raggruppamento);
+
+    /**
      * Fetch multiple {@link vdm.namespaces.inscanchecklist.Stato Stato} entities.
      * 
      * @return
@@ -356,11 +425,13 @@ public interface InSCANCheckListService
      * 
      * @param idStato
      *     
+     * @param language_key
+     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanchecklist.Stato Stato} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanchecklist.StatoByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    StatoByKeyFluentHelper getStatoByKey(final String idStato);
+    StatoByKeyFluentHelper getStatoByKey(final String idStato, final String language_key);
 
     /**
      * Create a new {@link vdm.namespaces.inscanchecklist.Stato Stato} entity and save it to the S/4HANA system.
@@ -535,13 +606,15 @@ public interface InSCANCheckListService
      * 
      * @param idTemplate
      *     
+     * @param language_key
+     *     
      * @param idGruppoMerci
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanchecklist.TemplateGruppoMerci TemplateGruppoMerci} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanchecklist.TemplateGruppoMerciByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    TemplateGruppoMerciByKeyFluentHelper getTemplateGruppoMerciByKey(final String idTemplate, final String idGruppoMerci);
+    TemplateGruppoMerciByKeyFluentHelper getTemplateGruppoMerciByKey(final String idTemplate, final String idGruppoMerci, final String language_key);
 
     /**
      * Create a new {@link vdm.namespaces.inscanchecklist.TemplateGruppoMerci TemplateGruppoMerci} entity and save it to the S/4HANA system.
@@ -657,11 +730,13 @@ public interface InSCANCheckListService
      * 
      * @param idTipologia
      *     
+     * @param language_key
+     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanchecklist.TipologiaControllo TipologiaControllo} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanchecklist.TipologiaControlloByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    TipologiaControlloByKeyFluentHelper getTipologiaControlloByKey(final String idTipologia);
+    TipologiaControlloByKeyFluentHelper getTipologiaControlloByKey(final String idTipologia, final String language_key);
 
     /**
      * Create a new {@link vdm.namespaces.inscanchecklist.TipologiaControllo TipologiaControllo} entity and save it to the S/4HANA system.
@@ -716,13 +791,15 @@ public interface InSCANCheckListService
      * 
      * @param idTipologia
      *     
+     * @param language_key
+     *     
      * @param idPeso
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanchecklist.TipologiaPesoDomanda TipologiaPesoDomanda} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanchecklist.TipologiaPesoDomandaByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    TipologiaPesoDomandaByKeyFluentHelper getTipologiaPesoDomandaByKey(final String idTipologia, final String idPeso);
+    TipologiaPesoDomandaByKeyFluentHelper getTipologiaPesoDomandaByKey(final String idTipologia, final String idPeso, final String language_key);
 
     /**
      * Create a new {@link vdm.namespaces.inscanchecklist.TipologiaPesoDomanda TipologiaPesoDomanda} entity and save it to the S/4HANA system.

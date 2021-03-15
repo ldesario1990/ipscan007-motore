@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.Cantiere;
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Cantiere#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#TIPO TIPO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#CONTRATTO CONTRATTO}</li>
@@ -77,7 +78,10 @@ import vdm.namespaces.inscancantieri.Cantiere;
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#NUM_CONTROLLI_IN_CORSO NUM_CONTROLLI_IN_CORSO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#NUM_CONTROLLI_CONCLUSI NUM_CONTROLLI_CONCLUSI}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#ATTRIBUTO_CANTIERE ATTRIBUTO_CANTIERE}</li>
- * <li>{@link vdm.namespaces.inscancantieri.Cantiere#TO_ATTIVITA_CANTIERE TO_ATTIVITA_CANTIERE}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Cantiere#FLAG_PJE FLAG_PJE}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Cantiere#CONSEGNA_IMPIANTO CONSEGNA_IMPIANTO}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Cantiere#FLAG_RISORSA_SOSPESA FLAG_RISORSA_SOSPESA}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Cantiere#TO_JOIN_ATTIVITA_CANTIERE TO_JOIN_ATTIVITA_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#TO_ATTIVITA_CANTIERE_CONTROLLI TO_ATTIVITA_CANTIERE_CONTROLLI}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#TO_PERSONE TO_PERSONE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#TO_PERSONE_CONTROLLER TO_PERSONE_CONTROLLER}</li>
@@ -89,6 +93,8 @@ import vdm.namespaces.inscancantieri.Cantiere;
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#TO_PJC_LISTA_CANTIERE TO_PJC_LISTA_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#TO_REGOLE_CANTIERE TO_REGOLE_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#TO_ALLEGATI_CANTIERE TO_ALLEGATI_CANTIERE}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Cantiere#TO_SEZIONAMENTO TO_SEZIONAMENTO}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Cantiere#TO_PJE_TESTATA TO_PJE_TESTATA}</li>
  * </ul>
  * 
  */

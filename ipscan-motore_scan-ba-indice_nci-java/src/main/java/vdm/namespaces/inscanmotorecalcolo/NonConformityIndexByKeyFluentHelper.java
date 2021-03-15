@@ -28,6 +28,8 @@ public class NonConformityIndexByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param codTipoIndice
      *     
      * @param soggetto_controllo
@@ -37,8 +39,9 @@ public class NonConformityIndexByKeyFluentHelper
      */
     public NonConformityIndexByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String soggetto_controllo, final String codTipoIndice) {
+        final String servicePath, final String companyCode, final String soggetto_controllo, final String codTipoIndice) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("soggetto_controllo", soggetto_controllo);
         this.key.put("CodTipoIndice", codTipoIndice);
     }

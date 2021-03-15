@@ -34,6 +34,12 @@ import vdm.namespaces.inscanchecklist.ProfiloCreateFluentHelper;
 import vdm.namespaces.inscanchecklist.ProfiloDeleteFluentHelper;
 import vdm.namespaces.inscanchecklist.ProfiloFluentHelper;
 import vdm.namespaces.inscanchecklist.ProfiloUpdateFluentHelper;
+import vdm.namespaces.inscanchecklist.Raggruppamento;
+import vdm.namespaces.inscanchecklist.RaggruppamentoByKeyFluentHelper;
+import vdm.namespaces.inscanchecklist.RaggruppamentoCreateFluentHelper;
+import vdm.namespaces.inscanchecklist.RaggruppamentoDeleteFluentHelper;
+import vdm.namespaces.inscanchecklist.RaggruppamentoFluentHelper;
+import vdm.namespaces.inscanchecklist.RaggruppamentoUpdateFluentHelper;
 import vdm.namespaces.inscanchecklist.Stato;
 import vdm.namespaces.inscanchecklist.StatoByKeyFluentHelper;
 import vdm.namespaces.inscanchecklist.StatoCreateFluentHelper;
@@ -173,8 +179,8 @@ public class DefaultInSCANCheckListService
 
     @Override
     @Nonnull
-    public DettaglioDomandaByKeyFluentHelper getDettaglioDomandaByKey(final String idDomanda) {
-        return new DettaglioDomandaByKeyFluentHelper(servicePath, idDomanda);
+    public DettaglioDomandaByKeyFluentHelper getDettaglioDomandaByKey(final String idDomanda, final String language_key) {
+        return new DettaglioDomandaByKeyFluentHelper(servicePath, idDomanda, language_key);
     }
 
     @Override
@@ -245,8 +251,8 @@ public class DefaultInSCANCheckListService
 
     @Override
     @Nonnull
-    public ProfiloByKeyFluentHelper getProfiloByKey(final String idProfilo) {
-        return new ProfiloByKeyFluentHelper(servicePath, idProfilo);
+    public ProfiloByKeyFluentHelper getProfiloByKey(final String idProfilo, final String language_key) {
+        return new ProfiloByKeyFluentHelper(servicePath, idProfilo, language_key);
     }
 
     @Override
@@ -275,14 +281,50 @@ public class DefaultInSCANCheckListService
 
     @Override
     @Nonnull
+    public RaggruppamentoFluentHelper getAllRaggruppamento() {
+        return new RaggruppamentoFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public RaggruppamentoByKeyFluentHelper getRaggruppamentoByKey(final String idRaggruppamento) {
+        return new RaggruppamentoByKeyFluentHelper(servicePath, idRaggruppamento);
+    }
+
+    @Override
+    @Nonnull
+    public RaggruppamentoCreateFluentHelper createRaggruppamento(
+        @Nonnull
+        final Raggruppamento raggruppamento) {
+        return new RaggruppamentoCreateFluentHelper(servicePath, raggruppamento);
+    }
+
+    @Override
+    @Nonnull
+    public RaggruppamentoUpdateFluentHelper updateRaggruppamento(
+        @Nonnull
+        final Raggruppamento raggruppamento) {
+        return new RaggruppamentoUpdateFluentHelper(servicePath, raggruppamento);
+    }
+
+    @Override
+    @Nonnull
+    public RaggruppamentoDeleteFluentHelper deleteRaggruppamento(
+        @Nonnull
+        final Raggruppamento raggruppamento) {
+        return new RaggruppamentoDeleteFluentHelper(servicePath, raggruppamento);
+    }
+
+    @Override
+    @Nonnull
     public StatoFluentHelper getAllStato() {
         return new StatoFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public StatoByKeyFluentHelper getStatoByKey(final String idStato) {
-        return new StatoByKeyFluentHelper(servicePath, idStato);
+    public StatoByKeyFluentHelper getStatoByKey(final String idStato, final String language_key) {
+        return new StatoByKeyFluentHelper(servicePath, idStato, language_key);
     }
 
     @Override
@@ -389,8 +431,8 @@ public class DefaultInSCANCheckListService
 
     @Override
     @Nonnull
-    public TemplateGruppoMerciByKeyFluentHelper getTemplateGruppoMerciByKey(final String idTemplate, final String idGruppoMerci) {
-        return new TemplateGruppoMerciByKeyFluentHelper(servicePath, idTemplate, idGruppoMerci);
+    public TemplateGruppoMerciByKeyFluentHelper getTemplateGruppoMerciByKey(final String idTemplate, final String idGruppoMerci, final String language_key) {
+        return new TemplateGruppoMerciByKeyFluentHelper(servicePath, idTemplate, idGruppoMerci, language_key);
     }
 
     @Override
@@ -461,8 +503,8 @@ public class DefaultInSCANCheckListService
 
     @Override
     @Nonnull
-    public TipologiaControlloByKeyFluentHelper getTipologiaControlloByKey(final String idTipologia) {
-        return new TipologiaControlloByKeyFluentHelper(servicePath, idTipologia);
+    public TipologiaControlloByKeyFluentHelper getTipologiaControlloByKey(final String idTipologia, final String language_key) {
+        return new TipologiaControlloByKeyFluentHelper(servicePath, idTipologia, language_key);
     }
 
     @Override
@@ -497,8 +539,8 @@ public class DefaultInSCANCheckListService
 
     @Override
     @Nonnull
-    public TipologiaPesoDomandaByKeyFluentHelper getTipologiaPesoDomandaByKey(final String idTipologia, final String idPeso) {
-        return new TipologiaPesoDomandaByKeyFluentHelper(servicePath, idTipologia, idPeso);
+    public TipologiaPesoDomandaByKeyFluentHelper getTipologiaPesoDomandaByKey(final String idTipologia, final String idPeso, final String language_key) {
+        return new TipologiaPesoDomandaByKeyFluentHelper(servicePath, idTipologia, idPeso, language_key);
     }
 
     @Override

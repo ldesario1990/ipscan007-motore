@@ -85,26 +85,7 @@ public class Domanda
     }
     ;
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
-     * 
-     * @return
-     *     The modifiedAt contained in this entity.
-     */
-    @SerializedName("modifiedAt")
-    @JsonProperty("modifiedAt")
-    @Nullable
-    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
-    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
-    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
-    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
-    private ZonedDateTime modifiedAt;
-    /**
-     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
-     * 
-     */
-    public final static DomandaField<ZonedDateTime> MODIFIED_AT = new DomandaField<ZonedDateTime>("modifiedAt");
-    /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @return
      *     The createdAt contained in this entity.
@@ -138,6 +119,25 @@ public class Domanda
      * 
      */
     public final static DomandaField<String> CREATED_BY = new DomandaField<String>("createdBy");
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @return
+     *     The modifiedAt contained in this entity.
+     */
+    @SerializedName("modifiedAt")
+    @JsonProperty("modifiedAt")
+    @Nullable
+    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
+    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
+    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
+    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
+    private ZonedDateTime modifiedAt;
+    /**
+     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
+     * 
+     */
+    public final static DomandaField<ZonedDateTime> MODIFIED_AT = new DomandaField<ZonedDateTime>("modifiedAt");
     /**
      * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>modifiedBy</b></p>
      * 
@@ -187,6 +187,22 @@ public class Domanda
      * 
      */
     public final static DomandaField<Integer> NUMERO_DOMANDA = new DomandaField<Integer>("numeroDomanda");
+    /**
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>codiceIdentificativo</b></p>
+     * 
+     * @return
+     *     The codiceIdentificativo contained in this entity.
+     */
+    @SerializedName("codiceIdentificativo")
+    @JsonProperty("codiceIdentificativo")
+    @Nullable
+    @ODataField(odataName = "codiceIdentificativo")
+    private String codiceIdentificativo;
+    /**
+     * Use with available fluent helpers to apply the <b>codiceIdentificativo</b> field to query operations.
+     * 
+     */
+    public final static DomandaField<String> CODICE_IDENTIFICATIVO = new DomandaField<String>("codiceIdentificativo");
     /**
      * Constraints: Not nullable, Maximum length: 500 <p>Original property name from the Odata EDM: <b>testoDomanda</b></p>
      * 
@@ -268,6 +284,38 @@ public class Domanda
      */
     public final static DomandaField<String> FLAG_RISP_NC = new DomandaField<String>("FlagRispNC");
     /**
+     * Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>idRaggruppamento</b></p>
+     * 
+     * @return
+     *     The idRaggruppamento contained in this entity.
+     */
+    @SerializedName("idRaggruppamento")
+    @JsonProperty("idRaggruppamento")
+    @Nullable
+    @ODataField(odataName = "idRaggruppamento")
+    private String idRaggruppamento;
+    /**
+     * Use with available fluent helpers to apply the <b>idRaggruppamento</b> field to query operations.
+     * 
+     */
+    public final static DomandaField<String> ID_RAGGRUPPAMENTO = new DomandaField<String>("idRaggruppamento");
+    /**
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>idRischioPrechecklist</b></p>
+     * 
+     * @return
+     *     The idRischioPrechecklist contained in this entity.
+     */
+    @SerializedName("idRischioPrechecklist")
+    @JsonProperty("idRischioPrechecklist")
+    @Nullable
+    @ODataField(odataName = "idRischioPrechecklist")
+    private String idRischioPrechecklist;
+    /**
+     * Use with available fluent helpers to apply the <b>idRischioPrechecklist</b> field to query operations.
+     * 
+     */
+    public final static DomandaField<String> ID_RISCHIO_PRECHECKLIST = new DomandaField<String>("idRischioPrechecklist");
+    /**
      * Navigation property <b>DettaglioDomanda</b> for <b>Domanda</b> to single <b>DettaglioDomanda</b>.
      * 
      */
@@ -295,20 +343,7 @@ public class Domanda
     }
 
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
-     * 
-     * @param modifiedAt
-     *     The modifiedAt to set.
-     */
-    public void setModifiedAt(
-        @Nullable
-        final ZonedDateTime modifiedAt) {
-        rememberChangedField("modifiedAt", this.modifiedAt);
-        this.modifiedAt = modifiedAt;
-    }
-
-    /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @param createdAt
      *     The createdAt to set.
@@ -331,6 +366,19 @@ public class Domanda
         final String createdBy) {
         rememberChangedField("createdBy", this.createdBy);
         this.createdBy = createdBy;
+    }
+
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @param modifiedAt
+     *     The modifiedAt to set.
+     */
+    public void setModifiedAt(
+        @Nullable
+        final ZonedDateTime modifiedAt) {
+        rememberChangedField("modifiedAt", this.modifiedAt);
+        this.modifiedAt = modifiedAt;
     }
 
     /**
@@ -370,6 +418,19 @@ public class Domanda
         final Integer numeroDomanda) {
         rememberChangedField("numeroDomanda", this.numeroDomanda);
         this.numeroDomanda = numeroDomanda;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>codiceIdentificativo</b></p>
+     * 
+     * @param codiceIdentificativo
+     *     The codiceIdentificativo to set.
+     */
+    public void setCodiceIdentificativo(
+        @Nullable
+        final String codiceIdentificativo) {
+        rememberChangedField("codiceIdentificativo", this.codiceIdentificativo);
+        this.codiceIdentificativo = codiceIdentificativo;
     }
 
     /**
@@ -437,6 +498,32 @@ public class Domanda
         this.flagRispNC = flagRispNC;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>idRaggruppamento</b></p>
+     * 
+     * @param idRaggruppamento
+     *     The idRaggruppamento to set.
+     */
+    public void setIdRaggruppamento(
+        @Nullable
+        final String idRaggruppamento) {
+        rememberChangedField("idRaggruppamento", this.idRaggruppamento);
+        this.idRaggruppamento = idRaggruppamento;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>idRischioPrechecklist</b></p>
+     * 
+     * @param idRischioPrechecklist
+     *     The idRischioPrechecklist to set.
+     */
+    public void setIdRischioPrechecklist(
+        @Nullable
+        final String idRischioPrechecklist) {
+        rememberChangedField("idRischioPrechecklist", this.idRischioPrechecklist);
+        this.idRischioPrechecklist = idRischioPrechecklist;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "Domanda";
@@ -454,17 +541,20 @@ public class Domanda
     @Override
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
-        values.put("modifiedAt", getModifiedAt());
         values.put("createdAt", getCreatedAt());
         values.put("createdBy", getCreatedBy());
+        values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
         values.put("idDomanda", getIdDomanda());
         values.put("numeroDomanda", getNumeroDomanda());
+        values.put("codiceIdentificativo", getCodiceIdentificativo());
         values.put("testoDomanda", getTestoDomanda());
         values.put("pesoDomanda", getPesoDomanda());
         values.put("flagVendor", getFlagVendor());
         values.put("tipoRischio", getTipoRischio());
         values.put("FlagRispNC", getFlagRispNC());
+        values.put("idRaggruppamento", getIdRaggruppamento());
+        values.put("idRischioPrechecklist", getIdRischioPrechecklist());
         return values;
     }
 
@@ -473,12 +563,6 @@ public class Domanda
         final Map<String, Object> values = Maps.newHashMap(inputValues);
         // simple properties
         {
-            if (values.containsKey("modifiedAt")) {
-                final Object value = values.remove("modifiedAt");
-                if ((value == null)||(!value.equals(getModifiedAt()))) {
-                    setModifiedAt(((ZonedDateTime) value));
-                }
-            }
             if (values.containsKey("createdAt")) {
                 final Object value = values.remove("createdAt");
                 if ((value == null)||(!value.equals(getCreatedAt()))) {
@@ -489,6 +573,12 @@ public class Domanda
                 final Object value = values.remove("createdBy");
                 if ((value == null)||(!value.equals(getCreatedBy()))) {
                     setCreatedBy(((String) value));
+                }
+            }
+            if (values.containsKey("modifiedAt")) {
+                final Object value = values.remove("modifiedAt");
+                if ((value == null)||(!value.equals(getModifiedAt()))) {
+                    setModifiedAt(((ZonedDateTime) value));
                 }
             }
             if (values.containsKey("modifiedBy")) {
@@ -507,6 +597,12 @@ public class Domanda
                 final Object value = values.remove("numeroDomanda");
                 if ((value == null)||(!value.equals(getNumeroDomanda()))) {
                     setNumeroDomanda(((Integer) value));
+                }
+            }
+            if (values.containsKey("codiceIdentificativo")) {
+                final Object value = values.remove("codiceIdentificativo");
+                if ((value == null)||(!value.equals(getCodiceIdentificativo()))) {
+                    setCodiceIdentificativo(((String) value));
                 }
             }
             if (values.containsKey("testoDomanda")) {
@@ -537,6 +633,18 @@ public class Domanda
                 final Object value = values.remove("FlagRispNC");
                 if ((value == null)||(!value.equals(getFlagRispNC()))) {
                     setFlagRispNC(((String) value));
+                }
+            }
+            if (values.containsKey("idRaggruppamento")) {
+                final Object value = values.remove("idRaggruppamento");
+                if ((value == null)||(!value.equals(getIdRaggruppamento()))) {
+                    setIdRaggruppamento(((String) value));
+                }
+            }
+            if (values.containsKey("idRischioPrechecklist")) {
+                final Object value = values.remove("idRischioPrechecklist");
+                if ((value == null)||(!value.equals(getIdRischioPrechecklist()))) {
+                    setIdRischioPrechecklist(((String) value));
                 }
             }
         }

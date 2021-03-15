@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.PersoneController;
  * <li>{@link vdm.namespaces.inscancantieri.PersoneController#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PersoneController#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PersoneController#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.PersoneController#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PersoneController#ID_PERSONA ID_PERSONA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PersoneController#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PersoneController#MATRICOLA MATRICOLA}</li>

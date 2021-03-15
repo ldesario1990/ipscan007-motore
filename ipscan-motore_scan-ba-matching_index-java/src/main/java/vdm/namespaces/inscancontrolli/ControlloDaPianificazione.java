@@ -156,6 +156,23 @@ public class ControlloDaPianificazione
      */
     public final static ControlloDaPianificazioneField<String> MODIFIED_BY = new ControlloDaPianificazioneField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @return
+     *     The companyCode contained in this entity.
+     */
+    @Key
+    @SerializedName("companyCode")
+    @JsonProperty("companyCode")
+    @Nullable
+    @ODataField(odataName = "companyCode")
+    private String companyCode;
+    /**
+     * Use with available fluent helpers to apply the <b>companyCode</b> field to query operations.
+     * 
+     */
+    public final static ControlloDaPianificazioneField<String> COMPANY_CODE = new ControlloDaPianificazioneField<String>("companyCode");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>id_controllo</b></p>
      * 
      * @return
@@ -412,6 +429,22 @@ public class ControlloDaPianificazione
      * 
      */
     public final static ControlloDaPianificazioneField<String> ORA_FINE_CONTROLLO = new ControlloDaPianificazioneField<String>("ora_fine_controllo");
+    /**
+     * Constraints: Not nullable, Maximum length: 12 <p>Original property name from the Odata EDM: <b>creatore</b></p>
+     * 
+     * @return
+     *     The creatore contained in this entity.
+     */
+    @SerializedName("creatore")
+    @JsonProperty("creatore")
+    @Nullable
+    @ODataField(odataName = "creatore")
+    private String creatore;
+    /**
+     * Use with available fluent helpers to apply the <b>creatore</b> field to query operations.
+     * 
+     */
+    public final static ControlloDaPianificazioneField<String> CREATORE = new ControlloDaPianificazioneField<String>("creatore");
     /**
      * Constraints: Not nullable, Maximum length: 12 <p>Original property name from the Odata EDM: <b>controllore</b></p>
      * 
@@ -685,54 +718,6 @@ public class ControlloDaPianificazione
      */
     public final static ControlloDaPianificazioneField<String> FLAG_PRE_CHECKLIST = new ControlloDaPianificazioneField<String>("flagPreChecklist");
     /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>descrizione_area</b></p>
-     * 
-     * @return
-     *     The descrizione_area contained in this entity.
-     */
-    @SerializedName("descrizione_area")
-    @JsonProperty("descrizione_area")
-    @Nullable
-    @ODataField(odataName = "descrizione_area")
-    private String descrizione_area;
-    /**
-     * Use with available fluent helpers to apply the <b>descrizione_area</b> field to query operations.
-     * 
-     */
-    public final static ControlloDaPianificazioneField<String> DESCRIZIONE_AREA = new ControlloDaPianificazioneField<String>("descrizione_area");
-    /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>descrizione_zona</b></p>
-     * 
-     * @return
-     *     The descrizione_zona contained in this entity.
-     */
-    @SerializedName("descrizione_zona")
-    @JsonProperty("descrizione_zona")
-    @Nullable
-    @ODataField(odataName = "descrizione_zona")
-    private String descrizione_zona;
-    /**
-     * Use with available fluent helpers to apply the <b>descrizione_zona</b> field to query operations.
-     * 
-     */
-    public final static ControlloDaPianificazioneField<String> DESCRIZIONE_ZONA = new ControlloDaPianificazioneField<String>("descrizione_zona");
-    /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>descrizione_unita_operativa</b></p>
-     * 
-     * @return
-     *     The descrizione_unita_operativa contained in this entity.
-     */
-    @SerializedName("descrizione_unita_operativa")
-    @JsonProperty("descrizione_unita_operativa")
-    @Nullable
-    @ODataField(odataName = "descrizione_unita_operativa")
-    private String descrizione_unita_operativa;
-    /**
-     * Use with available fluent helpers to apply the <b>descrizione_unita_operativa</b> field to query operations.
-     * 
-     */
-    public final static ControlloDaPianificazioneField<String> DESCRIZIONE_UNITA_OPERATIVA = new ControlloDaPianificazioneField<String>("descrizione_unita_operativa");
-    /**
      * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>ragione_sociale</b></p>
      * 
      * @return
@@ -941,15 +926,47 @@ public class ControlloDaPianificazione
      */
     public final static ControlloDaPianificazioneField<String> CONTROLLO_SU_GUASTO = new ControlloDaPianificazioneField<String>("controlloSuGuasto");
     /**
-     * Navigation property <b>Testata_Template</b> for <b>ControlloDaPianificazione</b> to multiple <b>Testata_Template</b>.
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flagIrregolaritaSospeso</b></p>
+     * 
+     * @return
+     *     The flagIrregolaritaSospeso contained in this entity.
+     */
+    @SerializedName("flagIrregolaritaSospeso")
+    @JsonProperty("flagIrregolaritaSospeso")
+    @Nullable
+    @ODataField(odataName = "flagIrregolaritaSospeso")
+    private String flagIrregolaritaSospeso;
+    /**
+     * Use with available fluent helpers to apply the <b>flagIrregolaritaSospeso</b> field to query operations.
      * 
      */
-    @SerializedName("Testata_Template")
-    @JsonProperty("Testata_Template")
-    @ODataField(odataName = "Testata_Template")
+    public final static ControlloDaPianificazioneField<String> FLAG_IRREGOLARITA_SOSPESO = new ControlloDaPianificazioneField<String>("flagIrregolaritaSospeso");
+    /**
+     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>lcl</b></p>
+     * 
+     * @return
+     *     The lcl contained in this entity.
+     */
+    @SerializedName("lcl")
+    @JsonProperty("lcl")
+    @Nullable
+    @ODataField(odataName = "lcl")
+    private String lcl;
+    /**
+     * Use with available fluent helpers to apply the <b>lcl</b> field to query operations.
+     * 
+     */
+    public final static ControlloDaPianificazioneField<String> LCL = new ControlloDaPianificazioneField<String>("lcl");
+    /**
+     * Navigation property <b>joinTestTempl</b> for <b>ControlloDaPianificazione</b> to multiple <b>JoinTestTempl</b>.
+     * 
+     */
+    @SerializedName("joinTestTempl")
+    @JsonProperty("joinTestTempl")
+    @ODataField(odataName = "joinTestTempl")
     @Getter(AccessLevel.NONE)
     @Setter(AccessLevel.NONE)
-    private List<Testata_Template> toTestata_Template;
+    private List<JoinTestTempl> toJoinTestTempl;
     /**
      * Navigation property <b>Testata_TemplateAmbiente</b> for <b>ControlloDaPianificazione</b> to multiple <b>Testata_TemplateAmbiente</b>.
      * 
@@ -961,10 +978,10 @@ public class ControlloDaPianificazione
     @Setter(AccessLevel.NONE)
     private List<Testata_TemplateAmbiente> toTestata_TemplateAmbiente;
     /**
-     * Use with available fluent helpers to apply the <b>Testata_Template</b> navigation property to query operations.
+     * Use with available fluent helpers to apply the <b>joinTestTempl</b> navigation property to query operations.
      * 
      */
-    public final static ControlloDaPianificazioneLink<Testata_Template> TO_TESTATA_TEMPLATE = new ControlloDaPianificazioneLink<Testata_Template>("Testata_Template");
+    public final static ControlloDaPianificazioneLink<JoinTestTempl> TO_JOIN_TEST_TEMPL = new ControlloDaPianificazioneLink<JoinTestTempl>("joinTestTempl");
     /**
      * Use with available fluent helpers to apply the <b>Testata_TemplateAmbiente</b> navigation property to query operations.
      * 
@@ -1031,6 +1048,19 @@ public class ControlloDaPianificazione
         final String modifiedBy) {
         rememberChangedField("modifiedBy", this.modifiedBy);
         this.modifiedBy = modifiedBy;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @param companyCode
+     *     The companyCode to set.
+     */
+    public void setCompanyCode(
+        @Nullable
+        final String companyCode) {
+        rememberChangedField("companyCode", this.companyCode);
+        this.companyCode = companyCode;
     }
 
     /**
@@ -1239,6 +1269,19 @@ public class ControlloDaPianificazione
         final String ora_fine_controllo) {
         rememberChangedField("ora_fine_controllo", this.ora_fine_controllo);
         this.ora_fine_controllo = ora_fine_controllo;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 12 <p>Original property name from the Odata EDM: <b>creatore</b></p>
+     * 
+     * @param creatore
+     *     The creatore to set.
+     */
+    public void setCreatore(
+        @Nullable
+        final String creatore) {
+        rememberChangedField("creatore", this.creatore);
+        this.creatore = creatore;
     }
 
     /**
@@ -1463,45 +1506,6 @@ public class ControlloDaPianificazione
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>descrizione_area</b></p>
-     * 
-     * @param descrizione_area
-     *     The descrizione_area to set.
-     */
-    public void setDescrizione_area(
-        @Nullable
-        final String descrizione_area) {
-        rememberChangedField("descrizione_area", this.descrizione_area);
-        this.descrizione_area = descrizione_area;
-    }
-
-    /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>descrizione_zona</b></p>
-     * 
-     * @param descrizione_zona
-     *     The descrizione_zona to set.
-     */
-    public void setDescrizione_zona(
-        @Nullable
-        final String descrizione_zona) {
-        rememberChangedField("descrizione_zona", this.descrizione_zona);
-        this.descrizione_zona = descrizione_zona;
-    }
-
-    /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>descrizione_unita_operativa</b></p>
-     * 
-     * @param descrizione_unita_operativa
-     *     The descrizione_unita_operativa to set.
-     */
-    public void setDescrizione_unita_operativa(
-        @Nullable
-        final String descrizione_unita_operativa) {
-        rememberChangedField("descrizione_unita_operativa", this.descrizione_unita_operativa);
-        this.descrizione_unita_operativa = descrizione_unita_operativa;
-    }
-
-    /**
      * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>ragione_sociale</b></p>
      * 
      * @param ragione_sociale
@@ -1670,6 +1674,32 @@ public class ControlloDaPianificazione
         this.controlloSuGuasto = controlloSuGuasto;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flagIrregolaritaSospeso</b></p>
+     * 
+     * @param flagIrregolaritaSospeso
+     *     The flagIrregolaritaSospeso to set.
+     */
+    public void setFlagIrregolaritaSospeso(
+        @Nullable
+        final String flagIrregolaritaSospeso) {
+        rememberChangedField("flagIrregolaritaSospeso", this.flagIrregolaritaSospeso);
+        this.flagIrregolaritaSospeso = flagIrregolaritaSospeso;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>lcl</b></p>
+     * 
+     * @param lcl
+     *     The lcl to set.
+     */
+    public void setLcl(
+        @Nullable
+        final String lcl) {
+        rememberChangedField("lcl", this.lcl);
+        this.lcl = lcl;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "ControlloDaPianificazione";
@@ -1679,6 +1709,7 @@ public class ControlloDaPianificazione
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("companyCode", getCompanyCode());
         result.put("id_controllo", getId_controllo());
         return result;
     }
@@ -1691,6 +1722,7 @@ public class ControlloDaPianificazione
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("companyCode", getCompanyCode());
         values.put("id_controllo", getId_controllo());
         values.put("id_cantiere", getId_cantiere());
         values.put("stato_controllo", getStato_controllo());
@@ -1707,6 +1739,7 @@ public class ControlloDaPianificazione
         values.put("oraCreazioneControllo", getOraCreazioneControllo());
         values.put("ora_inizio_controllo", getOra_inizio_controllo());
         values.put("ora_fine_controllo", getOra_fine_controllo());
+        values.put("creatore", getCreatore());
         values.put("controllore", getControllore());
         values.put("nome_controllore", getNome_controllore());
         values.put("cognome_controllore", getCognome_controllore());
@@ -1724,9 +1757,6 @@ public class ControlloDaPianificazione
         values.put("notaAttivita", getNotaAttivita());
         values.put("anno", getAnno());
         values.put("flagPreChecklist", getFlagPreChecklist());
-        values.put("descrizione_area", getDescrizione_area());
-        values.put("descrizione_zona", getDescrizione_zona());
-        values.put("descrizione_unita_operativa", getDescrizione_unita_operativa());
         values.put("ragione_sociale", getRagione_sociale());
         values.put("notaRigettoResp", getNotaRigettoResp());
         values.put("mailControllore", getMailControllore());
@@ -1740,6 +1770,8 @@ public class ControlloDaPianificazione
         values.put("tipoCreazione", getTipoCreazione());
         values.put("profilo", getProfilo());
         values.put("controlloSuGuasto", getControlloSuGuasto());
+        values.put("flagIrregolaritaSospeso", getFlagIrregolaritaSospeso());
+        values.put("lcl", getLcl());
         return values;
     }
 
@@ -1770,6 +1802,12 @@ public class ControlloDaPianificazione
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("companyCode")) {
+                final Object value = values.remove("companyCode");
+                if ((value == null)||(!value.equals(getCompanyCode()))) {
+                    setCompanyCode(((String) value));
                 }
             }
             if (values.containsKey("id_controllo")) {
@@ -1866,6 +1904,12 @@ public class ControlloDaPianificazione
                 final Object value = values.remove("ora_fine_controllo");
                 if ((value == null)||(!value.equals(getOra_fine_controllo()))) {
                     setOra_fine_controllo(((String) value));
+                }
+            }
+            if (values.containsKey("creatore")) {
+                final Object value = values.remove("creatore");
+                if ((value == null)||(!value.equals(getCreatore()))) {
+                    setCreatore(((String) value));
                 }
             }
             if (values.containsKey("controllore")) {
@@ -1970,24 +2014,6 @@ public class ControlloDaPianificazione
                     setFlagPreChecklist(((String) value));
                 }
             }
-            if (values.containsKey("descrizione_area")) {
-                final Object value = values.remove("descrizione_area");
-                if ((value == null)||(!value.equals(getDescrizione_area()))) {
-                    setDescrizione_area(((String) value));
-                }
-            }
-            if (values.containsKey("descrizione_zona")) {
-                final Object value = values.remove("descrizione_zona");
-                if ((value == null)||(!value.equals(getDescrizione_zona()))) {
-                    setDescrizione_zona(((String) value));
-                }
-            }
-            if (values.containsKey("descrizione_unita_operativa")) {
-                final Object value = values.remove("descrizione_unita_operativa");
-                if ((value == null)||(!value.equals(getDescrizione_unita_operativa()))) {
-                    setDescrizione_unita_operativa(((String) value));
-                }
-            }
             if (values.containsKey("ragione_sociale")) {
                 final Object value = values.remove("ragione_sociale");
                 if ((value == null)||(!value.equals(getRagione_sociale()))) {
@@ -2066,31 +2092,43 @@ public class ControlloDaPianificazione
                     setControlloSuGuasto(((String) value));
                 }
             }
+            if (values.containsKey("flagIrregolaritaSospeso")) {
+                final Object value = values.remove("flagIrregolaritaSospeso");
+                if ((value == null)||(!value.equals(getFlagIrregolaritaSospeso()))) {
+                    setFlagIrregolaritaSospeso(((String) value));
+                }
+            }
+            if (values.containsKey("lcl")) {
+                final Object value = values.remove("lcl");
+                if ((value == null)||(!value.equals(getLcl()))) {
+                    setLcl(((String) value));
+                }
+            }
         }
         // structured properties
         {
         }
         // navigation properties
         {
-            if ((values).containsKey("Testata_Template")) {
-                final Object value = (values).remove("Testata_Template");
+            if ((values).containsKey("joinTestTempl")) {
+                final Object value = (values).remove("joinTestTempl");
                 if (value instanceof Iterable) {
-                    if (toTestata_Template == null) {
-                        toTestata_Template = Lists.newArrayList();
+                    if (toJoinTestTempl == null) {
+                        toJoinTestTempl = Lists.newArrayList();
                     } else {
-                        toTestata_Template = Lists.newArrayList(toTestata_Template);
+                        toJoinTestTempl = Lists.newArrayList(toJoinTestTempl);
                     }
                     int i = 0;
                     for (Object item: ((Iterable<?> ) value)) {
                         if (!(item instanceof Map)) {
                             continue;
                         }
-                        Testata_Template entity;
-                        if (toTestata_Template.size()>i) {
-                            entity = toTestata_Template.get(i);
+                        JoinTestTempl entity;
+                        if (toJoinTestTempl.size()>i) {
+                            entity = toJoinTestTempl.get(i);
                         } else {
-                            entity = new Testata_Template();
-                            toTestata_Template.add(entity);
+                            entity = new JoinTestTempl();
+                            toJoinTestTempl.add(entity);
                         }
                         i = (i + 1);
                         @SuppressWarnings("unchecked")
@@ -2218,8 +2256,8 @@ public class ControlloDaPianificazione
     @Override
     protected Map<String, Object> toMapOfNavigationProperties() {
         final Map<String, Object> values = super.toMapOfNavigationProperties();
-        if (toTestata_Template!= null) {
-            (values).put("Testata_Template", toTestata_Template);
+        if (toJoinTestTempl!= null) {
+            (values).put("joinTestTempl", toJoinTestTempl);
         }
         if (toTestata_TemplateAmbiente!= null) {
             (values).put("Testata_TemplateAmbiente", toTestata_TemplateAmbiente);
@@ -2228,109 +2266,111 @@ public class ControlloDaPianificazione
     }
 
     /**
-     * Fetches the <b>Testata_Template</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>Testata_Template</b>.
+     * Fetches the <b>JoinTestTempl</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>joinTestTempl</b>.
      * <p>
      * Please note: This method will not cache or persist the query results.
      * 
      * @return
-     *     List containing one or more associated <b>Testata_Template</b> entities. If no entities are associated then an empty list is returned. 
+     *     List containing one or more associated <b>JoinTestTempl</b> entities. If no entities are associated then an empty list is returned. 
      * @throws ODataException
      *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
      */
     @Nonnull
-    public List<Testata_Template> fetchTestata_Template()
+    public List<JoinTestTempl> fetchJoinTestTempl()
         throws ODataException
     {
         final ErpConfigContext erpConfigContext = getErpConfigContext();
         if (erpConfigContext == null) {
-            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type Testata_Template.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
+            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type JoinTestTempl.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_controllo=");
+        odataResourceUrl.append("companyCode=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(companyCode));
+        odataResourceUrl.append(",id_controllo=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_controllo));
         odataResourceUrl.append(")/");
-        odataResourceUrl.append("Testata_Template");
+        odataResourceUrl.append("joinTestTempl");
         final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();
         final ODataQuery query = builder.build();
         final ODataQueryResult result = query.execute(erpConfigContext);
-        final List<Testata_Template> entityList = result.asList(Testata_Template.class);
-        for (Testata_Template entity: entityList) {
+        final List<JoinTestTempl> entityList = result.asList(JoinTestTempl.class);
+        for (JoinTestTempl entity: entityList) {
             entity.attachToService(getServicePathForFetch(), erpConfigContext);
         }
         return entityList;
     }
 
     /**
-     * Retrieval of associated <b>Testata_Template</b> entities (one to many). This corresponds to the OData navigation property <b>Testata_Template</b>.
+     * Retrieval of associated <b>JoinTestTempl</b> entities (one to many). This corresponds to the OData navigation property <b>joinTestTempl</b>.
      * <p>
-     * If the navigation property <b>Testata_Template</b> of a queried <b>ControlloDaPianificazione</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * If the navigation property <b>joinTestTempl</b> of a queried <b>ControlloDaPianificazione</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
      * <p>
      * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
      * 
      * @return
-     *     List of associated <b>Testata_Template</b> entities.
+     *     List of associated <b>JoinTestTempl</b> entities.
      * @throws ODataException
      *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
      */
     @Nonnull
-    public List<Testata_Template> getTestata_TemplateOrFetch()
+    public List<JoinTestTempl> getJoinTestTemplOrFetch()
         throws ODataException
     {
-        if (toTestata_Template == null) {
-            toTestata_Template = fetchTestata_Template();
+        if (toJoinTestTempl == null) {
+            toJoinTestTempl = fetchJoinTestTempl();
         }
-        return toTestata_Template;
+        return toJoinTestTempl;
     }
 
     /**
-     * Retrieval of associated <b>Testata_Template</b> entities (one to many). This corresponds to the OData navigation property <b>Testata_Template</b>.
+     * Retrieval of associated <b>JoinTestTempl</b> entities (one to many). This corresponds to the OData navigation property <b>joinTestTempl</b>.
      * <p>
      * If the navigation property for an entity <b>ControlloDaPianificazione</b> has not been resolved yet, this method will <b>not query</b> further information. Instead its <code>Optional</code> result state will be <code>empty</code>.
      * 
      * @return
-     *     If the information for navigation property <b>Testata_Template</b> is already loaded, the result will contain the <b>Testata_Template</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
+     *     If the information for navigation property <b>joinTestTempl</b> is already loaded, the result will contain the <b>JoinTestTempl</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
      */
     @Nonnull
-    public Optional<List<Testata_Template>> getTestata_TemplateIfPresent() {
-        return Optional.ofNullable(toTestata_Template);
+    public Optional<List<JoinTestTempl>> getJoinTestTemplIfPresent() {
+        return Optional.ofNullable(toJoinTestTempl);
     }
 
     /**
-     * Overwrites the list of associated <b>Testata_Template</b> entities for the loaded navigation property <b>Testata_Template</b>.
+     * Overwrites the list of associated <b>JoinTestTempl</b> entities for the loaded navigation property <b>joinTestTempl</b>.
      * <p>
-     * If the navigation property <b>Testata_Template</b> of a queried <b>ControlloDaPianificazione</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * If the navigation property <b>joinTestTempl</b> of a queried <b>ControlloDaPianificazione</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
      * <p>
      * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
      * 
      * @param value
-     *     List of <b>Testata_Template</b> entities.
+     *     List of <b>JoinTestTempl</b> entities.
      */
-    public void setTestata_Template(
+    public void setJoinTestTempl(
         @Nonnull
-        final List<Testata_Template> value) {
-        if (toTestata_Template == null) {
-            toTestata_Template = Lists.newArrayList();
+        final List<JoinTestTempl> value) {
+        if (toJoinTestTempl == null) {
+            toJoinTestTempl = Lists.newArrayList();
         }
-        toTestata_Template.clear();
-        toTestata_Template.addAll(value);
+        toJoinTestTempl.clear();
+        toJoinTestTempl.addAll(value);
     }
 
     /**
-     * Adds elements to the list of associated <b>Testata_Template</b> entities. This corresponds to the OData navigation property <b>Testata_Template</b>.
+     * Adds elements to the list of associated <b>JoinTestTempl</b> entities. This corresponds to the OData navigation property <b>joinTestTempl</b>.
      * <p>
-     * If the navigation property <b>Testata_Template</b> of a queried <b>ControlloDaPianificazione</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * If the navigation property <b>joinTestTempl</b> of a queried <b>ControlloDaPianificazione</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
      * <p>
      * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
      * 
      * @param entity
-     *     Array of <b>Testata_Template</b> entities.
+     *     Array of <b>JoinTestTempl</b> entities.
      */
-    public void addTestata_Template(Testata_Template... entity) {
-        if (toTestata_Template == null) {
-            toTestata_Template = Lists.newArrayList();
+    public void addJoinTestTempl(JoinTestTempl... entity) {
+        if (toJoinTestTempl == null) {
+            toJoinTestTempl = Lists.newArrayList();
         }
-        toTestata_Template.addAll(Lists.newArrayList(entity));
+        toJoinTestTempl.addAll(Lists.newArrayList(entity));
     }
 
     /**
@@ -2353,7 +2393,9 @@ public class ControlloDaPianificazione
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_controllo=");
+        odataResourceUrl.append("companyCode=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(companyCode));
+        odataResourceUrl.append(",id_controllo=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_controllo));
         odataResourceUrl.append(")/");
         odataResourceUrl.append("Testata_TemplateAmbiente");
@@ -2446,25 +2488,25 @@ public class ControlloDaPianificazione
      */
     public final static class ControlloDaPianificazioneBuilder {
 
-        private List<Testata_Template> toTestata_Template = Lists.newArrayList();
+        private List<JoinTestTempl> toJoinTestTempl = Lists.newArrayList();
         private List<Testata_TemplateAmbiente> toTestata_TemplateAmbiente = Lists.newArrayList();
 
-        private ControlloDaPianificazione.ControlloDaPianificazioneBuilder toTestata_Template(final List<Testata_Template> value) {
-            toTestata_Template.addAll(value);
+        private ControlloDaPianificazione.ControlloDaPianificazioneBuilder toJoinTestTempl(final List<JoinTestTempl> value) {
+            toJoinTestTempl.addAll(value);
             return this;
         }
 
         /**
-         * Navigation property <b>Testata_Template</b> for <b>ControlloDaPianificazione</b> to multiple <b>Testata_Template</b>.
+         * Navigation property <b>joinTestTempl</b> for <b>ControlloDaPianificazione</b> to multiple <b>JoinTestTempl</b>.
          * 
          * @param value
-         *     The Testata_Templates to build this ControlloDaPianificazione with.
+         *     The JoinTestTempls to build this ControlloDaPianificazione with.
          * @return
          *     This Builder to allow for a fluent interface.
          */
         @Nonnull
-        public ControlloDaPianificazione.ControlloDaPianificazioneBuilder testata_Template(Testata_Template... value) {
-            return toTestata_Template(Lists.newArrayList(value));
+        public ControlloDaPianificazione.ControlloDaPianificazioneBuilder joinTestTempl(JoinTestTempl... value) {
+            return toJoinTestTempl(Lists.newArrayList(value));
         }
 
         private ControlloDaPianificazione.ControlloDaPianificazioneBuilder toTestata_TemplateAmbiente(final List<Testata_TemplateAmbiente> value) {

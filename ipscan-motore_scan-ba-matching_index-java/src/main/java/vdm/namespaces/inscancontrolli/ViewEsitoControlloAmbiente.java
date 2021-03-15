@@ -409,6 +409,22 @@ public class ViewEsitoControlloAmbiente
      */
     public final static ViewEsitoControlloAmbienteField<String> TIPO = new ViewEsitoControlloAmbienteField<String>("tipo");
     /**
+     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>indirizzo</b></p>
+     * 
+     * @return
+     *     The indirizzo contained in this entity.
+     */
+    @SerializedName("indirizzo")
+    @JsonProperty("indirizzo")
+    @Nullable
+    @ODataField(odataName = "indirizzo")
+    private String indirizzo;
+    /**
+     * Use with available fluent helpers to apply the <b>indirizzo</b> field to query operations.
+     * 
+     */
+    public final static ViewEsitoControlloAmbienteField<String> INDIRIZZO = new ViewEsitoControlloAmbienteField<String>("indirizzo");
+    /**
      * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>area_operativa</b></p>
      * 
      * @return
@@ -424,6 +440,38 @@ public class ViewEsitoControlloAmbiente
      * 
      */
     public final static ViewEsitoControlloAmbienteField<String> AREA_OPERATIVA = new ViewEsitoControlloAmbienteField<String>("area_operativa");
+    /**
+     * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>zona</b></p>
+     * 
+     * @return
+     *     The zona contained in this entity.
+     */
+    @SerializedName("zona")
+    @JsonProperty("zona")
+    @Nullable
+    @ODataField(odataName = "zona")
+    private String zona;
+    /**
+     * Use with available fluent helpers to apply the <b>zona</b> field to query operations.
+     * 
+     */
+    public final static ViewEsitoControlloAmbienteField<String> ZONA = new ViewEsitoControlloAmbienteField<String>("zona");
+    /**
+     * Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>unita_operativa</b></p>
+     * 
+     * @return
+     *     The unita_operativa contained in this entity.
+     */
+    @SerializedName("unita_operativa")
+    @JsonProperty("unita_operativa")
+    @Nullable
+    @ODataField(odataName = "unita_operativa")
+    private String unita_operativa;
+    /**
+     * Use with available fluent helpers to apply the <b>unita_operativa</b> field to query operations.
+     * 
+     */
+    public final static ViewEsitoControlloAmbienteField<String> UNITA_OPERATIVA = new ViewEsitoControlloAmbienteField<String>("unita_operativa");
     /**
      * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>tipoControllo</b></p>
      * 
@@ -537,6 +585,22 @@ public class ViewEsitoControlloAmbiente
      */
     public final static ViewEsitoControlloAmbienteField<String> NOME_TEAM = new ViewEsitoControlloAmbienteField<String>("nomeTeam");
     /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>esclusivoTeam</b></p>
+     * 
+     * @return
+     *     The esclusivoTeam contained in this entity.
+     */
+    @SerializedName("esclusivoTeam")
+    @JsonProperty("esclusivoTeam")
+    @Nullable
+    @ODataField(odataName = "esclusivoTeam")
+    private String esclusivoTeam;
+    /**
+     * Use with available fluent helpers to apply the <b>esclusivoTeam</b> field to query operations.
+     * 
+     */
+    public final static ViewEsitoControlloAmbienteField<String> ESCLUSIVO_TEAM = new ViewEsitoControlloAmbienteField<String>("esclusivoTeam");
+    /**
      * Constraints: Not nullable, Maximum length: 500 <p>Original property name from the Odata EDM: <b>testoDomanda</b></p>
      * 
      * @return
@@ -600,6 +664,86 @@ public class ViewEsitoControlloAmbiente
      * 
      */
     public final static ViewEsitoControlloAmbienteField<String> CODICE_IDENTIFICATIVO = new ViewEsitoControlloAmbienteField<String>("codiceIdentificativo");
+    /**
+     * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>tipoRischio</b></p>
+     * 
+     * @return
+     *     The tipoRischio contained in this entity.
+     */
+    @SerializedName("tipoRischio")
+    @JsonProperty("tipoRischio")
+    @Nullable
+    @ODataField(odataName = "tipoRischio")
+    private String tipoRischio;
+    /**
+     * Use with available fluent helpers to apply the <b>tipoRischio</b> field to query operations.
+     * 
+     */
+    public final static ViewEsitoControlloAmbienteField<String> TIPO_RISCHIO = new ViewEsitoControlloAmbienteField<String>("tipoRischio");
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>stop_work_policy</b></p>
+     * 
+     * @return
+     *     The stop_work_policy contained in this entity.
+     */
+    @SerializedName("stop_work_policy")
+    @JsonProperty("stop_work_policy")
+    @Nullable
+    @ODataField(odataName = "stop_work_policy")
+    private Integer stop_work_policy;
+    /**
+     * Use with available fluent helpers to apply the <b>stop_work_policy</b> field to query operations.
+     * 
+     */
+    public final static ViewEsitoControlloAmbienteField<Integer> STOP_WORK_POLICY = new ViewEsitoControlloAmbienteField<Integer>("stop_work_policy");
+    /**
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>ragione_sociale</b></p>
+     * 
+     * @return
+     *     The ragione_sociale contained in this entity.
+     */
+    @SerializedName("ragione_sociale")
+    @JsonProperty("ragione_sociale")
+    @Nullable
+    @ODataField(odataName = "ragione_sociale")
+    private String ragione_sociale;
+    /**
+     * Use with available fluent helpers to apply the <b>ragione_sociale</b> field to query operations.
+     * 
+     */
+    public final static ViewEsitoControlloAmbienteField<String> RAGIONE_SOCIALE = new ViewEsitoControlloAmbienteField<String>("ragione_sociale");
+    /**
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>tipoCreazione</b></p>
+     * 
+     * @return
+     *     The tipoCreazione contained in this entity.
+     */
+    @SerializedName("tipoCreazione")
+    @JsonProperty("tipoCreazione")
+    @Nullable
+    @ODataField(odataName = "tipoCreazione")
+    private String tipoCreazione;
+    /**
+     * Use with available fluent helpers to apply the <b>tipoCreazione</b> field to query operations.
+     * 
+     */
+    public final static ViewEsitoControlloAmbienteField<String> TIPO_CREAZIONE = new ViewEsitoControlloAmbienteField<String>("tipoCreazione");
+    /**
+     * Constraints: Not nullable, Maximum length: 12 <p>Original property name from the Odata EDM: <b>creatore</b></p>
+     * 
+     * @return
+     *     The creatore contained in this entity.
+     */
+    @SerializedName("creatore")
+    @JsonProperty("creatore")
+    @Nullable
+    @ODataField(odataName = "creatore")
+    private String creatore;
+    /**
+     * Use with available fluent helpers to apply the <b>creatore</b> field to query operations.
+     * 
+     */
+    public final static ViewEsitoControlloAmbienteField<String> CREATORE = new ViewEsitoControlloAmbienteField<String>("creatore");
 
     /**
      * {@inheritDoc}
@@ -885,6 +1029,19 @@ public class ViewEsitoControlloAmbiente
     }
 
     /**
+     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>indirizzo</b></p>
+     * 
+     * @param indirizzo
+     *     The indirizzo to set.
+     */
+    public void setIndirizzo(
+        @Nullable
+        final String indirizzo) {
+        rememberChangedField("indirizzo", this.indirizzo);
+        this.indirizzo = indirizzo;
+    }
+
+    /**
      * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>area_operativa</b></p>
      * 
      * @param area_operativa
@@ -895,6 +1052,32 @@ public class ViewEsitoControlloAmbiente
         final String area_operativa) {
         rememberChangedField("area_operativa", this.area_operativa);
         this.area_operativa = area_operativa;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>zona</b></p>
+     * 
+     * @param zona
+     *     The zona to set.
+     */
+    public void setZona(
+        @Nullable
+        final String zona) {
+        rememberChangedField("zona", this.zona);
+        this.zona = zona;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>unita_operativa</b></p>
+     * 
+     * @param unita_operativa
+     *     The unita_operativa to set.
+     */
+    public void setUnita_operativa(
+        @Nullable
+        final String unita_operativa) {
+        rememberChangedField("unita_operativa", this.unita_operativa);
+        this.unita_operativa = unita_operativa;
     }
 
     /**
@@ -989,6 +1172,19 @@ public class ViewEsitoControlloAmbiente
     }
 
     /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>esclusivoTeam</b></p>
+     * 
+     * @param esclusivoTeam
+     *     The esclusivoTeam to set.
+     */
+    public void setEsclusivoTeam(
+        @Nullable
+        final String esclusivoTeam) {
+        rememberChangedField("esclusivoTeam", this.esclusivoTeam);
+        this.esclusivoTeam = esclusivoTeam;
+    }
+
+    /**
      * Constraints: Not nullable, Maximum length: 500 <p>Original property name from the Odata EDM: <b>testoDomanda</b></p>
      * 
      * @param testoDomanda
@@ -1040,6 +1236,71 @@ public class ViewEsitoControlloAmbiente
         this.codiceIdentificativo = codiceIdentificativo;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>tipoRischio</b></p>
+     * 
+     * @param tipoRischio
+     *     The tipoRischio to set.
+     */
+    public void setTipoRischio(
+        @Nullable
+        final String tipoRischio) {
+        rememberChangedField("tipoRischio", this.tipoRischio);
+        this.tipoRischio = tipoRischio;
+    }
+
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>stop_work_policy</b></p>
+     * 
+     * @param stop_work_policy
+     *     The stop_work_policy to set.
+     */
+    public void setStop_work_policy(
+        @Nullable
+        final Integer stop_work_policy) {
+        rememberChangedField("stop_work_policy", this.stop_work_policy);
+        this.stop_work_policy = stop_work_policy;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>ragione_sociale</b></p>
+     * 
+     * @param ragione_sociale
+     *     The ragione_sociale to set.
+     */
+    public void setRagione_sociale(
+        @Nullable
+        final String ragione_sociale) {
+        rememberChangedField("ragione_sociale", this.ragione_sociale);
+        this.ragione_sociale = ragione_sociale;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>tipoCreazione</b></p>
+     * 
+     * @param tipoCreazione
+     *     The tipoCreazione to set.
+     */
+    public void setTipoCreazione(
+        @Nullable
+        final String tipoCreazione) {
+        rememberChangedField("tipoCreazione", this.tipoCreazione);
+        this.tipoCreazione = tipoCreazione;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 12 <p>Original property name from the Odata EDM: <b>creatore</b></p>
+     * 
+     * @param creatore
+     *     The creatore to set.
+     */
+    public void setCreatore(
+        @Nullable
+        final String creatore) {
+        rememberChangedField("creatore", this.creatore);
+        this.creatore = creatore;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "viewEsitoControlloAmbiente";
@@ -1080,7 +1341,10 @@ public class ViewEsitoControlloAmbiente
         values.put("nota", getNota());
         values.put("stato_controllo", getStato_controllo());
         values.put("tipo", getTipo());
+        values.put("indirizzo", getIndirizzo());
         values.put("area_operativa", getArea_operativa());
+        values.put("zona", getZona());
+        values.put("unita_operativa", getUnita_operativa());
         values.put("tipoControllo", getTipoControllo());
         values.put("esitoControllo", getEsitoControllo());
         values.put("numConformita", getNumConformita());
@@ -1088,10 +1352,16 @@ public class ViewEsitoControlloAmbiente
         values.put("profilo", getProfilo());
         values.put("idTeam", getIdTeam());
         values.put("nomeTeam", getNomeTeam());
+        values.put("esclusivoTeam", getEsclusivoTeam());
         values.put("testoDomanda", getTestoDomanda());
         values.put("pesoDomanda", getPesoDomanda());
         values.put("idRaggruppamento", getIdRaggruppamento());
         values.put("codiceIdentificativo", getCodiceIdentificativo());
+        values.put("tipoRischio", getTipoRischio());
+        values.put("stop_work_policy", getStop_work_policy());
+        values.put("ragione_sociale", getRagione_sociale());
+        values.put("tipoCreazione", getTipoCreazione());
+        values.put("creatore", getCreatore());
         return values;
     }
 
@@ -1226,10 +1496,28 @@ public class ViewEsitoControlloAmbiente
                     setTipo(((String) value));
                 }
             }
+            if (values.containsKey("indirizzo")) {
+                final Object value = values.remove("indirizzo");
+                if ((value == null)||(!value.equals(getIndirizzo()))) {
+                    setIndirizzo(((String) value));
+                }
+            }
             if (values.containsKey("area_operativa")) {
                 final Object value = values.remove("area_operativa");
                 if ((value == null)||(!value.equals(getArea_operativa()))) {
                     setArea_operativa(((String) value));
+                }
+            }
+            if (values.containsKey("zona")) {
+                final Object value = values.remove("zona");
+                if ((value == null)||(!value.equals(getZona()))) {
+                    setZona(((String) value));
+                }
+            }
+            if (values.containsKey("unita_operativa")) {
+                final Object value = values.remove("unita_operativa");
+                if ((value == null)||(!value.equals(getUnita_operativa()))) {
+                    setUnita_operativa(((String) value));
                 }
             }
             if (values.containsKey("tipoControllo")) {
@@ -1274,6 +1562,12 @@ public class ViewEsitoControlloAmbiente
                     setNomeTeam(((String) value));
                 }
             }
+            if (values.containsKey("esclusivoTeam")) {
+                final Object value = values.remove("esclusivoTeam");
+                if ((value == null)||(!value.equals(getEsclusivoTeam()))) {
+                    setEsclusivoTeam(((String) value));
+                }
+            }
             if (values.containsKey("testoDomanda")) {
                 final Object value = values.remove("testoDomanda");
                 if ((value == null)||(!value.equals(getTestoDomanda()))) {
@@ -1296,6 +1590,36 @@ public class ViewEsitoControlloAmbiente
                 final Object value = values.remove("codiceIdentificativo");
                 if ((value == null)||(!value.equals(getCodiceIdentificativo()))) {
                     setCodiceIdentificativo(((String) value));
+                }
+            }
+            if (values.containsKey("tipoRischio")) {
+                final Object value = values.remove("tipoRischio");
+                if ((value == null)||(!value.equals(getTipoRischio()))) {
+                    setTipoRischio(((String) value));
+                }
+            }
+            if (values.containsKey("stop_work_policy")) {
+                final Object value = values.remove("stop_work_policy");
+                if ((value == null)||(!value.equals(getStop_work_policy()))) {
+                    setStop_work_policy(((Integer) value));
+                }
+            }
+            if (values.containsKey("ragione_sociale")) {
+                final Object value = values.remove("ragione_sociale");
+                if ((value == null)||(!value.equals(getRagione_sociale()))) {
+                    setRagione_sociale(((String) value));
+                }
+            }
+            if (values.containsKey("tipoCreazione")) {
+                final Object value = values.remove("tipoCreazione");
+                if ((value == null)||(!value.equals(getTipoCreazione()))) {
+                    setTipoCreazione(((String) value));
+                }
+            }
+            if (values.containsKey("creatore")) {
+                final Object value = values.remove("creatore");
+                if ((value == null)||(!value.equals(getCreatore()))) {
+                    setCreatore(((String) value));
                 }
             }
         }

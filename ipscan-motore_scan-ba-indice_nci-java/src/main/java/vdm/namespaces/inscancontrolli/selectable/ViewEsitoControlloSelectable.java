@@ -36,6 +36,32 @@ import vdm.namespaces.inscancontrolli.ViewEsitoControllo;
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#NUMERO_DOMANDA NUMERO_DOMANDA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#RISPOSTA RISPOSTA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#NOTA NOTA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#STATO_CONTROLLO STATO_CONTROLLO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#TIPO TIPO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#INDIRIZZO INDIRIZZO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#AREA_OPERATIVA AREA_OPERATIVA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#ZONA ZONA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#UNITA_OPERATIVA UNITA_OPERATIVA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#TIPO_CONTROLLO TIPO_CONTROLLO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#ESITO_CONTROLLO ESITO_CONTROLLO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#NUM_CONFORMITA NUM_CONFORMITA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#NUM_NON_CONFORMITA NUM_NON_CONFORMITA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#PROFILO PROFILO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#ID_TEAM ID_TEAM}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#NOME_TEAM NOME_TEAM}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#ESCLUSIVO_TEAM ESCLUSIVO_TEAM}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#TESTO_DOMANDA TESTO_DOMANDA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#PESO_DOMANDA PESO_DOMANDA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#ID_RAGGRUPPAMENTO ID_RAGGRUPPAMENTO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#CODICE_IDENTIFICATIVO CODICE_IDENTIFICATIVO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#NUM_G NUM_G}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#NUM_GG NUM_GG}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#NUM_GR NUM_GR}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#TIPO_RISCHIO TIPO_RISCHIO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#STOP_WORK_POLICY STOP_WORK_POLICY}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#RAGIONE_SOCIALE RAGIONE_SOCIALE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#TIPO_CREAZIONE TIPO_CREAZIONE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#CREATORE CREATORE}</li>
  * </ul>
  * 
  */

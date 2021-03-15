@@ -13,14 +13,18 @@ import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.batch.BatchChangeSetFluen
 import vdm.namespaces.inscanmotorecalcolo.CqiImpresa;
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresa;
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresaRischioSpec;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec;
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa;
 import vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni;
 import vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita;
+import vdm.namespaces.inscanmotorecalcolo.MatchingIndex;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa;
+import vdm.namespaces.inscanmotorecalcolo.NonConformityIndex;
 import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli;
 import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire;
 import vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUO;
+import vdm.namespaces.inscanmotorecalcolo.OreLavorateUO;
 import vdm.namespaces.inscanmotorecalcolo.SafetyIndex;
 import vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE;
 import vdm.namespaces.inscanmotorecalcolo.SafetyIndexEnel;
@@ -56,6 +60,42 @@ public class DefaultInSCANMotoreCalcoloServiceBatchChangeSet
     @Override
     protected DefaultInSCANMotoreCalcoloServiceBatchChangeSet getThis() {
         return this;
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANMotoreCalcoloServiceBatchChangeSet createNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex) {
+        return addRequestCreate(service::createNonConformityIndex, nonConformityIndex);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANMotoreCalcoloServiceBatchChangeSet updateNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex) {
+        return addRequestUpdate(service::updateNonConformityIndex, nonConformityIndex);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANMotoreCalcoloServiceBatchChangeSet deleteNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex) {
+        return addRequestDelete(service::deleteNonConformityIndex, nonConformityIndex);
     }
 
     /**
@@ -172,6 +212,42 @@ public class DefaultInSCANMotoreCalcoloServiceBatchChangeSet
      */
     @Nonnull
     @Override
+    public InSCANMotoreCalcoloServiceBatchChangeSet createFrequenzaInfortuniUORischioSpec(
+        @Nonnull
+        final FrequenzaInfortuniUORischioSpec frequenzaInfortuniUORischioSpec) {
+        return addRequestCreate(service::createFrequenzaInfortuniUORischioSpec, frequenzaInfortuniUORischioSpec);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANMotoreCalcoloServiceBatchChangeSet updateFrequenzaInfortuniUORischioSpec(
+        @Nonnull
+        final FrequenzaInfortuniUORischioSpec frequenzaInfortuniUORischioSpec) {
+        return addRequestUpdate(service::updateFrequenzaInfortuniUORischioSpec, frequenzaInfortuniUORischioSpec);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANMotoreCalcoloServiceBatchChangeSet deleteFrequenzaInfortuniUORischioSpec(
+        @Nonnull
+        final FrequenzaInfortuniUORischioSpec frequenzaInfortuniUORischioSpec) {
+        return addRequestDelete(service::deleteFrequenzaInfortuniUORischioSpec, frequenzaInfortuniUORischioSpec);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
     public InSCANMotoreCalcoloServiceBatchChangeSet createFrequenzaInfortuniUnitaOperativa(
         @Nonnull
         final FrequenzaInfortuniUnitaOperativa frequenzaInfortuniUnitaOperativa) {
@@ -272,6 +348,42 @@ public class DefaultInSCANMotoreCalcoloServiceBatchChangeSet
         @Nonnull
         final IndiciNonConformita indiciNonConformita) {
         return addRequestDelete(service::deleteIndiciNonConformita, indiciNonConformita);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANMotoreCalcoloServiceBatchChangeSet createMatchingIndex(
+        @Nonnull
+        final MatchingIndex matchingIndex) {
+        return addRequestCreate(service::createMatchingIndex, matchingIndex);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANMotoreCalcoloServiceBatchChangeSet updateMatchingIndex(
+        @Nonnull
+        final MatchingIndex matchingIndex) {
+        return addRequestUpdate(service::updateMatchingIndex, matchingIndex);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANMotoreCalcoloServiceBatchChangeSet deleteMatchingIndex(
+        @Nonnull
+        final MatchingIndex matchingIndex) {
+        return addRequestDelete(service::deleteMatchingIndex, matchingIndex);
     }
 
     /**
@@ -452,6 +564,42 @@ public class DefaultInSCANMotoreCalcoloServiceBatchChangeSet
         @Nonnull
         final NumeroOperativiUO numeroOperativiUO) {
         return addRequestDelete(service::deleteNumeroOperativiUO, numeroOperativiUO);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANMotoreCalcoloServiceBatchChangeSet createOreLavorateUO(
+        @Nonnull
+        final OreLavorateUO oreLavorateUO) {
+        return addRequestCreate(service::createOreLavorateUO, oreLavorateUO);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANMotoreCalcoloServiceBatchChangeSet updateOreLavorateUO(
+        @Nonnull
+        final OreLavorateUO oreLavorateUO) {
+        return addRequestUpdate(service::updateOreLavorateUO, oreLavorateUO);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANMotoreCalcoloServiceBatchChangeSet deleteOreLavorateUO(
+        @Nonnull
+        final OreLavorateUO oreLavorateUO) {
+        return addRequestDelete(service::deleteOreLavorateUO, oreLavorateUO);
     }
 
     /**

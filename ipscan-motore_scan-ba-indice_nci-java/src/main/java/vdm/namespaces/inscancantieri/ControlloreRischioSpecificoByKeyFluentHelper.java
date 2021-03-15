@@ -34,13 +34,16 @@ public class ControlloreRischioSpecificoByKeyFluentHelper
      *     Service path to be used to fetch a single {@code ControlloreRischioSpecifico}
      * @param codRischio
      *     
+     * @param company_code
+     *     
      * @param user
      *     
      */
     public ControlloreRischioSpecificoByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String user, final String codRischio, final String anno) {
+        final String servicePath, final String company_code, final String user, final String codRischio, final String anno) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("user", user);
         this.key.put("codRischio", codRischio);
         this.key.put("anno", anno);

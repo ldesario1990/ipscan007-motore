@@ -21,6 +21,7 @@ import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa;
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa#UNITA_OPERATIVA UNITA_OPERATIVA}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa#DATA DATA}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa#VALORE_F_RI VALORE_F_RI}</li>

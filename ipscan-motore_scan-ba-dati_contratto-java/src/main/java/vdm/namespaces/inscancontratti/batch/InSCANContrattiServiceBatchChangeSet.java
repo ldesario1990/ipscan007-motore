@@ -10,11 +10,17 @@ package vdm.namespaces.inscancontratti.batch;
 
 import javax.annotation.Nonnull;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.batch.FluentHelperBatchEndChangeSet;
+import vdm.namespaces.inscancontratti.AssociazioneSchede;
 import vdm.namespaces.inscancontratti.CondizioniParticolari;
 import vdm.namespaces.inscancontratti.Contratti;
 import vdm.namespaces.inscancontratti.ContrattiGruppoMerci;
 import vdm.namespaces.inscancontratti.ContrattiTemplate;
 import vdm.namespaces.inscancontratti.DatiCalcControlli;
+import vdm.namespaces.inscancontratti.Descr_AssociazioneSchede;
+import vdm.namespaces.inscancontratti.StoricoContrattiTemplate;
+import vdm.namespaces.inscancontratti.ViewAssociazioneSchede;
+import vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto;
+import vdm.namespaces.inscancontratti.ViewImpreseAttive;
 import vdm.namespaces.inscancontratti.ViewPuntiConsuntivati;
 import vdm.namespaces.inscancontratti.ViewPuntiConsuntivatiPerContratto;
 import vdm.namespaces.inscancontratti.ViewTargetCLImpresa;
@@ -32,6 +38,45 @@ public interface InSCANContrattiServiceBatchChangeSet
     extends FluentHelperBatchEndChangeSet<InSCANContrattiServiceBatch>
 {
 
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity and save it to the S/4HANA system.
+     * 
+     * @param associazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet createAssociazioneSchede(
+        @Nonnull
+        final AssociazioneSchede associazioneSchede);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity and save it to the S/4HANA system.
+     * 
+     * @param associazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet updateAssociazioneSchede(
+        @Nonnull
+        final AssociazioneSchede associazioneSchede);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity in the S/4HANA system.
+     * 
+     * @param associazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet deleteAssociazioneSchede(
+        @Nonnull
+        final AssociazioneSchede associazioneSchede);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontratti.CondizioniParticolari CondizioniParticolari} entity and save it to the S/4HANA system.
@@ -227,6 +272,201 @@ public interface InSCANContrattiServiceBatchChangeSet
     InSCANContrattiServiceBatchChangeSet deleteDatiCalcControlli(
         @Nonnull
         final DatiCalcControlli datiCalcControlli);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entity and save it to the S/4HANA system.
+     * 
+     * @param descr_AssociazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet createDescr_AssociazioneSchede(
+        @Nonnull
+        final Descr_AssociazioneSchede descr_AssociazioneSchede);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entity and save it to the S/4HANA system.
+     * 
+     * @param descr_AssociazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet updateDescr_AssociazioneSchede(
+        @Nonnull
+        final Descr_AssociazioneSchede descr_AssociazioneSchede);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entity in the S/4HANA system.
+     * 
+     * @param descr_AssociazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet deleteDescr_AssociazioneSchede(
+        @Nonnull
+        final Descr_AssociazioneSchede descr_AssociazioneSchede);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entity and save it to the S/4HANA system.
+     * 
+     * @param storicoContrattiTemplate
+     *     {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet createStoricoContrattiTemplate(
+        @Nonnull
+        final StoricoContrattiTemplate storicoContrattiTemplate);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entity and save it to the S/4HANA system.
+     * 
+     * @param storicoContrattiTemplate
+     *     {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet updateStoricoContrattiTemplate(
+        @Nonnull
+        final StoricoContrattiTemplate storicoContrattiTemplate);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entity in the S/4HANA system.
+     * 
+     * @param storicoContrattiTemplate
+     *     {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet deleteStoricoContrattiTemplate(
+        @Nonnull
+        final StoricoContrattiTemplate storicoContrattiTemplate);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entity and save it to the S/4HANA system.
+     * 
+     * @param viewAssociazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet createViewAssociazioneSchede(
+        @Nonnull
+        final ViewAssociazioneSchede viewAssociazioneSchede);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entity and save it to the S/4HANA system.
+     * 
+     * @param viewAssociazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet updateViewAssociazioneSchede(
+        @Nonnull
+        final ViewAssociazioneSchede viewAssociazioneSchede);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entity in the S/4HANA system.
+     * 
+     * @param viewAssociazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet deleteViewAssociazioneSchede(
+        @Nonnull
+        final ViewAssociazioneSchede viewAssociazioneSchede);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entity and save it to the S/4HANA system.
+     * 
+     * @param viewGruppoMerciPerContratto
+     *     {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet createViewGruppoMerciPerContratto(
+        @Nonnull
+        final ViewGruppoMerciPerContratto viewGruppoMerciPerContratto);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entity and save it to the S/4HANA system.
+     * 
+     * @param viewGruppoMerciPerContratto
+     *     {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet updateViewGruppoMerciPerContratto(
+        @Nonnull
+        final ViewGruppoMerciPerContratto viewGruppoMerciPerContratto);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entity in the S/4HANA system.
+     * 
+     * @param viewGruppoMerciPerContratto
+     *     {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet deleteViewGruppoMerciPerContratto(
+        @Nonnull
+        final ViewGruppoMerciPerContratto viewGruppoMerciPerContratto);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entity and save it to the S/4HANA system.
+     * 
+     * @param viewImpreseAttive
+     *     {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet createViewImpreseAttive(
+        @Nonnull
+        final ViewImpreseAttive viewImpreseAttive);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entity and save it to the S/4HANA system.
+     * 
+     * @param viewImpreseAttive
+     *     {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet updateViewImpreseAttive(
+        @Nonnull
+        final ViewImpreseAttive viewImpreseAttive);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entity in the S/4HANA system.
+     * 
+     * @param viewImpreseAttive
+     *     {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANContrattiServiceBatchChangeSet deleteViewImpreseAttive(
+        @Nonnull
+        final ViewImpreseAttive viewImpreseAttive);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontratti.ViewPuntiConsuntivati ViewPuntiConsuntivati} entity and save it to the S/4HANA system.

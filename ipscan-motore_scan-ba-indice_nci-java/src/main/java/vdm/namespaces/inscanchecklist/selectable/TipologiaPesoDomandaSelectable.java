@@ -17,12 +17,13 @@ import vdm.namespaces.inscanchecklist.TipologiaPesoDomanda;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanchecklist.TipologiaPesoDomanda#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TipologiaPesoDomanda#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TipologiaPesoDomanda#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.TipologiaPesoDomanda#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TipologiaPesoDomanda#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TipologiaPesoDomanda#ID_TIPOLOGIA ID_TIPOLOGIA}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TipologiaPesoDomanda#ID_PESO ID_PESO}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.TipologiaPesoDomanda#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TipologiaPesoDomanda#DESCRIZIONE_PESO DESCRIZIONE_PESO}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TipologiaPesoDomanda#TO_TIPOLOGIA_CONTROLLO TO_TIPOLOGIA_CONTROLLO}</li>
  * </ul>

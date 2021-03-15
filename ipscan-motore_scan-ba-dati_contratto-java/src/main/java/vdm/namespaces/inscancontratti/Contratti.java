@@ -8,6 +8,7 @@
 
 package vdm.namespaces.inscancontratti;
 
+import java.time.ZonedDateTime;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -15,6 +16,8 @@ import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.gson.annotations.JsonAdapter;
@@ -82,6 +85,76 @@ public class Contratti
 
     }
     ;
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * 
+     * @return
+     *     The createdAt contained in this entity.
+     */
+    @SerializedName("createdAt")
+    @JsonProperty("createdAt")
+    @Nullable
+    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
+    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
+    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
+    @ODataField(odataName = "createdAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
+    private ZonedDateTime createdAt;
+    /**
+     * Use with available fluent helpers to apply the <b>createdAt</b> field to query operations.
+     * 
+     */
+    public final static ContrattiField<ZonedDateTime> CREATED_AT = new ContrattiField<ZonedDateTime>("createdAt");
+    /**
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>createdBy</b></p>
+     * 
+     * @return
+     *     The createdBy contained in this entity.
+     */
+    @SerializedName("createdBy")
+    @JsonProperty("createdBy")
+    @Nullable
+    @ODataField(odataName = "createdBy")
+    private String createdBy;
+    /**
+     * Use with available fluent helpers to apply the <b>createdBy</b> field to query operations.
+     * 
+     */
+    public final static ContrattiField<String> CREATED_BY = new ContrattiField<String>("createdBy");
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @return
+     *     The modifiedAt contained in this entity.
+     */
+    @SerializedName("modifiedAt")
+    @JsonProperty("modifiedAt")
+    @Nullable
+    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
+    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
+    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
+    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
+    private ZonedDateTime modifiedAt;
+    /**
+     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
+     * 
+     */
+    public final static ContrattiField<ZonedDateTime> MODIFIED_AT = new ContrattiField<ZonedDateTime>("modifiedAt");
+    /**
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>modifiedBy</b></p>
+     * 
+     * @return
+     *     The modifiedBy contained in this entity.
+     */
+    @SerializedName("modifiedBy")
+    @JsonProperty("modifiedBy")
+    @Nullable
+    @ODataField(odataName = "modifiedBy")
+    private String modifiedBy;
+    /**
+     * Use with available fluent helpers to apply the <b>modifiedBy</b> field to query operations.
+     * 
+     */
+    public final static ContrattiField<String> MODIFIED_BY = new ContrattiField<String>("modifiedBy");
     /**
      * (Key Field) Constraints: Not nullable, Maximum length: 12 <p>Original property name from the Odata EDM: <b>idContratto</b></p>
      * 
@@ -244,6 +317,38 @@ public class Contratti
      */
     public final static ContrattiField<String> DESC_ORG_ACQUISTI = new ContrattiField<String>("descOrgAcquisti");
     /**
+     * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>grAcquisti</b></p>
+     * 
+     * @return
+     *     The grAcquisti contained in this entity.
+     */
+    @SerializedName("grAcquisti")
+    @JsonProperty("grAcquisti")
+    @Nullable
+    @ODataField(odataName = "grAcquisti")
+    private String grAcquisti;
+    /**
+     * Use with available fluent helpers to apply the <b>grAcquisti</b> field to query operations.
+     * 
+     */
+    public final static ContrattiField<String> GR_ACQUISTI = new ContrattiField<String>("grAcquisti");
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flag_Attivo</b></p>
+     * 
+     * @return
+     *     The flag_Attivo contained in this entity.
+     */
+    @SerializedName("flag_Attivo")
+    @JsonProperty("flag_Attivo")
+    @Nullable
+    @ODataField(odataName = "flag_Attivo")
+    private String flag_Attivo;
+    /**
+     * Use with available fluent helpers to apply the <b>flag_Attivo</b> field to query operations.
+     * 
+     */
+    public final static ContrattiField<String> FLAG_ATTIVO = new ContrattiField<String>("flag_Attivo");
+    /**
      * Navigation property <b>ContrattiTemplate</b> for <b>Contratti</b> to multiple <b>ContrattiTemplate</b>.
      * 
      */
@@ -282,6 +387,58 @@ public class Contratti
     @Override
     public Class<Contratti> getType() {
         return Contratti.class;
+    }
+
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * 
+     * @param createdAt
+     *     The createdAt to set.
+     */
+    public void setCreatedAt(
+        @Nullable
+        final ZonedDateTime createdAt) {
+        rememberChangedField("createdAt", this.createdAt);
+        this.createdAt = createdAt;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>createdBy</b></p>
+     * 
+     * @param createdBy
+     *     The createdBy to set.
+     */
+    public void setCreatedBy(
+        @Nullable
+        final String createdBy) {
+        rememberChangedField("createdBy", this.createdBy);
+        this.createdBy = createdBy;
+    }
+
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @param modifiedAt
+     *     The modifiedAt to set.
+     */
+    public void setModifiedAt(
+        @Nullable
+        final ZonedDateTime modifiedAt) {
+        rememberChangedField("modifiedAt", this.modifiedAt);
+        this.modifiedAt = modifiedAt;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>modifiedBy</b></p>
+     * 
+     * @param modifiedBy
+     *     The modifiedBy to set.
+     */
+    public void setModifiedBy(
+        @Nullable
+        final String modifiedBy) {
+        rememberChangedField("modifiedBy", this.modifiedBy);
+        this.modifiedBy = modifiedBy;
     }
 
     /**
@@ -414,6 +571,32 @@ public class Contratti
         this.descOrgAcquisti = descOrgAcquisti;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>grAcquisti</b></p>
+     * 
+     * @param grAcquisti
+     *     The grAcquisti to set.
+     */
+    public void setGrAcquisti(
+        @Nullable
+        final String grAcquisti) {
+        rememberChangedField("grAcquisti", this.grAcquisti);
+        this.grAcquisti = grAcquisti;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flag_Attivo</b></p>
+     * 
+     * @param flag_Attivo
+     *     The flag_Attivo to set.
+     */
+    public void setFlag_Attivo(
+        @Nullable
+        final String flag_Attivo) {
+        rememberChangedField("flag_Attivo", this.flag_Attivo);
+        this.flag_Attivo = flag_Attivo;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "Contratti";
@@ -431,6 +614,10 @@ public class Contratti
     @Override
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
+        values.put("createdAt", getCreatedAt());
+        values.put("createdBy", getCreatedBy());
+        values.put("modifiedAt", getModifiedAt());
+        values.put("modifiedBy", getModifiedBy());
         values.put("idContratto", getIdContratto());
         values.put("oggettoSintetico", getOggettoSintetico());
         values.put("idFornitore", getIdFornitore());
@@ -441,6 +628,8 @@ public class Contratti
         values.put("fineValidita", getFineValidita());
         values.put("idOrgAcquisti", getIdOrgAcquisti());
         values.put("descOrgAcquisti", getDescOrgAcquisti());
+        values.put("grAcquisti", getGrAcquisti());
+        values.put("flag_Attivo", getFlag_Attivo());
         return values;
     }
 
@@ -449,6 +638,30 @@ public class Contratti
         final Map<String, Object> values = Maps.newHashMap(inputValues);
         // simple properties
         {
+            if (values.containsKey("createdAt")) {
+                final Object value = values.remove("createdAt");
+                if ((value == null)||(!value.equals(getCreatedAt()))) {
+                    setCreatedAt(((ZonedDateTime) value));
+                }
+            }
+            if (values.containsKey("createdBy")) {
+                final Object value = values.remove("createdBy");
+                if ((value == null)||(!value.equals(getCreatedBy()))) {
+                    setCreatedBy(((String) value));
+                }
+            }
+            if (values.containsKey("modifiedAt")) {
+                final Object value = values.remove("modifiedAt");
+                if ((value == null)||(!value.equals(getModifiedAt()))) {
+                    setModifiedAt(((ZonedDateTime) value));
+                }
+            }
+            if (values.containsKey("modifiedBy")) {
+                final Object value = values.remove("modifiedBy");
+                if ((value == null)||(!value.equals(getModifiedBy()))) {
+                    setModifiedBy(((String) value));
+                }
+            }
             if (values.containsKey("idContratto")) {
                 final Object value = values.remove("idContratto");
                 if ((value == null)||(!value.equals(getIdContratto()))) {
@@ -507,6 +720,18 @@ public class Contratti
                 final Object value = values.remove("descOrgAcquisti");
                 if ((value == null)||(!value.equals(getDescOrgAcquisti()))) {
                     setDescOrgAcquisti(((String) value));
+                }
+            }
+            if (values.containsKey("grAcquisti")) {
+                final Object value = values.remove("grAcquisti");
+                if ((value == null)||(!value.equals(getGrAcquisti()))) {
+                    setGrAcquisti(((String) value));
+                }
+            }
+            if (values.containsKey("flag_Attivo")) {
+                final Object value = values.remove("flag_Attivo");
+                if ((value == null)||(!value.equals(getFlag_Attivo()))) {
+                    setFlag_Attivo(((String) value));
                 }
             }
         }

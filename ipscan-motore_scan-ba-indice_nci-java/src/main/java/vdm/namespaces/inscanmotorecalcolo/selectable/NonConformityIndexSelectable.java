@@ -21,6 +21,7 @@ import vdm.namespaces.inscanmotorecalcolo.NonConformityIndex;
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex#SOGGETTO_CONTROLLO SOGGETTO_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex#TIPO TIPO}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex#COD_TIPO_INDICE COD_TIPO_INDICE}</li>

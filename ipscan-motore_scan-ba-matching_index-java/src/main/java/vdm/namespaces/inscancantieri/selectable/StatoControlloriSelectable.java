@@ -21,7 +21,7 @@ import vdm.namespaces.inscancantieri.StatoControllori;
  * <li>{@link vdm.namespaces.inscancantieri.StatoControllori#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StatoControllori#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StatoControllori#MODIFIED_BY MODIFIED_BY}</li>
- * <li>{@link vdm.namespaces.inscancantieri.StatoControllori#LINGUA LINGUA}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.StatoControllori#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StatoControllori#STATO_CONTROLLORE STATO_CONTROLLORE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StatoControllori#DEFINIZIONE DEFINIZIONE}</li>
  * </ul>

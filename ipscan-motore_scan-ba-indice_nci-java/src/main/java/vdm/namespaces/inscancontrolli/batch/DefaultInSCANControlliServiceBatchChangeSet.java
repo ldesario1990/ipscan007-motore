@@ -17,6 +17,7 @@ import vdm.namespaces.inscancontrolli.Controllo;
 import vdm.namespaces.inscancontrolli.ControlloDaPianificazione;
 import vdm.namespaces.inscancontrolli.ControlloPreChecklist;
 import vdm.namespaces.inscancontrolli.Feedbackpreposto;
+import vdm.namespaces.inscancontrolli.IrregolaritaRisorse;
 import vdm.namespaces.inscancontrolli.ListaPreposti;
 import vdm.namespaces.inscancontrolli.ListaUnitaOperative;
 import vdm.namespaces.inscancontrolli.NotaControllo;
@@ -36,6 +37,8 @@ import vdm.namespaces.inscancontrolli.TassoRilevamentoControllore;
 import vdm.namespaces.inscancontrolli.Testata_Template;
 import vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente;
 import vdm.namespaces.inscancontrolli.Testata_TemplateQualita;
+import vdm.namespaces.inscancontrolli.Testata_Template_Descr;
+import vdm.namespaces.inscancontrolli.Testo_Domanda;
 import vdm.namespaces.inscancontrolli.UltimoStatoControllo;
 import vdm.namespaces.inscancontrolli.ViewCalcoloCQIperContratto;
 import vdm.namespaces.inscancontrolli.ViewCalcolo_Globale_Nck;
@@ -268,6 +271,42 @@ public class DefaultInSCANControlliServiceBatchChangeSet
         @Nonnull
         final Feedbackpreposto feedbackpreposto) {
         return addRequestDelete(service::deleteFeedbackpreposto, feedbackpreposto);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANControlliServiceBatchChangeSet createIrregolaritaRisorse(
+        @Nonnull
+        final IrregolaritaRisorse irregolaritaRisorse) {
+        return addRequestCreate(service::createIrregolaritaRisorse, irregolaritaRisorse);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANControlliServiceBatchChangeSet updateIrregolaritaRisorse(
+        @Nonnull
+        final IrregolaritaRisorse irregolaritaRisorse) {
+        return addRequestUpdate(service::updateIrregolaritaRisorse, irregolaritaRisorse);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANControlliServiceBatchChangeSet deleteIrregolaritaRisorse(
+        @Nonnull
+        final IrregolaritaRisorse irregolaritaRisorse) {
+        return addRequestDelete(service::deleteIrregolaritaRisorse, irregolaritaRisorse);
     }
 
     /**
@@ -880,6 +919,78 @@ public class DefaultInSCANControlliServiceBatchChangeSet
         @Nonnull
         final Testata_TemplateQualita testata_TemplateQualita) {
         return addRequestDelete(service::deleteTestata_TemplateQualita, testata_TemplateQualita);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANControlliServiceBatchChangeSet createTestata_Template_Descr(
+        @Nonnull
+        final Testata_Template_Descr testata_Template_Descr) {
+        return addRequestCreate(service::createTestata_Template_Descr, testata_Template_Descr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANControlliServiceBatchChangeSet updateTestata_Template_Descr(
+        @Nonnull
+        final Testata_Template_Descr testata_Template_Descr) {
+        return addRequestUpdate(service::updateTestata_Template_Descr, testata_Template_Descr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANControlliServiceBatchChangeSet deleteTestata_Template_Descr(
+        @Nonnull
+        final Testata_Template_Descr testata_Template_Descr) {
+        return addRequestDelete(service::deleteTestata_Template_Descr, testata_Template_Descr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANControlliServiceBatchChangeSet createTesto_Domanda(
+        @Nonnull
+        final Testo_Domanda testo_Domanda) {
+        return addRequestCreate(service::createTesto_Domanda, testo_Domanda);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANControlliServiceBatchChangeSet updateTesto_Domanda(
+        @Nonnull
+        final Testo_Domanda testo_Domanda) {
+        return addRequestUpdate(service::updateTesto_Domanda, testo_Domanda);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANControlliServiceBatchChangeSet deleteTesto_Domanda(
+        @Nonnull
+        final Testo_Domanda testo_Domanda) {
+        return addRequestDelete(service::deleteTesto_Domanda, testo_Domanda);
     }
 
     /**

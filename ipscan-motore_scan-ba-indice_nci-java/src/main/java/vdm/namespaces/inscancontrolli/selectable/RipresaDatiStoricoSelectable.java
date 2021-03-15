@@ -17,6 +17,7 @@ import vdm.namespaces.inscancontrolli.RipresaDatiStorico;
  * 
  * <p>Available instances:
  * <ul>
+ * <li>{@link vdm.namespaces.inscancontrolli.RipresaDatiStorico#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.RipresaDatiStorico#CODICE_SAP CODICE_SAP}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.RipresaDatiStorico#CONTRATTO CONTRATTO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.RipresaDatiStorico#PARTITA_IVA PARTITA_IVA}</li>

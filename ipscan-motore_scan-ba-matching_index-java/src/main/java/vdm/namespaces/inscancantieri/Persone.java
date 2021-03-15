@@ -156,6 +156,23 @@ public class Persone
      */
     public final static PersoneField<String> MODIFIED_BY = new PersoneField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static PersoneField<String> COMPANY_CODE = new PersoneField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 36 <p>Original property name from the Odata EDM: <b>id_persona</b></p>
      * 
      * @return
@@ -702,6 +719,22 @@ public class Persone
      */
     public final static PersoneField<Integer> AVVICENDAMENTO_PREPOSTO = new PersoneField<Integer>("avvicendamentoPreposto");
     /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flagSospeso</b></p>
+     * 
+     * @return
+     *     The flagSospeso contained in this entity.
+     */
+    @SerializedName("flagSospeso")
+    @JsonProperty("flagSospeso")
+    @Nullable
+    @ODataField(odataName = "flagSospeso")
+    private String flagSospeso;
+    /**
+     * Use with available fluent helpers to apply the <b>flagSospeso</b> field to query operations.
+     * 
+     */
+    public final static PersoneField<String> FLAG_SOSPESO = new PersoneField<String>("flagSospeso");
+    /**
      * Navigation property <b>StoricoPersone</b> for <b>Persone</b> to multiple <b>StoricoPersone</b>.
      * 
      */
@@ -722,6 +755,16 @@ public class Persone
     @Setter(AccessLevel.NONE)
     private List<Profili> toProfili;
     /**
+     * Navigation property <b>PersoneDPI</b> for <b>Persone</b> to multiple <b>PersoneDPI</b>.
+     * 
+     */
+    @SerializedName("PersoneDPI")
+    @JsonProperty("PersoneDPI")
+    @ODataField(odataName = "PersoneDPI")
+    @Getter(AccessLevel.NONE)
+    @Setter(AccessLevel.NONE)
+    private List<PersoneDPI> toPersoneDPI;
+    /**
      * Use with available fluent helpers to apply the <b>StoricoPersone</b> navigation property to query operations.
      * 
      */
@@ -731,6 +774,11 @@ public class Persone
      * 
      */
     public final static PersoneLink<Profili> TO_PROFILI = new PersoneLink<Profili>("Profili");
+    /**
+     * Use with available fluent helpers to apply the <b>PersoneDPI</b> navigation property to query operations.
+     * 
+     */
+    public final static PersoneLink<PersoneDPI> TO_PERSONE_DPI = new PersoneLink<PersoneDPI>("PersoneDPI");
 
     /**
      * {@inheritDoc}
@@ -792,6 +840,19 @@ public class Persone
         final String modifiedBy) {
         rememberChangedField("modifiedBy", this.modifiedBy);
         this.modifiedBy = modifiedBy;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
     }
 
     /**
@@ -1236,6 +1297,19 @@ public class Persone
         this.avvicendamentoPreposto = avvicendamentoPreposto;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flagSospeso</b></p>
+     * 
+     * @param flagSospeso
+     *     The flagSospeso to set.
+     */
+    public void setFlagSospeso(
+        @Nullable
+        final String flagSospeso) {
+        rememberChangedField("flagSospeso", this.flagSospeso);
+        this.flagSospeso = flagSospeso;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "Persone";
@@ -1245,6 +1319,7 @@ public class Persone
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("id_persona", getId_persona());
         result.put("id_cantiere", getId_cantiere());
         return result;
@@ -1258,6 +1333,7 @@ public class Persone
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("id_persona", getId_persona());
         values.put("id_cantiere", getId_cantiere());
         values.put("matricola", getMatricola());
@@ -1292,6 +1368,7 @@ public class Persone
         values.put("Operazione", getOperazione());
         values.put("UserModifica", getUserModifica());
         values.put("avvicendamentoPreposto", getAvvicendamentoPreposto());
+        values.put("flagSospeso", getFlagSospeso());
         return values;
     }
 
@@ -1322,6 +1399,12 @@ public class Persone
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
                 }
             }
             if (values.containsKey("id_persona")) {
@@ -1528,6 +1611,12 @@ public class Persone
                     setAvvicendamentoPreposto(((Integer) value));
                 }
             }
+            if (values.containsKey("flagSospeso")) {
+                final Object value = values.remove("flagSospeso");
+                if ((value == null)||(!value.equals(getFlagSospeso()))) {
+                    setFlagSospeso(((String) value));
+                }
+            }
         }
         // structured properties
         {
@@ -1580,6 +1669,33 @@ public class Persone
                         } else {
                             entity = new Profili();
                             toProfili.add(entity);
+                        }
+                        i = (i + 1);
+                        @SuppressWarnings("unchecked")
+                        final Map<String, Object> inputMap = ((Map<String, Object> ) item);
+                        entity.fromMap(inputMap);
+                    }
+                }
+            }
+            if ((values).containsKey("PersoneDPI")) {
+                final Object value = (values).remove("PersoneDPI");
+                if (value instanceof Iterable) {
+                    if (toPersoneDPI == null) {
+                        toPersoneDPI = Lists.newArrayList();
+                    } else {
+                        toPersoneDPI = Lists.newArrayList(toPersoneDPI);
+                    }
+                    int i = 0;
+                    for (Object item: ((Iterable<?> ) value)) {
+                        if (!(item instanceof Map)) {
+                            continue;
+                        }
+                        PersoneDPI entity;
+                        if (toPersoneDPI.size()>i) {
+                            entity = toPersoneDPI.get(i);
+                        } else {
+                            entity = new PersoneDPI();
+                            toPersoneDPI.add(entity);
                         }
                         i = (i + 1);
                         @SuppressWarnings("unchecked")
@@ -1686,6 +1802,9 @@ public class Persone
         if (toProfili!= null) {
             (values).put("Profili", toProfili);
         }
+        if (toPersoneDPI!= null) {
+            (values).put("PersoneDPI", toPersoneDPI);
+        }
         return values;
     }
 
@@ -1709,7 +1828,9 @@ public class Persone
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_persona=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_persona=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_persona));
         odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
@@ -1817,7 +1938,9 @@ public class Persone
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_persona=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_persona=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_persona));
         odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
@@ -1905,6 +2028,116 @@ public class Persone
         toProfili.addAll(Lists.newArrayList(entity));
     }
 
+    /**
+     * Fetches the <b>PersoneDPI</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>PersoneDPI</b>.
+     * <p>
+     * Please note: This method will not cache or persist the query results.
+     * 
+     * @return
+     *     List containing one or more associated <b>PersoneDPI</b> entities. If no entities are associated then an empty list is returned. 
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<PersoneDPI> fetchPersoneDPI()
+        throws ODataException
+    {
+        final ErpConfigContext erpConfigContext = getErpConfigContext();
+        if (erpConfigContext == null) {
+            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type PersoneDPI.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
+        }
+        final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
+        odataResourceUrl.append("(");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_persona=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_persona));
+        odataResourceUrl.append(",id_cantiere=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
+        odataResourceUrl.append(")/");
+        odataResourceUrl.append("PersoneDPI");
+        final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();
+        final ODataQuery query = builder.build();
+        final ODataQueryResult result = query.execute(erpConfigContext);
+        final List<PersoneDPI> entityList = result.asList(PersoneDPI.class);
+        for (PersoneDPI entity: entityList) {
+            entity.attachToService(getServicePathForFetch(), erpConfigContext);
+        }
+        return entityList;
+    }
+
+    /**
+     * Retrieval of associated <b>PersoneDPI</b> entities (one to many). This corresponds to the OData navigation property <b>PersoneDPI</b>.
+     * <p>
+     * If the navigation property <b>PersoneDPI</b> of a queried <b>Persone</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @return
+     *     List of associated <b>PersoneDPI</b> entities.
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<PersoneDPI> getPersoneDPIOrFetch()
+        throws ODataException
+    {
+        if (toPersoneDPI == null) {
+            toPersoneDPI = fetchPersoneDPI();
+        }
+        return toPersoneDPI;
+    }
+
+    /**
+     * Retrieval of associated <b>PersoneDPI</b> entities (one to many). This corresponds to the OData navigation property <b>PersoneDPI</b>.
+     * <p>
+     * If the navigation property for an entity <b>Persone</b> has not been resolved yet, this method will <b>not query</b> further information. Instead its <code>Optional</code> result state will be <code>empty</code>.
+     * 
+     * @return
+     *     If the information for navigation property <b>PersoneDPI</b> is already loaded, the result will contain the <b>PersoneDPI</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
+     */
+    @Nonnull
+    public Optional<List<PersoneDPI>> getPersoneDPIIfPresent() {
+        return Optional.ofNullable(toPersoneDPI);
+    }
+
+    /**
+     * Overwrites the list of associated <b>PersoneDPI</b> entities for the loaded navigation property <b>PersoneDPI</b>.
+     * <p>
+     * If the navigation property <b>PersoneDPI</b> of a queried <b>Persone</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param value
+     *     List of <b>PersoneDPI</b> entities.
+     */
+    public void setPersoneDPI(
+        @Nonnull
+        final List<PersoneDPI> value) {
+        if (toPersoneDPI == null) {
+            toPersoneDPI = Lists.newArrayList();
+        }
+        toPersoneDPI.clear();
+        toPersoneDPI.addAll(value);
+    }
+
+    /**
+     * Adds elements to the list of associated <b>PersoneDPI</b> entities. This corresponds to the OData navigation property <b>PersoneDPI</b>.
+     * <p>
+     * If the navigation property <b>PersoneDPI</b> of a queried <b>Persone</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param entity
+     *     Array of <b>PersoneDPI</b> entities.
+     */
+    public void addPersoneDPI(PersoneDPI... entity) {
+        if (toPersoneDPI == null) {
+            toPersoneDPI = Lists.newArrayList();
+        }
+        toPersoneDPI.addAll(Lists.newArrayList(entity));
+    }
+
 
     /**
      * Helper class to allow for fluent creation of Persone instances.
@@ -1914,6 +2147,7 @@ public class Persone
 
         private List<StoricoPersone> toStoricoPersone = Lists.newArrayList();
         private List<Profili> toProfili = Lists.newArrayList();
+        private List<PersoneDPI> toPersoneDPI = Lists.newArrayList();
 
         private Persone.PersoneBuilder toStoricoPersone(final List<StoricoPersone> value) {
             toStoricoPersone.addAll(value);
@@ -1949,6 +2183,24 @@ public class Persone
         @Nonnull
         public Persone.PersoneBuilder profili(Profili... value) {
             return toProfili(Lists.newArrayList(value));
+        }
+
+        private Persone.PersoneBuilder toPersoneDPI(final List<PersoneDPI> value) {
+            toPersoneDPI.addAll(value);
+            return this;
+        }
+
+        /**
+         * Navigation property <b>PersoneDPI</b> for <b>Persone</b> to multiple <b>PersoneDPI</b>.
+         * 
+         * @param value
+         *     The PersoneDPIs to build this Persone with.
+         * @return
+         *     This Builder to allow for a fluent interface.
+         */
+        @Nonnull
+        public Persone.PersoneBuilder personeDPI(PersoneDPI... value) {
+            return toPersoneDPI(Lists.newArrayList(value));
         }
 
     }

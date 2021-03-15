@@ -21,6 +21,7 @@ import vdm.namespaces.inscancontrolli.ControlloDaPianificazione;
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#ID_CONTROLLO ID_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#STATO_CONTROLLO STATO_CONTROLLO}</li>
@@ -37,6 +38,7 @@ import vdm.namespaces.inscancontrolli.ControlloDaPianificazione;
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#ORA_CREAZIONE_CONTROLLO ORA_CREAZIONE_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#ORA_INIZIO_CONTROLLO ORA_INIZIO_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#ORA_FINE_CONTROLLO ORA_FINE_CONTROLLO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#CREATORE CREATORE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#CONTROLLORE CONTROLLORE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#NOME_CONTROLLORE NOME_CONTROLLORE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#COGNOME_CONTROLLORE COGNOME_CONTROLLORE}</li>
@@ -54,9 +56,6 @@ import vdm.namespaces.inscancontrolli.ControlloDaPianificazione;
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#NOTA_ATTIVITA NOTA_ATTIVITA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#ANNO ANNO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#FLAG_PRE_CHECKLIST FLAG_PRE_CHECKLIST}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#DESCRIZIONE_AREA DESCRIZIONE_AREA}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#DESCRIZIONE_ZONA DESCRIZIONE_ZONA}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#DESCRIZIONE_UNITA_OPERATIVA DESCRIZIONE_UNITA_OPERATIVA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#RAGIONE_SOCIALE RAGIONE_SOCIALE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#NOTA_RIGETTO_RESP NOTA_RIGETTO_RESP}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#MAIL_CONTROLLORE MAIL_CONTROLLORE}</li>
@@ -70,7 +69,9 @@ import vdm.namespaces.inscancontrolli.ControlloDaPianificazione;
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#TIPO_CREAZIONE TIPO_CREAZIONE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#PROFILO PROFILO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#CONTROLLO_SU_GUASTO CONTROLLO_SU_GUASTO}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#TO_TESTATA_TEMPLATE TO_TESTATA_TEMPLATE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#FLAG_IRREGOLARITA_SOSPESO FLAG_IRREGOLARITA_SOSPESO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#LCL LCL}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#TO_JOIN_TEST_TEMPL TO_JOIN_TEST_TEMPL}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#TO_TESTATA_TEMPLATE_AMBIENTE TO_TESTATA_TEMPLATE_AMBIENTE}</li>
  * </ul>
  * 

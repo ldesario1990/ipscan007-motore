@@ -73,26 +73,7 @@ public class Impianto
     }
     ;
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
-     * 
-     * @return
-     *     The modifiedAt contained in this entity.
-     */
-    @SerializedName("modifiedAt")
-    @JsonProperty("modifiedAt")
-    @Nullable
-    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
-    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
-    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
-    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
-    private ZonedDateTime modifiedAt;
-    /**
-     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
-     * 
-     */
-    public final static ImpiantoField<ZonedDateTime> MODIFIED_AT = new ImpiantoField<ZonedDateTime>("modifiedAt");
-    /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @return
      *     The createdAt contained in this entity.
@@ -127,6 +108,25 @@ public class Impianto
      */
     public final static ImpiantoField<String> CREATED_BY = new ImpiantoField<String>("createdBy");
     /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @return
+     *     The modifiedAt contained in this entity.
+     */
+    @SerializedName("modifiedAt")
+    @JsonProperty("modifiedAt")
+    @Nullable
+    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
+    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
+    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
+    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
+    private ZonedDateTime modifiedAt;
+    /**
+     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
+     * 
+     */
+    public final static ImpiantoField<ZonedDateTime> MODIFIED_AT = new ImpiantoField<ZonedDateTime>("modifiedAt");
+    /**
      * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>modifiedBy</b></p>
      * 
      * @return
@@ -142,6 +142,23 @@ public class Impianto
      * 
      */
     public final static ImpiantoField<String> MODIFIED_BY = new ImpiantoField<String>("modifiedBy");
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @return
+     *     The companyCode contained in this entity.
+     */
+    @Key
+    @SerializedName("companyCode")
+    @JsonProperty("companyCode")
+    @Nullable
+    @ODataField(odataName = "companyCode")
+    private String companyCode;
+    /**
+     * Use with available fluent helpers to apply the <b>companyCode</b> field to query operations.
+     * 
+     */
+    public final static ImpiantoField<String> COMPANY_CODE = new ImpiantoField<String>("companyCode");
     /**
      * (Key Field) Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>idImpianto</b></p>
      * 
@@ -176,22 +193,6 @@ public class Impianto
      */
     public final static ImpiantoField<String> TIPOLOGIA_IMPIANTO = new ImpiantoField<String>("tipologiaImpianto");
     /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrTipologia</b></p>
-     * 
-     * @return
-     *     The descrTipologia contained in this entity.
-     */
-    @SerializedName("descrTipologia")
-    @JsonProperty("descrTipologia")
-    @Nullable
-    @ODataField(odataName = "descrTipologia")
-    private String descrTipologia;
-    /**
-     * Use with available fluent helpers to apply the <b>descrTipologia</b> field to query operations.
-     * 
-     */
-    public final static ImpiantoField<String> DESCR_TIPOLOGIA = new ImpiantoField<String>("descrTipologia");
-    /**
      * Constraints: Not nullable, Maximum length: 5 <p>Original property name from the Odata EDM: <b>sezione</b></p>
      * 
      * @return
@@ -208,22 +209,6 @@ public class Impianto
      */
     public final static ImpiantoField<String> SEZIONE = new ImpiantoField<String>("sezione");
     /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrSezione</b></p>
-     * 
-     * @return
-     *     The descrSezione contained in this entity.
-     */
-    @SerializedName("descrSezione")
-    @JsonProperty("descrSezione")
-    @Nullable
-    @ODataField(odataName = "descrSezione")
-    private String descrSezione;
-    /**
-     * Use with available fluent helpers to apply the <b>descrSezione</b> field to query operations.
-     * 
-     */
-    public final static ImpiantoField<String> DESCR_SEZIONE = new ImpiantoField<String>("descrSezione");
-    /**
      * Constraints: Not nullable, Maximum length: 5 <p>Original property name from the Odata EDM: <b>parte</b></p>
      * 
      * @return
@@ -239,22 +224,6 @@ public class Impianto
      * 
      */
     public final static ImpiantoField<String> PARTE = new ImpiantoField<String>("parte");
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrParte</b></p>
-     * 
-     * @return
-     *     The descrParte contained in this entity.
-     */
-    @SerializedName("descrParte")
-    @JsonProperty("descrParte")
-    @Nullable
-    @ODataField(odataName = "descrParte")
-    private String descrParte;
-    /**
-     * Use with available fluent helpers to apply the <b>descrParte</b> field to query operations.
-     * 
-     */
-    public final static ImpiantoField<String> DESCR_PARTE = new ImpiantoField<String>("descrParte");
     /**
      * Constraints: none<p>Original property name from the Odata EDM: <b>rischio</b></p>
      * 
@@ -283,20 +252,7 @@ public class Impianto
     }
 
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
-     * 
-     * @param modifiedAt
-     *     The modifiedAt to set.
-     */
-    public void setModifiedAt(
-        @Nullable
-        final ZonedDateTime modifiedAt) {
-        rememberChangedField("modifiedAt", this.modifiedAt);
-        this.modifiedAt = modifiedAt;
-    }
-
-    /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @param createdAt
      *     The createdAt to set.
@@ -322,6 +278,19 @@ public class Impianto
     }
 
     /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @param modifiedAt
+     *     The modifiedAt to set.
+     */
+    public void setModifiedAt(
+        @Nullable
+        final ZonedDateTime modifiedAt) {
+        rememberChangedField("modifiedAt", this.modifiedAt);
+        this.modifiedAt = modifiedAt;
+    }
+
+    /**
      * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>modifiedBy</b></p>
      * 
      * @param modifiedBy
@@ -332,6 +301,19 @@ public class Impianto
         final String modifiedBy) {
         rememberChangedField("modifiedBy", this.modifiedBy);
         this.modifiedBy = modifiedBy;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @param companyCode
+     *     The companyCode to set.
+     */
+    public void setCompanyCode(
+        @Nullable
+        final String companyCode) {
+        rememberChangedField("companyCode", this.companyCode);
+        this.companyCode = companyCode;
     }
 
     /**
@@ -361,19 +343,6 @@ public class Impianto
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrTipologia</b></p>
-     * 
-     * @param descrTipologia
-     *     The descrTipologia to set.
-     */
-    public void setDescrTipologia(
-        @Nullable
-        final String descrTipologia) {
-        rememberChangedField("descrTipologia", this.descrTipologia);
-        this.descrTipologia = descrTipologia;
-    }
-
-    /**
      * Constraints: Not nullable, Maximum length: 5 <p>Original property name from the Odata EDM: <b>sezione</b></p>
      * 
      * @param sezione
@@ -387,19 +356,6 @@ public class Impianto
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrSezione</b></p>
-     * 
-     * @param descrSezione
-     *     The descrSezione to set.
-     */
-    public void setDescrSezione(
-        @Nullable
-        final String descrSezione) {
-        rememberChangedField("descrSezione", this.descrSezione);
-        this.descrSezione = descrSezione;
-    }
-
-    /**
      * Constraints: Not nullable, Maximum length: 5 <p>Original property name from the Odata EDM: <b>parte</b></p>
      * 
      * @param parte
@@ -410,19 +366,6 @@ public class Impianto
         final String parte) {
         rememberChangedField("parte", this.parte);
         this.parte = parte;
-    }
-
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrParte</b></p>
-     * 
-     * @param descrParte
-     *     The descrParte to set.
-     */
-    public void setDescrParte(
-        @Nullable
-        final String descrParte) {
-        rememberChangedField("descrParte", this.descrParte);
-        this.descrParte = descrParte;
     }
 
     /**
@@ -447,6 +390,7 @@ public class Impianto
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("companyCode", getCompanyCode());
         result.put("idImpianto", getIdImpianto());
         return result;
     }
@@ -455,17 +399,15 @@ public class Impianto
     @Override
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
-        values.put("modifiedAt", getModifiedAt());
         values.put("createdAt", getCreatedAt());
         values.put("createdBy", getCreatedBy());
+        values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("companyCode", getCompanyCode());
         values.put("idImpianto", getIdImpianto());
         values.put("tipologiaImpianto", getTipologiaImpianto());
-        values.put("descrTipologia", getDescrTipologia());
         values.put("sezione", getSezione());
-        values.put("descrSezione", getDescrSezione());
         values.put("parte", getParte());
-        values.put("descrParte", getDescrParte());
         values.put("rischio", getRischio());
         return values;
     }
@@ -475,12 +417,6 @@ public class Impianto
         final Map<String, Object> values = Maps.newHashMap(inputValues);
         // simple properties
         {
-            if (values.containsKey("modifiedAt")) {
-                final Object value = values.remove("modifiedAt");
-                if ((value == null)||(!value.equals(getModifiedAt()))) {
-                    setModifiedAt(((ZonedDateTime) value));
-                }
-            }
             if (values.containsKey("createdAt")) {
                 final Object value = values.remove("createdAt");
                 if ((value == null)||(!value.equals(getCreatedAt()))) {
@@ -493,10 +429,22 @@ public class Impianto
                     setCreatedBy(((String) value));
                 }
             }
+            if (values.containsKey("modifiedAt")) {
+                final Object value = values.remove("modifiedAt");
+                if ((value == null)||(!value.equals(getModifiedAt()))) {
+                    setModifiedAt(((ZonedDateTime) value));
+                }
+            }
             if (values.containsKey("modifiedBy")) {
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("companyCode")) {
+                final Object value = values.remove("companyCode");
+                if ((value == null)||(!value.equals(getCompanyCode()))) {
+                    setCompanyCode(((String) value));
                 }
             }
             if (values.containsKey("idImpianto")) {
@@ -511,34 +459,16 @@ public class Impianto
                     setTipologiaImpianto(((String) value));
                 }
             }
-            if (values.containsKey("descrTipologia")) {
-                final Object value = values.remove("descrTipologia");
-                if ((value == null)||(!value.equals(getDescrTipologia()))) {
-                    setDescrTipologia(((String) value));
-                }
-            }
             if (values.containsKey("sezione")) {
                 final Object value = values.remove("sezione");
                 if ((value == null)||(!value.equals(getSezione()))) {
                     setSezione(((String) value));
                 }
             }
-            if (values.containsKey("descrSezione")) {
-                final Object value = values.remove("descrSezione");
-                if ((value == null)||(!value.equals(getDescrSezione()))) {
-                    setDescrSezione(((String) value));
-                }
-            }
             if (values.containsKey("parte")) {
                 final Object value = values.remove("parte");
                 if ((value == null)||(!value.equals(getParte()))) {
                     setParte(((String) value));
-                }
-            }
-            if (values.containsKey("descrParte")) {
-                final Object value = values.remove("descrParte");
-                if ((value == null)||(!value.equals(getDescrParte()))) {
-                    setDescrParte(((String) value));
                 }
             }
             if (values.containsKey("rischio")) {

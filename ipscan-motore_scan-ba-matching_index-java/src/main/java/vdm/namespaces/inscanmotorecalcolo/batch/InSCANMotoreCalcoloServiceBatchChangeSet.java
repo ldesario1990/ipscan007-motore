@@ -20,6 +20,7 @@ import vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita;
 import vdm.namespaces.inscanmotorecalcolo.MatchingIndex;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa;
+import vdm.namespaces.inscanmotorecalcolo.NonConformityIndex;
 import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli;
 import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire;
 import vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUO;
@@ -37,6 +38,45 @@ public interface InSCANMotoreCalcoloServiceBatchChangeSet
     extends FluentHelperBatchEndChangeSet<InSCANMotoreCalcoloServiceBatch>
 {
 
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity and save it to the S/4HANA system.
+     * 
+     * @param nonConformityIndex
+     *     {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANMotoreCalcoloServiceBatchChangeSet createNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity and save it to the S/4HANA system.
+     * 
+     * @param nonConformityIndex
+     *     {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANMotoreCalcoloServiceBatchChangeSet updateNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity in the S/4HANA system.
+     * 
+     * @param nonConformityIndex
+     *     {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANMotoreCalcoloServiceBatchChangeSet deleteNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.CqiImpresa CqiImpresa} entity and save it to the S/4HANA system.

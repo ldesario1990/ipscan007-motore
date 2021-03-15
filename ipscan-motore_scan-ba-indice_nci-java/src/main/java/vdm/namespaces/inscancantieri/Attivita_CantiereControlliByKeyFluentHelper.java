@@ -28,10 +28,14 @@ public class Attivita_CantiereControlliByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli Attivita_CantiereControlli} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param num_doc_sap_origine
+     *     
      * @param item_attivita
      *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code Attivita_CantiereControlli}
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
      * @param id_controllo
@@ -39,11 +43,13 @@ public class Attivita_CantiereControlliByKeyFluentHelper
      */
     public Attivita_CantiereControlliByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_cantiere, final String item_attivita, final String id_controllo) {
+        final String servicePath, final String company_code, final String id_cantiere, final String item_attivita, final String id_controllo, final String num_doc_sap_origine) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("id_cantiere", id_cantiere);
         this.key.put("item_attivita", item_attivita);
         this.key.put("id_controllo", id_controllo);
+        this.key.put("num_doc_sap_origine", num_doc_sap_origine);
     }
 
     @Override

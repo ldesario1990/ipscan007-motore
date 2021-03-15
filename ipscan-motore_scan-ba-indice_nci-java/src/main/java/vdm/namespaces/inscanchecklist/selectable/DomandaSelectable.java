@@ -17,17 +17,20 @@ import vdm.namespaces.inscanchecklist.Domanda;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanchecklist.Domanda#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Domanda#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Domanda#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.Domanda#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Domanda#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Domanda#ID_DOMANDA ID_DOMANDA}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Domanda#NUMERO_DOMANDA NUMERO_DOMANDA}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.Domanda#CODICE_IDENTIFICATIVO CODICE_IDENTIFICATIVO}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Domanda#TESTO_DOMANDA TESTO_DOMANDA}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Domanda#PESO_DOMANDA PESO_DOMANDA}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Domanda#FLAG_VENDOR FLAG_VENDOR}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Domanda#TIPO_RISCHIO TIPO_RISCHIO}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Domanda#FLAG_RISP_NC FLAG_RISP_NC}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.Domanda#ID_RAGGRUPPAMENTO ID_RAGGRUPPAMENTO}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.Domanda#ID_RISCHIO_PRECHECKLIST ID_RISCHIO_PRECHECKLIST}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Domanda#TO_DETTAGLIO_DOMANDA TO_DETTAGLIO_DOMANDA}</li>
  * </ul>
  * 

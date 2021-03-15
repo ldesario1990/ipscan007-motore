@@ -17,9 +17,9 @@ import vdm.namespaces.inscanchecklist.TemplateDomanda;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanchecklist.TemplateDomanda#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TemplateDomanda#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TemplateDomanda#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.TemplateDomanda#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TemplateDomanda#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TemplateDomanda#ID_TEMPLATE ID_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TemplateDomanda#ID_DOMANDA ID_DOMANDA}</li>

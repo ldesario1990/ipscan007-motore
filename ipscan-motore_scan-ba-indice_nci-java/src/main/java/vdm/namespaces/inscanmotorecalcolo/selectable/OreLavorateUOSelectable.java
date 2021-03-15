@@ -21,6 +21,7 @@ import vdm.namespaces.inscanmotorecalcolo.OreLavorateUO;
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO#UNITA_OPERATIVA UNITA_OPERATIVA}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO#ANNO_MESE_CARICAMENTO ANNO_MESE_CARICAMENTO}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO#ORE_LAVORATE ORE_LAVORATE}</li>

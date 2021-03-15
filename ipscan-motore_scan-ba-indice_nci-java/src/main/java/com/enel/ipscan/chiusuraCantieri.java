@@ -17,6 +17,7 @@ import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
 
+import com.enel.ipscan.connection.DestSingleton;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext; 
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
@@ -62,19 +63,24 @@ public class chiusuraCantieri extends HttpServlet {
 			// Estraggo tutti i cantieri da chiudere
 			final List<Cantiere> listaCantieri = servizioCantieri.getAllCantiere().select()
 				.filter(Cantiere.STATO.ne("CH"))
-				.execute(new ErpConfigContext("destinazioneCantieri"));
+				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+				// .execute(new ErpConfigContext("destinazioneCantieri"));
+				
+			System.out.println("oggi is --> "+sOggi);
 				
 			listaCantieri.forEach( cantiere -> {
 				
 				// Se il cantiere ha come data pianificata un valore minore o uguale ad oggi allora lo chiudo
 				// Non verranno chiusi cantieri pianificati nel futuro
+				System.out.println(Integer.parseInt(cantiere.getData_pianificata()) +" <= " + Integer.parseInt(sOggi) + " is ---> "+(Integer.parseInt(cantiere.getData_pianificata()) <= Integer.parseInt(sOggi)));
 				if ( Integer.parseInt(cantiere.getData_pianificata()) <= Integer.parseInt(sOggi) ) {
 			
 					cantiere.setStato("CH");
 					
 					// MODIFICO LO STATO DEL CANTIERE
 					try {
-						new DefaultInSCANCantieriService().updateCantiere(cantiere).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
+						new DefaultInSCANCantieriService().updateCantiere(cantiere).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+						// new DefaultInSCANCantieriService().updateCantiere(cantiere).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 						response.getWriter().write("Cantiere " + cantiere.getId_cantiere() + " chiuso. \n");
 					}
 					catch (ODataException erroreUpdate) {
@@ -101,7 +107,8 @@ public class chiusuraCantieri extends HttpServlet {
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 			
 			// Preparo l'header della chimata di aggiornamento dello stato del JOB
-			HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+			HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");
 			putRequest.setEntity(requestBodyToString);

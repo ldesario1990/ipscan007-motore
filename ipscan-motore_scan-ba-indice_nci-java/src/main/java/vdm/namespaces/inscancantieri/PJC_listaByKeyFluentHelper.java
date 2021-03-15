@@ -32,11 +32,14 @@ public class PJC_listaByKeyFluentHelper
      *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code PJC_lista}
+     * @param language_key
+     *     
      */
     public PJC_listaByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final Integer id_codice) {
+        final String servicePath, final String language_key, final Integer id_codice) {
         super(servicePath);
+        this.key.put("language_key", language_key);
         this.key.put("id_codice", id_codice);
     }
 

@@ -17,8 +17,13 @@ import vdm.namespaces.inscancontratti.ContrattiGruppoMerci;
  * 
  * <p>Available instances:
  * <ul>
+ * <li>{@link vdm.namespaces.inscancontratti.ContrattiGruppoMerci#CREATED_AT CREATED_AT}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.ContrattiGruppoMerci#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.ContrattiGruppoMerci#MODIFIED_AT MODIFIED_AT}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.ContrattiGruppoMerci#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontratti.ContrattiGruppoMerci#ID_CONTRATTO ID_CONTRATTO}</li>
  * <li>{@link vdm.namespaces.inscancontratti.ContrattiGruppoMerci#ID_GRUPPO_MERCI ID_GRUPPO_MERCI}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.ContrattiGruppoMerci#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscancontratti.ContrattiGruppoMerci#DESCRIZIONE_GRUPPO_MERCI DESCRIZIONE_GRUPPO_MERCI}</li>
  * </ul>
  * 

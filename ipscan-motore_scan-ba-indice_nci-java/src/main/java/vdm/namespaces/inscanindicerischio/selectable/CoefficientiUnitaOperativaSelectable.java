@@ -21,9 +21,9 @@ import vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativa;
  * <li>{@link vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativa#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativa#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativa#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativa#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativa#ID_TAB ID_TAB}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativa#ID_COEFF ID_COEFF}</li>
- * <li>{@link vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativa#DESCRIZIONE DESCRIZIONE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativa#VALORE VALORE}</li>
  * </ul>
  * 

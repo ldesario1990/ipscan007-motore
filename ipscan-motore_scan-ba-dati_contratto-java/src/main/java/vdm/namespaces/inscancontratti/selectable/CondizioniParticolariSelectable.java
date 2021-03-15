@@ -17,8 +17,13 @@ import vdm.namespaces.inscancontratti.CondizioniParticolari;
  * 
  * <p>Available instances:
  * <ul>
+ * <li>{@link vdm.namespaces.inscancontratti.CondizioniParticolari#CREATED_AT CREATED_AT}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.CondizioniParticolari#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.CondizioniParticolari#MODIFIED_AT MODIFIED_AT}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.CondizioniParticolari#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontratti.CondizioniParticolari#ID_CONTRATTO ID_CONTRATTO}</li>
  * <li>{@link vdm.namespaces.inscancontratti.CondizioniParticolari#ID_CONDIZIONE ID_CONDIZIONE}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.CondizioniParticolari#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscancontratti.CondizioniParticolari#DESCRIZIONE_CONDIZIONE DESCRIZIONE_CONDIZIONE}</li>
  * </ul>
  * 

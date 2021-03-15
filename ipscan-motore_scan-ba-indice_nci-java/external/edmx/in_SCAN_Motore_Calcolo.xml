@@ -1,1 +1,1099 @@
-<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:sap="http://www.sap.com/Protocols/SAPData" xmlns:ux="http://www.sap.com/Protocols/OData4SAP/UX" xmlns:gp="http://www.sap.com/Protocols/SAPData/GenericPlayer" Version="1.0"><edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml"><edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/></edmx:Reference><edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml"><edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/></edmx:Reference><edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml"><edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/></edmx:Reference><edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml"><edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/></edmx:Reference><edmx:DataServices xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" m:DataServiceVersion="2.0"><Schema xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="CatalogServiceMSC"><EntityType Name="NonConformityIndex"><Key><PropertyRef Name="soggetto_controllo"/><PropertyRef Name="CodTipoIndice"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="soggetto_controllo" Type="Edm.String" Nullable="false" MaxLength="20"/><Property Name="tipo" Type="Edm.String" MaxLength="1"/><Property Name="CodTipoIndice" Type="Edm.String" Nullable="false" MaxLength="10"/><Property Name="Indice" Type="Edm.String" MaxLength="10"/><Property Name="numG" Type="Edm.Int32"/><Property Name="numGG" Type="Edm.Int32"/><Property Name="numGR" Type="Edm.Int32"/><Property Name="NCRischio" Type="Edm.String" MaxLength="10"/><Property Name="ragioneSociale" Type="Edm.String" MaxLength="255"/></EntityType><EntityType Name="cqiImpresa"><Key><PropertyRef Name="impresa"/><PropertyRef Name="contratto"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="impresa" Type="Edm.String" Nullable="false" MaxLength="20"/><Property Name="contratto" Type="Edm.String" Nullable="false" MaxLength="50"/><Property Name="cqi" Type="Edm.String" MaxLength="10"/></EntityType><EntityType Name="frequenzaInfortuniImpresa"><Key><PropertyRef Name="soggetto_controllo"/><PropertyRef Name="data"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="soggetto_controllo" Type="Edm.String" Nullable="false" MaxLength="20"/><Property Name="data" Type="Edm.String" Nullable="false" MaxLength="8"/><Property Name="valoreFRi" Type="Edm.String" MaxLength="10"/></EntityType><EntityType Name="frequenzaInfortuniImpresaRischioSpec"><Key><PropertyRef Name="soggetto_controllo"/><PropertyRef Name="rischioSpecifico"/><PropertyRef Name="data"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="soggetto_controllo" Type="Edm.String" Nullable="false" MaxLength="20"/><Property Name="rischioSpecifico" Type="Edm.String" Nullable="false" MaxLength="5"/><Property Name="data" Type="Edm.String" Nullable="false" MaxLength="8"/><Property Name="valoreFRi" Type="Edm.String" MaxLength="10"/></EntityType><EntityType Name="frequenzaInfortuniUORischioSpec"><Key><PropertyRef Name="unitaOperativa"/><PropertyRef Name="rischioSpecifico"/><PropertyRef Name="data"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="unitaOperativa" Type="Edm.String" Nullable="false" MaxLength="10"/><Property Name="rischioSpecifico" Type="Edm.String" Nullable="false" MaxLength="5"/><Property Name="data" Type="Edm.String" Nullable="false" MaxLength="8"/><Property Name="valoreFRi" Type="Edm.String" MaxLength="10"/></EntityType><EntityType Name="frequenzaInfortuniUnitaOperativa"><Key><PropertyRef Name="unitaOperativa"/><PropertyRef Name="data"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="unitaOperativa" Type="Edm.String" Nullable="false" MaxLength="10"/><Property Name="data" Type="Edm.String" Nullable="false" MaxLength="8"/><Property Name="valoreFRi" Type="Edm.String" MaxLength="10"/></EntityType><EntityType Name="indiceRischioInfortuni"><Key><PropertyRef Name="soggetto_controllo"/><PropertyRef Name="data"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="soggetto_controllo" Type="Edm.String" Nullable="false" MaxLength="20"/><Property Name="data" Type="Edm.String" Nullable="false" MaxLength="8"/><Property Name="indiceDiRischio" Type="Edm.String" MaxLength="10"/></EntityType><EntityType Name="indiciNonConformita"><Key><PropertyRef Name="soggetto_controllo"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="soggetto_controllo" Type="Edm.String" Nullable="false" MaxLength="20"/><Property Name="tipo" Type="Edm.String" MaxLength="1"/><Property Name="indiceNCI" Type="Edm.String" MaxLength="10"/><Property Name="numG" Type="Edm.Int32"/><Property Name="numGG" Type="Edm.Int32"/><Property Name="numGR" Type="Edm.Int32"/><Property Name="totRisposte" Type="Edm.Int32"/><Property Name="indiceNCIEL" Type="Edm.String" MaxLength="10"/><Property Name="numGEL" Type="Edm.Int32"/><Property Name="numGGEL" Type="Edm.Int32"/><Property Name="numGREL" Type="Edm.Int32"/><Property Name="NCRischioEL" Type="Edm.String" MaxLength="10"/><Property Name="indiceNCIHT" Type="Edm.String" MaxLength="10"/><Property Name="numGHT" Type="Edm.Int32"/><Property Name="numGGHT" Type="Edm.Int32"/><Property Name="numGRHT" Type="Edm.Int32"/><Property Name="NCRischioHT" Type="Edm.String" MaxLength="10"/><Property Name="indiceNCIUTS" Type="Edm.String" MaxLength="10"/><Property Name="numGUTS" Type="Edm.Int32"/><Property Name="numGGUTS" Type="Edm.Int32"/><Property Name="numGRUTS" Type="Edm.Int32"/><Property Name="NCRischioUTS" Type="Edm.String" MaxLength="10"/><Property Name="ragioneSociale" Type="Edm.String" MaxLength="255"/></EntityType><EntityType Name="matchingIndex"><Key><PropertyRef Name="idCantiere"/><PropertyRef Name="idControllore"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="idCantiere" Type="Edm.String" Nullable="false" MaxLength="40"/><Property Name="idControllore" Type="Edm.String" Nullable="false" MaxLength="12"/><Property Name="matchingIndex" Type="Edm.Decimal"/></EntityType><EntityType Name="nonConformitaPreposti"><Key><PropertyRef Name="preposto"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="preposto" Type="Edm.String" Nullable="false" MaxLength="12"/><Property Name="tipo" Type="Edm.String" MaxLength="1"/><Property Name="data" Type="Edm.String" MaxLength="8"/><Property Name="sommaG" Type="Edm.Int32"/><Property Name="sommaGG" Type="Edm.Int32"/><Property Name="sommaGR" Type="Edm.Int32"/><Property Name="totaleIrregolarita" Type="Edm.Int32"/><Property Name="totaleDomande" Type="Edm.Int32"/><Property Name="nciPreposto" Type="Edm.String" MaxLength="10"/><Property Name="numeroRisposteEL" Type="Edm.Int32"/><Property Name="numeroIrregEL" Type="Edm.Int32"/><Property Name="nciEL" Type="Edm.String" MaxLength="10"/><Property Name="numeroRisposteHT" Type="Edm.Int32"/><Property Name="numeroIrregHT" Type="Edm.Int32"/><Property Name="nciHT" Type="Edm.String" MaxLength="10"/><Property Name="numeroRisposteUTS" Type="Edm.Int32"/><Property Name="numeroIrregUTS" Type="Edm.Int32"/><Property Name="nciUTS" Type="Edm.String" MaxLength="10"/></EntityType><EntityType Name="nonConformitaUnitaOperativa"><Key><PropertyRef Name="unitaOperativa"/><PropertyRef Name="rischioSpecifico"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="unitaOperativa" Type="Edm.String" Nullable="false" MaxLength="10"/><Property Name="rischioSpecifico" Type="Edm.String" Nullable="false" MaxLength="5"/><Property Name="indiceNCI" Type="Edm.String" MaxLength="10"/><Property Name="numG" Type="Edm.Int32"/><Property Name="numGG" Type="Edm.Int32"/><Property Name="numGR" Type="Edm.Int32"/><Property Name="totaleRisposte" Type="Edm.Int32"/></EntityType><EntityType Name="numeroMinimoControlli"><Key><PropertyRef Name="soggetto_controllo"/><PropertyRef Name="contratto"/><PropertyRef Name="gruppoMerceologico"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="soggetto_controllo" Type="Edm.String" Nullable="false" MaxLength="20"/><Property Name="contratto" Type="Edm.String" Nullable="false" MaxLength="50"/><Property Name="gruppoMerceologico" Type="Edm.String" Nullable="false" MaxLength="20"/><Property Name="valoreVLCi" Type="Edm.String" MaxLength="10"/></EntityType><EntityType Name="numeroMinimoControlliDaEseguire"><Key><PropertyRef Name="soggetto_controllo"/><PropertyRef Name="contratto"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="soggetto_controllo" Type="Edm.String" Nullable="false" MaxLength="20"/><Property Name="contratto" Type="Edm.String" Nullable="false" MaxLength="50"/><Property Name="numeroMinimoControlli" Type="Edm.String" MaxLength="10"/><Property Name="controlliDaEseguire" Type="Edm.String" MaxLength="10"/><Property Name="controlliDaEseguireSafety" Type="Edm.String" MaxLength="10"/></EntityType><EntityType Name="numeroOperativiUO"><Key><PropertyRef Name="unitaOperativa"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="unitaOperativa" Type="Edm.String" Nullable="false" MaxLength="20"/><Property Name="numeroOperai" Type="Edm.Int32"/></EntityType><EntityType Name="oreLavorateUO"><Key><PropertyRef Name="unitaOperativa"/><PropertyRef Name="annoMeseCaricamento"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="unitaOperativa" Type="Edm.String" Nullable="false" MaxLength="10"/><Property Name="annoMeseCaricamento" Type="Edm.String" Nullable="false" MaxLength="6"/><Property Name="oreLavorate" Type="Edm.String" MaxLength="10"/></EntityType><EntityType Name="safetyIndex"><Key><PropertyRef Name="impresa"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="impresa" Type="Edm.String" Nullable="false" MaxLength="20"/><Property Name="safetyIndex" Type="Edm.String" MaxLength="10"/><Property Name="fatali" Type="Edm.Int32"/><Property Name="severi" Type="Edm.Int32"/><Property Name="significanti" Type="Edm.Int32"/><Property Name="ordinari" Type="Edm.Int32"/></EntityType><EntityType Name="safetyIndexAnnuiUE"><Key><PropertyRef Name="unitaOperativa"/><PropertyRef Name="dataEstrazionea"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="unitaOperativa" Type="Edm.String" Nullable="false" MaxLength="20"/><Property Name="dataEstrazionea" Type="Edm.String" Nullable="false" MaxLength="8"/><Property Name="safetyIndexUO" Type="Edm.String" MaxLength="10"/></EntityType><EntityType Name="safetyIndexEnel"><Key><PropertyRef Name="unitaOperativa"/></Key><Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="createdBy" Type="Edm.String" MaxLength="255"/><Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/><Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/><Property Name="unitaOperativa" Type="Edm.String" Nullable="false" MaxLength="20"/><Property Name="safetyIndex" Type="Edm.String" MaxLength="10"/><Property Name="fatali" Type="Edm.Int32"/><Property Name="severi" Type="Edm.Int32"/><Property Name="significanti" Type="Edm.Int32"/><Property Name="ordinari" Type="Edm.Int32"/></EntityType><EntityContainer Name="EntityContainer" m:IsDefaultEntityContainer="true"><EntitySet Name="NonConformityIndex" EntityType="CatalogServiceMSC.NonConformityIndex"/><EntitySet Name="cqiImpresa" EntityType="CatalogServiceMSC.cqiImpresa"/><EntitySet Name="frequenzaInfortuniImpresa" EntityType="CatalogServiceMSC.frequenzaInfortuniImpresa"/><EntitySet Name="frequenzaInfortuniImpresaRischioSpec" EntityType="CatalogServiceMSC.frequenzaInfortuniImpresaRischioSpec"/><EntitySet Name="frequenzaInfortuniUORischioSpec" EntityType="CatalogServiceMSC.frequenzaInfortuniUORischioSpec"/><EntitySet Name="frequenzaInfortuniUnitaOperativa" EntityType="CatalogServiceMSC.frequenzaInfortuniUnitaOperativa"/><EntitySet Name="indiceRischioInfortuni" EntityType="CatalogServiceMSC.indiceRischioInfortuni"/><EntitySet Name="indiciNonConformita" EntityType="CatalogServiceMSC.indiciNonConformita"/><EntitySet Name="matchingIndex" EntityType="CatalogServiceMSC.matchingIndex"/><EntitySet Name="nonConformitaPreposti" EntityType="CatalogServiceMSC.nonConformitaPreposti"/><EntitySet Name="nonConformitaUnitaOperativa" EntityType="CatalogServiceMSC.nonConformitaUnitaOperativa"/><EntitySet Name="numeroMinimoControlli" EntityType="CatalogServiceMSC.numeroMinimoControlli"/><EntitySet Name="numeroMinimoControlliDaEseguire" EntityType="CatalogServiceMSC.numeroMinimoControlliDaEseguire"/><EntitySet Name="numeroOperativiUO" EntityType="CatalogServiceMSC.numeroOperativiUO"/><EntitySet Name="oreLavorateUO" EntityType="CatalogServiceMSC.oreLavorateUO"/><EntitySet Name="safetyIndex" EntityType="CatalogServiceMSC.safetyIndex"/><EntitySet Name="safetyIndexAnnuiUE" EntityType="CatalogServiceMSC.safetyIndexAnnuiUE"/><EntitySet Name="safetyIndexEnel" EntityType="CatalogServiceMSC.safetyIndexEnel"/></EntityContainer><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/NonConformityIndex"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.NonConformityIndex/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.NonConformityIndex/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.NonConformityIndex/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.NonConformityIndex/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/cqiImpresa"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.cqiImpresa/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.cqiImpresa/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.cqiImpresa/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.cqiImpresa/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/frequenzaInfortuniImpresa"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.frequenzaInfortuniImpresa/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.frequenzaInfortuniImpresa/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.frequenzaInfortuniImpresa/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.frequenzaInfortuniImpresa/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/frequenzaInfortuniImpresaRischioSpec"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.frequenzaInfortuniImpresaRischioSpec/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.frequenzaInfortuniImpresaRischioSpec/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.frequenzaInfortuniImpresaRischioSpec/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.frequenzaInfortuniImpresaRischioSpec/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/frequenzaInfortuniUORischioSpec"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.frequenzaInfortuniUORischioSpec/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.frequenzaInfortuniUORischioSpec/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.frequenzaInfortuniUORischioSpec/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.frequenzaInfortuniUORischioSpec/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/frequenzaInfortuniUnitaOperativa"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.frequenzaInfortuniUnitaOperativa/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.frequenzaInfortuniUnitaOperativa/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.frequenzaInfortuniUnitaOperativa/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.frequenzaInfortuniUnitaOperativa/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/indiceRischioInfortuni"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.indiceRischioInfortuni/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.indiceRischioInfortuni/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.indiceRischioInfortuni/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.indiceRischioInfortuni/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/indiciNonConformita"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.indiciNonConformita/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.indiciNonConformita/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.indiciNonConformita/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.indiciNonConformita/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/matchingIndex"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.matchingIndex/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.matchingIndex/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.matchingIndex/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.matchingIndex/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/nonConformitaPreposti"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.nonConformitaPreposti/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.nonConformitaPreposti/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.nonConformitaPreposti/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.nonConformitaPreposti/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/nonConformitaUnitaOperativa"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.nonConformitaUnitaOperativa/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.nonConformitaUnitaOperativa/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.nonConformitaUnitaOperativa/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.nonConformitaUnitaOperativa/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/numeroMinimoControlli"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.numeroMinimoControlli/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.numeroMinimoControlli/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.numeroMinimoControlli/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.numeroMinimoControlli/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/numeroMinimoControlliDaEseguire"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.numeroMinimoControlliDaEseguire/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.numeroMinimoControlliDaEseguire/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.numeroMinimoControlliDaEseguire/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.numeroMinimoControlliDaEseguire/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/numeroOperativiUO"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.numeroOperativiUO/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.numeroOperativiUO/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.numeroOperativiUO/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.numeroOperativiUO/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/oreLavorateUO"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.oreLavorateUO/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.oreLavorateUO/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.oreLavorateUO/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.oreLavorateUO/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/safetyIndex"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.safetyIndex/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.safetyIndex/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.safetyIndex/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.safetyIndex/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/safetyIndexAnnuiUE"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.safetyIndexAnnuiUE/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.safetyIndexAnnuiUE/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.safetyIndexAnnuiUE/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.safetyIndexAnnuiUE/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.EntityContainer/safetyIndexEnel"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/></Record></Annotation><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions"><Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType"><PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/></Record></Annotation></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.safetyIndexEnel/createdAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.safetyIndexEnel/createdBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.safetyIndexEnel/modifiedAt"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations><Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceMSC.safetyIndexEnel/modifiedBy"><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/></Annotations></Schema></edmx:DataServices></edmx:Edmx>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="CatalogServiceMSC" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityContainer Name="EntityContainer" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="NonConformityIndex" EntityType="CatalogServiceMSC.NonConformityIndex"/>
+                <EntitySet Name="cqiImpresa" EntityType="CatalogServiceMSC.cqiImpresa"/>
+                <EntitySet Name="frequenzaInfortuniImpresa" EntityType="CatalogServiceMSC.frequenzaInfortuniImpresa"/>
+                <EntitySet Name="frequenzaInfortuniImpresaRischioSpec" EntityType="CatalogServiceMSC.frequenzaInfortuniImpresaRischioSpec"/>
+                <EntitySet Name="frequenzaInfortuniUORischioSpec" EntityType="CatalogServiceMSC.frequenzaInfortuniUORischioSpec"/>
+                <EntitySet Name="frequenzaInfortuniUnitaOperativa" EntityType="CatalogServiceMSC.frequenzaInfortuniUnitaOperativa"/>
+                <EntitySet Name="indiceRischioInfortuni" EntityType="CatalogServiceMSC.indiceRischioInfortuni"/>
+                <EntitySet Name="indiciNonConformita" EntityType="CatalogServiceMSC.indiciNonConformita"/>
+                <EntitySet Name="matchingIndex" EntityType="CatalogServiceMSC.matchingIndex"/>
+                <EntitySet Name="nonConformitaPreposti" EntityType="CatalogServiceMSC.nonConformitaPreposti"/>
+                <EntitySet Name="nonConformitaUnitaOperativa" EntityType="CatalogServiceMSC.nonConformitaUnitaOperativa"/>
+                <EntitySet Name="numeroMinimoControlli" EntityType="CatalogServiceMSC.numeroMinimoControlli"/>
+                <EntitySet Name="numeroMinimoControlliDaEseguire" EntityType="CatalogServiceMSC.numeroMinimoControlliDaEseguire"/>
+                <EntitySet Name="numeroOperativiUO" EntityType="CatalogServiceMSC.numeroOperativiUO"/>
+                <EntitySet Name="oreLavorateUO" EntityType="CatalogServiceMSC.oreLavorateUO"/>
+                <EntitySet Name="safetyIndex" EntityType="CatalogServiceMSC.safetyIndex"/>
+                <EntitySet Name="safetyIndexAnnuiUE" EntityType="CatalogServiceMSC.safetyIndexAnnuiUE"/>
+                <EntitySet Name="safetyIndexEnel" EntityType="CatalogServiceMSC.safetyIndexEnel"/>
+            </EntityContainer>
+            <EntityType Name="NonConformityIndex">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="soggetto_controllo"/>
+                    <PropertyRef Name="CodTipoIndice"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="soggetto_controllo" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="tipo" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CodTipoIndice" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="Indice" Type="Edm.String" MaxLength="10"/>
+                <Property Name="numG" Type="Edm.Int32"/>
+                <Property Name="numGG" Type="Edm.Int32"/>
+                <Property Name="numGR" Type="Edm.Int32"/>
+                <Property Name="NCRischio" Type="Edm.String" MaxLength="10"/>
+                <Property Name="ragioneSociale" Type="Edm.String" MaxLength="255"/>
+            </EntityType>
+            <EntityType Name="cqiImpresa">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="impresa"/>
+                    <PropertyRef Name="contratto"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="impresa" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="contratto" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="cqi" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="frequenzaInfortuniImpresa">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="soggetto_controllo"/>
+                    <PropertyRef Name="data"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="soggetto_controllo" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="data" Type="Edm.String" MaxLength="8" Nullable="false"/>
+                <Property Name="valoreFRi" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="frequenzaInfortuniImpresaRischioSpec">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="soggetto_controllo"/>
+                    <PropertyRef Name="rischioSpecifico"/>
+                    <PropertyRef Name="data"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="soggetto_controllo" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="rischioSpecifico" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="data" Type="Edm.String" MaxLength="8" Nullable="false"/>
+                <Property Name="valoreFRi" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="frequenzaInfortuniUORischioSpec">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="unitaOperativa"/>
+                    <PropertyRef Name="rischioSpecifico"/>
+                    <PropertyRef Name="data"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="unitaOperativa" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="rischioSpecifico" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="data" Type="Edm.String" MaxLength="8" Nullable="false"/>
+                <Property Name="valoreFRi" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="frequenzaInfortuniUnitaOperativa">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="unitaOperativa"/>
+                    <PropertyRef Name="data"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="unitaOperativa" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="data" Type="Edm.String" MaxLength="8" Nullable="false"/>
+                <Property Name="valoreFRi" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="indiceRischioInfortuni">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="soggetto_controllo"/>
+                    <PropertyRef Name="data"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="soggetto_controllo" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="data" Type="Edm.String" MaxLength="8" Nullable="false"/>
+                <Property Name="indiceDiRischio" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="indiciNonConformita">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="soggetto_controllo"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="soggetto_controllo" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="tipo" Type="Edm.String" MaxLength="1"/>
+                <Property Name="indiceNCI" Type="Edm.String" MaxLength="10"/>
+                <Property Name="numG" Type="Edm.Int32"/>
+                <Property Name="numGG" Type="Edm.Int32"/>
+                <Property Name="numGR" Type="Edm.Int32"/>
+                <Property Name="totRisposte" Type="Edm.Int32"/>
+                <Property Name="indiceNCIEL" Type="Edm.String" MaxLength="10"/>
+                <Property Name="numGEL" Type="Edm.Int32"/>
+                <Property Name="numGGEL" Type="Edm.Int32"/>
+                <Property Name="numGREL" Type="Edm.Int32"/>
+                <Property Name="NCRischioEL" Type="Edm.String" MaxLength="10"/>
+                <Property Name="indiceNCIHT" Type="Edm.String" MaxLength="10"/>
+                <Property Name="numGHT" Type="Edm.Int32"/>
+                <Property Name="numGGHT" Type="Edm.Int32"/>
+                <Property Name="numGRHT" Type="Edm.Int32"/>
+                <Property Name="NCRischioHT" Type="Edm.String" MaxLength="10"/>
+                <Property Name="indiceNCIUTS" Type="Edm.String" MaxLength="10"/>
+                <Property Name="numGUTS" Type="Edm.Int32"/>
+                <Property Name="numGGUTS" Type="Edm.Int32"/>
+                <Property Name="numGRUTS" Type="Edm.Int32"/>
+                <Property Name="NCRischioUTS" Type="Edm.String" MaxLength="10"/>
+                <Property Name="ragioneSociale" Type="Edm.String" MaxLength="255"/>
+            </EntityType>
+            <EntityType Name="matchingIndex">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="idCantiere"/>
+                    <PropertyRef Name="idControllore"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="idCantiere" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="idControllore" Type="Edm.String" MaxLength="12" Nullable="false"/>
+                <Property Name="matchingIndex" Type="Edm.Decimal" sap:variable-scale="true"/>
+            </EntityType>
+            <EntityType Name="nonConformitaPreposti">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="preposto"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="preposto" Type="Edm.String" MaxLength="12" Nullable="false"/>
+                <Property Name="tipo" Type="Edm.String" MaxLength="1"/>
+                <Property Name="data" Type="Edm.String" MaxLength="8"/>
+                <Property Name="sommaG" Type="Edm.Int32"/>
+                <Property Name="sommaGG" Type="Edm.Int32"/>
+                <Property Name="sommaGR" Type="Edm.Int32"/>
+                <Property Name="totaleIrregolarita" Type="Edm.Int32"/>
+                <Property Name="totaleDomande" Type="Edm.Int32"/>
+                <Property Name="nciPreposto" Type="Edm.String" MaxLength="10"/>
+                <Property Name="numeroRisposteEL" Type="Edm.Int32"/>
+                <Property Name="numeroIrregEL" Type="Edm.Int32"/>
+                <Property Name="nciEL" Type="Edm.String" MaxLength="10"/>
+                <Property Name="numeroRisposteHT" Type="Edm.Int32"/>
+                <Property Name="numeroIrregHT" Type="Edm.Int32"/>
+                <Property Name="nciHT" Type="Edm.String" MaxLength="10"/>
+                <Property Name="numeroRisposteUTS" Type="Edm.Int32"/>
+                <Property Name="numeroIrregUTS" Type="Edm.Int32"/>
+                <Property Name="nciUTS" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="nonConformitaUnitaOperativa">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="unitaOperativa"/>
+                    <PropertyRef Name="rischioSpecifico"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="unitaOperativa" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="rischioSpecifico" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="indiceNCI" Type="Edm.String" MaxLength="10"/>
+                <Property Name="numG" Type="Edm.Int32"/>
+                <Property Name="numGG" Type="Edm.Int32"/>
+                <Property Name="numGR" Type="Edm.Int32"/>
+                <Property Name="totaleRisposte" Type="Edm.Int32"/>
+            </EntityType>
+            <EntityType Name="numeroMinimoControlli">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="soggetto_controllo"/>
+                    <PropertyRef Name="contratto"/>
+                    <PropertyRef Name="gruppoMerceologico"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="soggetto_controllo" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="contratto" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="gruppoMerceologico" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="valoreVLCi" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="numeroMinimoControlliDaEseguire">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="soggetto_controllo"/>
+                    <PropertyRef Name="contratto"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="soggetto_controllo" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="contratto" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="numeroMinimoControlli" Type="Edm.String" MaxLength="10"/>
+                <Property Name="controlliDaEseguire" Type="Edm.String" MaxLength="10"/>
+                <Property Name="controlliDaEseguireSafety" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="numeroOperativiUO">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="unitaOperativa"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="unitaOperativa" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="numeroOperai" Type="Edm.Int32"/>
+            </EntityType>
+            <EntityType Name="oreLavorateUO">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="unitaOperativa"/>
+                    <PropertyRef Name="annoMeseCaricamento"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="unitaOperativa" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="annoMeseCaricamento" Type="Edm.String" MaxLength="6" Nullable="false"/>
+                <Property Name="oreLavorate" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="safetyIndex">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="impresa"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="impresa" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="safetyIndex" Type="Edm.String" MaxLength="10"/>
+                <Property Name="fatali" Type="Edm.Int32"/>
+                <Property Name="severi" Type="Edm.Int32"/>
+                <Property Name="significanti" Type="Edm.Int32"/>
+                <Property Name="ordinari" Type="Edm.Int32"/>
+            </EntityType>
+            <EntityType Name="safetyIndexAnnuiUE">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="unitaOperativa"/>
+                    <PropertyRef Name="dataEstrazionea"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="unitaOperativa" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="dataEstrazionea" Type="Edm.String" MaxLength="8" Nullable="false"/>
+                <Property Name="safetyIndexUO" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="safetyIndexEnel">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="unitaOperativa"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="unitaOperativa" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="safetyIndex" Type="Edm.String" MaxLength="10"/>
+                <Property Name="fatali" Type="Edm.Int32"/>
+                <Property Name="severi" Type="Edm.Int32"/>
+                <Property Name="significanti" Type="Edm.Int32"/>
+                <Property Name="ordinari" Type="Edm.Int32"/>
+            </EntityType>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/NonConformityIndex" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.NonConformityIndex/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.NonConformityIndex/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.NonConformityIndex/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.NonConformityIndex/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/cqiImpresa" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.cqiImpresa/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.cqiImpresa/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.cqiImpresa/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.cqiImpresa/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/frequenzaInfortuniImpresa" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.frequenzaInfortuniImpresa/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.frequenzaInfortuniImpresa/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.frequenzaInfortuniImpresa/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.frequenzaInfortuniImpresa/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/frequenzaInfortuniImpresaRischioSpec" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.frequenzaInfortuniImpresaRischioSpec/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.frequenzaInfortuniImpresaRischioSpec/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.frequenzaInfortuniImpresaRischioSpec/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.frequenzaInfortuniImpresaRischioSpec/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/frequenzaInfortuniUORischioSpec" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.frequenzaInfortuniUORischioSpec/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.frequenzaInfortuniUORischioSpec/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.frequenzaInfortuniUORischioSpec/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.frequenzaInfortuniUORischioSpec/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/frequenzaInfortuniUnitaOperativa" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.frequenzaInfortuniUnitaOperativa/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.frequenzaInfortuniUnitaOperativa/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.frequenzaInfortuniUnitaOperativa/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.frequenzaInfortuniUnitaOperativa/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/indiceRischioInfortuni" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.indiceRischioInfortuni/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.indiceRischioInfortuni/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.indiceRischioInfortuni/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.indiceRischioInfortuni/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/indiciNonConformita" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.indiciNonConformita/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.indiciNonConformita/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.indiciNonConformita/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.indiciNonConformita/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/matchingIndex" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.matchingIndex/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.matchingIndex/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.matchingIndex/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.matchingIndex/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/nonConformitaPreposti" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.nonConformitaPreposti/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.nonConformitaPreposti/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.nonConformitaPreposti/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.nonConformitaPreposti/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/nonConformitaUnitaOperativa" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.nonConformitaUnitaOperativa/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.nonConformitaUnitaOperativa/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.nonConformitaUnitaOperativa/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.nonConformitaUnitaOperativa/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/numeroMinimoControlli" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.numeroMinimoControlli/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.numeroMinimoControlli/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.numeroMinimoControlli/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.numeroMinimoControlli/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/numeroMinimoControlliDaEseguire" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.numeroMinimoControlliDaEseguire/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.numeroMinimoControlliDaEseguire/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.numeroMinimoControlliDaEseguire/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.numeroMinimoControlliDaEseguire/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/numeroOperativiUO" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.numeroOperativiUO/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.numeroOperativiUO/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.numeroOperativiUO/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.numeroOperativiUO/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/oreLavorateUO" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.oreLavorateUO/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.oreLavorateUO/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.oreLavorateUO/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.oreLavorateUO/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/safetyIndex" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.safetyIndex/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.safetyIndex/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.safetyIndex/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.safetyIndex/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/safetyIndexAnnuiUE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.safetyIndexAnnuiUE/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.safetyIndexAnnuiUE/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.safetyIndexAnnuiUE/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.safetyIndexAnnuiUE/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.EntityContainer/safetyIndexEnel" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.safetyIndexEnel/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.safetyIndexEnel/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.safetyIndexEnel/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceMSC.safetyIndexEnel/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

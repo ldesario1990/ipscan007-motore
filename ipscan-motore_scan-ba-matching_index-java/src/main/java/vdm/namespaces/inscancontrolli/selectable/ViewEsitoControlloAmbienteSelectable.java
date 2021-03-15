@@ -38,7 +38,10 @@ import vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente;
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#NOTA NOTA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#STATO_CONTROLLO STATO_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#TIPO TIPO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#INDIRIZZO INDIRIZZO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#AREA_OPERATIVA AREA_OPERATIVA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#ZONA ZONA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#UNITA_OPERATIVA UNITA_OPERATIVA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#TIPO_CONTROLLO TIPO_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#ESITO_CONTROLLO ESITO_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#NUM_CONFORMITA NUM_CONFORMITA}</li>
@@ -46,10 +49,16 @@ import vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente;
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#PROFILO PROFILO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#ID_TEAM ID_TEAM}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#NOME_TEAM NOME_TEAM}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#ESCLUSIVO_TEAM ESCLUSIVO_TEAM}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#TESTO_DOMANDA TESTO_DOMANDA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#PESO_DOMANDA PESO_DOMANDA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#ID_RAGGRUPPAMENTO ID_RAGGRUPPAMENTO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#CODICE_IDENTIFICATIVO CODICE_IDENTIFICATIVO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#TIPO_RISCHIO TIPO_RISCHIO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#STOP_WORK_POLICY STOP_WORK_POLICY}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#RAGIONE_SOCIALE RAGIONE_SOCIALE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#TIPO_CREAZIONE TIPO_CREAZIONE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#CREATORE CREATORE}</li>
  * </ul>
  * 
  */

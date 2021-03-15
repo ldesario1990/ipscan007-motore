@@ -29,6 +29,8 @@ public class AllegatiControlloByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscancontrolli.AllegatiControllo AllegatiControllo} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param idControllo
      *     
      * @param servicePath
@@ -38,8 +40,9 @@ public class AllegatiControlloByKeyFluentHelper
      */
     public AllegatiControlloByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final UUID idAllegato, final String idControllo) {
+        final String servicePath, final String companyCode, final UUID idAllegato, final String idControllo) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("idAllegato", idAllegato);
         this.key.put("idControllo", idControllo);
     }

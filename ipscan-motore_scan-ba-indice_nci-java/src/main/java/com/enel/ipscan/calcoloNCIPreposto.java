@@ -20,6 +20,7 @@ import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
 
+import com.enel.ipscan.connection.DestSingleton;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;  
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
@@ -97,21 +98,24 @@ public class calcoloNCIPreposto extends HttpServlet {
 
 			// Coefficiente irregolarità GRAVI
 			List<Coefficienti> listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
-			.filter(Coefficienti.ID_COEFF.eq("addendoParametroNCG")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
+			.filter(Coefficienti.ID_COEFF.eq("addendoParametroNCG")).select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+			// .filter(Coefficienti.ID_COEFF.eq("addendoParametroNCG")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 			listaCoefficienti.forEach( coefficiente -> {
 					paramG  = Float.valueOf(coefficiente.getValore().toString());
 				}
 			);
 			// Coefficiente irregolarità GRAVISSIME
 			listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
-			.filter(Coefficienti.ID_COEFF.eq("addendParametroNCGG")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
+			.filter(Coefficienti.ID_COEFF.eq("addendParametroNCGG")).select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+			// .filter(Coefficienti.ID_COEFF.eq("addendParametroNCGG")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 			listaCoefficienti.forEach( coefficiente -> {
 					paramGG  = Float.valueOf(coefficiente.getValore().toString());
 				}
 			);
 			// Coefficiente irregolarità RILEVANTI
 			listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
-			.filter(Coefficienti.ID_COEFF.eq("addendoParametroNCR")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
+			.filter(Coefficienti.ID_COEFF.eq("addendoParametroNCR")).select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+			// .filter(Coefficienti.ID_COEFF.eq("addendoParametroNCR")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 			listaCoefficienti.forEach( coefficiente -> {
 					paramGR  = Float.valueOf(coefficiente.getValore().toString());
 				}
@@ -128,7 +132,8 @@ public class calcoloNCIPreposto extends HttpServlet {
 			// Leggo i preposti dalla view creata sul microservizio cantieri
 			final List<ListaPreposti> listaPreposti = servizioCantieri.getAllListaPreposti().select()
 				.filter(ListaPreposti.MATRICOLA_PREPOSTO.ne(""))
-				.execute(new ErpConfigContext("destinazioneCantieri"));
+				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+				// .execute(new ErpConfigContext("destinazioneCantieri"));
 			
 			// Per ogni preposto leggo i controlli autorizzati nei quali è coinvolto
 			
@@ -155,7 +160,8 @@ public class calcoloNCIPreposto extends HttpServlet {
 					final List<Controllo> listaControlli = servizioControlli.getAllControllo().select()
 						.filter(Controllo.STATO_CONTROLLO.eq("AU"))
 						.filter(Controllo.PREPOSTO.eq(listaPreposti.get(PrepostiIndex).getMatricola_preposto()))
-						.execute(new ErpConfigContext("destinazioneControlli"));
+						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+						// .execute(new ErpConfigContext("destinazioneControlli"));
 				
 					// Per ogni controllo leggo l'associazione TESTATA_TEMPLATE che conserva il numero di non conformità
 					// e considero solo le testate checklist che riportano il flag di "utile ai fini del calcolo" ereditato dai template checklist
@@ -167,7 +173,8 @@ public class calcoloNCIPreposto extends HttpServlet {
 							final List<Testata_Template> listaTestataTemplate = servizioControlli.getAllTestata_Template().select()
 							.filter(Testata_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
 							.filter(Testata_Template.CALCOLO_NC.eq("Y"))
-							.execute(new ErpConfigContext("destinazioneControlli"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+							// .execute(new ErpConfigContext("destinazioneControlli"));
 							
 							// Per ogni TESTATA_TEMPLATE SOMMO LE IRREGOLARITA'
 						
@@ -184,7 +191,8 @@ public class calcoloNCIPreposto extends HttpServlet {
 										.filter(Posizione_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
 										.filter(Posizione_Template.ID_TEMPLATE.eq(testataTemplate.getIdTemplate()))
 										.filter(Posizione_Template.RISPOSTA.ne("na"))
-										.execute(new ErpConfigContext("destinazioneControlli"));
+										.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+										// .execute(new ErpConfigContext("destinazioneControlli"));
 										
 									totaleDomande += listaRisposteTOT.size();
 								}
@@ -206,7 +214,8 @@ public class calcoloNCIPreposto extends HttpServlet {
 										.filter(Posizione_Template.ID_TEMPLATE.eq(testataTemplate.getIdTemplate()))
 										.filter(Posizione_Template.RISPOSTA.ne("na"))
 										.filter(Posizione_Template.TIPO_RISCHIO.eq(rischioSpecifico))
-										.execute(new ErpConfigContext("destinazioneControlli"));
+										.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+										// .execute(new ErpConfigContext("destinazioneControlli"));
 
 										// Sommo le irregolarità (somma parziale, viene poi spostata ndel sommatore per rischio specifico)
 										totaleIrregolarita = 0;
@@ -280,24 +289,41 @@ public class calcoloNCIPreposto extends HttpServlet {
 					nuovoNonConformitaPreposti.setSommaGR((int)sommaGR);
 					nuovoNonConformitaPreposti.setTotaleIrregolarita((int)totaleIrregolarita);
 					nuovoNonConformitaPreposti.setTotaleDomande((int)totaleDomande);
-					nuovoNonConformitaPreposti.setNciPreposto(String.valueOf(nciPreposto));
+					if (String.valueOf(nciPreposto).length() > 10) {
+						nuovoNonConformitaPreposti.setNciPreposto(String.valueOf(nciPreposto).substring(0,10));
+					} else {
+						nuovoNonConformitaPreposti.setNciPreposto(String.valueOf(nciPreposto));
+					}
 					
 					nuovoNonConformitaPreposti.setNumeroRisposteEL((int)totaleRisposteEL);
 					nuovoNonConformitaPreposti.setNumeroIrregEL((int)totaleIrregolaritaEL);
-					nuovoNonConformitaPreposti.setNciEL(String.valueOf(nciEL));
+					if (String.valueOf(nciEL).length() > 10) {
+						nuovoNonConformitaPreposti.setNciEL(String.valueOf(nciEL).substring(0,10));
+					} else {
+						nuovoNonConformitaPreposti.setNciEL(String.valueOf(nciEL));
+					}
 					
 					nuovoNonConformitaPreposti.setNumeroRisposteHT((int)totaleRisposteHT);
 					nuovoNonConformitaPreposti.setNumeroIrregHT((int)totaleIrregolaritaHT);
-					nuovoNonConformitaPreposti.setNciHT(String.valueOf(nciHT));
+					if (String.valueOf(nciHT).length() > 10) {
+						nuovoNonConformitaPreposti.setNciHT(String.valueOf(nciHT).substring(0,10));
+					} else {
+						nuovoNonConformitaPreposti.setNciHT(String.valueOf(nciHT));
+					}
 					
 					//nuovoNonConformitaPreposti.setNumeroRisposteUTS((int)totaleRisposteUTS);
 					nuovoNonConformitaPreposti.setNumeroRisposteUTS((int)totaleRisposteMR);
 					//nuovoNonConformitaPreposti.setNumeroIrregUTS((int)totaleIrregolaritaUTS);
 					nuovoNonConformitaPreposti.setNumeroIrregUTS((int)totaleIrregolaritaMR);
 					//nuovoNonConformitaPreposti.setNciUTS(String.valueOf(nciUTS));
-					nuovoNonConformitaPreposti.setNciUTS(String.valueOf(nciMR));
+					if (String.valueOf(nciMR).length() > 10) {
+						nuovoNonConformitaPreposti.setNciUTS(String.valueOf(nciMR).substring(0,10));
+					} else {
+						nuovoNonConformitaPreposti.setNciUTS(String.valueOf(nciMR));
+					}
 
-					new DefaultInSCANMotoreCalcoloService().createNonConformitaPreposti(nuovoNonConformitaPreposti).execute(new ErpConfigContext("destinazioneMotore"));
+					new DefaultInSCANMotoreCalcoloService().createNonConformitaPreposti(nuovoNonConformitaPreposti).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+					// new DefaultInSCANMotoreCalcoloService().createNonConformitaPreposti(nuovoNonConformitaPreposti).execute(new ErpConfigContext("destinazioneMotore"));
 					
 					sJobOutput += new Gson().toJson(nuovoNonConformitaPreposti) + "\n";
 
@@ -305,7 +331,8 @@ public class calcoloNCIPreposto extends HttpServlet {
 				catch (Exception e) {
 					try {
 						// Record per update
-						new DefaultInSCANMotoreCalcoloService().updateNonConformitaPreposti(nuovoNonConformitaPreposti).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+						new DefaultInSCANMotoreCalcoloService().updateNonConformitaPreposti(nuovoNonConformitaPreposti).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						// new DefaultInSCANMotoreCalcoloService().updateNonConformitaPreposti(nuovoNonConformitaPreposti).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 					} 
 					catch (ODataException erroreOdata) {
 						erroreOdata.printStackTrace();
@@ -331,7 +358,8 @@ public class calcoloNCIPreposto extends HttpServlet {
 		StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 			
 		// Preparo l'header della chimata di aggiornamento dello stato del JOB
-		HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+		HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 		HttpPut putRequest = new HttpPut(jobToUpdate);
 		putRequest.addHeader("content-type", "application/json");
 		putRequest.setEntity(requestBodyToString);

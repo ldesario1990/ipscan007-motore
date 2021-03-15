@@ -143,6 +143,23 @@ public class Controllori
      */
     public final static ControlloriField<String> MODIFIED_BY = new ControlloriField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static ControlloriField<String> COMPANY_CODE = new ControlloriField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 12 <p>Original property name from the Odata EDM: <b>user</b></p>
      * 
      * @return
@@ -223,6 +240,38 @@ public class Controllori
      * 
      */
     public final static ControlloriField<String> COGNOME = new ControlloriField<String>("cognome");
+    /**
+     * Constraints: Not nullable, Maximum length: 100 <p>Original property name from the Odata EDM: <b>email</b></p>
+     * 
+     * @return
+     *     The email contained in this entity.
+     */
+    @SerializedName("email")
+    @JsonProperty("email")
+    @Nullable
+    @ODataField(odataName = "email")
+    private String email;
+    /**
+     * Use with available fluent helpers to apply the <b>email</b> field to query operations.
+     * 
+     */
+    public final static ControlloriField<String> EMAIL = new ControlloriField<String>("email");
+    /**
+     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>ruolo</b></p>
+     * 
+     * @return
+     *     The ruolo contained in this entity.
+     */
+    @SerializedName("ruolo")
+    @JsonProperty("ruolo")
+    @Nullable
+    @ODataField(odataName = "ruolo")
+    private String ruolo;
+    /**
+     * Use with available fluent helpers to apply the <b>ruolo</b> field to query operations.
+     * 
+     */
+    public final static ControlloriField<String> RUOLO = new ControlloriField<String>("ruolo");
     /**
      * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>tipologia_utente</b></p>
      * 
@@ -527,6 +576,150 @@ public class Controllori
      * 
      */
     public final static ControlloriField<String> DATA_INDISPONIBILITA = new ControlloriField<String>("dataIndisponibilita");
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>FlagDispatching</b></p>
+     * 
+     * @return
+     *     The flagDispatching contained in this entity.
+     */
+    @SerializedName("FlagDispatching")
+    @JsonProperty("FlagDispatching")
+    @Nullable
+    @ODataField(odataName = "FlagDispatching")
+    private String flagDispatching;
+    /**
+     * Use with available fluent helpers to apply the <b>FlagDispatching</b> field to query operations.
+     * 
+     */
+    public final static ControlloriField<String> FLAG_DISPATCHING = new ControlloriField<String>("FlagDispatching");
+    /**
+     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>matricolaResponsabile</b></p>
+     * 
+     * @return
+     *     The matricolaResponsabile contained in this entity.
+     */
+    @SerializedName("matricolaResponsabile")
+    @JsonProperty("matricolaResponsabile")
+    @Nullable
+    @ODataField(odataName = "matricolaResponsabile")
+    private String matricolaResponsabile;
+    /**
+     * Use with available fluent helpers to apply the <b>matricolaResponsabile</b> field to query operations.
+     * 
+     */
+    public final static ControlloriField<String> MATRICOLA_RESPONSABILE = new ControlloriField<String>("matricolaResponsabile");
+    /**
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>nominativoResponsabile</b></p>
+     * 
+     * @return
+     *     The nominativoResponsabile contained in this entity.
+     */
+    @SerializedName("nominativoResponsabile")
+    @JsonProperty("nominativoResponsabile")
+    @Nullable
+    @ODataField(odataName = "nominativoResponsabile")
+    private String nominativoResponsabile;
+    /**
+     * Use with available fluent helpers to apply the <b>nominativoResponsabile</b> field to query operations.
+     * 
+     */
+    public final static ControlloriField<String> NOMINATIVO_RESPONSABILE = new ControlloriField<String>("nominativoResponsabile");
+    /**
+     * Constraints: Not nullable, Maximum length: 100 <p>Original property name from the Odata EDM: <b>emailResponsabile</b></p>
+     * 
+     * @return
+     *     The emailResponsabile contained in this entity.
+     */
+    @SerializedName("emailResponsabile")
+    @JsonProperty("emailResponsabile")
+    @Nullable
+    @ODataField(odataName = "emailResponsabile")
+    private String emailResponsabile;
+    /**
+     * Use with available fluent helpers to apply the <b>emailResponsabile</b> field to query operations.
+     * 
+     */
+    public final static ControlloriField<String> EMAIL_RESPONSABILE = new ControlloriField<String>("emailResponsabile");
+    /**
+     * Constraints: Not nullable, Maximum length: 8 <p>Original property name from the Odata EDM: <b>unitaOrganizzativaResponsabile</b></p>
+     * 
+     * @return
+     *     The unitaOrganizzativaResponsabile contained in this entity.
+     */
+    @SerializedName("unitaOrganizzativaResponsabile")
+    @JsonProperty("unitaOrganizzativaResponsabile")
+    @Nullable
+    @ODataField(odataName = "unitaOrganizzativaResponsabile")
+    private String unitaOrganizzativaResponsabile;
+    /**
+     * Use with available fluent helpers to apply the <b>unitaOrganizzativaResponsabile</b> field to query operations.
+     * 
+     */
+    public final static ControlloriField<String> UNITA_ORGANIZZATIVA_RESPONSABILE = new ControlloriField<String>("unitaOrganizzativaResponsabile");
+    /**
+     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>matricolaResponsabileHSE</b></p>
+     * 
+     * @return
+     *     The matricolaResponsabileHSE contained in this entity.
+     */
+    @SerializedName("matricolaResponsabileHSE")
+    @JsonProperty("matricolaResponsabileHSE")
+    @Nullable
+    @ODataField(odataName = "matricolaResponsabileHSE")
+    private String matricolaResponsabileHSE;
+    /**
+     * Use with available fluent helpers to apply the <b>matricolaResponsabileHSE</b> field to query operations.
+     * 
+     */
+    public final static ControlloriField<String> MATRICOLA_RESPONSABILE_HSE = new ControlloriField<String>("matricolaResponsabileHSE");
+    /**
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>nominativoResponsabileHSE</b></p>
+     * 
+     * @return
+     *     The nominativoResponsabileHSE contained in this entity.
+     */
+    @SerializedName("nominativoResponsabileHSE")
+    @JsonProperty("nominativoResponsabileHSE")
+    @Nullable
+    @ODataField(odataName = "nominativoResponsabileHSE")
+    private String nominativoResponsabileHSE;
+    /**
+     * Use with available fluent helpers to apply the <b>nominativoResponsabileHSE</b> field to query operations.
+     * 
+     */
+    public final static ControlloriField<String> NOMINATIVO_RESPONSABILE_HSE = new ControlloriField<String>("nominativoResponsabileHSE");
+    /**
+     * Constraints: Not nullable, Maximum length: 100 <p>Original property name from the Odata EDM: <b>emailResponsabileHSE</b></p>
+     * 
+     * @return
+     *     The emailResponsabileHSE contained in this entity.
+     */
+    @SerializedName("emailResponsabileHSE")
+    @JsonProperty("emailResponsabileHSE")
+    @Nullable
+    @ODataField(odataName = "emailResponsabileHSE")
+    private String emailResponsabileHSE;
+    /**
+     * Use with available fluent helpers to apply the <b>emailResponsabileHSE</b> field to query operations.
+     * 
+     */
+    public final static ControlloriField<String> EMAIL_RESPONSABILE_HSE = new ControlloriField<String>("emailResponsabileHSE");
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flag_controlloreFamigliaHSE</b></p>
+     * 
+     * @return
+     *     The flag_controlloreFamigliaHSE contained in this entity.
+     */
+    @SerializedName("flag_controlloreFamigliaHSE")
+    @JsonProperty("flag_controlloreFamigliaHSE")
+    @Nullable
+    @ODataField(odataName = "flag_controlloreFamigliaHSE")
+    private String flag_controlloreFamigliaHSE;
+    /**
+     * Use with available fluent helpers to apply the <b>flag_controlloreFamigliaHSE</b> field to query operations.
+     * 
+     */
+    public final static ControlloriField<String> FLAG_CONTROLLORE_FAMIGLIA_HSE = new ControlloriField<String>("flag_controlloreFamigliaHSE");
 
     /**
      * {@inheritDoc}
@@ -588,6 +781,19 @@ public class Controllori
         final String modifiedBy) {
         rememberChangedField("modifiedBy", this.modifiedBy);
         this.modifiedBy = modifiedBy;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
     }
 
     /**
@@ -653,6 +859,32 @@ public class Controllori
         final String cognome) {
         rememberChangedField("cognome", this.cognome);
         this.cognome = cognome;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 100 <p>Original property name from the Odata EDM: <b>email</b></p>
+     * 
+     * @param email
+     *     The email to set.
+     */
+    public void setEmail(
+        @Nullable
+        final String email) {
+        rememberChangedField("email", this.email);
+        this.email = email;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>ruolo</b></p>
+     * 
+     * @param ruolo
+     *     The ruolo to set.
+     */
+    public void setRuolo(
+        @Nullable
+        final String ruolo) {
+        rememberChangedField("ruolo", this.ruolo);
+        this.ruolo = ruolo;
     }
 
     /**
@@ -902,6 +1134,123 @@ public class Controllori
         this.dataIndisponibilita = dataIndisponibilita;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>FlagDispatching</b></p>
+     * 
+     * @param flagDispatching
+     *     The flagDispatching to set.
+     */
+    public void setFlagDispatching(
+        @Nullable
+        final String flagDispatching) {
+        rememberChangedField("FlagDispatching", this.flagDispatching);
+        this.flagDispatching = flagDispatching;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>matricolaResponsabile</b></p>
+     * 
+     * @param matricolaResponsabile
+     *     The matricolaResponsabile to set.
+     */
+    public void setMatricolaResponsabile(
+        @Nullable
+        final String matricolaResponsabile) {
+        rememberChangedField("matricolaResponsabile", this.matricolaResponsabile);
+        this.matricolaResponsabile = matricolaResponsabile;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>nominativoResponsabile</b></p>
+     * 
+     * @param nominativoResponsabile
+     *     The nominativoResponsabile to set.
+     */
+    public void setNominativoResponsabile(
+        @Nullable
+        final String nominativoResponsabile) {
+        rememberChangedField("nominativoResponsabile", this.nominativoResponsabile);
+        this.nominativoResponsabile = nominativoResponsabile;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 100 <p>Original property name from the Odata EDM: <b>emailResponsabile</b></p>
+     * 
+     * @param emailResponsabile
+     *     The emailResponsabile to set.
+     */
+    public void setEmailResponsabile(
+        @Nullable
+        final String emailResponsabile) {
+        rememberChangedField("emailResponsabile", this.emailResponsabile);
+        this.emailResponsabile = emailResponsabile;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 8 <p>Original property name from the Odata EDM: <b>unitaOrganizzativaResponsabile</b></p>
+     * 
+     * @param unitaOrganizzativaResponsabile
+     *     The unitaOrganizzativaResponsabile to set.
+     */
+    public void setUnitaOrganizzativaResponsabile(
+        @Nullable
+        final String unitaOrganizzativaResponsabile) {
+        rememberChangedField("unitaOrganizzativaResponsabile", this.unitaOrganizzativaResponsabile);
+        this.unitaOrganizzativaResponsabile = unitaOrganizzativaResponsabile;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>matricolaResponsabileHSE</b></p>
+     * 
+     * @param matricolaResponsabileHSE
+     *     The matricolaResponsabileHSE to set.
+     */
+    public void setMatricolaResponsabileHSE(
+        @Nullable
+        final String matricolaResponsabileHSE) {
+        rememberChangedField("matricolaResponsabileHSE", this.matricolaResponsabileHSE);
+        this.matricolaResponsabileHSE = matricolaResponsabileHSE;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>nominativoResponsabileHSE</b></p>
+     * 
+     * @param nominativoResponsabileHSE
+     *     The nominativoResponsabileHSE to set.
+     */
+    public void setNominativoResponsabileHSE(
+        @Nullable
+        final String nominativoResponsabileHSE) {
+        rememberChangedField("nominativoResponsabileHSE", this.nominativoResponsabileHSE);
+        this.nominativoResponsabileHSE = nominativoResponsabileHSE;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 100 <p>Original property name from the Odata EDM: <b>emailResponsabileHSE</b></p>
+     * 
+     * @param emailResponsabileHSE
+     *     The emailResponsabileHSE to set.
+     */
+    public void setEmailResponsabileHSE(
+        @Nullable
+        final String emailResponsabileHSE) {
+        rememberChangedField("emailResponsabileHSE", this.emailResponsabileHSE);
+        this.emailResponsabileHSE = emailResponsabileHSE;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flag_controlloreFamigliaHSE</b></p>
+     * 
+     * @param flag_controlloreFamigliaHSE
+     *     The flag_controlloreFamigliaHSE to set.
+     */
+    public void setFlag_controlloreFamigliaHSE(
+        @Nullable
+        final String flag_controlloreFamigliaHSE) {
+        rememberChangedField("flag_controlloreFamigliaHSE", this.flag_controlloreFamigliaHSE);
+        this.flag_controlloreFamigliaHSE = flag_controlloreFamigliaHSE;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "Controllori";
@@ -911,6 +1260,7 @@ public class Controllori
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("user", getUser());
         return result;
     }
@@ -923,11 +1273,14 @@ public class Controllori
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("user", getUser());
         values.put("inizio_val", getInizio_val());
         values.put("fine_val", getFine_val());
         values.put("nome", getNome());
         values.put("cognome", getCognome());
+        values.put("email", getEmail());
+        values.put("ruolo", getRuolo());
         values.put("tipologia_utente", getTipologia_utente());
         values.put("divisione", getDivisione());
         values.put("area_operativa", getArea_operativa());
@@ -947,6 +1300,15 @@ public class Controllori
         values.put("noFlagAutoEnel", getNoFlagAutoEnel());
         values.put("noFlagAutoImpresa", getNoFlagAutoImpresa());
         values.put("dataIndisponibilita", getDataIndisponibilita());
+        values.put("FlagDispatching", getFlagDispatching());
+        values.put("matricolaResponsabile", getMatricolaResponsabile());
+        values.put("nominativoResponsabile", getNominativoResponsabile());
+        values.put("emailResponsabile", getEmailResponsabile());
+        values.put("unitaOrganizzativaResponsabile", getUnitaOrganizzativaResponsabile());
+        values.put("matricolaResponsabileHSE", getMatricolaResponsabileHSE());
+        values.put("nominativoResponsabileHSE", getNominativoResponsabileHSE());
+        values.put("emailResponsabileHSE", getEmailResponsabileHSE());
+        values.put("flag_controlloreFamigliaHSE", getFlag_controlloreFamigliaHSE());
         return values;
     }
 
@@ -979,6 +1341,12 @@ public class Controllori
                     setModifiedBy(((String) value));
                 }
             }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
+                }
+            }
             if (values.containsKey("user")) {
                 final Object value = values.remove("user");
                 if ((value == null)||(!value.equals(getUser()))) {
@@ -1007,6 +1375,18 @@ public class Controllori
                 final Object value = values.remove("cognome");
                 if ((value == null)||(!value.equals(getCognome()))) {
                     setCognome(((String) value));
+                }
+            }
+            if (values.containsKey("email")) {
+                final Object value = values.remove("email");
+                if ((value == null)||(!value.equals(getEmail()))) {
+                    setEmail(((String) value));
+                }
+            }
+            if (values.containsKey("ruolo")) {
+                final Object value = values.remove("ruolo");
+                if ((value == null)||(!value.equals(getRuolo()))) {
+                    setRuolo(((String) value));
                 }
             }
             if (values.containsKey("tipologia_utente")) {
@@ -1121,6 +1501,60 @@ public class Controllori
                 final Object value = values.remove("dataIndisponibilita");
                 if ((value == null)||(!value.equals(getDataIndisponibilita()))) {
                     setDataIndisponibilita(((String) value));
+                }
+            }
+            if (values.containsKey("FlagDispatching")) {
+                final Object value = values.remove("FlagDispatching");
+                if ((value == null)||(!value.equals(getFlagDispatching()))) {
+                    setFlagDispatching(((String) value));
+                }
+            }
+            if (values.containsKey("matricolaResponsabile")) {
+                final Object value = values.remove("matricolaResponsabile");
+                if ((value == null)||(!value.equals(getMatricolaResponsabile()))) {
+                    setMatricolaResponsabile(((String) value));
+                }
+            }
+            if (values.containsKey("nominativoResponsabile")) {
+                final Object value = values.remove("nominativoResponsabile");
+                if ((value == null)||(!value.equals(getNominativoResponsabile()))) {
+                    setNominativoResponsabile(((String) value));
+                }
+            }
+            if (values.containsKey("emailResponsabile")) {
+                final Object value = values.remove("emailResponsabile");
+                if ((value == null)||(!value.equals(getEmailResponsabile()))) {
+                    setEmailResponsabile(((String) value));
+                }
+            }
+            if (values.containsKey("unitaOrganizzativaResponsabile")) {
+                final Object value = values.remove("unitaOrganizzativaResponsabile");
+                if ((value == null)||(!value.equals(getUnitaOrganizzativaResponsabile()))) {
+                    setUnitaOrganizzativaResponsabile(((String) value));
+                }
+            }
+            if (values.containsKey("matricolaResponsabileHSE")) {
+                final Object value = values.remove("matricolaResponsabileHSE");
+                if ((value == null)||(!value.equals(getMatricolaResponsabileHSE()))) {
+                    setMatricolaResponsabileHSE(((String) value));
+                }
+            }
+            if (values.containsKey("nominativoResponsabileHSE")) {
+                final Object value = values.remove("nominativoResponsabileHSE");
+                if ((value == null)||(!value.equals(getNominativoResponsabileHSE()))) {
+                    setNominativoResponsabileHSE(((String) value));
+                }
+            }
+            if (values.containsKey("emailResponsabileHSE")) {
+                final Object value = values.remove("emailResponsabileHSE");
+                if ((value == null)||(!value.equals(getEmailResponsabileHSE()))) {
+                    setEmailResponsabileHSE(((String) value));
+                }
+            }
+            if (values.containsKey("flag_controlloreFamigliaHSE")) {
+                final Object value = values.remove("flag_controlloreFamigliaHSE");
+                if ((value == null)||(!value.equals(getFlag_controlloreFamigliaHSE()))) {
+                    setFlag_controlloreFamigliaHSE(((String) value));
                 }
             }
         }

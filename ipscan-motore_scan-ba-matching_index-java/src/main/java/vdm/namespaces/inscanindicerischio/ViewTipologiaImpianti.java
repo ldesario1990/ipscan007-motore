@@ -86,22 +86,6 @@ public class ViewTipologiaImpianti
      * 
      */
     public final static ViewTipologiaImpiantiField<String> TIPOLOGIA_IMPIANTO = new ViewTipologiaImpiantiField<String>("tipologiaImpianto");
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrTipologia</b></p>
-     * 
-     * @return
-     *     The descrTipologia contained in this entity.
-     */
-    @SerializedName("descrTipologia")
-    @JsonProperty("descrTipologia")
-    @Nullable
-    @ODataField(odataName = "descrTipologia")
-    private String descrTipologia;
-    /**
-     * Use with available fluent helpers to apply the <b>descrTipologia</b> field to query operations.
-     * 
-     */
-    public final static ViewTipologiaImpiantiField<String> DESCR_TIPOLOGIA = new ViewTipologiaImpiantiField<String>("descrTipologia");
 
     /**
      * {@inheritDoc}
@@ -126,19 +110,6 @@ public class ViewTipologiaImpianti
         this.tipologiaImpianto = tipologiaImpianto;
     }
 
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrTipologia</b></p>
-     * 
-     * @param descrTipologia
-     *     The descrTipologia to set.
-     */
-    public void setDescrTipologia(
-        @Nullable
-        final String descrTipologia) {
-        rememberChangedField("descrTipologia", this.descrTipologia);
-        this.descrTipologia = descrTipologia;
-    }
-
     @Override
     protected String getEntityCollection() {
         return "viewTipologiaImpianti";
@@ -157,7 +128,6 @@ public class ViewTipologiaImpianti
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
         values.put("tipologiaImpianto", getTipologiaImpianto());
-        values.put("descrTipologia", getDescrTipologia());
         return values;
     }
 
@@ -170,12 +140,6 @@ public class ViewTipologiaImpianti
                 final Object value = values.remove("tipologiaImpianto");
                 if ((value == null)||(!value.equals(getTipologiaImpianto()))) {
                     setTipologiaImpianto(((String) value));
-                }
-            }
-            if (values.containsKey("descrTipologia")) {
-                final Object value = values.remove("descrTipologia");
-                if ((value == null)||(!value.equals(getDescrTipologia()))) {
-                    setDescrTipologia(((String) value));
                 }
             }
         }

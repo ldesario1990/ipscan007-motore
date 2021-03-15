@@ -21,10 +21,10 @@ import vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente;
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#ID_CONTROLLO ID_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#ID_TEMPLATE ID_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#ID_TIPOLOGIA ID_TIPOLOGIA}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#DESCRIZIONE_TEMPLATE DESCRIZIONE_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#STATO_TEMPLATE STATO_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#UTENTE UTENTE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#DATA DATA}</li>
@@ -39,7 +39,6 @@ import vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente;
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#NUM_CONFORMITA NUM_CONFORMITA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#NUM_NON_CONFORMITA NUM_NON_CONFORMITA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#FLAG_UPDATE FLAG_UPDATE}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#TO_POSIZIONE_TEMPLATE TO_POSIZIONE_TEMPLATE}</li>
  * </ul>
  * 
  */

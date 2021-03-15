@@ -30,13 +30,16 @@ public class ControlloriByKeyFluentHelper
      * 
      * @param servicePath
      *     Service path to be used to fetch a single {@code Controllori}
+     * @param company_code
+     *     
      * @param user
      *     
      */
     public ControlloriByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String user) {
+        final String servicePath, final String company_code, final String user) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("user", user);
     }
 

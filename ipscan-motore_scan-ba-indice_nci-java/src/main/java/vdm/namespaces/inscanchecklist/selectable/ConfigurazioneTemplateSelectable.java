@@ -17,9 +17,9 @@ import vdm.namespaces.inscanchecklist.ConfigurazioneTemplate;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanchecklist.ConfigurazioneTemplate#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.ConfigurazioneTemplate#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.ConfigurazioneTemplate#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.ConfigurazioneTemplate#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.ConfigurazioneTemplate#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.ConfigurazioneTemplate#ID_TIPOLOGIA ID_TIPOLOGIA}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.ConfigurazioneTemplate#DESCRIZIONE DESCRIZIONE}</li>

@@ -30,13 +30,16 @@ public class AttivitaRilevataByKeyFluentHelper
      * 
      * @param servicePath
      *     Service path to be used to fetch a single {@code AttivitaRilevata}
+     * @param company_code
+     *     
      * @param id_AttivitaRilevata
      *     
      */
     public AttivitaRilevataByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_AttivitaRilevata) {
+        final String servicePath, final String company_code, final String id_AttivitaRilevata) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("id_AttivitaRilevata", id_AttivitaRilevata);
     }
 

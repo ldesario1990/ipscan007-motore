@@ -21,6 +21,7 @@ import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa;
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa#UNITA_OPERATIVA UNITA_OPERATIVA}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa#RISCHIO_SPECIFICO RISCHIO_SPECIFICO}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa#INDICE_NCI INDICE_NCI}</li>

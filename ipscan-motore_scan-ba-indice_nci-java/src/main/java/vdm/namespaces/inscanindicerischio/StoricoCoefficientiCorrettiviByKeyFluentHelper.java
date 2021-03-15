@@ -28,6 +28,8 @@ public class StoricoCoefficientiCorrettiviByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscanindicerischio.StoricoCoefficientiCorrettivi StoricoCoefficientiCorrettivi} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param data
      *     
      * @param servicePath
@@ -39,8 +41,9 @@ public class StoricoCoefficientiCorrettiviByKeyFluentHelper
      */
     public StoricoCoefficientiCorrettiviByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final Integer idInserimento, final String data, final String ora) {
+        final String servicePath, final String companyCode, final Integer idInserimento, final String data, final String ora) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("idInserimento", idInserimento);
         this.key.put("data", data);
         this.key.put("ora", ora);

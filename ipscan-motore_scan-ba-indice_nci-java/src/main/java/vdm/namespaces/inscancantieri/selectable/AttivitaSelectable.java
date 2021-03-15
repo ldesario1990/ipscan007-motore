@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.Attivita;
  * <li>{@link vdm.namespaces.inscancantieri.Attivita#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Attivita#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita#ITEM_ATTIVITA ITEM_ATTIVITA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita#CODICE_ATTIVITA CODICE_ATTIVITA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita#DESCRIZIONE_ATTIVITA DESCRIZIONE_ATTIVITA}</li>

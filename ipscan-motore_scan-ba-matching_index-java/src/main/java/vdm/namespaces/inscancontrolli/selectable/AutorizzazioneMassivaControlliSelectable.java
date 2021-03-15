@@ -24,11 +24,8 @@ import vdm.namespaces.inscancontrolli.AutorizzazioneMassivaControlli;
  * <li>{@link vdm.namespaces.inscancontrolli.AutorizzazioneMassivaControlli#NOME_CONTROLLORE NOME_CONTROLLORE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.AutorizzazioneMassivaControlli#COGNOME_CONTROLLORE COGNOME_CONTROLLORE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.AutorizzazioneMassivaControlli#AREA_OPERATIVA AREA_OPERATIVA}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.AutorizzazioneMassivaControlli#DESCRIZIONE_AREA DESCRIZIONE_AREA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.AutorizzazioneMassivaControlli#ZONA ZONA}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.AutorizzazioneMassivaControlli#DESCRIZIONE_ZONA DESCRIZIONE_ZONA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.AutorizzazioneMassivaControlli#UNITA_OPERATIVA UNITA_OPERATIVA}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.AutorizzazioneMassivaControlli#DESCRIZIONE_UNITA_OPERATIVA DESCRIZIONE_UNITA_OPERATIVA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.AutorizzazioneMassivaControlli#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.AutorizzazioneMassivaControlli#DATA DATA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.AutorizzazioneMassivaControlli#STATO_CONTROLLO STATO_CONTROLLO}</li>

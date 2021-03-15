@@ -143,6 +143,23 @@ public class NonConformitaUnitaOperativa
      */
     public final static NonConformitaUnitaOperativaField<String> MODIFIED_BY = new NonConformitaUnitaOperativaField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @return
+     *     The companyCode contained in this entity.
+     */
+    @Key
+    @SerializedName("companyCode")
+    @JsonProperty("companyCode")
+    @Nullable
+    @ODataField(odataName = "companyCode")
+    private String companyCode;
+    /**
+     * Use with available fluent helpers to apply the <b>companyCode</b> field to query operations.
+     * 
+     */
+    public final static NonConformitaUnitaOperativaField<String> COMPANY_CODE = new NonConformitaUnitaOperativaField<String>("companyCode");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>unitaOperativa</b></p>
      * 
      * @return
@@ -240,6 +257,22 @@ public class NonConformitaUnitaOperativa
      * 
      */
     public final static NonConformitaUnitaOperativaField<Integer> NUM_GR = new NonConformitaUnitaOperativaField<Integer>("numGR");
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>totaleRisposte</b></p>
+     * 
+     * @return
+     *     The totaleRisposte contained in this entity.
+     */
+    @SerializedName("totaleRisposte")
+    @JsonProperty("totaleRisposte")
+    @Nullable
+    @ODataField(odataName = "totaleRisposte")
+    private Integer totaleRisposte;
+    /**
+     * Use with available fluent helpers to apply the <b>totaleRisposte</b> field to query operations.
+     * 
+     */
+    public final static NonConformitaUnitaOperativaField<Integer> TOTALE_RISPOSTE = new NonConformitaUnitaOperativaField<Integer>("totaleRisposte");
 
     /**
      * {@inheritDoc}
@@ -301,6 +334,19 @@ public class NonConformitaUnitaOperativa
         final String modifiedBy) {
         rememberChangedField("modifiedBy", this.modifiedBy);
         this.modifiedBy = modifiedBy;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @param companyCode
+     *     The companyCode to set.
+     */
+    public void setCompanyCode(
+        @Nullable
+        final String companyCode) {
+        rememberChangedField("companyCode", this.companyCode);
+        this.companyCode = companyCode;
     }
 
     /**
@@ -381,6 +427,19 @@ public class NonConformitaUnitaOperativa
         this.numGR = numGR;
     }
 
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>totaleRisposte</b></p>
+     * 
+     * @param totaleRisposte
+     *     The totaleRisposte to set.
+     */
+    public void setTotaleRisposte(
+        @Nullable
+        final Integer totaleRisposte) {
+        rememberChangedField("totaleRisposte", this.totaleRisposte);
+        this.totaleRisposte = totaleRisposte;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "nonConformitaUnitaOperativa";
@@ -390,6 +449,7 @@ public class NonConformitaUnitaOperativa
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("companyCode", getCompanyCode());
         result.put("unitaOperativa", getUnitaOperativa());
         result.put("rischioSpecifico", getRischioSpecifico());
         return result;
@@ -403,12 +463,14 @@ public class NonConformitaUnitaOperativa
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("companyCode", getCompanyCode());
         values.put("unitaOperativa", getUnitaOperativa());
         values.put("rischioSpecifico", getRischioSpecifico());
         values.put("indiceNCI", getIndiceNCI());
         values.put("numG", getNumG());
         values.put("numGG", getNumGG());
         values.put("numGR", getNumGR());
+        values.put("totaleRisposte", getTotaleRisposte());
         return values;
     }
 
@@ -439,6 +501,12 @@ public class NonConformitaUnitaOperativa
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("companyCode")) {
+                final Object value = values.remove("companyCode");
+                if ((value == null)||(!value.equals(getCompanyCode()))) {
+                    setCompanyCode(((String) value));
                 }
             }
             if (values.containsKey("unitaOperativa")) {
@@ -475,6 +543,12 @@ public class NonConformitaUnitaOperativa
                 final Object value = values.remove("numGR");
                 if ((value == null)||(!value.equals(getNumGR()))) {
                     setNumGR(((Integer) value));
+                }
+            }
+            if (values.containsKey("totaleRisposte")) {
+                final Object value = values.remove("totaleRisposte");
+                if ((value == null)||(!value.equals(getTotaleRisposte()))) {
+                    setTotaleRisposte(((Integer) value));
                 }
             }
         }

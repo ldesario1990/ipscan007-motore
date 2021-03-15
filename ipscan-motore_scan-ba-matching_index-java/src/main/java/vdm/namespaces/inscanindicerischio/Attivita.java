@@ -86,26 +86,7 @@ public class Attivita
     }
     ;
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
-     * 
-     * @return
-     *     The modifiedAt contained in this entity.
-     */
-    @SerializedName("modifiedAt")
-    @JsonProperty("modifiedAt")
-    @Nullable
-    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
-    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
-    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
-    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
-    private ZonedDateTime modifiedAt;
-    /**
-     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
-     * 
-     */
-    public final static AttivitaField<ZonedDateTime> MODIFIED_AT = new AttivitaField<ZonedDateTime>("modifiedAt");
-    /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @return
      *     The createdAt contained in this entity.
@@ -139,6 +120,25 @@ public class Attivita
      * 
      */
     public final static AttivitaField<String> CREATED_BY = new AttivitaField<String>("createdBy");
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @return
+     *     The modifiedAt contained in this entity.
+     */
+    @SerializedName("modifiedAt")
+    @JsonProperty("modifiedAt")
+    @Nullable
+    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
+    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
+    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
+    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
+    private ZonedDateTime modifiedAt;
+    /**
+     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
+     * 
+     */
+    public final static AttivitaField<ZonedDateTime> MODIFIED_AT = new AttivitaField<ZonedDateTime>("modifiedAt");
     /**
      * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>modifiedBy</b></p>
      * 
@@ -189,6 +189,22 @@ public class Attivita
      */
     public final static AttivitaField<String> DESCRIZIONE_ATTIVITA = new AttivitaField<String>("descrizioneAttivita");
     /**
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * 
+     * @return
+     *     The language_key contained in this entity.
+     */
+    @SerializedName("language_key")
+    @JsonProperty("language_key")
+    @Nullable
+    @ODataField(odataName = "language_key")
+    private String language_key;
+    /**
+     * Use with available fluent helpers to apply the <b>language_key</b> field to query operations.
+     * 
+     */
+    public final static AttivitaField<String> LANGUAGE_KEY = new AttivitaField<String>("language_key");
+    /**
      * Navigation property <b>AttivitaRischio</b> for <b>Attivita</b> to multiple <b>AttivitaRischio</b>.
      * 
      */
@@ -215,20 +231,7 @@ public class Attivita
     }
 
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
-     * 
-     * @param modifiedAt
-     *     The modifiedAt to set.
-     */
-    public void setModifiedAt(
-        @Nullable
-        final ZonedDateTime modifiedAt) {
-        rememberChangedField("modifiedAt", this.modifiedAt);
-        this.modifiedAt = modifiedAt;
-    }
-
-    /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @param createdAt
      *     The createdAt to set.
@@ -251,6 +254,19 @@ public class Attivita
         final String createdBy) {
         rememberChangedField("createdBy", this.createdBy);
         this.createdBy = createdBy;
+    }
+
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @param modifiedAt
+     *     The modifiedAt to set.
+     */
+    public void setModifiedAt(
+        @Nullable
+        final ZonedDateTime modifiedAt) {
+        rememberChangedField("modifiedAt", this.modifiedAt);
+        this.modifiedAt = modifiedAt;
     }
 
     /**
@@ -292,6 +308,19 @@ public class Attivita
         this.descrizioneAttivita = descrizioneAttivita;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * 
+     * @param language_key
+     *     The language_key to set.
+     */
+    public void setLanguage_key(
+        @Nullable
+        final String language_key) {
+        rememberChangedField("language_key", this.language_key);
+        this.language_key = language_key;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "Attivita";
@@ -309,12 +338,13 @@ public class Attivita
     @Override
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
-        values.put("modifiedAt", getModifiedAt());
         values.put("createdAt", getCreatedAt());
         values.put("createdBy", getCreatedBy());
+        values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
         values.put("idAttivita", getIdAttivita());
         values.put("descrizioneAttivita", getDescrizioneAttivita());
+        values.put("language_key", getLanguage_key());
         return values;
     }
 
@@ -323,12 +353,6 @@ public class Attivita
         final Map<String, Object> values = Maps.newHashMap(inputValues);
         // simple properties
         {
-            if (values.containsKey("modifiedAt")) {
-                final Object value = values.remove("modifiedAt");
-                if ((value == null)||(!value.equals(getModifiedAt()))) {
-                    setModifiedAt(((ZonedDateTime) value));
-                }
-            }
             if (values.containsKey("createdAt")) {
                 final Object value = values.remove("createdAt");
                 if ((value == null)||(!value.equals(getCreatedAt()))) {
@@ -339,6 +363,12 @@ public class Attivita
                 final Object value = values.remove("createdBy");
                 if ((value == null)||(!value.equals(getCreatedBy()))) {
                     setCreatedBy(((String) value));
+                }
+            }
+            if (values.containsKey("modifiedAt")) {
+                final Object value = values.remove("modifiedAt");
+                if ((value == null)||(!value.equals(getModifiedAt()))) {
+                    setModifiedAt(((ZonedDateTime) value));
                 }
             }
             if (values.containsKey("modifiedBy")) {
@@ -357,6 +387,12 @@ public class Attivita
                 final Object value = values.remove("descrizioneAttivita");
                 if ((value == null)||(!value.equals(getDescrizioneAttivita()))) {
                     setDescrizioneAttivita(((String) value));
+                }
+            }
+            if (values.containsKey("language_key")) {
+                final Object value = values.remove("language_key");
+                if ((value == null)||(!value.equals(getLanguage_key()))) {
+                    setLanguage_key(((String) value));
                 }
             }
         }

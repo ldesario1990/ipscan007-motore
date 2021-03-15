@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.Mezzi;
  * <li>{@link vdm.namespaces.inscancantieri.Mezzi#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Mezzi#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Mezzi#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Mezzi#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Mezzi#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Mezzi#TARGA TARGA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Mezzi#MARCA MARCA}</li>

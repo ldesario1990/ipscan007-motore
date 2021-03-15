@@ -156,6 +156,23 @@ public class Cantiere
      */
     public final static CantiereField<String> MODIFIED_BY = new CantiereField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static CantiereField<String> COMPANY_CODE = new CantiereField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 40 <p>Original property name from the Odata EDM: <b>id_cantiere</b></p>
      * 
      * @return
@@ -1085,15 +1102,31 @@ public class Cantiere
      */
     public final static CantiereField<String> CONSEGNA_IMPIANTO = new CantiereField<String>("consegnaImpianto");
     /**
-     * Navigation property <b>Attivita_Cantiere</b> for <b>Cantiere</b> to multiple <b>AttivitaCantiere</b>.
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flagRisorsaSospesa</b></p>
+     * 
+     * @return
+     *     The flagRisorsaSospesa contained in this entity.
+     */
+    @SerializedName("flagRisorsaSospesa")
+    @JsonProperty("flagRisorsaSospesa")
+    @Nullable
+    @ODataField(odataName = "flagRisorsaSospesa")
+    private String flagRisorsaSospesa;
+    /**
+     * Use with available fluent helpers to apply the <b>flagRisorsaSospesa</b> field to query operations.
      * 
      */
-    @SerializedName("Attivita_Cantiere")
-    @JsonProperty("Attivita_Cantiere")
-    @ODataField(odataName = "Attivita_Cantiere")
+    public final static CantiereField<String> FLAG_RISORSA_SOSPESA = new CantiereField<String>("flagRisorsaSospesa");
+    /**
+     * Navigation property <b>join_Attivita_Cantiere</b> for <b>Cantiere</b> to multiple <b>Join_Attivita_Cantiere</b>.
+     * 
+     */
+    @SerializedName("join_Attivita_Cantiere")
+    @JsonProperty("join_Attivita_Cantiere")
+    @ODataField(odataName = "join_Attivita_Cantiere")
     @Getter(AccessLevel.NONE)
     @Setter(AccessLevel.NONE)
-    private List<AttivitaCantiere> toAttivita_Cantiere;
+    private List<Join_Attivita_Cantiere> toJoin_Attivita_Cantiere;
     /**
      * Navigation property <b>Attivita_CantiereControlli</b> for <b>Cantiere</b> to multiple <b>Attivita_CantiereControlli</b>.
      * 
@@ -1225,10 +1258,10 @@ public class Cantiere
     @Setter(AccessLevel.NONE)
     private List<PJE_Testata> toPJE_Testata;
     /**
-     * Use with available fluent helpers to apply the <b>Attivita_Cantiere</b> navigation property to query operations.
+     * Use with available fluent helpers to apply the <b>join_Attivita_Cantiere</b> navigation property to query operations.
      * 
      */
-    public final static CantiereLink<AttivitaCantiere> TO_ATTIVITA_CANTIERE = new CantiereLink<AttivitaCantiere>("Attivita_Cantiere");
+    public final static CantiereLink<Join_Attivita_Cantiere> TO_JOIN_ATTIVITA_CANTIERE = new CantiereLink<Join_Attivita_Cantiere>("join_Attivita_Cantiere");
     /**
      * Use with available fluent helpers to apply the <b>Attivita_CantiereControlli</b> navigation property to query operations.
      * 
@@ -1355,6 +1388,19 @@ public class Cantiere
         final String modifiedBy) {
         rememberChangedField("modifiedBy", this.modifiedBy);
         this.modifiedBy = modifiedBy;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
     }
 
     /**
@@ -2111,6 +2157,19 @@ public class Cantiere
         this.consegnaImpianto = consegnaImpianto;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flagRisorsaSospesa</b></p>
+     * 
+     * @param flagRisorsaSospesa
+     *     The flagRisorsaSospesa to set.
+     */
+    public void setFlagRisorsaSospesa(
+        @Nullable
+        final String flagRisorsaSospesa) {
+        rememberChangedField("flagRisorsaSospesa", this.flagRisorsaSospesa);
+        this.flagRisorsaSospesa = flagRisorsaSospesa;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "Cantiere";
@@ -2120,6 +2179,7 @@ public class Cantiere
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("id_cantiere", getId_cantiere());
         return result;
     }
@@ -2132,6 +2192,7 @@ public class Cantiere
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("id_cantiere", getId_cantiere());
         values.put("tipo", getTipo());
         values.put("contratto", getContratto());
@@ -2190,6 +2251,7 @@ public class Cantiere
         values.put("attributoCantiere", getAttributoCantiere());
         values.put("flagPJE", getFlagPJE());
         values.put("consegnaImpianto", getConsegnaImpianto());
+        values.put("flagRisorsaSospesa", getFlagRisorsaSospesa());
         return values;
     }
 
@@ -2220,6 +2282,12 @@ public class Cantiere
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
                 }
             }
             if (values.containsKey("id_cantiere")) {
@@ -2570,31 +2638,37 @@ public class Cantiere
                     setConsegnaImpianto(((String) value));
                 }
             }
+            if (values.containsKey("flagRisorsaSospesa")) {
+                final Object value = values.remove("flagRisorsaSospesa");
+                if ((value == null)||(!value.equals(getFlagRisorsaSospesa()))) {
+                    setFlagRisorsaSospesa(((String) value));
+                }
+            }
         }
         // structured properties
         {
         }
         // navigation properties
         {
-            if ((values).containsKey("Attivita_Cantiere")) {
-                final Object value = (values).remove("Attivita_Cantiere");
+            if ((values).containsKey("join_Attivita_Cantiere")) {
+                final Object value = (values).remove("join_Attivita_Cantiere");
                 if (value instanceof Iterable) {
-                    if (toAttivita_Cantiere == null) {
-                        toAttivita_Cantiere = Lists.newArrayList();
+                    if (toJoin_Attivita_Cantiere == null) {
+                        toJoin_Attivita_Cantiere = Lists.newArrayList();
                     } else {
-                        toAttivita_Cantiere = Lists.newArrayList(toAttivita_Cantiere);
+                        toJoin_Attivita_Cantiere = Lists.newArrayList(toJoin_Attivita_Cantiere);
                     }
                     int i = 0;
                     for (Object item: ((Iterable<?> ) value)) {
                         if (!(item instanceof Map)) {
                             continue;
                         }
-                        AttivitaCantiere entity;
-                        if (toAttivita_Cantiere.size()>i) {
-                            entity = toAttivita_Cantiere.get(i);
+                        Join_Attivita_Cantiere entity;
+                        if (toJoin_Attivita_Cantiere.size()>i) {
+                            entity = toJoin_Attivita_Cantiere.get(i);
                         } else {
-                            entity = new AttivitaCantiere();
-                            toAttivita_Cantiere.add(entity);
+                            entity = new Join_Attivita_Cantiere();
+                            toJoin_Attivita_Cantiere.add(entity);
                         }
                         i = (i + 1);
                         @SuppressWarnings("unchecked")
@@ -3046,8 +3120,8 @@ public class Cantiere
     @Override
     protected Map<String, Object> toMapOfNavigationProperties() {
         final Map<String, Object> values = super.toMapOfNavigationProperties();
-        if (toAttivita_Cantiere!= null) {
-            (values).put("Attivita_Cantiere", toAttivita_Cantiere);
+        if (toJoin_Attivita_Cantiere!= null) {
+            (values).put("join_Attivita_Cantiere", toJoin_Attivita_Cantiere);
         }
         if (toAttivita_CantiereControlli!= null) {
             (values).put("Attivita_CantiereControlli", toAttivita_CantiereControlli);
@@ -3092,109 +3166,111 @@ public class Cantiere
     }
 
     /**
-     * Fetches the <b>AttivitaCantiere</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>Attivita_Cantiere</b>.
+     * Fetches the <b>Join_Attivita_Cantiere</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>join_Attivita_Cantiere</b>.
      * <p>
      * Please note: This method will not cache or persist the query results.
      * 
      * @return
-     *     List containing one or more associated <b>AttivitaCantiere</b> entities. If no entities are associated then an empty list is returned. 
+     *     List containing one or more associated <b>Join_Attivita_Cantiere</b> entities. If no entities are associated then an empty list is returned. 
      * @throws ODataException
      *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
      */
     @Nonnull
-    public List<AttivitaCantiere> fetchAttivita_Cantiere()
+    public List<Join_Attivita_Cantiere> fetchJoin_Attivita_Cantiere()
         throws ODataException
     {
         final ErpConfigContext erpConfigContext = getErpConfigContext();
         if (erpConfigContext == null) {
-            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type AttivitaCantiere.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
+            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type Join_Attivita_Cantiere.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_cantiere=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
         odataResourceUrl.append(")/");
-        odataResourceUrl.append("Attivita_Cantiere");
+        odataResourceUrl.append("join_Attivita_Cantiere");
         final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();
         final ODataQuery query = builder.build();
         final ODataQueryResult result = query.execute(erpConfigContext);
-        final List<AttivitaCantiere> entityList = result.asList(AttivitaCantiere.class);
-        for (AttivitaCantiere entity: entityList) {
+        final List<Join_Attivita_Cantiere> entityList = result.asList(Join_Attivita_Cantiere.class);
+        for (Join_Attivita_Cantiere entity: entityList) {
             entity.attachToService(getServicePathForFetch(), erpConfigContext);
         }
         return entityList;
     }
 
     /**
-     * Retrieval of associated <b>AttivitaCantiere</b> entities (one to many). This corresponds to the OData navigation property <b>Attivita_Cantiere</b>.
+     * Retrieval of associated <b>Join_Attivita_Cantiere</b> entities (one to many). This corresponds to the OData navigation property <b>join_Attivita_Cantiere</b>.
      * <p>
-     * If the navigation property <b>Attivita_Cantiere</b> of a queried <b>Cantiere</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * If the navigation property <b>join_Attivita_Cantiere</b> of a queried <b>Cantiere</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
      * <p>
      * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
      * 
      * @return
-     *     List of associated <b>AttivitaCantiere</b> entities.
+     *     List of associated <b>Join_Attivita_Cantiere</b> entities.
      * @throws ODataException
      *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
      */
     @Nonnull
-    public List<AttivitaCantiere> getAttivita_CantiereOrFetch()
+    public List<Join_Attivita_Cantiere> getJoin_Attivita_CantiereOrFetch()
         throws ODataException
     {
-        if (toAttivita_Cantiere == null) {
-            toAttivita_Cantiere = fetchAttivita_Cantiere();
+        if (toJoin_Attivita_Cantiere == null) {
+            toJoin_Attivita_Cantiere = fetchJoin_Attivita_Cantiere();
         }
-        return toAttivita_Cantiere;
+        return toJoin_Attivita_Cantiere;
     }
 
     /**
-     * Retrieval of associated <b>AttivitaCantiere</b> entities (one to many). This corresponds to the OData navigation property <b>Attivita_Cantiere</b>.
+     * Retrieval of associated <b>Join_Attivita_Cantiere</b> entities (one to many). This corresponds to the OData navigation property <b>join_Attivita_Cantiere</b>.
      * <p>
      * If the navigation property for an entity <b>Cantiere</b> has not been resolved yet, this method will <b>not query</b> further information. Instead its <code>Optional</code> result state will be <code>empty</code>.
      * 
      * @return
-     *     If the information for navigation property <b>Attivita_Cantiere</b> is already loaded, the result will contain the <b>AttivitaCantiere</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
+     *     If the information for navigation property <b>join_Attivita_Cantiere</b> is already loaded, the result will contain the <b>Join_Attivita_Cantiere</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
      */
     @Nonnull
-    public Optional<List<AttivitaCantiere>> getAttivita_CantiereIfPresent() {
-        return Optional.ofNullable(toAttivita_Cantiere);
+    public Optional<List<Join_Attivita_Cantiere>> getJoin_Attivita_CantiereIfPresent() {
+        return Optional.ofNullable(toJoin_Attivita_Cantiere);
     }
 
     /**
-     * Overwrites the list of associated <b>AttivitaCantiere</b> entities for the loaded navigation property <b>Attivita_Cantiere</b>.
+     * Overwrites the list of associated <b>Join_Attivita_Cantiere</b> entities for the loaded navigation property <b>join_Attivita_Cantiere</b>.
      * <p>
-     * If the navigation property <b>Attivita_Cantiere</b> of a queried <b>Cantiere</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * If the navigation property <b>join_Attivita_Cantiere</b> of a queried <b>Cantiere</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
      * <p>
      * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
      * 
      * @param value
-     *     List of <b>AttivitaCantiere</b> entities.
+     *     List of <b>Join_Attivita_Cantiere</b> entities.
      */
-    public void setAttivita_Cantiere(
+    public void setJoin_Attivita_Cantiere(
         @Nonnull
-        final List<AttivitaCantiere> value) {
-        if (toAttivita_Cantiere == null) {
-            toAttivita_Cantiere = Lists.newArrayList();
+        final List<Join_Attivita_Cantiere> value) {
+        if (toJoin_Attivita_Cantiere == null) {
+            toJoin_Attivita_Cantiere = Lists.newArrayList();
         }
-        toAttivita_Cantiere.clear();
-        toAttivita_Cantiere.addAll(value);
+        toJoin_Attivita_Cantiere.clear();
+        toJoin_Attivita_Cantiere.addAll(value);
     }
 
     /**
-     * Adds elements to the list of associated <b>AttivitaCantiere</b> entities. This corresponds to the OData navigation property <b>Attivita_Cantiere</b>.
+     * Adds elements to the list of associated <b>Join_Attivita_Cantiere</b> entities. This corresponds to the OData navigation property <b>join_Attivita_Cantiere</b>.
      * <p>
-     * If the navigation property <b>Attivita_Cantiere</b> of a queried <b>Cantiere</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * If the navigation property <b>join_Attivita_Cantiere</b> of a queried <b>Cantiere</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
      * <p>
      * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
      * 
      * @param entity
-     *     Array of <b>AttivitaCantiere</b> entities.
+     *     Array of <b>Join_Attivita_Cantiere</b> entities.
      */
-    public void addAttivita_Cantiere(AttivitaCantiere... entity) {
-        if (toAttivita_Cantiere == null) {
-            toAttivita_Cantiere = Lists.newArrayList();
+    public void addJoin_Attivita_Cantiere(Join_Attivita_Cantiere... entity) {
+        if (toJoin_Attivita_Cantiere == null) {
+            toJoin_Attivita_Cantiere = Lists.newArrayList();
         }
-        toAttivita_Cantiere.addAll(Lists.newArrayList(entity));
+        toJoin_Attivita_Cantiere.addAll(Lists.newArrayList(entity));
     }
 
     /**
@@ -3217,7 +3293,9 @@ public class Cantiere
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_cantiere=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
         odataResourceUrl.append(")/");
         odataResourceUrl.append("Attivita_CantiereControlli");
@@ -3323,7 +3401,9 @@ public class Cantiere
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_cantiere=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
         odataResourceUrl.append(")/");
         odataResourceUrl.append("Persone");
@@ -3429,7 +3509,9 @@ public class Cantiere
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_cantiere=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
         odataResourceUrl.append(")/");
         odataResourceUrl.append("PersoneController");
@@ -3535,7 +3617,9 @@ public class Cantiere
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_cantiere=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
         odataResourceUrl.append(")/");
         odataResourceUrl.append("PersoneControlli");
@@ -3641,7 +3725,9 @@ public class Cantiere
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_cantiere=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
         odataResourceUrl.append(")/");
         odataResourceUrl.append("Mezzi");
@@ -3747,7 +3833,9 @@ public class Cantiere
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_cantiere=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
         odataResourceUrl.append(")/");
         odataResourceUrl.append("MezziControlli");
@@ -3853,7 +3941,9 @@ public class Cantiere
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_cantiere=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
         odataResourceUrl.append(")/");
         odataResourceUrl.append("Documenti");
@@ -3959,7 +4049,9 @@ public class Cantiere
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_cantiere=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
         odataResourceUrl.append(")/");
         odataResourceUrl.append("PJC_testata");
@@ -4065,7 +4157,9 @@ public class Cantiere
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_cantiere=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
         odataResourceUrl.append(")/");
         odataResourceUrl.append("PJC_lista_Cantiere");
@@ -4171,7 +4265,9 @@ public class Cantiere
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_cantiere=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
         odataResourceUrl.append(")/");
         odataResourceUrl.append("Regole_Cantiere");
@@ -4277,7 +4373,9 @@ public class Cantiere
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_cantiere=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
         odataResourceUrl.append(")/");
         odataResourceUrl.append("AllegatiCantiere");
@@ -4383,7 +4481,9 @@ public class Cantiere
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_cantiere=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
         odataResourceUrl.append(")/");
         odataResourceUrl.append("Sezionamento");
@@ -4489,7 +4589,9 @@ public class Cantiere
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_cantiere=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
         odataResourceUrl.append(")/");
         odataResourceUrl.append("PJE_Testata");
@@ -4582,7 +4684,7 @@ public class Cantiere
      */
     public final static class CantiereBuilder {
 
-        private List<AttivitaCantiere> toAttivita_Cantiere = Lists.newArrayList();
+        private List<Join_Attivita_Cantiere> toJoin_Attivita_Cantiere = Lists.newArrayList();
         private List<Attivita_CantiereControlli> toAttivita_CantiereControlli = Lists.newArrayList();
         private List<Persone> toPersone = Lists.newArrayList();
         private List<PersoneController> toPersoneController = Lists.newArrayList();
@@ -4597,22 +4699,22 @@ public class Cantiere
         private List<Sezionamento> toSezionamento = Lists.newArrayList();
         private List<PJE_Testata> toPJE_Testata = Lists.newArrayList();
 
-        private Cantiere.CantiereBuilder toAttivita_Cantiere(final List<AttivitaCantiere> value) {
-            toAttivita_Cantiere.addAll(value);
+        private Cantiere.CantiereBuilder toJoin_Attivita_Cantiere(final List<Join_Attivita_Cantiere> value) {
+            toJoin_Attivita_Cantiere.addAll(value);
             return this;
         }
 
         /**
-         * Navigation property <b>Attivita_Cantiere</b> for <b>Cantiere</b> to multiple <b>AttivitaCantiere</b>.
+         * Navigation property <b>join_Attivita_Cantiere</b> for <b>Cantiere</b> to multiple <b>Join_Attivita_Cantiere</b>.
          * 
          * @param value
-         *     The AttivitaCantieres to build this Cantiere with.
+         *     The Join_Attivita_Cantieres to build this Cantiere with.
          * @return
          *     This Builder to allow for a fluent interface.
          */
         @Nonnull
-        public Cantiere.CantiereBuilder attivita_Cantiere(AttivitaCantiere... value) {
-            return toAttivita_Cantiere(Lists.newArrayList(value));
+        public Cantiere.CantiereBuilder join_Attivita_Cantiere(Join_Attivita_Cantiere... value) {
+            return toJoin_Attivita_Cantiere(Lists.newArrayList(value));
         }
 
         private Cantiere.CantiereBuilder toAttivita_CantiereControlli(final List<Attivita_CantiereControlli> value) {

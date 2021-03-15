@@ -21,8 +21,8 @@ import vdm.namespaces.inscancantieri.AnagraficaProfili;
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaProfili#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaProfili#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaProfili#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.AnagraficaProfili#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaProfili#ID_PROFILO ID_PROFILO}</li>
- * <li>{@link vdm.namespaces.inscancantieri.AnagraficaProfili#DESC_PROFILO DESC_PROFILO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaProfili#FLAG_FIGURA FLAG_FIGURA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaProfili#FLAG_ALTRO FLAG_ALTRO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaProfili#FLAG_LAVORI_MTBTATTP FLAG_LAVORI_MTBTATTP}</li>

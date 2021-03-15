@@ -21,6 +21,7 @@ import vdm.namespaces.inscanindicerischio.StoricoRischio;
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoRischio#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoRischio#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoRischio#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.StoricoRischio#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoRischio#ID_RISCHIO ID_RISCHIO}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoRischio#DATA_ATTIVAZIONE DATA_ATTIVAZIONE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoRischio#ORA_ATTIVAZIONE ORA_ATTIVAZIONE}</li>
@@ -28,7 +29,6 @@ import vdm.namespaces.inscanindicerischio.StoricoRischio;
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoRischio#CALCOLO_IR CALCOLO_IR}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoRischio#DATA_DISATTIVAZIONE DATA_DISATTIVAZIONE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoRischio#ORA_DISATTIVAZIONE ORA_DISATTIVAZIONE}</li>
- * <li>{@link vdm.namespaces.inscanindicerischio.StoricoRischio#DESCRIZIONE_RISCHIO DESCRIZIONE_RISCHIO}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoRischio#UTENTE_CREAZIONE UTENTE_CREAZIONE}</li>
  * </ul>
  * 

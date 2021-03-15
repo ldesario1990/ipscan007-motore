@@ -17,10 +17,11 @@ import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli#SOGGETTO_CONTROLLO SOGGETTO_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli#CONTRATTO CONTRATTO}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli#GRUPPO_MERCEOLOGICO GRUPPO_MERCEOLOGICO}</li>

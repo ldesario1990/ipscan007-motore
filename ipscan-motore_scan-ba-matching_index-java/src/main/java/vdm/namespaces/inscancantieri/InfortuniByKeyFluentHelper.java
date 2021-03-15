@@ -34,11 +34,14 @@ public class InfortuniByKeyFluentHelper
      *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code Infortuni}
+     * @param company_code
+     *     
      */
     public InfortuniByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idInfortunio, final String impresa) {
+        final String servicePath, final String company_code, final String idInfortunio, final String impresa) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("idInfortunio", idInfortunio);
         this.key.put("impresa", impresa);
     }

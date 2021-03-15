@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.RegoleCantiere;
  * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#ID ID}</li>
  * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#ID_REGOLA ID_REGOLA}</li>
@@ -45,7 +46,7 @@ import vdm.namespaces.inscancantieri.RegoleCantiere;
  * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#DISTANZA_SICURA DISTANZA_SICURA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#MISURA_DELIMITAZIONE_ZONA MISURA_DELIMITAZIONE_ZONA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#REGOLA_CONFERMATA REGOLA_CONFERMATA}</li>
- * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#TO_REGOLE_ORO TO_REGOLE_ORO}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#TO_JOIN_REGOLE_ORO TO_JOIN_REGOLE_ORO}</li>
  * </ul>
  * 
  */

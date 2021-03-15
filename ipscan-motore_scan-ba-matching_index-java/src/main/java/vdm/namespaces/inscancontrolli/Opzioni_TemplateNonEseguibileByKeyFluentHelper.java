@@ -28,18 +28,18 @@ public class Opzioni_TemplateNonEseguibileByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscancontrolli.Opzioni_TemplateNonEseguibile Opzioni_TemplateNonEseguibile} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
-     * @param lingua
-     *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code Opzioni_TemplateNonEseguibile}
      * @param codice
      *     
+     * @param language_key
+     *     
      */
     public Opzioni_TemplateNonEseguibileByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String lingua, final String codice) {
+        final String servicePath, final String language_key, final String codice) {
         super(servicePath);
-        this.key.put("lingua", lingua);
+        this.key.put("language_key", language_key);
         this.key.put("codice", codice);
     }
 

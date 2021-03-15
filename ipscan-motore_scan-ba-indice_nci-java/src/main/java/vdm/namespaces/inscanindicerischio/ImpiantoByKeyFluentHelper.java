@@ -28,6 +28,8 @@ public class ImpiantoByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscanindicerischio.Impianto Impianto} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code Impianto}
      * @param idImpianto
@@ -35,8 +37,9 @@ public class ImpiantoByKeyFluentHelper
      */
     public ImpiantoByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idImpianto) {
+        final String servicePath, final String companyCode, final String idImpianto) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("idImpianto", idImpianto);
     }
 

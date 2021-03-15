@@ -36,13 +36,16 @@ public class ProfiliByKeyFluentHelper
      *     
      * @param ora_Inizio
      *     
+     * @param company_code
+     *     
      * @param data_Inizio
      *     
      */
     public ProfiliByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_persona, final String id_profilo, final String data_Inizio, final String ora_Inizio) {
+        final String servicePath, final String company_code, final String id_persona, final String id_profilo, final String data_Inizio, final String ora_Inizio) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("id_persona", id_persona);
         this.key.put("id_profilo", id_profilo);
         this.key.put("data_Inizio", data_Inizio);

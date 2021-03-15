@@ -21,7 +21,7 @@ import vdm.namespaces.inscancontrolli.Stato_Template;
  * <li>{@link vdm.namespaces.inscancontrolli.Stato_Template#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Stato_Template#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Stato_Template#MODIFIED_BY MODIFIED_BY}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.Stato_Template#LINGUA LINGUA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Stato_Template#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Stato_Template#STATO_TEMPLATE STATO_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Stato_Template#DEFINIZIONE DEFINIZIONE}</li>
  * </ul>

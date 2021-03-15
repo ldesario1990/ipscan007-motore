@@ -17,13 +17,14 @@ import vdm.namespaces.inscanindicerischio.Rischio;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanindicerischio.Rischio#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Rischio#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Rischio#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.Rischio#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Rischio#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.Rischio#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Rischio#ID_RISCHIO ID_RISCHIO}</li>
- * <li>{@link vdm.namespaces.inscanindicerischio.Rischio#DESCRIZIONE_RISCHIO DESCRIZIONE_RISCHIO}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Rischio#STATO_RISCHIO STATO_RISCHIO}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.Rischio#CALCOLO_IR CALCOLO_IR}</li>
  * </ul>
  * 
  */

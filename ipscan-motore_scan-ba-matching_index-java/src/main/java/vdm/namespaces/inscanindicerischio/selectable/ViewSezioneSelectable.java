@@ -18,7 +18,6 @@ import vdm.namespaces.inscanindicerischio.ViewSezione;
  * <p>Available instances:
  * <ul>
  * <li>{@link vdm.namespaces.inscanindicerischio.ViewSezione#SEZIONE SEZIONE}</li>
- * <li>{@link vdm.namespaces.inscanindicerischio.ViewSezione#DESCR_SEZIONE DESCR_SEZIONE}</li>
  * </ul>
  * 
  */

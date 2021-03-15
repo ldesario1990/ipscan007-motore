@@ -21,8 +21,8 @@ import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno;
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno#ID_CODICE ID_CODICE}</li>
- * <li>{@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno#DESCRIZIONE DESCRIZIONE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno#TIPO_SOSTEGNO TIPO_SOSTEGNO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno#ORDINE ORDINE}</li>
  * </ul>

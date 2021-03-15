@@ -73,26 +73,7 @@ public class ConfigurazioneTemplate
     }
     ;
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
-     * 
-     * @return
-     *     The modifiedAt contained in this entity.
-     */
-    @SerializedName("modifiedAt")
-    @JsonProperty("modifiedAt")
-    @Nullable
-    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
-    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
-    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
-    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
-    private ZonedDateTime modifiedAt;
-    /**
-     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
-     * 
-     */
-    public final static ConfigurazioneTemplateField<ZonedDateTime> MODIFIED_AT = new ConfigurazioneTemplateField<ZonedDateTime>("modifiedAt");
-    /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @return
      *     The createdAt contained in this entity.
@@ -126,6 +107,25 @@ public class ConfigurazioneTemplate
      * 
      */
     public final static ConfigurazioneTemplateField<String> CREATED_BY = new ConfigurazioneTemplateField<String>("createdBy");
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @return
+     *     The modifiedAt contained in this entity.
+     */
+    @SerializedName("modifiedAt")
+    @JsonProperty("modifiedAt")
+    @Nullable
+    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
+    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
+    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
+    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
+    private ZonedDateTime modifiedAt;
+    /**
+     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
+     * 
+     */
+    public final static ConfigurazioneTemplateField<ZonedDateTime> MODIFIED_AT = new ConfigurazioneTemplateField<ZonedDateTime>("modifiedAt");
     /**
      * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>modifiedBy</b></p>
      * 
@@ -219,20 +219,7 @@ public class ConfigurazioneTemplate
     }
 
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
-     * 
-     * @param modifiedAt
-     *     The modifiedAt to set.
-     */
-    public void setModifiedAt(
-        @Nullable
-        final ZonedDateTime modifiedAt) {
-        rememberChangedField("modifiedAt", this.modifiedAt);
-        this.modifiedAt = modifiedAt;
-    }
-
-    /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @param createdAt
      *     The createdAt to set.
@@ -255,6 +242,19 @@ public class ConfigurazioneTemplate
         final String createdBy) {
         rememberChangedField("createdBy", this.createdBy);
         this.createdBy = createdBy;
+    }
+
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @param modifiedAt
+     *     The modifiedAt to set.
+     */
+    public void setModifiedAt(
+        @Nullable
+        final ZonedDateTime modifiedAt) {
+        rememberChangedField("modifiedAt", this.modifiedAt);
+        this.modifiedAt = modifiedAt;
     }
 
     /**
@@ -339,9 +339,9 @@ public class ConfigurazioneTemplate
     @Override
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
-        values.put("modifiedAt", getModifiedAt());
         values.put("createdAt", getCreatedAt());
         values.put("createdBy", getCreatedBy());
+        values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
         values.put("idTipologia", getIdTipologia());
         values.put("descrizione", getDescrizione());
@@ -355,12 +355,6 @@ public class ConfigurazioneTemplate
         final Map<String, Object> values = Maps.newHashMap(inputValues);
         // simple properties
         {
-            if (values.containsKey("modifiedAt")) {
-                final Object value = values.remove("modifiedAt");
-                if ((value == null)||(!value.equals(getModifiedAt()))) {
-                    setModifiedAt(((ZonedDateTime) value));
-                }
-            }
             if (values.containsKey("createdAt")) {
                 final Object value = values.remove("createdAt");
                 if ((value == null)||(!value.equals(getCreatedAt()))) {
@@ -371,6 +365,12 @@ public class ConfigurazioneTemplate
                 final Object value = values.remove("createdBy");
                 if ((value == null)||(!value.equals(getCreatedBy()))) {
                     setCreatedBy(((String) value));
+                }
+            }
+            if (values.containsKey("modifiedAt")) {
+                final Object value = values.remove("modifiedAt");
+                if ((value == null)||(!value.equals(getModifiedAt()))) {
+                    setModifiedAt(((ZonedDateTime) value));
                 }
             }
             if (values.containsKey("modifiedBy")) {

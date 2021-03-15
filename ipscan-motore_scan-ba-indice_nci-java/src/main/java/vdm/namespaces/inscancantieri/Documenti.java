@@ -143,6 +143,23 @@ public class Documenti
      */
     public final static DocumentiField<String> MODIFIED_BY = new DocumentiField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static DocumentiField<String> COMPANY_CODE = new DocumentiField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 40 <p>Original property name from the Odata EDM: <b>id_cantiere</b></p>
      * 
      * @return
@@ -257,6 +274,19 @@ public class Documenti
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 40 <p>Original property name from the Odata EDM: <b>id_cantiere</b></p>
      * 
      * @param id_cantiere
@@ -304,6 +334,7 @@ public class Documenti
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("id_cantiere", getId_cantiere());
         result.put("id_file", getId_file());
         result.put("Tipo_documento", getTipo_documento());
@@ -318,6 +349,7 @@ public class Documenti
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("id_cantiere", getId_cantiere());
         values.put("id_file", getId_file());
         values.put("Tipo_documento", getTipo_documento());
@@ -351,6 +383,12 @@ public class Documenti
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
                 }
             }
             if (values.containsKey("id_cantiere")) {

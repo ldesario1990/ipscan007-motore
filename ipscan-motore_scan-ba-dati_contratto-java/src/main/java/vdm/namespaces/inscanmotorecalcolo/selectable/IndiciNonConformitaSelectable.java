@@ -17,16 +17,18 @@ import vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#SOGGETTO_CONTROLLO SOGGETTO_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#TIPO TIPO}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#INDICE_NCI INDICE_NCI}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#NUM_G NUM_G}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#NUM_GG NUM_GG}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#NUM_GR NUM_GR}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#TOT_RISPOSTE TOT_RISPOSTE}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#INDICE_NCIEL INDICE_NCIEL}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#NUM_GEL NUM_GEL}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#NUM_GGEL NUM_GGEL}</li>
@@ -42,6 +44,7 @@ import vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita;
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#NUM_GGUTS NUM_GGUTS}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#NUM_GRUTS NUM_GRUTS}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#NC_RISCHIO_UTS NC_RISCHIO_UTS}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita#RAGIONE_SOCIALE RAGIONE_SOCIALE}</li>
  * </ul>
  * 
  */

@@ -25,7 +25,6 @@ import vdm.namespaces.inscancantieri.ViewPersoneEsitoControllo;
  * <li>{@link vdm.namespaces.inscancantieri.ViewPersoneEsitoControllo#NOME NOME}</li>
  * <li>{@link vdm.namespaces.inscancantieri.ViewPersoneEsitoControllo#COGNOME COGNOME}</li>
  * <li>{@link vdm.namespaces.inscancantieri.ViewPersoneEsitoControllo#FLAG_PREPOSTO FLAG_PREPOSTO}</li>
- * <li>{@link vdm.namespaces.inscancantieri.ViewPersoneEsitoControllo#DESC_ATTIVITA_RILEVATA DESC_ATTIVITA_RILEVATA}</li>
  * </ul>
  * 
  */

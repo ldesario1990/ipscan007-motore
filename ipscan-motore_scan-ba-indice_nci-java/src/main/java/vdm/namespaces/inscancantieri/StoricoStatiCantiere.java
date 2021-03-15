@@ -143,6 +143,23 @@ public class StoricoStatiCantiere
      */
     public final static StoricoStatiCantiereField<String> MODIFIED_BY = new StoricoStatiCantiereField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static StoricoStatiCantiereField<String> COMPANY_CODE = new StoricoStatiCantiereField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 40 <p>Original property name from the Odata EDM: <b>id_cantiere</b></p>
      * 
      * @return
@@ -289,6 +306,22 @@ public class StoricoStatiCantiere
      * 
      */
     public final static StoricoStatiCantiereField<String> FLAG_5_R_O = new StoricoStatiCantiereField<String>("flag_5RO");
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flagPJE</b></p>
+     * 
+     * @return
+     *     The flagPJE contained in this entity.
+     */
+    @SerializedName("flagPJE")
+    @JsonProperty("flagPJE")
+    @Nullable
+    @ODataField(odataName = "flagPJE")
+    private String flagPJE;
+    /**
+     * Use with available fluent helpers to apply the <b>flagPJE</b> field to query operations.
+     * 
+     */
+    public final static StoricoStatiCantiereField<String> FLAG_PJE = new StoricoStatiCantiereField<String>("flagPJE");
 
     /**
      * {@inheritDoc}
@@ -350,6 +383,19 @@ public class StoricoStatiCantiere
         final String modifiedBy) {
         rememberChangedField("modifiedBy", this.modifiedBy);
         this.modifiedBy = modifiedBy;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
     }
 
     /**
@@ -469,6 +515,19 @@ public class StoricoStatiCantiere
         this.flag_5RO = flag_5RO;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flagPJE</b></p>
+     * 
+     * @param flagPJE
+     *     The flagPJE to set.
+     */
+    public void setFlagPJE(
+        @Nullable
+        final String flagPJE) {
+        rememberChangedField("flagPJE", this.flagPJE);
+        this.flagPJE = flagPJE;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "StoricoStatiCantiere";
@@ -478,6 +537,7 @@ public class StoricoStatiCantiere
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("id_cantiere", getId_cantiere());
         result.put("data", getData());
         result.put("ora", getOra());
@@ -492,6 +552,7 @@ public class StoricoStatiCantiere
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("id_cantiere", getId_cantiere());
         values.put("data", getData());
         values.put("ora", getOra());
@@ -501,6 +562,7 @@ public class StoricoStatiCantiere
         values.put("nota", getNota());
         values.put("flag_PJC", getFlag_PJC());
         values.put("flag_5RO", getFlag_5RO());
+        values.put("flagPJE", getFlagPJE());
         return values;
     }
 
@@ -531,6 +593,12 @@ public class StoricoStatiCantiere
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
                 }
             }
             if (values.containsKey("id_cantiere")) {
@@ -585,6 +653,12 @@ public class StoricoStatiCantiere
                 final Object value = values.remove("flag_5RO");
                 if ((value == null)||(!value.equals(getFlag_5RO()))) {
                     setFlag_5RO(((String) value));
+                }
+            }
+            if (values.containsKey("flagPJE")) {
+                final Object value = values.remove("flagPJE");
+                if ((value == null)||(!value.equals(getFlagPJE()))) {
+                    setFlagPJE(((String) value));
                 }
             }
         }

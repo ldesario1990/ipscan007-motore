@@ -177,6 +177,23 @@ public class CondizioniParticolari
      */
     public final static CondizioniParticolariField<String> ID_CONDIZIONE = new CondizioniParticolariField<String>("idCondizione");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * 
+     * @return
+     *     The language_key contained in this entity.
+     */
+    @Key
+    @SerializedName("language_key")
+    @JsonProperty("language_key")
+    @Nullable
+    @ODataField(odataName = "language_key")
+    private String language_key;
+    /**
+     * Use with available fluent helpers to apply the <b>language_key</b> field to query operations.
+     * 
+     */
+    public final static CondizioniParticolariField<String> LANGUAGE_KEY = new CondizioniParticolariField<String>("language_key");
+    /**
      * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>descrizioneCondizione</b></p>
      * 
      * @return
@@ -282,6 +299,19 @@ public class CondizioniParticolari
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * 
+     * @param language_key
+     *     The language_key to set.
+     */
+    public void setLanguage_key(
+        @Nullable
+        final String language_key) {
+        rememberChangedField("language_key", this.language_key);
+        this.language_key = language_key;
+    }
+
+    /**
      * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>descrizioneCondizione</b></p>
      * 
      * @param descrizioneCondizione
@@ -305,6 +335,7 @@ public class CondizioniParticolari
         final Map<String, Object> result = Maps.newHashMap();
         result.put("idContratto", getIdContratto());
         result.put("idCondizione", getIdCondizione());
+        result.put("language_key", getLanguage_key());
         return result;
     }
 
@@ -318,6 +349,7 @@ public class CondizioniParticolari
         values.put("modifiedBy", getModifiedBy());
         values.put("idContratto", getIdContratto());
         values.put("idCondizione", getIdCondizione());
+        values.put("language_key", getLanguage_key());
         values.put("descrizioneCondizione", getDescrizioneCondizione());
         return values;
     }
@@ -361,6 +393,12 @@ public class CondizioniParticolari
                 final Object value = values.remove("idCondizione");
                 if ((value == null)||(!value.equals(getIdCondizione()))) {
                     setIdCondizione(((String) value));
+                }
+            }
+            if (values.containsKey("language_key")) {
+                final Object value = values.remove("language_key");
+                if ((value == null)||(!value.equals(getLanguage_key()))) {
+                    setLanguage_key(((String) value));
                 }
             }
             if (values.containsKey("descrizioneCondizione")) {

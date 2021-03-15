@@ -32,11 +32,14 @@ public class AnagraficaProfiliByKeyFluentHelper
      *     Service path to be used to fetch a single {@code AnagraficaProfili}
      * @param id_profilo
      *     
+     * @param company_code
+     *     
      */
     public AnagraficaProfiliByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_profilo) {
+        final String servicePath, final String company_code, final String id_profilo) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("id_profilo", id_profilo);
     }
 

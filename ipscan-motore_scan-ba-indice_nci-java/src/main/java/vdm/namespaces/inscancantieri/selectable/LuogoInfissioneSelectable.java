@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.LuogoInfissione;
  * <li>{@link vdm.namespaces.inscancantieri.LuogoInfissione#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.LuogoInfissione#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.LuogoInfissione#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.LuogoInfissione#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.LuogoInfissione#ID_SOSTEGNO ID_SOSTEGNO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.LuogoInfissione#TIPO_SUOLO TIPO_SUOLO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.LuogoInfissione#TIPO_PAVIMENTAZIONE TIPO_PAVIMENTAZIONE}</li>

@@ -17,12 +17,13 @@ import vdm.namespaces.inscanindicerischio.Attivita;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanindicerischio.Attivita#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Attivita#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Attivita#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.Attivita#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Attivita#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Attivita#ID_ATTIVITA ID_ATTIVITA}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Attivita#DESCRIZIONE_ATTIVITA DESCRIZIONE_ATTIVITA}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.Attivita#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Attivita#TO_ATTIVITA_RISCHIO TO_ATTIVITA_RISCHIO}</li>
  * </ul>
  * 

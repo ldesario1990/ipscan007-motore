@@ -183,22 +183,6 @@ public class ControlliDaSboccare
      */
     public final static ControlliDaSboccareField<String> AREA_OPERATIVA = new ControlliDaSboccareField<String>("area_operativa");
     /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>descrizione_area</b></p>
-     * 
-     * @return
-     *     The descrizione_area contained in this entity.
-     */
-    @SerializedName("descrizione_area")
-    @JsonProperty("descrizione_area")
-    @Nullable
-    @ODataField(odataName = "descrizione_area")
-    private String descrizione_area;
-    /**
-     * Use with available fluent helpers to apply the <b>descrizione_area</b> field to query operations.
-     * 
-     */
-    public final static ControlliDaSboccareField<String> DESCRIZIONE_AREA = new ControlliDaSboccareField<String>("descrizione_area");
-    /**
      * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>zona</b></p>
      * 
      * @return
@@ -215,22 +199,6 @@ public class ControlliDaSboccare
      */
     public final static ControlliDaSboccareField<String> ZONA = new ControlliDaSboccareField<String>("zona");
     /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>descrizione_zona</b></p>
-     * 
-     * @return
-     *     The descrizione_zona contained in this entity.
-     */
-    @SerializedName("descrizione_zona")
-    @JsonProperty("descrizione_zona")
-    @Nullable
-    @ODataField(odataName = "descrizione_zona")
-    private String descrizione_zona;
-    /**
-     * Use with available fluent helpers to apply the <b>descrizione_zona</b> field to query operations.
-     * 
-     */
-    public final static ControlliDaSboccareField<String> DESCRIZIONE_ZONA = new ControlliDaSboccareField<String>("descrizione_zona");
-    /**
      * Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>unita_operativa</b></p>
      * 
      * @return
@@ -246,22 +214,6 @@ public class ControlliDaSboccare
      * 
      */
     public final static ControlliDaSboccareField<String> UNITA_OPERATIVA = new ControlliDaSboccareField<String>("unita_operativa");
-    /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>descrizione_unita_operativa</b></p>
-     * 
-     * @return
-     *     The descrizione_unita_operativa contained in this entity.
-     */
-    @SerializedName("descrizione_unita_operativa")
-    @JsonProperty("descrizione_unita_operativa")
-    @Nullable
-    @ODataField(odataName = "descrizione_unita_operativa")
-    private String descrizione_unita_operativa;
-    /**
-     * Use with available fluent helpers to apply the <b>descrizione_unita_operativa</b> field to query operations.
-     * 
-     */
-    public final static ControlliDaSboccareField<String> DESCRIZIONE_UNITA_OPERATIVA = new ControlliDaSboccareField<String>("descrizione_unita_operativa");
     /**
      * Constraints: Not nullable, Maximum length: 40 <p>Original property name from the Odata EDM: <b>id_cantiere</b></p>
      * 
@@ -461,19 +413,6 @@ public class ControlliDaSboccare
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>descrizione_area</b></p>
-     * 
-     * @param descrizione_area
-     *     The descrizione_area to set.
-     */
-    public void setDescrizione_area(
-        @Nullable
-        final String descrizione_area) {
-        rememberChangedField("descrizione_area", this.descrizione_area);
-        this.descrizione_area = descrizione_area;
-    }
-
-    /**
      * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>zona</b></p>
      * 
      * @param zona
@@ -487,19 +426,6 @@ public class ControlliDaSboccare
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>descrizione_zona</b></p>
-     * 
-     * @param descrizione_zona
-     *     The descrizione_zona to set.
-     */
-    public void setDescrizione_zona(
-        @Nullable
-        final String descrizione_zona) {
-        rememberChangedField("descrizione_zona", this.descrizione_zona);
-        this.descrizione_zona = descrizione_zona;
-    }
-
-    /**
      * Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>unita_operativa</b></p>
      * 
      * @param unita_operativa
@@ -510,19 +436,6 @@ public class ControlliDaSboccare
         final String unita_operativa) {
         rememberChangedField("unita_operativa", this.unita_operativa);
         this.unita_operativa = unita_operativa;
-    }
-
-    /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>descrizione_unita_operativa</b></p>
-     * 
-     * @param descrizione_unita_operativa
-     *     The descrizione_unita_operativa to set.
-     */
-    public void setDescrizione_unita_operativa(
-        @Nullable
-        final String descrizione_unita_operativa) {
-        rememberChangedField("descrizione_unita_operativa", this.descrizione_unita_operativa);
-        this.descrizione_unita_operativa = descrizione_unita_operativa;
     }
 
     /**
@@ -627,11 +540,8 @@ public class ControlliDaSboccare
         values.put("nome_controllore", getNome_controllore());
         values.put("cognome_controllore", getCognome_controllore());
         values.put("area_operativa", getArea_operativa());
-        values.put("descrizione_area", getDescrizione_area());
         values.put("zona", getZona());
-        values.put("descrizione_zona", getDescrizione_zona());
         values.put("unita_operativa", getUnita_operativa());
-        values.put("descrizione_unita_operativa", getDescrizione_unita_operativa());
         values.put("id_cantiere", getId_cantiere());
         values.put("data", getData());
         values.put("stato_controllo", getStato_controllo());
@@ -688,34 +598,16 @@ public class ControlliDaSboccare
                     setArea_operativa(((String) value));
                 }
             }
-            if (values.containsKey("descrizione_area")) {
-                final Object value = values.remove("descrizione_area");
-                if ((value == null)||(!value.equals(getDescrizione_area()))) {
-                    setDescrizione_area(((String) value));
-                }
-            }
             if (values.containsKey("zona")) {
                 final Object value = values.remove("zona");
                 if ((value == null)||(!value.equals(getZona()))) {
                     setZona(((String) value));
                 }
             }
-            if (values.containsKey("descrizione_zona")) {
-                final Object value = values.remove("descrizione_zona");
-                if ((value == null)||(!value.equals(getDescrizione_zona()))) {
-                    setDescrizione_zona(((String) value));
-                }
-            }
             if (values.containsKey("unita_operativa")) {
                 final Object value = values.remove("unita_operativa");
                 if ((value == null)||(!value.equals(getUnita_operativa()))) {
                     setUnita_operativa(((String) value));
-                }
-            }
-            if (values.containsKey("descrizione_unita_operativa")) {
-                final Object value = values.remove("descrizione_unita_operativa");
-                if ((value == null)||(!value.equals(getDescrizione_unita_operativa()))) {
-                    setDescrizione_unita_operativa(((String) value));
                 }
             }
             if (values.containsKey("id_cantiere")) {

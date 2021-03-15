@@ -17,10 +17,11 @@ import vdm.namespaces.inscanmotorecalcolo.CqiImpresa;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanmotorecalcolo.CqiImpresa#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.CqiImpresa#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.CqiImpresa#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.CqiImpresa#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.CqiImpresa#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.CqiImpresa#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.CqiImpresa#IMPRESA IMPRESA}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.CqiImpresa#CONTRATTO CONTRATTO}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.CqiImpresa#CQI CQI}</li>

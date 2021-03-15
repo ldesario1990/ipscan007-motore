@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.Controllori;
  * <li>{@link vdm.namespaces.inscancantieri.Controllori#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Controllori#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Controllori#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Controllori#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Controllori#USER USER}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Controllori#INIZIO_VAL INIZIO_VAL}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Controllori#FINE_VAL FINE_VAL}</li>
@@ -55,6 +56,7 @@ import vdm.namespaces.inscancantieri.Controllori;
  * <li>{@link vdm.namespaces.inscancantieri.Controllori#MATRICOLA_RESPONSABILE_HSE MATRICOLA_RESPONSABILE_HSE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Controllori#NOMINATIVO_RESPONSABILE_HSE NOMINATIVO_RESPONSABILE_HSE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Controllori#EMAIL_RESPONSABILE_HSE EMAIL_RESPONSABILE_HSE}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Controllori#FLAG_CONTROLLORE_FAMIGLIA_HSE FLAG_CONTROLLORE_FAMIGLIA_HSE}</li>
  * </ul>
  * 
  */

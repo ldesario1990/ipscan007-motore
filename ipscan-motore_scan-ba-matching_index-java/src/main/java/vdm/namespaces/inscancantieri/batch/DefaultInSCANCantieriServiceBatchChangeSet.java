@@ -13,23 +13,35 @@ import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.batch.BatchChangeSetFluen
 import vdm.namespaces.inscancantieri.AllegatiCantiere;
 import vdm.namespaces.inscancantieri.AmbitoControllore;
 import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno;
+import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr;
 import vdm.namespaces.inscancantieri.AnagraficaProfili;
-import vdm.namespaces.inscancantieri.Area;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliDescr;
 import vdm.namespaces.inscancantieri.Attivita;
-import vdm.namespaces.inscancantieri.AttivitaCantiere;
 import vdm.namespaces.inscancantieri.AttivitaRilevata;
+import vdm.namespaces.inscancantieri.AttivitaRilevataDescr;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere;
 import vdm.namespaces.inscancantieri.Attivita_CantiereControlli;
-import vdm.namespaces.inscancantieri.CFT;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr;
 import vdm.namespaces.inscancantieri.Cantiere;
 import vdm.namespaces.inscancantieri.CondizioniSostegno;
-import vdm.namespaces.inscancantieri.Contratti;
 import vdm.namespaces.inscancantieri.ControlloreRischioSpecifico;
 import vdm.namespaces.inscancantieri.Controllori;
 import vdm.namespaces.inscancantieri.CountCantieriCheckIn;
 import vdm.namespaces.inscancantieri.Documenti;
-import vdm.namespaces.inscancantieri.Fornitore;
 import vdm.namespaces.inscancantieri.FrequenzaIspezioniMG;
 import vdm.namespaces.inscancantieri.Infortuni;
+import vdm.namespaces.inscancantieri.InfortuniDescr;
+import vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfili;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore;
+import vdm.namespaces.inscancantieri.JoinAttivitaRilevata;
+import vdm.namespaces.inscancantieri.JoinInfortuni;
+import vdm.namespaces.inscancantieri.Join_Attivita_Cantiere;
+import vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche;
+import vdm.namespaces.inscancantieri.Join_Regole_Oro;
+import vdm.namespaces.inscancantieri.ListaControlloriNonHSE;
 import vdm.namespaces.inscancantieri.ListaPreposti;
 import vdm.namespaces.inscancantieri.ListaResponsabili;
 import vdm.namespaces.inscancantieri.ListaResponsabiliHSE;
@@ -40,12 +52,11 @@ import vdm.namespaces.inscancantieri.MezziController;
 import vdm.namespaces.inscancantieri.MezziControlli;
 import vdm.namespaces.inscancantieri.Modello_Sostegni;
 import vdm.namespaces.inscancantieri.Modello_Testata;
-import vdm.namespaces.inscancantieri.Monitoring;
-import vdm.namespaces.inscancantieri.Odm;
 import vdm.namespaces.inscancantieri.PJC_lista;
 import vdm.namespaces.inscancantieri.PJC_lista_Cantiere;
 import vdm.namespaces.inscancantieri.PJC_testata;
 import vdm.namespaces.inscancantieri.PJE_Anagrafiche;
+import vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr;
 import vdm.namespaces.inscancantieri.PJE_ODM;
 import vdm.namespaces.inscancantieri.PJE_Risp;
 import vdm.namespaces.inscancantieri.PJE_Testata;
@@ -53,10 +64,13 @@ import vdm.namespaces.inscancantieri.PeriodiIndisponibilita;
 import vdm.namespaces.inscancantieri.Persone;
 import vdm.namespaces.inscancantieri.PersoneController;
 import vdm.namespaces.inscancantieri.PersoneControlli;
+import vdm.namespaces.inscancantieri.PersoneControlliDPI;
+import vdm.namespaces.inscancantieri.PersoneDPI;
 import vdm.namespaces.inscancantieri.Profili;
 import vdm.namespaces.inscancantieri.Provincia;
 import vdm.namespaces.inscancantieri.RegoleCantiere;
-import vdm.namespaces.inscancantieri.RegoleOro;
+import vdm.namespaces.inscancantieri.Regole_Oro;
+import vdm.namespaces.inscancantieri.Regole_Oro_Descr;
 import vdm.namespaces.inscancantieri.Sezionamento;
 import vdm.namespaces.inscancantieri.SezionamentoRegole;
 import vdm.namespaces.inscancantieri.StatoCantiere;
@@ -65,7 +79,6 @@ import vdm.namespaces.inscancantieri.StatoControllori;
 import vdm.namespaces.inscancantieri.StoricoMezzi;
 import vdm.namespaces.inscancantieri.StoricoPersone;
 import vdm.namespaces.inscancantieri.StoricoStatiCantiere;
-import vdm.namespaces.inscancantieri.UOper;
 import vdm.namespaces.inscancantieri.ViewAttivitaControllata;
 import vdm.namespaces.inscancantieri.ViewControlloriAssistitaUo;
 import vdm.namespaces.inscancantieri.ViewIndiceRischio;
@@ -80,7 +93,6 @@ import vdm.namespaces.inscancantieri.ViewPersone;
 import vdm.namespaces.inscancantieri.ViewPersoneControlli;
 import vdm.namespaces.inscancantieri.ViewPersoneEsitoControllo;
 import vdm.namespaces.inscancantieri.ViewStoricoCantieri;
-import vdm.namespaces.inscancantieri.Zona;
 import vdm.services.InSCANCantieriService;
 
 
@@ -229,6 +241,42 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
      */
     @Nonnull
     @Override
+    public InSCANCantieriServiceBatchChangeSet createAnagraficaCondizioniSostegnoDescr(
+        @Nonnull
+        final AnagraficaCondizioniSostegnoDescr anagraficaCondizioniSostegnoDescr) {
+        return addRequestCreate(service::createAnagraficaCondizioniSostegnoDescr, anagraficaCondizioniSostegnoDescr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updateAnagraficaCondizioniSostegnoDescr(
+        @Nonnull
+        final AnagraficaCondizioniSostegnoDescr anagraficaCondizioniSostegnoDescr) {
+        return addRequestUpdate(service::updateAnagraficaCondizioniSostegnoDescr, anagraficaCondizioniSostegnoDescr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deleteAnagraficaCondizioniSostegnoDescr(
+        @Nonnull
+        final AnagraficaCondizioniSostegnoDescr anagraficaCondizioniSostegnoDescr) {
+        return addRequestDelete(service::deleteAnagraficaCondizioniSostegnoDescr, anagraficaCondizioniSostegnoDescr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
     public InSCANCantieriServiceBatchChangeSet createAnagraficaProfili(
         @Nonnull
         final AnagraficaProfili anagraficaProfili) {
@@ -265,10 +313,10 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InSCANCantieriServiceBatchChangeSet createArea(
+    public InSCANCantieriServiceBatchChangeSet createAnagraficaProfiliControllore(
         @Nonnull
-        final Area area) {
-        return addRequestCreate(service::createArea, area);
+        final AnagraficaProfiliControllore anagraficaProfiliControllore) {
+        return addRequestCreate(service::createAnagraficaProfiliControllore, anagraficaProfiliControllore);
     }
 
     /**
@@ -277,10 +325,10 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InSCANCantieriServiceBatchChangeSet updateArea(
+    public InSCANCantieriServiceBatchChangeSet updateAnagraficaProfiliControllore(
         @Nonnull
-        final Area area) {
-        return addRequestUpdate(service::updateArea, area);
+        final AnagraficaProfiliControllore anagraficaProfiliControllore) {
+        return addRequestUpdate(service::updateAnagraficaProfiliControllore, anagraficaProfiliControllore);
     }
 
     /**
@@ -289,10 +337,82 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InSCANCantieriServiceBatchChangeSet deleteArea(
+    public InSCANCantieriServiceBatchChangeSet deleteAnagraficaProfiliControllore(
         @Nonnull
-        final Area area) {
-        return addRequestDelete(service::deleteArea, area);
+        final AnagraficaProfiliControllore anagraficaProfiliControllore) {
+        return addRequestDelete(service::deleteAnagraficaProfiliControllore, anagraficaProfiliControllore);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet createAnagraficaProfiliControllore_Descr(
+        @Nonnull
+        final AnagraficaProfiliControllore_Descr anagraficaProfiliControllore_Descr) {
+        return addRequestCreate(service::createAnagraficaProfiliControllore_Descr, anagraficaProfiliControllore_Descr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updateAnagraficaProfiliControllore_Descr(
+        @Nonnull
+        final AnagraficaProfiliControllore_Descr anagraficaProfiliControllore_Descr) {
+        return addRequestUpdate(service::updateAnagraficaProfiliControllore_Descr, anagraficaProfiliControllore_Descr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deleteAnagraficaProfiliControllore_Descr(
+        @Nonnull
+        final AnagraficaProfiliControllore_Descr anagraficaProfiliControllore_Descr) {
+        return addRequestDelete(service::deleteAnagraficaProfiliControllore_Descr, anagraficaProfiliControllore_Descr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet createAnagraficaProfiliDescr(
+        @Nonnull
+        final AnagraficaProfiliDescr anagraficaProfiliDescr) {
+        return addRequestCreate(service::createAnagraficaProfiliDescr, anagraficaProfiliDescr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updateAnagraficaProfiliDescr(
+        @Nonnull
+        final AnagraficaProfiliDescr anagraficaProfiliDescr) {
+        return addRequestUpdate(service::updateAnagraficaProfiliDescr, anagraficaProfiliDescr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deleteAnagraficaProfiliDescr(
+        @Nonnull
+        final AnagraficaProfiliDescr anagraficaProfiliDescr) {
+        return addRequestDelete(service::deleteAnagraficaProfiliDescr, anagraficaProfiliDescr);
     }
 
     /**
@@ -337,42 +457,6 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InSCANCantieriServiceBatchChangeSet createAttivitaCantiere(
-        @Nonnull
-        final AttivitaCantiere attivitaCantiere) {
-        return addRequestCreate(service::createAttivitaCantiere, attivitaCantiere);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InSCANCantieriServiceBatchChangeSet updateAttivitaCantiere(
-        @Nonnull
-        final AttivitaCantiere attivitaCantiere) {
-        return addRequestUpdate(service::updateAttivitaCantiere, attivitaCantiere);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InSCANCantieriServiceBatchChangeSet deleteAttivitaCantiere(
-        @Nonnull
-        final AttivitaCantiere attivitaCantiere) {
-        return addRequestDelete(service::deleteAttivitaCantiere, attivitaCantiere);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
     public InSCANCantieriServiceBatchChangeSet createAttivitaRilevata(
         @Nonnull
         final AttivitaRilevata attivitaRilevata) {
@@ -401,6 +485,78 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
         @Nonnull
         final AttivitaRilevata attivitaRilevata) {
         return addRequestDelete(service::deleteAttivitaRilevata, attivitaRilevata);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet createAttivitaRilevataDescr(
+        @Nonnull
+        final AttivitaRilevataDescr attivitaRilevataDescr) {
+        return addRequestCreate(service::createAttivitaRilevataDescr, attivitaRilevataDescr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updateAttivitaRilevataDescr(
+        @Nonnull
+        final AttivitaRilevataDescr attivitaRilevataDescr) {
+        return addRequestUpdate(service::updateAttivitaRilevataDescr, attivitaRilevataDescr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deleteAttivitaRilevataDescr(
+        @Nonnull
+        final AttivitaRilevataDescr attivitaRilevataDescr) {
+        return addRequestDelete(service::deleteAttivitaRilevataDescr, attivitaRilevataDescr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet createAttivita_Cantiere(
+        @Nonnull
+        final Attivita_Cantiere attivita_Cantiere) {
+        return addRequestCreate(service::createAttivita_Cantiere, attivita_Cantiere);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updateAttivita_Cantiere(
+        @Nonnull
+        final Attivita_Cantiere attivita_Cantiere) {
+        return addRequestUpdate(service::updateAttivita_Cantiere, attivita_Cantiere);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deleteAttivita_Cantiere(
+        @Nonnull
+        final Attivita_Cantiere attivita_Cantiere) {
+        return addRequestDelete(service::deleteAttivita_Cantiere, attivita_Cantiere);
     }
 
     /**
@@ -445,10 +601,10 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InSCANCantieriServiceBatchChangeSet createCFT(
+    public InSCANCantieriServiceBatchChangeSet createAttivita_Cantiere_Descr(
         @Nonnull
-        final CFT cFT) {
-        return addRequestCreate(service::createCFT, cFT);
+        final Attivita_Cantiere_Descr attivita_Cantiere_Descr) {
+        return addRequestCreate(service::createAttivita_Cantiere_Descr, attivita_Cantiere_Descr);
     }
 
     /**
@@ -457,10 +613,10 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InSCANCantieriServiceBatchChangeSet updateCFT(
+    public InSCANCantieriServiceBatchChangeSet updateAttivita_Cantiere_Descr(
         @Nonnull
-        final CFT cFT) {
-        return addRequestUpdate(service::updateCFT, cFT);
+        final Attivita_Cantiere_Descr attivita_Cantiere_Descr) {
+        return addRequestUpdate(service::updateAttivita_Cantiere_Descr, attivita_Cantiere_Descr);
     }
 
     /**
@@ -469,10 +625,10 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InSCANCantieriServiceBatchChangeSet deleteCFT(
+    public InSCANCantieriServiceBatchChangeSet deleteAttivita_Cantiere_Descr(
         @Nonnull
-        final CFT cFT) {
-        return addRequestDelete(service::deleteCFT, cFT);
+        final Attivita_Cantiere_Descr attivita_Cantiere_Descr) {
+        return addRequestDelete(service::deleteAttivita_Cantiere_Descr, attivita_Cantiere_Descr);
     }
 
     /**
@@ -545,42 +701,6 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
         @Nonnull
         final CondizioniSostegno condizioniSostegno) {
         return addRequestDelete(service::deleteCondizioniSostegno, condizioniSostegno);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InSCANCantieriServiceBatchChangeSet createContratti(
-        @Nonnull
-        final Contratti contratti) {
-        return addRequestCreate(service::createContratti, contratti);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InSCANCantieriServiceBatchChangeSet updateContratti(
-        @Nonnull
-        final Contratti contratti) {
-        return addRequestUpdate(service::updateContratti, contratti);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InSCANCantieriServiceBatchChangeSet deleteContratti(
-        @Nonnull
-        final Contratti contratti) {
-        return addRequestDelete(service::deleteContratti, contratti);
     }
 
     /**
@@ -697,42 +817,6 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InSCANCantieriServiceBatchChangeSet createFornitore(
-        @Nonnull
-        final Fornitore fornitore) {
-        return addRequestCreate(service::createFornitore, fornitore);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InSCANCantieriServiceBatchChangeSet updateFornitore(
-        @Nonnull
-        final Fornitore fornitore) {
-        return addRequestUpdate(service::updateFornitore, fornitore);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InSCANCantieriServiceBatchChangeSet deleteFornitore(
-        @Nonnull
-        final Fornitore fornitore) {
-        return addRequestDelete(service::deleteFornitore, fornitore);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
     public InSCANCantieriServiceBatchChangeSet createInfortuni(
         @Nonnull
         final Infortuni infortuni) {
@@ -761,6 +845,42 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
         @Nonnull
         final Infortuni infortuni) {
         return addRequestDelete(service::deleteInfortuni, infortuni);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet createInfortuniDescr(
+        @Nonnull
+        final InfortuniDescr infortuniDescr) {
+        return addRequestCreate(service::createInfortuniDescr, infortuniDescr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updateInfortuniDescr(
+        @Nonnull
+        final InfortuniDescr infortuniDescr) {
+        return addRequestUpdate(service::updateInfortuniDescr, infortuniDescr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deleteInfortuniDescr(
+        @Nonnull
+        final InfortuniDescr infortuniDescr) {
+        return addRequestDelete(service::deleteInfortuniDescr, infortuniDescr);
     }
 
     /**
@@ -1021,78 +1141,6 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InSCANCantieriServiceBatchChangeSet createMonitoring(
-        @Nonnull
-        final Monitoring monitoring) {
-        return addRequestCreate(service::createMonitoring, monitoring);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InSCANCantieriServiceBatchChangeSet updateMonitoring(
-        @Nonnull
-        final Monitoring monitoring) {
-        return addRequestUpdate(service::updateMonitoring, monitoring);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InSCANCantieriServiceBatchChangeSet deleteMonitoring(
-        @Nonnull
-        final Monitoring monitoring) {
-        return addRequestDelete(service::deleteMonitoring, monitoring);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InSCANCantieriServiceBatchChangeSet createOdm(
-        @Nonnull
-        final Odm odm) {
-        return addRequestCreate(service::createOdm, odm);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InSCANCantieriServiceBatchChangeSet updateOdm(
-        @Nonnull
-        final Odm odm) {
-        return addRequestUpdate(service::updateOdm, odm);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InSCANCantieriServiceBatchChangeSet deleteOdm(
-        @Nonnull
-        final Odm odm) {
-        return addRequestDelete(service::deleteOdm, odm);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
     public InSCANCantieriServiceBatchChangeSet createPJC_lista(
         @Nonnull
         final PJC_lista pJC_lista) {
@@ -1229,6 +1277,42 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
         @Nonnull
         final PJE_Anagrafiche pJE_Anagrafiche) {
         return addRequestDelete(service::deletePJE_Anagrafiche, pJE_Anagrafiche);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet createPJE_Anagrafiche_Descr(
+        @Nonnull
+        final PJE_Anagrafiche_Descr pJE_Anagrafiche_Descr) {
+        return addRequestCreate(service::createPJE_Anagrafiche_Descr, pJE_Anagrafiche_Descr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updatePJE_Anagrafiche_Descr(
+        @Nonnull
+        final PJE_Anagrafiche_Descr pJE_Anagrafiche_Descr) {
+        return addRequestUpdate(service::updatePJE_Anagrafiche_Descr, pJE_Anagrafiche_Descr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deletePJE_Anagrafiche_Descr(
+        @Nonnull
+        final PJE_Anagrafiche_Descr pJE_Anagrafiche_Descr) {
+        return addRequestDelete(service::deletePJE_Anagrafiche_Descr, pJE_Anagrafiche_Descr);
     }
 
     /**
@@ -1489,6 +1573,78 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
      */
     @Nonnull
     @Override
+    public InSCANCantieriServiceBatchChangeSet createPersoneControlliDPI(
+        @Nonnull
+        final PersoneControlliDPI personeControlliDPI) {
+        return addRequestCreate(service::createPersoneControlliDPI, personeControlliDPI);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updatePersoneControlliDPI(
+        @Nonnull
+        final PersoneControlliDPI personeControlliDPI) {
+        return addRequestUpdate(service::updatePersoneControlliDPI, personeControlliDPI);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deletePersoneControlliDPI(
+        @Nonnull
+        final PersoneControlliDPI personeControlliDPI) {
+        return addRequestDelete(service::deletePersoneControlliDPI, personeControlliDPI);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet createPersoneDPI(
+        @Nonnull
+        final PersoneDPI personeDPI) {
+        return addRequestCreate(service::createPersoneDPI, personeDPI);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updatePersoneDPI(
+        @Nonnull
+        final PersoneDPI personeDPI) {
+        return addRequestUpdate(service::updatePersoneDPI, personeDPI);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deletePersoneDPI(
+        @Nonnull
+        final PersoneDPI personeDPI) {
+        return addRequestDelete(service::deletePersoneDPI, personeDPI);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
     public InSCANCantieriServiceBatchChangeSet createProfili(
         @Nonnull
         final Profili profili) {
@@ -1597,10 +1753,10 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InSCANCantieriServiceBatchChangeSet createRegoleOro(
+    public InSCANCantieriServiceBatchChangeSet createRegole_Oro(
         @Nonnull
-        final RegoleOro regoleOro) {
-        return addRequestCreate(service::createRegoleOro, regoleOro);
+        final Regole_Oro regole_Oro) {
+        return addRequestCreate(service::createRegole_Oro, regole_Oro);
     }
 
     /**
@@ -1609,10 +1765,10 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InSCANCantieriServiceBatchChangeSet updateRegoleOro(
+    public InSCANCantieriServiceBatchChangeSet updateRegole_Oro(
         @Nonnull
-        final RegoleOro regoleOro) {
-        return addRequestUpdate(service::updateRegoleOro, regoleOro);
+        final Regole_Oro regole_Oro) {
+        return addRequestUpdate(service::updateRegole_Oro, regole_Oro);
     }
 
     /**
@@ -1621,10 +1777,46 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InSCANCantieriServiceBatchChangeSet deleteRegoleOro(
+    public InSCANCantieriServiceBatchChangeSet deleteRegole_Oro(
         @Nonnull
-        final RegoleOro regoleOro) {
-        return addRequestDelete(service::deleteRegoleOro, regoleOro);
+        final Regole_Oro regole_Oro) {
+        return addRequestDelete(service::deleteRegole_Oro, regole_Oro);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet createRegole_Oro_Descr(
+        @Nonnull
+        final Regole_Oro_Descr regole_Oro_Descr) {
+        return addRequestCreate(service::createRegole_Oro_Descr, regole_Oro_Descr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updateRegole_Oro_Descr(
+        @Nonnull
+        final Regole_Oro_Descr regole_Oro_Descr) {
+        return addRequestUpdate(service::updateRegole_Oro_Descr, regole_Oro_Descr);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deleteRegole_Oro_Descr(
+        @Nonnull
+        final Regole_Oro_Descr regole_Oro_Descr) {
+        return addRequestDelete(service::deleteRegole_Oro_Descr, regole_Oro_Descr);
     }
 
     /**
@@ -1921,42 +2113,6 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InSCANCantieriServiceBatchChangeSet createUOper(
-        @Nonnull
-        final UOper uOper) {
-        return addRequestCreate(service::createUOper, uOper);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InSCANCantieriServiceBatchChangeSet updateUOper(
-        @Nonnull
-        final UOper uOper) {
-        return addRequestUpdate(service::updateUOper, uOper);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InSCANCantieriServiceBatchChangeSet deleteUOper(
-        @Nonnull
-        final UOper uOper) {
-        return addRequestDelete(service::deleteUOper, uOper);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
     public InSCANCantieriServiceBatchChangeSet createViewIndiceRischio(
         @Nonnull
         final ViewIndiceRischio viewIndiceRischio) {
@@ -1985,42 +2141,6 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
         @Nonnull
         final ViewIndiceRischio viewIndiceRischio) {
         return addRequestDelete(service::deleteViewIndiceRischio, viewIndiceRischio);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InSCANCantieriServiceBatchChangeSet createZona(
-        @Nonnull
-        final Zona zona) {
-        return addRequestCreate(service::createZona, zona);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InSCANCantieriServiceBatchChangeSet updateZona(
-        @Nonnull
-        final Zona zona) {
-        return addRequestUpdate(service::updateZona, zona);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InSCANCantieriServiceBatchChangeSet deleteZona(
-        @Nonnull
-        final Zona zona) {
-        return addRequestDelete(service::deleteZona, zona);
     }
 
     /**
@@ -2093,6 +2213,330 @@ public class DefaultInSCANCantieriServiceBatchChangeSet
         @Nonnull
         final FrequenzaIspezioniMG frequenzaIspezioniMG) {
         return addRequestDelete(service::deleteFrequenzaIspezioniMG, frequenzaIspezioniMG);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet createJoinAnagraficaCondizioniSostegno(
+        @Nonnull
+        final JoinAnagraficaCondizioniSostegno joinAnagraficaCondizioniSostegno) {
+        return addRequestCreate(service::createJoinAnagraficaCondizioniSostegno, joinAnagraficaCondizioniSostegno);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updateJoinAnagraficaCondizioniSostegno(
+        @Nonnull
+        final JoinAnagraficaCondizioniSostegno joinAnagraficaCondizioniSostegno) {
+        return addRequestUpdate(service::updateJoinAnagraficaCondizioniSostegno, joinAnagraficaCondizioniSostegno);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deleteJoinAnagraficaCondizioniSostegno(
+        @Nonnull
+        final JoinAnagraficaCondizioniSostegno joinAnagraficaCondizioniSostegno) {
+        return addRequestDelete(service::deleteJoinAnagraficaCondizioniSostegno, joinAnagraficaCondizioniSostegno);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet createJoinAnagraficaProfili(
+        @Nonnull
+        final JoinAnagraficaProfili joinAnagraficaProfili) {
+        return addRequestCreate(service::createJoinAnagraficaProfili, joinAnagraficaProfili);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updateJoinAnagraficaProfili(
+        @Nonnull
+        final JoinAnagraficaProfili joinAnagraficaProfili) {
+        return addRequestUpdate(service::updateJoinAnagraficaProfili, joinAnagraficaProfili);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deleteJoinAnagraficaProfili(
+        @Nonnull
+        final JoinAnagraficaProfili joinAnagraficaProfili) {
+        return addRequestDelete(service::deleteJoinAnagraficaProfili, joinAnagraficaProfili);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet createJoinAnagraficaProfiliControllore(
+        @Nonnull
+        final JoinAnagraficaProfiliControllore joinAnagraficaProfiliControllore) {
+        return addRequestCreate(service::createJoinAnagraficaProfiliControllore, joinAnagraficaProfiliControllore);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updateJoinAnagraficaProfiliControllore(
+        @Nonnull
+        final JoinAnagraficaProfiliControllore joinAnagraficaProfiliControllore) {
+        return addRequestUpdate(service::updateJoinAnagraficaProfiliControllore, joinAnagraficaProfiliControllore);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deleteJoinAnagraficaProfiliControllore(
+        @Nonnull
+        final JoinAnagraficaProfiliControllore joinAnagraficaProfiliControllore) {
+        return addRequestDelete(service::deleteJoinAnagraficaProfiliControllore, joinAnagraficaProfiliControllore);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet createJoinAttivitaRilevata(
+        @Nonnull
+        final JoinAttivitaRilevata joinAttivitaRilevata) {
+        return addRequestCreate(service::createJoinAttivitaRilevata, joinAttivitaRilevata);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updateJoinAttivitaRilevata(
+        @Nonnull
+        final JoinAttivitaRilevata joinAttivitaRilevata) {
+        return addRequestUpdate(service::updateJoinAttivitaRilevata, joinAttivitaRilevata);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deleteJoinAttivitaRilevata(
+        @Nonnull
+        final JoinAttivitaRilevata joinAttivitaRilevata) {
+        return addRequestDelete(service::deleteJoinAttivitaRilevata, joinAttivitaRilevata);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet createJoinInfortuni(
+        @Nonnull
+        final JoinInfortuni joinInfortuni) {
+        return addRequestCreate(service::createJoinInfortuni, joinInfortuni);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updateJoinInfortuni(
+        @Nonnull
+        final JoinInfortuni joinInfortuni) {
+        return addRequestUpdate(service::updateJoinInfortuni, joinInfortuni);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deleteJoinInfortuni(
+        @Nonnull
+        final JoinInfortuni joinInfortuni) {
+        return addRequestDelete(service::deleteJoinInfortuni, joinInfortuni);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet createJoin_Attivita_Cantiere(
+        @Nonnull
+        final Join_Attivita_Cantiere join_Attivita_Cantiere) {
+        return addRequestCreate(service::createJoin_Attivita_Cantiere, join_Attivita_Cantiere);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updateJoin_Attivita_Cantiere(
+        @Nonnull
+        final Join_Attivita_Cantiere join_Attivita_Cantiere) {
+        return addRequestUpdate(service::updateJoin_Attivita_Cantiere, join_Attivita_Cantiere);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deleteJoin_Attivita_Cantiere(
+        @Nonnull
+        final Join_Attivita_Cantiere join_Attivita_Cantiere) {
+        return addRequestDelete(service::deleteJoin_Attivita_Cantiere, join_Attivita_Cantiere);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet createJoin_PJE_Anagrafiche(
+        @Nonnull
+        final Join_PJE_Anagrafiche join_PJE_Anagrafiche) {
+        return addRequestCreate(service::createJoin_PJE_Anagrafiche, join_PJE_Anagrafiche);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updateJoin_PJE_Anagrafiche(
+        @Nonnull
+        final Join_PJE_Anagrafiche join_PJE_Anagrafiche) {
+        return addRequestUpdate(service::updateJoin_PJE_Anagrafiche, join_PJE_Anagrafiche);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deleteJoin_PJE_Anagrafiche(
+        @Nonnull
+        final Join_PJE_Anagrafiche join_PJE_Anagrafiche) {
+        return addRequestDelete(service::deleteJoin_PJE_Anagrafiche, join_PJE_Anagrafiche);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet createJoin_Regole_Oro(
+        @Nonnull
+        final Join_Regole_Oro join_Regole_Oro) {
+        return addRequestCreate(service::createJoin_Regole_Oro, join_Regole_Oro);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updateJoin_Regole_Oro(
+        @Nonnull
+        final Join_Regole_Oro join_Regole_Oro) {
+        return addRequestUpdate(service::updateJoin_Regole_Oro, join_Regole_Oro);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deleteJoin_Regole_Oro(
+        @Nonnull
+        final Join_Regole_Oro join_Regole_Oro) {
+        return addRequestDelete(service::deleteJoin_Regole_Oro, join_Regole_Oro);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet createListaControlloriNonHSE(
+        @Nonnull
+        final ListaControlloriNonHSE listaControlloriNonHSE) {
+        return addRequestCreate(service::createListaControlloriNonHSE, listaControlloriNonHSE);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet updateListaControlloriNonHSE(
+        @Nonnull
+        final ListaControlloriNonHSE listaControlloriNonHSE) {
+        return addRequestUpdate(service::updateListaControlloriNonHSE, listaControlloriNonHSE);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCantieriServiceBatchChangeSet deleteListaControlloriNonHSE(
+        @Nonnull
+        final ListaControlloriNonHSE listaControlloriNonHSE) {
+        return addRequestDelete(service::deleteListaControlloriNonHSE, listaControlloriNonHSE);
     }
 
     /**

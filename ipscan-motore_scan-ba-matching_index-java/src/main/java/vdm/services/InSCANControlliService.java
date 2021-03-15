@@ -53,6 +53,24 @@ import vdm.namespaces.inscancontrolli.FeedbackprepostoCreateFluentHelper;
 import vdm.namespaces.inscancontrolli.FeedbackprepostoDeleteFluentHelper;
 import vdm.namespaces.inscancontrolli.FeedbackprepostoFluentHelper;
 import vdm.namespaces.inscancontrolli.FeedbackprepostoUpdateFluentHelper;
+import vdm.namespaces.inscancontrolli.IrregolaritaRisorse;
+import vdm.namespaces.inscancontrolli.IrregolaritaRisorseByKeyFluentHelper;
+import vdm.namespaces.inscancontrolli.IrregolaritaRisorseCreateFluentHelper;
+import vdm.namespaces.inscancontrolli.IrregolaritaRisorseDeleteFluentHelper;
+import vdm.namespaces.inscancontrolli.IrregolaritaRisorseFluentHelper;
+import vdm.namespaces.inscancontrolli.IrregolaritaRisorseUpdateFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinPosTemplate;
+import vdm.namespaces.inscancontrolli.JoinPosTemplateByKeyFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinPosTemplateCreateFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinPosTemplateDeleteFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinPosTemplateFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinPosTemplateUpdateFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinTestTempl;
+import vdm.namespaces.inscancontrolli.JoinTestTemplByKeyFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinTestTemplCreateFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinTestTemplDeleteFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinTestTemplFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinTestTemplUpdateFluentHelper;
 import vdm.namespaces.inscancontrolli.ListaPreposti;
 import vdm.namespaces.inscancontrolli.ListaPrepostiByKeyFluentHelper;
 import vdm.namespaces.inscancontrolli.ListaPrepostiCreateFluentHelper;
@@ -167,6 +185,18 @@ import vdm.namespaces.inscancontrolli.Testata_TemplateQualitaDeleteFluentHelper;
 import vdm.namespaces.inscancontrolli.Testata_TemplateQualitaFluentHelper;
 import vdm.namespaces.inscancontrolli.Testata_TemplateQualitaUpdateFluentHelper;
 import vdm.namespaces.inscancontrolli.Testata_TemplateUpdateFluentHelper;
+import vdm.namespaces.inscancontrolli.Testata_Template_Descr;
+import vdm.namespaces.inscancontrolli.Testata_Template_DescrByKeyFluentHelper;
+import vdm.namespaces.inscancontrolli.Testata_Template_DescrCreateFluentHelper;
+import vdm.namespaces.inscancontrolli.Testata_Template_DescrDeleteFluentHelper;
+import vdm.namespaces.inscancontrolli.Testata_Template_DescrFluentHelper;
+import vdm.namespaces.inscancontrolli.Testata_Template_DescrUpdateFluentHelper;
+import vdm.namespaces.inscancontrolli.Testo_Domanda;
+import vdm.namespaces.inscancontrolli.Testo_DomandaByKeyFluentHelper;
+import vdm.namespaces.inscancontrolli.Testo_DomandaCreateFluentHelper;
+import vdm.namespaces.inscancontrolli.Testo_DomandaDeleteFluentHelper;
+import vdm.namespaces.inscancontrolli.Testo_DomandaFluentHelper;
+import vdm.namespaces.inscancontrolli.Testo_DomandaUpdateFluentHelper;
 import vdm.namespaces.inscancontrolli.UltimoStatoControllo;
 import vdm.namespaces.inscancontrolli.UltimoStatoControlloByKeyFluentHelper;
 import vdm.namespaces.inscancontrolli.UltimoStatoControlloCreateFluentHelper;
@@ -302,7 +332,7 @@ public interface InSCANControlliService
      * If no other path was provided via the {@link #withServicePath(String)} method, this is the default service path used to access the endpoint.
      * 
      */
-    String DEFAULT_SERVICE_PATH = "/v1/in_SCAN_Controlli";
+    String DEFAULT_SERVICE_PATH = "/in_SCAN_Controlli";
 
     /**
      * Overrides the default service path and returns a new service instance with the specified service path. Also adjusts the respective entity URLs.
@@ -329,6 +359,8 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.AllegatiControllo AllegatiControllo} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param idControllo
      *     
      * @param idAllegato
@@ -337,7 +369,7 @@ public interface InSCANControlliService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.AllegatiControllo AllegatiControllo} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.AllegatiControlloByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    AllegatiControlloByKeyFluentHelper getAllegatiControlloByKey(final UUID idAllegato, final String idControllo);
+    AllegatiControlloByKeyFluentHelper getAllegatiControlloByKey(final String companyCode, final UUID idAllegato, final String idControllo);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.AllegatiControllo AllegatiControllo} entity and save it to the S/4HANA system.
@@ -390,13 +422,15 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.Controllo Controllo} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param id_controllo
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.Controllo Controllo} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.ControlloByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    ControlloByKeyFluentHelper getControlloByKey(final String id_controllo);
+    ControlloByKeyFluentHelper getControlloByKey(final String companyCode, final String id_controllo);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.Controllo Controllo} entity and save it to the S/4HANA system.
@@ -449,13 +483,15 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione ControlloDaPianificazione} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param id_controllo
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione ControlloDaPianificazione} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.ControlloDaPianificazioneByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    ControlloDaPianificazioneByKeyFluentHelper getControlloDaPianificazioneByKey(final String id_controllo);
+    ControlloDaPianificazioneByKeyFluentHelper getControlloDaPianificazioneByKey(final String companyCode, final String id_controllo);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione ControlloDaPianificazione} entity and save it to the S/4HANA system.
@@ -508,6 +544,8 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.ControlloPreChecklist ControlloPreChecklist} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param idSezione
      *     
      * @param idRisposta
@@ -518,7 +556,7 @@ public interface InSCANControlliService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.ControlloPreChecklist ControlloPreChecklist} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.ControlloPreChecklistByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    ControlloPreChecklistByKeyFluentHelper getControlloPreChecklistByKey(final String id_controllo, final String idSezione, final String idRisposta);
+    ControlloPreChecklistByKeyFluentHelper getControlloPreChecklistByKey(final String companyCode, final String id_controllo, final String idSezione, final String idRisposta);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.ControlloPreChecklist ControlloPreChecklist} entity and save it to the S/4HANA system.
@@ -571,13 +609,15 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.Feedbackpreposto Feedbackpreposto} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param id_controllo
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.Feedbackpreposto Feedbackpreposto} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.FeedbackprepostoByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    FeedbackprepostoByKeyFluentHelper getFeedbackprepostoByKey(final String id_controllo);
+    FeedbackprepostoByKeyFluentHelper getFeedbackprepostoByKey(final String companyCode, final String id_controllo);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.Feedbackpreposto Feedbackpreposto} entity and save it to the S/4HANA system.
@@ -619,6 +659,73 @@ public interface InSCANControlliService
         final Feedbackpreposto feedbackpreposto);
 
     /**
+     * Fetch multiple {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorse IrregolaritaRisorse} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorse IrregolaritaRisorse} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorseFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    IrregolaritaRisorseFluentHelper getAllIrregolaritaRisorse();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorse IrregolaritaRisorse} entity using key fields.
+     * 
+     * @param companyCode
+     *     
+     * @param id_persona
+     *     
+     * @param idDomanda
+     *     
+     * @param idTemplate
+     *     
+     * @param id_controllo
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorse IrregolaritaRisorse} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorseByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    IrregolaritaRisorseByKeyFluentHelper getIrregolaritaRisorseByKey(final String companyCode, final String id_controllo, final String idTemplate, final String idDomanda, final String id_persona);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorse IrregolaritaRisorse} entity and save it to the S/4HANA system.
+     * 
+     * @param irregolaritaRisorse
+     *     {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorse IrregolaritaRisorse} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorse IrregolaritaRisorse} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorseCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    IrregolaritaRisorseCreateFluentHelper createIrregolaritaRisorse(
+        @Nonnull
+        final IrregolaritaRisorse irregolaritaRisorse);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorse IrregolaritaRisorse} entity and save it to the S/4HANA system.
+     * 
+     * @param irregolaritaRisorse
+     *     {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorse IrregolaritaRisorse} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorse IrregolaritaRisorse} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorseUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    IrregolaritaRisorseUpdateFluentHelper updateIrregolaritaRisorse(
+        @Nonnull
+        final IrregolaritaRisorse irregolaritaRisorse);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorse IrregolaritaRisorse} entity in the S/4HANA system.
+     * 
+     * @param irregolaritaRisorse
+     *     {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorse IrregolaritaRisorse} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorse IrregolaritaRisorse} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.IrregolaritaRisorseDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    IrregolaritaRisorseDeleteFluentHelper deleteIrregolaritaRisorse(
+        @Nonnull
+        final IrregolaritaRisorse irregolaritaRisorse);
+
+    /**
      * Fetch multiple {@link vdm.namespaces.inscancontrolli.NotaControllo NotaControllo} entities.
      * 
      * @return
@@ -630,6 +737,8 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.NotaControllo NotaControllo} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param id_nota
      *     
      * @param id_controllo
@@ -638,7 +747,7 @@ public interface InSCANControlliService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.NotaControllo NotaControllo} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.NotaControlloByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    NotaControlloByKeyFluentHelper getNotaControlloByKey(final String id_controllo, final UUID id_nota);
+    NotaControlloByKeyFluentHelper getNotaControlloByKey(final String companyCode, final String id_controllo, final UUID id_nota);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.NotaControllo NotaControllo} entity and save it to the S/4HANA system.
@@ -691,15 +800,15 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.OpzioniChiusuraControllo OpzioniChiusuraControllo} entity using key fields.
      * 
-     * @param lingua
-     *     
      * @param codice
+     *     
+     * @param language_key
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.OpzioniChiusuraControllo OpzioniChiusuraControllo} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.OpzioniChiusuraControlloByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    OpzioniChiusuraControlloByKeyFluentHelper getOpzioniChiusuraControlloByKey(final String lingua, final String codice);
+    OpzioniChiusuraControlloByKeyFluentHelper getOpzioniChiusuraControlloByKey(final String language_key, final String codice);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.OpzioniChiusuraControllo OpzioniChiusuraControllo} entity and save it to the S/4HANA system.
@@ -752,15 +861,15 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.OpzioniTipoCreazione OpzioniTipoCreazione} entity using key fields.
      * 
-     * @param lingua
-     *     
      * @param codice
+     *     
+     * @param language_key
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.OpzioniTipoCreazione OpzioniTipoCreazione} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.OpzioniTipoCreazioneByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    OpzioniTipoCreazioneByKeyFluentHelper getOpzioniTipoCreazioneByKey(final String lingua, final String codice);
+    OpzioniTipoCreazioneByKeyFluentHelper getOpzioniTipoCreazioneByKey(final String language_key, final String codice);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.OpzioniTipoCreazione OpzioniTipoCreazione} entity and save it to the S/4HANA system.
@@ -813,15 +922,15 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.Opzioni_RifiutaControllo Opzioni_RifiutaControllo} entity using key fields.
      * 
-     * @param lingua
-     *     
      * @param codice
+     *     
+     * @param language_key
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.Opzioni_RifiutaControllo Opzioni_RifiutaControllo} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Opzioni_RifiutaControlloByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Opzioni_RifiutaControlloByKeyFluentHelper getOpzioni_RifiutaControlloByKey(final String lingua, final String codice);
+    Opzioni_RifiutaControlloByKeyFluentHelper getOpzioni_RifiutaControlloByKey(final String language_key, final String codice);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.Opzioni_RifiutaControllo Opzioni_RifiutaControllo} entity and save it to the S/4HANA system.
@@ -874,15 +983,15 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.Opzioni_TemplateNonEseguibile Opzioni_TemplateNonEseguibile} entity using key fields.
      * 
-     * @param lingua
-     *     
      * @param codice
+     *     
+     * @param language_key
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.Opzioni_TemplateNonEseguibile Opzioni_TemplateNonEseguibile} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Opzioni_TemplateNonEseguibileByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Opzioni_TemplateNonEseguibileByKeyFluentHelper getOpzioni_TemplateNonEseguibileByKey(final String lingua, final String codice);
+    Opzioni_TemplateNonEseguibileByKeyFluentHelper getOpzioni_TemplateNonEseguibileByKey(final String language_key, final String codice);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.Opzioni_TemplateNonEseguibile Opzioni_TemplateNonEseguibile} entity and save it to the S/4HANA system.
@@ -935,6 +1044,8 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.Posizione_Template Posizione_Template} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param idDomanda
      *     
      * @param idTemplate
@@ -945,7 +1056,7 @@ public interface InSCANControlliService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.Posizione_Template Posizione_Template} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Posizione_TemplateByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Posizione_TemplateByKeyFluentHelper getPosizione_TemplateByKey(final String id_controllo, final String idTemplate, final String idDomanda);
+    Posizione_TemplateByKeyFluentHelper getPosizione_TemplateByKey(final String companyCode, final String id_controllo, final String idTemplate, final String idDomanda);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.Posizione_Template Posizione_Template} entity and save it to the S/4HANA system.
@@ -998,6 +1109,8 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.RipresaDatiStorico RipresaDatiStorico} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param contratto
      *     
      * @param partitaIva
@@ -1010,7 +1123,7 @@ public interface InSCANControlliService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.RipresaDatiStorico RipresaDatiStorico} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.RipresaDatiStoricoByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    RipresaDatiStoricoByKeyFluentHelper getRipresaDatiStoricoByKey(final String codiceSap, final String contratto, final String partitaIva, final Integer mese);
+    RipresaDatiStoricoByKeyFluentHelper getRipresaDatiStoricoByKey(final String companyCode, final String codiceSap, final String contratto, final String partitaIva, final Integer mese);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.RipresaDatiStorico RipresaDatiStorico} entity and save it to the S/4HANA system.
@@ -1242,15 +1355,15 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.Stato_Controllo Stato_Controllo} entity using key fields.
      * 
-     * @param lingua
-     *     
      * @param id_stato_controllo
+     *     
+     * @param language_key
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.Stato_Controllo Stato_Controllo} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Stato_ControlloByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Stato_ControlloByKeyFluentHelper getStato_ControlloByKey(final String lingua, final String id_stato_controllo);
+    Stato_ControlloByKeyFluentHelper getStato_ControlloByKey(final String language_key, final String id_stato_controllo);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.Stato_Controllo Stato_Controllo} entity and save it to the S/4HANA system.
@@ -1303,7 +1416,7 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.Stato_Template Stato_Template} entity using key fields.
      * 
-     * @param lingua
+     * @param language_key
      *     
      * @param statoTemplate
      *     
@@ -1311,7 +1424,7 @@ public interface InSCANControlliService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.Stato_Template Stato_Template} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Stato_TemplateByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Stato_TemplateByKeyFluentHelper getStato_TemplateByKey(final String lingua, final String statoTemplate);
+    Stato_TemplateByKeyFluentHelper getStato_TemplateByKey(final String language_key, final String statoTemplate);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.Stato_Template Stato_Template} entity and save it to the S/4HANA system.
@@ -1364,6 +1477,8 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.StoricoStatiControllo StoricoStatiControllo} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param stato
      *     
      * @param data
@@ -1376,7 +1491,7 @@ public interface InSCANControlliService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.StoricoStatiControllo StoricoStatiControllo} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.StoricoStatiControlloByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    StoricoStatiControlloByKeyFluentHelper getStoricoStatiControlloByKey(final String id_controllo, final String stato, final String data, final String ora);
+    StoricoStatiControlloByKeyFluentHelper getStoricoStatiControlloByKey(final String companyCode, final String id_controllo, final String stato, final String data, final String ora);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.StoricoStatiControllo StoricoStatiControllo} entity and save it to the S/4HANA system.
@@ -1429,6 +1544,8 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore TassoRilevamentoControllore} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param anno
      *     
      * @param idTipologiaRischio
@@ -1447,7 +1564,7 @@ public interface InSCANControlliService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore TassoRilevamentoControllore} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.TassoRilevamentoControlloreByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    TassoRilevamentoControlloreByKeyFluentHelper getTassoRilevamentoControlloreByKey(final String id_controllo, final String id_controllore, final String idTipologiaRischio, final String anno, final String flagDelete, final String data, final String ora);
+    TassoRilevamentoControlloreByKeyFluentHelper getTassoRilevamentoControlloreByKey(final String companyCode, final String id_controllo, final String id_controllore, final String idTipologiaRischio, final String anno, final String flagDelete, final String data, final String ora);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore TassoRilevamentoControllore} entity and save it to the S/4HANA system.
@@ -1500,6 +1617,8 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.Testata_Template Testata_Template} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param idTemplate
      *     
      * @param id_controllo
@@ -1508,7 +1627,7 @@ public interface InSCANControlliService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.Testata_Template Testata_Template} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Testata_TemplateByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Testata_TemplateByKeyFluentHelper getTestata_TemplateByKey(final String id_controllo, final String idTemplate);
+    Testata_TemplateByKeyFluentHelper getTestata_TemplateByKey(final String companyCode, final String id_controllo, final String idTemplate);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.Testata_Template Testata_Template} entity and save it to the S/4HANA system.
@@ -1561,6 +1680,8 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente Testata_TemplateAmbiente} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param idTemplate
      *     
      * @param id_controllo
@@ -1569,7 +1690,7 @@ public interface InSCANControlliService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente Testata_TemplateAmbiente} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbienteByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Testata_TemplateAmbienteByKeyFluentHelper getTestata_TemplateAmbienteByKey(final String id_controllo, final String idTemplate);
+    Testata_TemplateAmbienteByKeyFluentHelper getTestata_TemplateAmbienteByKey(final String companyCode, final String id_controllo, final String idTemplate);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente Testata_TemplateAmbiente} entity and save it to the S/4HANA system.
@@ -1622,6 +1743,8 @@ public interface InSCANControlliService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontrolli.Testata_TemplateQualita Testata_TemplateQualita} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param idTemplate
      *     
      * @param id_controllo
@@ -1630,7 +1753,7 @@ public interface InSCANControlliService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.Testata_TemplateQualita Testata_TemplateQualita} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Testata_TemplateQualitaByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Testata_TemplateQualitaByKeyFluentHelper getTestata_TemplateQualitaByKey(final String id_controllo, final String idTemplate);
+    Testata_TemplateQualitaByKeyFluentHelper getTestata_TemplateQualitaByKey(final String companyCode, final String id_controllo, final String idTemplate);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.Testata_TemplateQualita Testata_TemplateQualita} entity and save it to the S/4HANA system.
@@ -1670,6 +1793,128 @@ public interface InSCANControlliService
     Testata_TemplateQualitaDeleteFluentHelper deleteTestata_TemplateQualita(
         @Nonnull
         final Testata_TemplateQualita testata_TemplateQualita);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancontrolli.Testata_Template_Descr Testata_Template_Descr} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancontrolli.Testata_Template_Descr Testata_Template_Descr} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Testata_Template_DescrFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Testata_Template_DescrFluentHelper getAllTestata_Template_Descr();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancontrolli.Testata_Template_Descr Testata_Template_Descr} entity using key fields.
+     * 
+     * @param idTemplate
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.Testata_Template_Descr Testata_Template_Descr} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Testata_Template_DescrByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Testata_Template_DescrByKeyFluentHelper getTestata_Template_DescrByKey(final String language_key, final String idTemplate);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontrolli.Testata_Template_Descr Testata_Template_Descr} entity and save it to the S/4HANA system.
+     * 
+     * @param testata_Template_Descr
+     *     {@link vdm.namespaces.inscancontrolli.Testata_Template_Descr Testata_Template_Descr} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancontrolli.Testata_Template_Descr Testata_Template_Descr} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Testata_Template_DescrCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Testata_Template_DescrCreateFluentHelper createTestata_Template_Descr(
+        @Nonnull
+        final Testata_Template_Descr testata_Template_Descr);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontrolli.Testata_Template_Descr Testata_Template_Descr} entity and save it to the S/4HANA system.
+     * 
+     * @param testata_Template_Descr
+     *     {@link vdm.namespaces.inscancontrolli.Testata_Template_Descr Testata_Template_Descr} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancontrolli.Testata_Template_Descr Testata_Template_Descr} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Testata_Template_DescrUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Testata_Template_DescrUpdateFluentHelper updateTestata_Template_Descr(
+        @Nonnull
+        final Testata_Template_Descr testata_Template_Descr);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontrolli.Testata_Template_Descr Testata_Template_Descr} entity in the S/4HANA system.
+     * 
+     * @param testata_Template_Descr
+     *     {@link vdm.namespaces.inscancontrolli.Testata_Template_Descr Testata_Template_Descr} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancontrolli.Testata_Template_Descr Testata_Template_Descr} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Testata_Template_DescrDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Testata_Template_DescrDeleteFluentHelper deleteTestata_Template_Descr(
+        @Nonnull
+        final Testata_Template_Descr testata_Template_Descr);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancontrolli.Testo_Domanda Testo_Domanda} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancontrolli.Testo_Domanda Testo_Domanda} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Testo_DomandaFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Testo_DomandaFluentHelper getAllTesto_Domanda();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancontrolli.Testo_Domanda Testo_Domanda} entity using key fields.
+     * 
+     * @param idDomanda
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.Testo_Domanda Testo_Domanda} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Testo_DomandaByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Testo_DomandaByKeyFluentHelper getTesto_DomandaByKey(final String language_key, final String idDomanda);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontrolli.Testo_Domanda Testo_Domanda} entity and save it to the S/4HANA system.
+     * 
+     * @param testo_Domanda
+     *     {@link vdm.namespaces.inscancontrolli.Testo_Domanda Testo_Domanda} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancontrolli.Testo_Domanda Testo_Domanda} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Testo_DomandaCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Testo_DomandaCreateFluentHelper createTesto_Domanda(
+        @Nonnull
+        final Testo_Domanda testo_Domanda);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontrolli.Testo_Domanda Testo_Domanda} entity and save it to the S/4HANA system.
+     * 
+     * @param testo_Domanda
+     *     {@link vdm.namespaces.inscancontrolli.Testo_Domanda Testo_Domanda} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancontrolli.Testo_Domanda Testo_Domanda} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Testo_DomandaUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Testo_DomandaUpdateFluentHelper updateTesto_Domanda(
+        @Nonnull
+        final Testo_Domanda testo_Domanda);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontrolli.Testo_Domanda Testo_Domanda} entity in the S/4HANA system.
+     * 
+     * @param testo_Domanda
+     *     {@link vdm.namespaces.inscancontrolli.Testo_Domanda Testo_Domanda} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancontrolli.Testo_Domanda Testo_Domanda} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.Testo_DomandaDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Testo_DomandaDeleteFluentHelper deleteTesto_Domanda(
+        @Nonnull
+        final Testo_Domanda testo_Domanda);
 
     /**
      * Fetch multiple {@link vdm.namespaces.inscancontrolli.ViewTileControlli ViewTileControlli} entities.
@@ -2030,6 +2275,138 @@ public interface InSCANControlliService
     ControlliDaSboccareDeleteFluentHelper deleteControlliDaSboccare(
         @Nonnull
         final ControlliDaSboccare controlliDaSboccare);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinPosTemplateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinPosTemplateFluentHelper getAllJoinPosTemplate();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity using key fields.
+     * 
+     * @param companyCode
+     *     
+     * @param idDomanda
+     *     
+     * @param idTemplate
+     *     
+     * @param id_controllo
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinPosTemplateByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinPosTemplateByKeyFluentHelper getJoinPosTemplateByKey(final String companyCode, final String id_controllo, final String idTemplate, final String idDomanda, final String language_key);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity and save it to the S/4HANA system.
+     * 
+     * @param joinPosTemplate
+     *     {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinPosTemplateCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinPosTemplateCreateFluentHelper createJoinPosTemplate(
+        @Nonnull
+        final JoinPosTemplate joinPosTemplate);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity and save it to the S/4HANA system.
+     * 
+     * @param joinPosTemplate
+     *     {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinPosTemplateUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinPosTemplateUpdateFluentHelper updateJoinPosTemplate(
+        @Nonnull
+        final JoinPosTemplate joinPosTemplate);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity in the S/4HANA system.
+     * 
+     * @param joinPosTemplate
+     *     {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinPosTemplateDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinPosTemplateDeleteFluentHelper deleteJoinPosTemplate(
+        @Nonnull
+        final JoinPosTemplate joinPosTemplate);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinTestTemplFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinTestTemplFluentHelper getAllJoinTestTempl();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity using key fields.
+     * 
+     * @param companyCode
+     *     
+     * @param idTemplate
+     *     
+     * @param id_controllo
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinTestTemplByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinTestTemplByKeyFluentHelper getJoinTestTemplByKey(final String companyCode, final String id_controllo, final String idTemplate, final String language_key);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity and save it to the S/4HANA system.
+     * 
+     * @param joinTestTempl
+     *     {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinTestTemplCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinTestTemplCreateFluentHelper createJoinTestTempl(
+        @Nonnull
+        final JoinTestTempl joinTestTempl);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity and save it to the S/4HANA system.
+     * 
+     * @param joinTestTempl
+     *     {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinTestTemplUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinTestTemplUpdateFluentHelper updateJoinTestTempl(
+        @Nonnull
+        final JoinTestTempl joinTestTempl);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity in the S/4HANA system.
+     * 
+     * @param joinTestTempl
+     *     {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinTestTemplDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinTestTemplDeleteFluentHelper deleteJoinTestTempl(
+        @Nonnull
+        final JoinTestTempl joinTestTempl);
 
     /**
      * Fetch multiple {@link vdm.namespaces.inscancontrolli.ListaPreposti ListaPreposti} entities.

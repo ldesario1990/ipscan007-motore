@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.StoricoPersone;
  * <li>{@link vdm.namespaces.inscancantieri.StoricoPersone#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoPersone#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoPersone#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.StoricoPersone#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoPersone#ID_PERSONA ID_PERSONA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoPersone#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoPersone#ID_CONTROLLO ID_CONTROLLO}</li>

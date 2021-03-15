@@ -143,6 +143,23 @@ public class Infortuni
      */
     public final static InfortuniField<String> MODIFIED_BY = new InfortuniField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static InfortuniField<String> COMPANY_CODE = new InfortuniField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>idInfortunio</b></p>
      * 
      * @return
@@ -176,22 +193,6 @@ public class Infortuni
      * 
      */
     public final static InfortuniField<String> IMPRESA = new InfortuniField<String>("impresa");
-    /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>descrizioneInfortunio</b></p>
-     * 
-     * @return
-     *     The descrizioneInfortunio contained in this entity.
-     */
-    @SerializedName("descrizioneInfortunio")
-    @JsonProperty("descrizioneInfortunio")
-    @Nullable
-    @ODataField(odataName = "descrizioneInfortunio")
-    private String descrizioneInfortunio;
-    /**
-     * Use with available fluent helpers to apply the <b>descrizioneInfortunio</b> field to query operations.
-     * 
-     */
-    public final static InfortuniField<String> DESCRIZIONE_INFORTUNIO = new InfortuniField<String>("descrizioneInfortunio");
     /**
      * Constraints: none<p>Original property name from the Odata EDM: <b>numeroOccorrenze</b></p>
      * 
@@ -272,6 +273,19 @@ public class Infortuni
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>idInfortunio</b></p>
      * 
      * @param idInfortunio
@@ -298,19 +312,6 @@ public class Infortuni
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>descrizioneInfortunio</b></p>
-     * 
-     * @param descrizioneInfortunio
-     *     The descrizioneInfortunio to set.
-     */
-    public void setDescrizioneInfortunio(
-        @Nullable
-        final String descrizioneInfortunio) {
-        rememberChangedField("descrizioneInfortunio", this.descrizioneInfortunio);
-        this.descrizioneInfortunio = descrizioneInfortunio;
-    }
-
-    /**
      * Constraints: none<p>Original property name from the Odata EDM: <b>numeroOccorrenze</b></p>
      * 
      * @param numeroOccorrenze
@@ -332,6 +333,7 @@ public class Infortuni
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("idInfortunio", getIdInfortunio());
         result.put("impresa", getImpresa());
         return result;
@@ -345,9 +347,9 @@ public class Infortuni
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("idInfortunio", getIdInfortunio());
         values.put("impresa", getImpresa());
-        values.put("descrizioneInfortunio", getDescrizioneInfortunio());
         values.put("numeroOccorrenze", getNumeroOccorrenze());
         return values;
     }
@@ -381,6 +383,12 @@ public class Infortuni
                     setModifiedBy(((String) value));
                 }
             }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
+                }
+            }
             if (values.containsKey("idInfortunio")) {
                 final Object value = values.remove("idInfortunio");
                 if ((value == null)||(!value.equals(getIdInfortunio()))) {
@@ -391,12 +399,6 @@ public class Infortuni
                 final Object value = values.remove("impresa");
                 if ((value == null)||(!value.equals(getImpresa()))) {
                     setImpresa(((String) value));
-                }
-            }
-            if (values.containsKey("descrizioneInfortunio")) {
-                final Object value = values.remove("descrizioneInfortunio");
-                if ((value == null)||(!value.equals(getDescrizioneInfortunio()))) {
-                    setDescrizioneInfortunio(((String) value));
                 }
             }
             if (values.containsKey("numeroOccorrenze")) {

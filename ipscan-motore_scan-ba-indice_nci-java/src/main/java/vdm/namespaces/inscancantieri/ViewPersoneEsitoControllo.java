@@ -201,22 +201,6 @@ public class ViewPersoneEsitoControllo
      * 
      */
     public final static ViewPersoneEsitoControlloField<String> FLAG_PREPOSTO = new ViewPersoneEsitoControlloField<String>("flag_preposto");
-    /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>desc_AttivitaRilevata</b></p>
-     * 
-     * @return
-     *     The desc_AttivitaRilevata contained in this entity.
-     */
-    @SerializedName("desc_AttivitaRilevata")
-    @JsonProperty("desc_AttivitaRilevata")
-    @Nullable
-    @ODataField(odataName = "desc_AttivitaRilevata")
-    private String desc_AttivitaRilevata;
-    /**
-     * Use with available fluent helpers to apply the <b>desc_AttivitaRilevata</b> field to query operations.
-     * 
-     */
-    public final static ViewPersoneEsitoControlloField<String> DESC_ATTIVITA_RILEVATA = new ViewPersoneEsitoControlloField<String>("desc_AttivitaRilevata");
 
     /**
      * {@inheritDoc}
@@ -332,19 +316,6 @@ public class ViewPersoneEsitoControllo
         this.flag_preposto = flag_preposto;
     }
 
-    /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>desc_AttivitaRilevata</b></p>
-     * 
-     * @param desc_AttivitaRilevata
-     *     The desc_AttivitaRilevata to set.
-     */
-    public void setDesc_AttivitaRilevata(
-        @Nullable
-        final String desc_AttivitaRilevata) {
-        rememberChangedField("desc_AttivitaRilevata", this.desc_AttivitaRilevata);
-        this.desc_AttivitaRilevata = desc_AttivitaRilevata;
-    }
-
     @Override
     protected String getEntityCollection() {
         return "viewPersoneEsitoControllo";
@@ -373,7 +344,6 @@ public class ViewPersoneEsitoControllo
         values.put("nome", getNome());
         values.put("cognome", getCognome());
         values.put("flag_preposto", getFlag_preposto());
-        values.put("desc_AttivitaRilevata", getDesc_AttivitaRilevata());
         return values;
     }
 
@@ -428,12 +398,6 @@ public class ViewPersoneEsitoControllo
                 final Object value = values.remove("flag_preposto");
                 if ((value == null)||(!value.equals(getFlag_preposto()))) {
                     setFlag_preposto(((String) value));
-                }
-            }
-            if (values.containsKey("desc_AttivitaRilevata")) {
-                final Object value = values.remove("desc_AttivitaRilevata");
-                if ((value == null)||(!value.equals(getDesc_AttivitaRilevata()))) {
-                    setDesc_AttivitaRilevata(((String) value));
                 }
             }
         }

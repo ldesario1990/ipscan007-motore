@@ -17,11 +17,12 @@ import vdm.namespaces.inscanchecklist.Profilo;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanchecklist.Profilo#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Profilo#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Profilo#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.Profilo#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Profilo#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Profilo#ID_PROFILO ID_PROFILO}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.Profilo#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.Profilo#DESCRIZIONE_PROFILO DESCRIZIONE_PROFILO}</li>
  * </ul>
  * 

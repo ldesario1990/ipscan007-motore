@@ -10,6 +10,12 @@ package vdm.services;
 
 import javax.annotation.Nonnull;
 import javax.inject.Named;
+import vdm.namespaces.inscancontratti.AssociazioneSchede;
+import vdm.namespaces.inscancontratti.AssociazioneSchedeByKeyFluentHelper;
+import vdm.namespaces.inscancontratti.AssociazioneSchedeCreateFluentHelper;
+import vdm.namespaces.inscancontratti.AssociazioneSchedeDeleteFluentHelper;
+import vdm.namespaces.inscancontratti.AssociazioneSchedeFluentHelper;
+import vdm.namespaces.inscancontratti.AssociazioneSchedeUpdateFluentHelper;
 import vdm.namespaces.inscancontratti.CondizioniParticolari;
 import vdm.namespaces.inscancontratti.CondizioniParticolariByKeyFluentHelper;
 import vdm.namespaces.inscancontratti.CondizioniParticolariCreateFluentHelper;
@@ -40,6 +46,36 @@ import vdm.namespaces.inscancontratti.DatiCalcControlliCreateFluentHelper;
 import vdm.namespaces.inscancontratti.DatiCalcControlliDeleteFluentHelper;
 import vdm.namespaces.inscancontratti.DatiCalcControlliFluentHelper;
 import vdm.namespaces.inscancontratti.DatiCalcControlliUpdateFluentHelper;
+import vdm.namespaces.inscancontratti.Descr_AssociazioneSchede;
+import vdm.namespaces.inscancontratti.Descr_AssociazioneSchedeByKeyFluentHelper;
+import vdm.namespaces.inscancontratti.Descr_AssociazioneSchedeCreateFluentHelper;
+import vdm.namespaces.inscancontratti.Descr_AssociazioneSchedeDeleteFluentHelper;
+import vdm.namespaces.inscancontratti.Descr_AssociazioneSchedeFluentHelper;
+import vdm.namespaces.inscancontratti.Descr_AssociazioneSchedeUpdateFluentHelper;
+import vdm.namespaces.inscancontratti.StoricoContrattiTemplate;
+import vdm.namespaces.inscancontratti.StoricoContrattiTemplateByKeyFluentHelper;
+import vdm.namespaces.inscancontratti.StoricoContrattiTemplateCreateFluentHelper;
+import vdm.namespaces.inscancontratti.StoricoContrattiTemplateDeleteFluentHelper;
+import vdm.namespaces.inscancontratti.StoricoContrattiTemplateFluentHelper;
+import vdm.namespaces.inscancontratti.StoricoContrattiTemplateUpdateFluentHelper;
+import vdm.namespaces.inscancontratti.ViewAssociazioneSchede;
+import vdm.namespaces.inscancontratti.ViewAssociazioneSchedeByKeyFluentHelper;
+import vdm.namespaces.inscancontratti.ViewAssociazioneSchedeCreateFluentHelper;
+import vdm.namespaces.inscancontratti.ViewAssociazioneSchedeDeleteFluentHelper;
+import vdm.namespaces.inscancontratti.ViewAssociazioneSchedeFluentHelper;
+import vdm.namespaces.inscancontratti.ViewAssociazioneSchedeUpdateFluentHelper;
+import vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto;
+import vdm.namespaces.inscancontratti.ViewGruppoMerciPerContrattoByKeyFluentHelper;
+import vdm.namespaces.inscancontratti.ViewGruppoMerciPerContrattoCreateFluentHelper;
+import vdm.namespaces.inscancontratti.ViewGruppoMerciPerContrattoDeleteFluentHelper;
+import vdm.namespaces.inscancontratti.ViewGruppoMerciPerContrattoFluentHelper;
+import vdm.namespaces.inscancontratti.ViewGruppoMerciPerContrattoUpdateFluentHelper;
+import vdm.namespaces.inscancontratti.ViewImpreseAttive;
+import vdm.namespaces.inscancontratti.ViewImpreseAttiveByKeyFluentHelper;
+import vdm.namespaces.inscancontratti.ViewImpreseAttiveCreateFluentHelper;
+import vdm.namespaces.inscancontratti.ViewImpreseAttiveDeleteFluentHelper;
+import vdm.namespaces.inscancontratti.ViewImpreseAttiveFluentHelper;
+import vdm.namespaces.inscancontratti.ViewImpreseAttiveUpdateFluentHelper;
 import vdm.namespaces.inscancontratti.ViewPuntiConsuntivati;
 import vdm.namespaces.inscancontratti.ViewPuntiConsuntivatiByKeyFluentHelper;
 import vdm.namespaces.inscancontratti.ViewPuntiConsuntivatiCreateFluentHelper;
@@ -137,14 +173,50 @@ public class DefaultInSCANContrattiService
 
     @Override
     @Nonnull
+    public AssociazioneSchedeFluentHelper getAllAssociazioneSchede() {
+        return new AssociazioneSchedeFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public AssociazioneSchedeByKeyFluentHelper getAssociazioneSchedeByKey(final String idTipologia) {
+        return new AssociazioneSchedeByKeyFluentHelper(servicePath, idTipologia);
+    }
+
+    @Override
+    @Nonnull
+    public AssociazioneSchedeCreateFluentHelper createAssociazioneSchede(
+        @Nonnull
+        final AssociazioneSchede associazioneSchede) {
+        return new AssociazioneSchedeCreateFluentHelper(servicePath, associazioneSchede);
+    }
+
+    @Override
+    @Nonnull
+    public AssociazioneSchedeUpdateFluentHelper updateAssociazioneSchede(
+        @Nonnull
+        final AssociazioneSchede associazioneSchede) {
+        return new AssociazioneSchedeUpdateFluentHelper(servicePath, associazioneSchede);
+    }
+
+    @Override
+    @Nonnull
+    public AssociazioneSchedeDeleteFluentHelper deleteAssociazioneSchede(
+        @Nonnull
+        final AssociazioneSchede associazioneSchede) {
+        return new AssociazioneSchedeDeleteFluentHelper(servicePath, associazioneSchede);
+    }
+
+    @Override
+    @Nonnull
     public CondizioniParticolariFluentHelper getAllCondizioniParticolari() {
         return new CondizioniParticolariFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public CondizioniParticolariByKeyFluentHelper getCondizioniParticolariByKey(final String idContratto, final String idCondizione) {
-        return new CondizioniParticolariByKeyFluentHelper(servicePath, idContratto, idCondizione);
+    public CondizioniParticolariByKeyFluentHelper getCondizioniParticolariByKey(final String idContratto, final String idCondizione, final String language_key) {
+        return new CondizioniParticolariByKeyFluentHelper(servicePath, idContratto, idCondizione, language_key);
     }
 
     @Override
@@ -215,8 +287,8 @@ public class DefaultInSCANContrattiService
 
     @Override
     @Nonnull
-    public ContrattiGruppoMerciByKeyFluentHelper getContrattiGruppoMerciByKey(final String idContratto, final String idGruppoMerci) {
-        return new ContrattiGruppoMerciByKeyFluentHelper(servicePath, idContratto, idGruppoMerci);
+    public ContrattiGruppoMerciByKeyFluentHelper getContrattiGruppoMerciByKey(final String idContratto, final String idGruppoMerci, final String language_key) {
+        return new ContrattiGruppoMerciByKeyFluentHelper(servicePath, idContratto, idGruppoMerci, language_key);
     }
 
     @Override
@@ -313,6 +385,186 @@ public class DefaultInSCANContrattiService
         @Nonnull
         final DatiCalcControlli datiCalcControlli) {
         return new DatiCalcControlliDeleteFluentHelper(servicePath, datiCalcControlli);
+    }
+
+    @Override
+    @Nonnull
+    public Descr_AssociazioneSchedeFluentHelper getAllDescr_AssociazioneSchede() {
+        return new Descr_AssociazioneSchedeFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public Descr_AssociazioneSchedeByKeyFluentHelper getDescr_AssociazioneSchedeByKey(final String idTipologia, final String language_key) {
+        return new Descr_AssociazioneSchedeByKeyFluentHelper(servicePath, idTipologia, language_key);
+    }
+
+    @Override
+    @Nonnull
+    public Descr_AssociazioneSchedeCreateFluentHelper createDescr_AssociazioneSchede(
+        @Nonnull
+        final Descr_AssociazioneSchede descr_AssociazioneSchede) {
+        return new Descr_AssociazioneSchedeCreateFluentHelper(servicePath, descr_AssociazioneSchede);
+    }
+
+    @Override
+    @Nonnull
+    public Descr_AssociazioneSchedeUpdateFluentHelper updateDescr_AssociazioneSchede(
+        @Nonnull
+        final Descr_AssociazioneSchede descr_AssociazioneSchede) {
+        return new Descr_AssociazioneSchedeUpdateFluentHelper(servicePath, descr_AssociazioneSchede);
+    }
+
+    @Override
+    @Nonnull
+    public Descr_AssociazioneSchedeDeleteFluentHelper deleteDescr_AssociazioneSchede(
+        @Nonnull
+        final Descr_AssociazioneSchede descr_AssociazioneSchede) {
+        return new Descr_AssociazioneSchedeDeleteFluentHelper(servicePath, descr_AssociazioneSchede);
+    }
+
+    @Override
+    @Nonnull
+    public StoricoContrattiTemplateFluentHelper getAllStoricoContrattiTemplate() {
+        return new StoricoContrattiTemplateFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public StoricoContrattiTemplateByKeyFluentHelper getStoricoContrattiTemplateByKey(final String idContratto, final String idTemplate, final String data, final String ora) {
+        return new StoricoContrattiTemplateByKeyFluentHelper(servicePath, idContratto, idTemplate, data, ora);
+    }
+
+    @Override
+    @Nonnull
+    public StoricoContrattiTemplateCreateFluentHelper createStoricoContrattiTemplate(
+        @Nonnull
+        final StoricoContrattiTemplate storicoContrattiTemplate) {
+        return new StoricoContrattiTemplateCreateFluentHelper(servicePath, storicoContrattiTemplate);
+    }
+
+    @Override
+    @Nonnull
+    public StoricoContrattiTemplateUpdateFluentHelper updateStoricoContrattiTemplate(
+        @Nonnull
+        final StoricoContrattiTemplate storicoContrattiTemplate) {
+        return new StoricoContrattiTemplateUpdateFluentHelper(servicePath, storicoContrattiTemplate);
+    }
+
+    @Override
+    @Nonnull
+    public StoricoContrattiTemplateDeleteFluentHelper deleteStoricoContrattiTemplate(
+        @Nonnull
+        final StoricoContrattiTemplate storicoContrattiTemplate) {
+        return new StoricoContrattiTemplateDeleteFluentHelper(servicePath, storicoContrattiTemplate);
+    }
+
+    @Override
+    @Nonnull
+    public ViewAssociazioneSchedeFluentHelper getAllViewAssociazioneSchede() {
+        return new ViewAssociazioneSchedeFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public ViewAssociazioneSchedeByKeyFluentHelper getViewAssociazioneSchedeByKey(final String idTipologia, final String ipscan, final String language_key) {
+        return new ViewAssociazioneSchedeByKeyFluentHelper(servicePath, idTipologia, ipscan, language_key);
+    }
+
+    @Override
+    @Nonnull
+    public ViewAssociazioneSchedeCreateFluentHelper createViewAssociazioneSchede(
+        @Nonnull
+        final ViewAssociazioneSchede viewAssociazioneSchede) {
+        return new ViewAssociazioneSchedeCreateFluentHelper(servicePath, viewAssociazioneSchede);
+    }
+
+    @Override
+    @Nonnull
+    public ViewAssociazioneSchedeUpdateFluentHelper updateViewAssociazioneSchede(
+        @Nonnull
+        final ViewAssociazioneSchede viewAssociazioneSchede) {
+        return new ViewAssociazioneSchedeUpdateFluentHelper(servicePath, viewAssociazioneSchede);
+    }
+
+    @Override
+    @Nonnull
+    public ViewAssociazioneSchedeDeleteFluentHelper deleteViewAssociazioneSchede(
+        @Nonnull
+        final ViewAssociazioneSchede viewAssociazioneSchede) {
+        return new ViewAssociazioneSchedeDeleteFluentHelper(servicePath, viewAssociazioneSchede);
+    }
+
+    @Override
+    @Nonnull
+    public ViewGruppoMerciPerContrattoFluentHelper getAllViewGruppoMerciPerContratto() {
+        return new ViewGruppoMerciPerContrattoFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public ViewGruppoMerciPerContrattoByKeyFluentHelper getViewGruppoMerciPerContrattoByKey(final String contratto, final String anno, final String prestazione, final String gruppoMerci) {
+        return new ViewGruppoMerciPerContrattoByKeyFluentHelper(servicePath, contratto, anno, prestazione, gruppoMerci);
+    }
+
+    @Override
+    @Nonnull
+    public ViewGruppoMerciPerContrattoCreateFluentHelper createViewGruppoMerciPerContratto(
+        @Nonnull
+        final ViewGruppoMerciPerContratto viewGruppoMerciPerContratto) {
+        return new ViewGruppoMerciPerContrattoCreateFluentHelper(servicePath, viewGruppoMerciPerContratto);
+    }
+
+    @Override
+    @Nonnull
+    public ViewGruppoMerciPerContrattoUpdateFluentHelper updateViewGruppoMerciPerContratto(
+        @Nonnull
+        final ViewGruppoMerciPerContratto viewGruppoMerciPerContratto) {
+        return new ViewGruppoMerciPerContrattoUpdateFluentHelper(servicePath, viewGruppoMerciPerContratto);
+    }
+
+    @Override
+    @Nonnull
+    public ViewGruppoMerciPerContrattoDeleteFluentHelper deleteViewGruppoMerciPerContratto(
+        @Nonnull
+        final ViewGruppoMerciPerContratto viewGruppoMerciPerContratto) {
+        return new ViewGruppoMerciPerContrattoDeleteFluentHelper(servicePath, viewGruppoMerciPerContratto);
+    }
+
+    @Override
+    @Nonnull
+    public ViewImpreseAttiveFluentHelper getAllViewImpreseAttive() {
+        return new ViewImpreseAttiveFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public ViewImpreseAttiveByKeyFluentHelper getViewImpreseAttiveByKey(final String contratto, final String impresa_esecutrice_lavori) {
+        return new ViewImpreseAttiveByKeyFluentHelper(servicePath, contratto, impresa_esecutrice_lavori);
+    }
+
+    @Override
+    @Nonnull
+    public ViewImpreseAttiveCreateFluentHelper createViewImpreseAttive(
+        @Nonnull
+        final ViewImpreseAttive viewImpreseAttive) {
+        return new ViewImpreseAttiveCreateFluentHelper(servicePath, viewImpreseAttive);
+    }
+
+    @Override
+    @Nonnull
+    public ViewImpreseAttiveUpdateFluentHelper updateViewImpreseAttive(
+        @Nonnull
+        final ViewImpreseAttive viewImpreseAttive) {
+        return new ViewImpreseAttiveUpdateFluentHelper(servicePath, viewImpreseAttive);
+    }
+
+    @Override
+    @Nonnull
+    public ViewImpreseAttiveDeleteFluentHelper deleteViewImpreseAttive(
+        @Nonnull
+        final ViewImpreseAttive viewImpreseAttive) {
+        return new ViewImpreseAttiveDeleteFluentHelper(servicePath, viewImpreseAttive);
     }
 
     @Override

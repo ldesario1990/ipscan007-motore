@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.PJC_testata;
  * <li>{@link vdm.namespaces.inscancantieri.PJC_testata#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJC_testata#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJC_testata#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.PJC_testata#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJC_testata#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJC_testata#DATA DATA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJC_testata#ORA ORA}</li>

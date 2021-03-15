@@ -32,12 +32,15 @@ public class StatoByKeyFluentHelper
      *     Service path to be used to fetch a single {@code Stato}
      * @param idStato
      *     
+     * @param language_key
+     *     
      */
     public StatoByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idStato) {
+        final String servicePath, final String idStato, final String language_key) {
         super(servicePath);
         this.key.put("idStato", idStato);
+        this.key.put("language_key", language_key);
     }
 
     @Override

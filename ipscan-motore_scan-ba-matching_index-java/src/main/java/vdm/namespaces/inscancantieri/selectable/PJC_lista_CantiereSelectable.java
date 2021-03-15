@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.PJC_lista_Cantiere;
  * <li>{@link vdm.namespaces.inscancantieri.PJC_lista_Cantiere#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJC_lista_Cantiere#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJC_lista_Cantiere#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.PJC_lista_Cantiere#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJC_lista_Cantiere#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJC_lista_Cantiere#ID_CODICE ID_CODICE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJC_lista_Cantiere#DATA DATA}</li>

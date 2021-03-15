@@ -28,8 +28,6 @@ public class AssociazioneSchedeByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
-     * @param descrizione
-     *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code AssociazioneSchede}
      * @param idTipologia
@@ -37,10 +35,9 @@ public class AssociazioneSchedeByKeyFluentHelper
      */
     public AssociazioneSchedeByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idTipologia, final String descrizione) {
+        final String servicePath, final String idTipologia) {
         super(servicePath);
         this.key.put("idTipologia", idTipologia);
-        this.key.put("descrizione", descrizione);
     }
 
     @Override

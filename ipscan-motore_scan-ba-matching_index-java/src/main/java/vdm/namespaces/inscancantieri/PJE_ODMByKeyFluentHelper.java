@@ -34,11 +34,14 @@ public class PJE_ODMByKeyFluentHelper
      *     Service path to be used to fetch a single {@code PJE_ODM}
      * @param odm
      *     
+     * @param company_code
+     *     
      */
     public PJE_ODMByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idPJE, final String odm) {
+        final String servicePath, final String company_code, final String idPJE, final String odm) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("idPJE", idPJE);
         this.key.put("odm", odm);
     }

@@ -34,6 +34,8 @@ public class PJC_lista_CantiereByKeyFluentHelper
      *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code PJC_lista_Cantiere}
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
      * @param ora
@@ -41,8 +43,9 @@ public class PJC_lista_CantiereByKeyFluentHelper
      */
     public PJC_lista_CantiereByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_cantiere, final String id_codice, final String data, final String ora) {
+        final String servicePath, final String company_code, final String id_cantiere, final String id_codice, final String data, final String ora) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("id_cantiere", id_cantiere);
         this.key.put("id_codice", id_codice);
         this.key.put("data", data);

@@ -21,9 +21,9 @@ import vdm.namespaces.inscancantieri.PJE_Anagrafiche;
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Anagrafiche#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Anagrafiche#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Anagrafiche#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.PJE_Anagrafiche#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Anagrafiche#COD_SEZIONE COD_SEZIONE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Anagrafiche#COD_VOCE COD_VOCE}</li>
- * <li>{@link vdm.namespaces.inscancantieri.PJE_Anagrafiche#DESC_VOCE DESC_VOCE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Anagrafiche#COD_SEZIONE_SUP COD_SEZIONE_SUP}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Anagrafiche#COD_VOCE_SUP COD_VOCE_SUP}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Anagrafiche#FLAG_NOTA FLAG_NOTA}</li>

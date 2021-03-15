@@ -29,6 +29,8 @@ public class NotaControlloByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscancontrolli.NotaControllo NotaControllo} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param id_nota
      *     
      * @param servicePath
@@ -38,8 +40,9 @@ public class NotaControlloByKeyFluentHelper
      */
     public NotaControlloByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_controllo, final UUID id_nota) {
+        final String servicePath, final String companyCode, final String id_controllo, final UUID id_nota) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("id_controllo", id_controllo);
         this.key.put("id_nota", id_nota);
     }

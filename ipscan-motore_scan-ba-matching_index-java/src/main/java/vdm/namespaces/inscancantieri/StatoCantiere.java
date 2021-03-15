@@ -143,22 +143,22 @@ public class StatoCantiere
      */
     public final static StatoCantiereField<String> MODIFIED_BY = new StatoCantiereField<String>("modifiedBy");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>lingua</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
      * 
      * @return
-     *     The lingua contained in this entity.
+     *     The language_key contained in this entity.
      */
     @Key
-    @SerializedName("lingua")
-    @JsonProperty("lingua")
+    @SerializedName("language_key")
+    @JsonProperty("language_key")
     @Nullable
-    @ODataField(odataName = "lingua")
-    private String lingua;
+    @ODataField(odataName = "language_key")
+    private String language_key;
     /**
-     * Use with available fluent helpers to apply the <b>lingua</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>language_key</b> field to query operations.
      * 
      */
-    public final static StatoCantiereField<String> LINGUA = new StatoCantiereField<String>("lingua");
+    public final static StatoCantiereField<String> LANGUAGE_KEY = new StatoCantiereField<String>("language_key");
     /**
      * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>id_stato_cantiere</b></p>
      * 
@@ -272,16 +272,16 @@ public class StatoCantiere
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>lingua</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
      * 
-     * @param lingua
-     *     The lingua to set.
+     * @param language_key
+     *     The language_key to set.
      */
-    public void setLingua(
+    public void setLanguage_key(
         @Nullable
-        final String lingua) {
-        rememberChangedField("lingua", this.lingua);
-        this.lingua = lingua;
+        final String language_key) {
+        rememberChangedField("language_key", this.language_key);
+        this.language_key = language_key;
     }
 
     /**
@@ -332,7 +332,7 @@ public class StatoCantiere
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
-        result.put("lingua", getLingua());
+        result.put("language_key", getLanguage_key());
         result.put("id_stato_cantiere", getId_stato_cantiere());
         return result;
     }
@@ -345,7 +345,7 @@ public class StatoCantiere
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
-        values.put("lingua", getLingua());
+        values.put("language_key", getLanguage_key());
         values.put("id_stato_cantiere", getId_stato_cantiere());
         values.put("definizione", getDefinizione());
         values.put("colore", getColore());
@@ -381,10 +381,10 @@ public class StatoCantiere
                     setModifiedBy(((String) value));
                 }
             }
-            if (values.containsKey("lingua")) {
-                final Object value = values.remove("lingua");
-                if ((value == null)||(!value.equals(getLingua()))) {
-                    setLingua(((String) value));
+            if (values.containsKey("language_key")) {
+                final Object value = values.remove("language_key");
+                if ((value == null)||(!value.equals(getLanguage_key()))) {
+                    setLanguage_key(((String) value));
                 }
             }
             if (values.containsKey("id_stato_cantiere")) {

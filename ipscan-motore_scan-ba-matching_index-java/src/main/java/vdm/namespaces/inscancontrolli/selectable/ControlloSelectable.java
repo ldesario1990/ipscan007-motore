@@ -21,6 +21,7 @@ import vdm.namespaces.inscancontrolli.Controllo;
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Controllo#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#ID_CONTROLLO ID_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#STATO_CONTROLLO STATO_CONTROLLO}</li>
@@ -37,6 +38,7 @@ import vdm.namespaces.inscancontrolli.Controllo;
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#ORA_CREAZIONE_CONTROLLO ORA_CREAZIONE_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#ORA_INIZIO_CONTROLLO ORA_INIZIO_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#ORA_FINE_CONTROLLO ORA_FINE_CONTROLLO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Controllo#CREATORE CREATORE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#CONTROLLORE CONTROLLORE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#NOME_CONTROLLORE NOME_CONTROLLORE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#COGNOME_CONTROLLORE COGNOME_CONTROLLORE}</li>
@@ -54,9 +56,6 @@ import vdm.namespaces.inscancontrolli.Controllo;
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#NOTA_ATTIVITA NOTA_ATTIVITA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#ANNO ANNO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#FLAG_PRE_CHECKLIST FLAG_PRE_CHECKLIST}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.Controllo#DESCRIZIONE_AREA DESCRIZIONE_AREA}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.Controllo#DESCRIZIONE_ZONA DESCRIZIONE_ZONA}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.Controllo#DESCRIZIONE_UNITA_OPERATIVA DESCRIZIONE_UNITA_OPERATIVA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#RAGIONE_SOCIALE RAGIONE_SOCIALE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#NOTA_RIGETTO_RESP NOTA_RIGETTO_RESP}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#MAIL_CONTROLLORE MAIL_CONTROLLORE}</li>
@@ -70,7 +69,9 @@ import vdm.namespaces.inscancontrolli.Controllo;
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#TIPO_CREAZIONE TIPO_CREAZIONE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#PROFILO PROFILO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#CONTROLLO_SU_GUASTO CONTROLLO_SU_GUASTO}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.Controllo#TO_TESTATA_TEMPLATE TO_TESTATA_TEMPLATE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Controllo#FLAG_IRREGOLARITA_SOSPESO FLAG_IRREGOLARITA_SOSPESO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Controllo#LCL LCL}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Controllo#TO_JOIN_TEST_TEMPL TO_JOIN_TEST_TEMPL}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#TO_TESTATA_TEMPLATE_AMBIENTE TO_TESTATA_TEMPLATE_AMBIENTE}</li>
  * </ul>
  * 

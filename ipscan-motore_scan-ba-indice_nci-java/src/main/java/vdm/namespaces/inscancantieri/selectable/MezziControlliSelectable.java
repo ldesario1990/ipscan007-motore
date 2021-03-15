@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.MezziControlli;
  * <li>{@link vdm.namespaces.inscancantieri.MezziControlli#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.MezziControlli#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.MezziControlli#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.MezziControlli#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.MezziControlli#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.MezziControlli#TARGA TARGA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.MezziControlli#ID_CONTROLLO ID_CONTROLLO}</li>
@@ -38,6 +39,7 @@ import vdm.namespaces.inscancantieri.MezziControlli;
  * <li>{@link vdm.namespaces.inscancantieri.MezziControlli#FLAG_DESELE FLAG_DESELE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.MezziControlli#DATA_VALIDITA_ASL DATA_VALIDITA_ASL}</li>
  * <li>{@link vdm.namespaces.inscancantieri.MezziControlli#AUTORIZZAZIONE_ADR AUTORIZZAZIONE_ADR}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.MezziControlli#FLAG_CONFERMA_DATA_ASL FLAG_CONFERMA_DATA_ASL}</li>
  * <li>{@link vdm.namespaces.inscancantieri.MezziControlli#TO_STORICO_MEZZI TO_STORICO_MEZZI}</li>
  * </ul>
  * 

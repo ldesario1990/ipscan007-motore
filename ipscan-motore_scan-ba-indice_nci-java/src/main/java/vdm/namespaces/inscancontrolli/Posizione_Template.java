@@ -143,6 +143,23 @@ public class Posizione_Template
      */
     public final static Posizione_TemplateField<String> MODIFIED_BY = new Posizione_TemplateField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @return
+     *     The companyCode contained in this entity.
+     */
+    @Key
+    @SerializedName("companyCode")
+    @JsonProperty("companyCode")
+    @Nullable
+    @ODataField(odataName = "companyCode")
+    private String companyCode;
+    /**
+     * Use with available fluent helpers to apply the <b>companyCode</b> field to query operations.
+     * 
+     */
+    public final static Posizione_TemplateField<String> COMPANY_CODE = new Posizione_TemplateField<String>("companyCode");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>id_controllo</b></p>
      * 
      * @return
@@ -210,21 +227,21 @@ public class Posizione_Template
      */
     public final static Posizione_TemplateField<Integer> NUMERO_DOMANDA = new Posizione_TemplateField<Integer>("numeroDomanda");
     /**
-     * Constraints: Not nullable, Maximum length: 500 <p>Original property name from the Odata EDM: <b>testoDomanda</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>codiceIdentificativo</b></p>
      * 
      * @return
-     *     The testoDomanda contained in this entity.
+     *     The codiceIdentificativo contained in this entity.
      */
-    @SerializedName("testoDomanda")
-    @JsonProperty("testoDomanda")
+    @SerializedName("codiceIdentificativo")
+    @JsonProperty("codiceIdentificativo")
     @Nullable
-    @ODataField(odataName = "testoDomanda")
-    private String testoDomanda;
+    @ODataField(odataName = "codiceIdentificativo")
+    private String codiceIdentificativo;
     /**
-     * Use with available fluent helpers to apply the <b>testoDomanda</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>codiceIdentificativo</b> field to query operations.
      * 
      */
-    public final static Posizione_TemplateField<String> TESTO_DOMANDA = new Posizione_TemplateField<String>("testoDomanda");
+    public final static Posizione_TemplateField<String> CODICE_IDENTIFICATIVO = new Posizione_TemplateField<String>("codiceIdentificativo");
     /**
      * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>risposta</b></p>
      * 
@@ -369,6 +386,54 @@ public class Posizione_Template
      * 
      */
     public final static Posizione_TemplateField<String> CAMPO_FLAG_FOTO = new Posizione_TemplateField<String>("campoFlagFoto");
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>campoFlagFotoRegolarita</b></p>
+     * 
+     * @return
+     *     The campoFlagFotoRegolarita contained in this entity.
+     */
+    @SerializedName("campoFlagFotoRegolarita")
+    @JsonProperty("campoFlagFotoRegolarita")
+    @Nullable
+    @ODataField(odataName = "campoFlagFotoRegolarita")
+    private String campoFlagFotoRegolarita;
+    /**
+     * Use with available fluent helpers to apply the <b>campoFlagFotoRegolarita</b> field to query operations.
+     * 
+     */
+    public final static Posizione_TemplateField<String> CAMPO_FLAG_FOTO_REGOLARITA = new Posizione_TemplateField<String>("campoFlagFotoRegolarita");
+    /**
+     * Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>idRaggruppamento</b></p>
+     * 
+     * @return
+     *     The idRaggruppamento contained in this entity.
+     */
+    @SerializedName("idRaggruppamento")
+    @JsonProperty("idRaggruppamento")
+    @Nullable
+    @ODataField(odataName = "idRaggruppamento")
+    private String idRaggruppamento;
+    /**
+     * Use with available fluent helpers to apply the <b>idRaggruppamento</b> field to query operations.
+     * 
+     */
+    public final static Posizione_TemplateField<String> ID_RAGGRUPPAMENTO = new Posizione_TemplateField<String>("idRaggruppamento");
+    /**
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>idRischioPrechecklist</b></p>
+     * 
+     * @return
+     *     The idRischioPrechecklist contained in this entity.
+     */
+    @SerializedName("idRischioPrechecklist")
+    @JsonProperty("idRischioPrechecklist")
+    @Nullable
+    @ODataField(odataName = "idRischioPrechecklist")
+    private String idRischioPrechecklist;
+    /**
+     * Use with available fluent helpers to apply the <b>idRischioPrechecklist</b> field to query operations.
+     * 
+     */
+    public final static Posizione_TemplateField<String> ID_RISCHIO_PRECHECKLIST = new Posizione_TemplateField<String>("idRischioPrechecklist");
 
     /**
      * {@inheritDoc}
@@ -433,6 +498,19 @@ public class Posizione_Template
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @param companyCode
+     *     The companyCode to set.
+     */
+    public void setCompanyCode(
+        @Nullable
+        final String companyCode) {
+        rememberChangedField("companyCode", this.companyCode);
+        this.companyCode = companyCode;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>id_controllo</b></p>
      * 
      * @param id_controllo
@@ -485,16 +563,16 @@ public class Posizione_Template
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 500 <p>Original property name from the Odata EDM: <b>testoDomanda</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>codiceIdentificativo</b></p>
      * 
-     * @param testoDomanda
-     *     The testoDomanda to set.
+     * @param codiceIdentificativo
+     *     The codiceIdentificativo to set.
      */
-    public void setTestoDomanda(
+    public void setCodiceIdentificativo(
         @Nullable
-        final String testoDomanda) {
-        rememberChangedField("testoDomanda", this.testoDomanda);
-        this.testoDomanda = testoDomanda;
+        final String codiceIdentificativo) {
+        rememberChangedField("codiceIdentificativo", this.codiceIdentificativo);
+        this.codiceIdentificativo = codiceIdentificativo;
     }
 
     /**
@@ -614,6 +692,45 @@ public class Posizione_Template
         this.campoFlagFoto = campoFlagFoto;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>campoFlagFotoRegolarita</b></p>
+     * 
+     * @param campoFlagFotoRegolarita
+     *     The campoFlagFotoRegolarita to set.
+     */
+    public void setCampoFlagFotoRegolarita(
+        @Nullable
+        final String campoFlagFotoRegolarita) {
+        rememberChangedField("campoFlagFotoRegolarita", this.campoFlagFotoRegolarita);
+        this.campoFlagFotoRegolarita = campoFlagFotoRegolarita;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>idRaggruppamento</b></p>
+     * 
+     * @param idRaggruppamento
+     *     The idRaggruppamento to set.
+     */
+    public void setIdRaggruppamento(
+        @Nullable
+        final String idRaggruppamento) {
+        rememberChangedField("idRaggruppamento", this.idRaggruppamento);
+        this.idRaggruppamento = idRaggruppamento;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>idRischioPrechecklist</b></p>
+     * 
+     * @param idRischioPrechecklist
+     *     The idRischioPrechecklist to set.
+     */
+    public void setIdRischioPrechecklist(
+        @Nullable
+        final String idRischioPrechecklist) {
+        rememberChangedField("idRischioPrechecklist", this.idRischioPrechecklist);
+        this.idRischioPrechecklist = idRischioPrechecklist;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "Posizione_Template";
@@ -623,6 +740,7 @@ public class Posizione_Template
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("companyCode", getCompanyCode());
         result.put("id_controllo", getId_controllo());
         result.put("idTemplate", getIdTemplate());
         result.put("idDomanda", getIdDomanda());
@@ -637,11 +755,12 @@ public class Posizione_Template
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("companyCode", getCompanyCode());
         values.put("id_controllo", getId_controllo());
         values.put("idTemplate", getIdTemplate());
         values.put("idDomanda", getIdDomanda());
         values.put("numeroDomanda", getNumeroDomanda());
-        values.put("testoDomanda", getTestoDomanda());
+        values.put("codiceIdentificativo", getCodiceIdentificativo());
         values.put("risposta", getRisposta());
         values.put("pesoDomanda", getPesoDomanda());
         values.put("tipoRischio", getTipoRischio());
@@ -651,6 +770,9 @@ public class Posizione_Template
         values.put("ora", getOra());
         values.put("FlagRispNC", getFlagRispNC());
         values.put("campoFlagFoto", getCampoFlagFoto());
+        values.put("campoFlagFotoRegolarita", getCampoFlagFotoRegolarita());
+        values.put("idRaggruppamento", getIdRaggruppamento());
+        values.put("idRischioPrechecklist", getIdRischioPrechecklist());
         return values;
     }
 
@@ -683,6 +805,12 @@ public class Posizione_Template
                     setModifiedBy(((String) value));
                 }
             }
+            if (values.containsKey("companyCode")) {
+                final Object value = values.remove("companyCode");
+                if ((value == null)||(!value.equals(getCompanyCode()))) {
+                    setCompanyCode(((String) value));
+                }
+            }
             if (values.containsKey("id_controllo")) {
                 final Object value = values.remove("id_controllo");
                 if ((value == null)||(!value.equals(getId_controllo()))) {
@@ -707,10 +835,10 @@ public class Posizione_Template
                     setNumeroDomanda(((Integer) value));
                 }
             }
-            if (values.containsKey("testoDomanda")) {
-                final Object value = values.remove("testoDomanda");
-                if ((value == null)||(!value.equals(getTestoDomanda()))) {
-                    setTestoDomanda(((String) value));
+            if (values.containsKey("codiceIdentificativo")) {
+                final Object value = values.remove("codiceIdentificativo");
+                if ((value == null)||(!value.equals(getCodiceIdentificativo()))) {
+                    setCodiceIdentificativo(((String) value));
                 }
             }
             if (values.containsKey("risposta")) {
@@ -765,6 +893,24 @@ public class Posizione_Template
                 final Object value = values.remove("campoFlagFoto");
                 if ((value == null)||(!value.equals(getCampoFlagFoto()))) {
                     setCampoFlagFoto(((String) value));
+                }
+            }
+            if (values.containsKey("campoFlagFotoRegolarita")) {
+                final Object value = values.remove("campoFlagFotoRegolarita");
+                if ((value == null)||(!value.equals(getCampoFlagFotoRegolarita()))) {
+                    setCampoFlagFotoRegolarita(((String) value));
+                }
+            }
+            if (values.containsKey("idRaggruppamento")) {
+                final Object value = values.remove("idRaggruppamento");
+                if ((value == null)||(!value.equals(getIdRaggruppamento()))) {
+                    setIdRaggruppamento(((String) value));
+                }
+            }
+            if (values.containsKey("idRischioPrechecklist")) {
+                final Object value = values.remove("idRischioPrechecklist");
+                if ((value == null)||(!value.equals(getIdRischioPrechecklist()))) {
+                    setIdRischioPrechecklist(((String) value));
                 }
             }
         }

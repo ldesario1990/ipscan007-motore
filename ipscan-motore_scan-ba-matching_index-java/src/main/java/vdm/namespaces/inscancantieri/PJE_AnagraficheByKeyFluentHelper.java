@@ -32,13 +32,16 @@ public class PJE_AnagraficheByKeyFluentHelper
      *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code PJE_Anagrafiche}
+     * @param company_code
+     *     
      * @param codVoce
      *     
      */
     public PJE_AnagraficheByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String codSezione, final String codVoce) {
+        final String servicePath, final String company_code, final String codSezione, final String codVoce) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("codSezione", codSezione);
         this.key.put("codVoce", codVoce);
     }

@@ -21,13 +21,14 @@ import vdm.namespaces.inscancantieri.Profili;
  * <li>{@link vdm.namespaces.inscancantieri.Profili#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Profili#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Profili#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Profili#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Profili#ID_PERSONA ID_PERSONA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Profili#ID_PROFILO ID_PROFILO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Profili#DATA_INIZIO DATA_INIZIO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Profili#ORA_INIZIO ORA_INIZIO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Profili#DATA_FINE DATA_FINE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Profili#ORA_FINE ORA_FINE}</li>
- * <li>{@link vdm.namespaces.inscancantieri.Profili#TO_ANAGRAFICA_PROFILI TO_ANAGRAFICA_PROFILI}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Profili#TO_JOIN_ANAGRAFICA_PROFILI TO_JOIN_ANAGRAFICA_PROFILI}</li>
  * </ul>
  * 
  */

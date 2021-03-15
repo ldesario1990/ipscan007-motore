@@ -21,6 +21,7 @@ import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec;
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec#UNITA_OPERATIVA UNITA_OPERATIVA}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec#RISCHIO_SPECIFICO RISCHIO_SPECIFICO}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec#DATA DATA}</li>

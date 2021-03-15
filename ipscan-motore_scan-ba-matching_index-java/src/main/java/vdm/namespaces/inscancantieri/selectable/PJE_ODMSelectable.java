@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.PJE_ODM;
  * <li>{@link vdm.namespaces.inscancantieri.PJE_ODM#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_ODM#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_ODM#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.PJE_ODM#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_ODM#ID_PJE ID_PJE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_ODM#ODM ODM}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_ODM#FLAG_DELETE FLAG_DELETE}</li>

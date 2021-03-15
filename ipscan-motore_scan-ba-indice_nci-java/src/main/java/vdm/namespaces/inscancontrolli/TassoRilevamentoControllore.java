@@ -143,6 +143,23 @@ public class TassoRilevamentoControllore
      */
     public final static TassoRilevamentoControlloreField<String> MODIFIED_BY = new TassoRilevamentoControlloreField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @return
+     *     The companyCode contained in this entity.
+     */
+    @Key
+    @SerializedName("companyCode")
+    @JsonProperty("companyCode")
+    @Nullable
+    @ODataField(odataName = "companyCode")
+    private String companyCode;
+    /**
+     * Use with available fluent helpers to apply the <b>companyCode</b> field to query operations.
+     * 
+     */
+    public final static TassoRilevamentoControlloreField<String> COMPANY_CODE = new TassoRilevamentoControlloreField<String>("companyCode");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>id_controllo</b></p>
      * 
      * @return
@@ -210,6 +227,57 @@ public class TassoRilevamentoControllore
      * 
      */
     public final static TassoRilevamentoControlloreField<String> ANNO = new TassoRilevamentoControlloreField<String>("anno");
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>FlagDelete</b></p>
+     * 
+     * @return
+     *     The flagDelete contained in this entity.
+     */
+    @Key
+    @SerializedName("FlagDelete")
+    @JsonProperty("FlagDelete")
+    @Nullable
+    @ODataField(odataName = "FlagDelete")
+    private String flagDelete;
+    /**
+     * Use with available fluent helpers to apply the <b>FlagDelete</b> field to query operations.
+     * 
+     */
+    public final static TassoRilevamentoControlloreField<String> FLAG_DELETE = new TassoRilevamentoControlloreField<String>("FlagDelete");
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 8 <p>Original property name from the Odata EDM: <b>data</b></p>
+     * 
+     * @return
+     *     The data contained in this entity.
+     */
+    @Key
+    @SerializedName("data")
+    @JsonProperty("data")
+    @Nullable
+    @ODataField(odataName = "data")
+    private String data;
+    /**
+     * Use with available fluent helpers to apply the <b>data</b> field to query operations.
+     * 
+     */
+    public final static TassoRilevamentoControlloreField<String> DATA = new TassoRilevamentoControlloreField<String>("data");
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 6 <p>Original property name from the Odata EDM: <b>ora</b></p>
+     * 
+     * @return
+     *     The ora contained in this entity.
+     */
+    @Key
+    @SerializedName("ora")
+    @JsonProperty("ora")
+    @Nullable
+    @ODataField(odataName = "ora")
+    private String ora;
+    /**
+     * Use with available fluent helpers to apply the <b>ora</b> field to query operations.
+     * 
+     */
+    public final static TassoRilevamentoControlloreField<String> ORA = new TassoRilevamentoControlloreField<String>("ora");
     /**
      * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>tipo</b></p>
      * 
@@ -322,6 +390,19 @@ public class TassoRilevamentoControllore
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @param companyCode
+     *     The companyCode to set.
+     */
+    public void setCompanyCode(
+        @Nullable
+        final String companyCode) {
+        rememberChangedField("companyCode", this.companyCode);
+        this.companyCode = companyCode;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>id_controllo</b></p>
      * 
      * @param id_controllo
@@ -374,6 +455,45 @@ public class TassoRilevamentoControllore
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>FlagDelete</b></p>
+     * 
+     * @param flagDelete
+     *     The flagDelete to set.
+     */
+    public void setFlagDelete(
+        @Nullable
+        final String flagDelete) {
+        rememberChangedField("FlagDelete", this.flagDelete);
+        this.flagDelete = flagDelete;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 8 <p>Original property name from the Odata EDM: <b>data</b></p>
+     * 
+     * @param data
+     *     The data to set.
+     */
+    public void setData(
+        @Nullable
+        final String data) {
+        rememberChangedField("data", this.data);
+        this.data = data;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 6 <p>Original property name from the Odata EDM: <b>ora</b></p>
+     * 
+     * @param ora
+     *     The ora to set.
+     */
+    public void setOra(
+        @Nullable
+        final String ora) {
+        rememberChangedField("ora", this.ora);
+        this.ora = ora;
+    }
+
+    /**
      * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>tipo</b></p>
      * 
      * @param tipo
@@ -421,10 +541,14 @@ public class TassoRilevamentoControllore
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("companyCode", getCompanyCode());
         result.put("id_controllo", getId_controllo());
         result.put("id_controllore", getId_controllore());
         result.put("idTipologiaRischio", getIdTipologiaRischio());
         result.put("anno", getAnno());
+        result.put("FlagDelete", getFlagDelete());
+        result.put("data", getData());
+        result.put("ora", getOra());
         return result;
     }
 
@@ -436,10 +560,14 @@ public class TassoRilevamentoControllore
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("companyCode", getCompanyCode());
         values.put("id_controllo", getId_controllo());
         values.put("id_controllore", getId_controllore());
         values.put("idTipologiaRischio", getIdTipologiaRischio());
         values.put("anno", getAnno());
+        values.put("FlagDelete", getFlagDelete());
+        values.put("data", getData());
+        values.put("ora", getOra());
         values.put("tipo", getTipo());
         values.put("numRispSi", getNumRispSi());
         values.put("numRispNo", getNumRispNo());
@@ -475,6 +603,12 @@ public class TassoRilevamentoControllore
                     setModifiedBy(((String) value));
                 }
             }
+            if (values.containsKey("companyCode")) {
+                final Object value = values.remove("companyCode");
+                if ((value == null)||(!value.equals(getCompanyCode()))) {
+                    setCompanyCode(((String) value));
+                }
+            }
             if (values.containsKey("id_controllo")) {
                 final Object value = values.remove("id_controllo");
                 if ((value == null)||(!value.equals(getId_controllo()))) {
@@ -497,6 +631,24 @@ public class TassoRilevamentoControllore
                 final Object value = values.remove("anno");
                 if ((value == null)||(!value.equals(getAnno()))) {
                     setAnno(((String) value));
+                }
+            }
+            if (values.containsKey("FlagDelete")) {
+                final Object value = values.remove("FlagDelete");
+                if ((value == null)||(!value.equals(getFlagDelete()))) {
+                    setFlagDelete(((String) value));
+                }
+            }
+            if (values.containsKey("data")) {
+                final Object value = values.remove("data");
+                if ((value == null)||(!value.equals(getData()))) {
+                    setData(((String) value));
+                }
+            }
+            if (values.containsKey("ora")) {
+                final Object value = values.remove("ora");
+                if ((value == null)||(!value.equals(getOra()))) {
+                    setOra(((String) value));
                 }
             }
             if (values.containsKey("tipo")) {

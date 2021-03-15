@@ -143,22 +143,22 @@ public class StatoControllori
      */
     public final static StatoControlloriField<String> MODIFIED_BY = new StatoControlloriField<String>("modifiedBy");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>lingua</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
      * 
      * @return
-     *     The lingua contained in this entity.
+     *     The language_key contained in this entity.
      */
     @Key
-    @SerializedName("lingua")
-    @JsonProperty("lingua")
+    @SerializedName("language_key")
+    @JsonProperty("language_key")
     @Nullable
-    @ODataField(odataName = "lingua")
-    private String lingua;
+    @ODataField(odataName = "language_key")
+    private String language_key;
     /**
-     * Use with available fluent helpers to apply the <b>lingua</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>language_key</b> field to query operations.
      * 
      */
-    public final static StatoControlloriField<String> LINGUA = new StatoControlloriField<String>("lingua");
+    public final static StatoControlloriField<String> LANGUAGE_KEY = new StatoControlloriField<String>("language_key");
     /**
      * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>stato_controllore</b></p>
      * 
@@ -256,16 +256,16 @@ public class StatoControllori
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>lingua</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
      * 
-     * @param lingua
-     *     The lingua to set.
+     * @param language_key
+     *     The language_key to set.
      */
-    public void setLingua(
+    public void setLanguage_key(
         @Nullable
-        final String lingua) {
-        rememberChangedField("lingua", this.lingua);
-        this.lingua = lingua;
+        final String language_key) {
+        rememberChangedField("language_key", this.language_key);
+        this.language_key = language_key;
     }
 
     /**
@@ -303,7 +303,7 @@ public class StatoControllori
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
-        result.put("lingua", getLingua());
+        result.put("language_key", getLanguage_key());
         result.put("stato_controllore", getStato_controllore());
         return result;
     }
@@ -316,7 +316,7 @@ public class StatoControllori
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
-        values.put("lingua", getLingua());
+        values.put("language_key", getLanguage_key());
         values.put("stato_controllore", getStato_controllore());
         values.put("definizione", getDefinizione());
         return values;
@@ -351,10 +351,10 @@ public class StatoControllori
                     setModifiedBy(((String) value));
                 }
             }
-            if (values.containsKey("lingua")) {
-                final Object value = values.remove("lingua");
-                if ((value == null)||(!value.equals(getLingua()))) {
-                    setLingua(((String) value));
+            if (values.containsKey("language_key")) {
+                final Object value = values.remove("language_key");
+                if ((value == null)||(!value.equals(getLanguage_key()))) {
+                    setLanguage_key(((String) value));
                 }
             }
             if (values.containsKey("stato_controllore")) {

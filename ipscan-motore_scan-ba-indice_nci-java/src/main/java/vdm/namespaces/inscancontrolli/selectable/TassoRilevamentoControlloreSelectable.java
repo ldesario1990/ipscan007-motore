@@ -21,10 +21,14 @@ import vdm.namespaces.inscancontrolli.TassoRilevamentoControllore;
  * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#ID_CONTROLLO ID_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#ID_CONTROLLORE ID_CONTROLLORE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#ID_TIPOLOGIA_RISCHIO ID_TIPOLOGIA_RISCHIO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#ANNO ANNO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#FLAG_DELETE FLAG_DELETE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#DATA DATA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#ORA ORA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#TIPO TIPO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#NUM_RISP_SI NUM_RISP_SI}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore#NUM_RISP_NO NUM_RISP_NO}</li>

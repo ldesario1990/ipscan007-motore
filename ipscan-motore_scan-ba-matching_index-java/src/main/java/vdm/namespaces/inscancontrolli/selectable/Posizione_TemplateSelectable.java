@@ -21,12 +21,12 @@ import vdm.namespaces.inscancontrolli.Posizione_Template;
  * <li>{@link vdm.namespaces.inscancontrolli.Posizione_Template#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Posizione_Template#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Posizione_Template#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Posizione_Template#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Posizione_Template#ID_CONTROLLO ID_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Posizione_Template#ID_TEMPLATE ID_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Posizione_Template#ID_DOMANDA ID_DOMANDA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Posizione_Template#NUMERO_DOMANDA NUMERO_DOMANDA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Posizione_Template#CODICE_IDENTIFICATIVO CODICE_IDENTIFICATIVO}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.Posizione_Template#TESTO_DOMANDA TESTO_DOMANDA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Posizione_Template#RISPOSTA RISPOSTA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Posizione_Template#PESO_DOMANDA PESO_DOMANDA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Posizione_Template#TIPO_RISCHIO TIPO_RISCHIO}</li>

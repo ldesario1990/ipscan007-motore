@@ -28,6 +28,12 @@ import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresaRischioSpecDe
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresaRischioSpecFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresaRischioSpecUpdateFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresaUpdateFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpecByKeyFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpecCreateFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpecDeleteFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpecFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpecUpdateFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa;
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativaByKeyFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativaCreateFluentHelper;
@@ -46,6 +52,12 @@ import vdm.namespaces.inscanmotorecalcolo.IndiciNonConformitaCreateFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.IndiciNonConformitaDeleteFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.IndiciNonConformitaFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.IndiciNonConformitaUpdateFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.MatchingIndex;
+import vdm.namespaces.inscanmotorecalcolo.MatchingIndexByKeyFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.MatchingIndexCreateFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.MatchingIndexDeleteFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.MatchingIndexFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.MatchingIndexUpdateFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaPrepostiByKeyFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaPrepostiCreateFluentHelper;
@@ -58,6 +70,12 @@ import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativaCreateFluen
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativaDeleteFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativaFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativaUpdateFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.NonConformityIndex;
+import vdm.namespaces.inscanmotorecalcolo.NonConformityIndexByKeyFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.NonConformityIndexCreateFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.NonConformityIndexDeleteFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.NonConformityIndexFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.NonConformityIndexUpdateFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli;
 import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliByKeyFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliCreateFluentHelper;
@@ -76,6 +94,12 @@ import vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUOCreateFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUODeleteFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUOFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUOUpdateFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.OreLavorateUO;
+import vdm.namespaces.inscanmotorecalcolo.OreLavorateUOByKeyFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.OreLavorateUOCreateFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.OreLavorateUODeleteFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.OreLavorateUOFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.OreLavorateUOUpdateFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.SafetyIndex;
 import vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE;
 import vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUEByKeyFluentHelper;
@@ -149,14 +173,50 @@ public class DefaultInSCANMotoreCalcoloService
 
     @Override
     @Nonnull
+    public NonConformityIndexFluentHelper getAllNonConformityIndex() {
+        return new NonConformityIndexFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public NonConformityIndexByKeyFluentHelper getNonConformityIndexByKey(final String companyCode, final String soggetto_controllo, final String codTipoIndice) {
+        return new NonConformityIndexByKeyFluentHelper(servicePath, companyCode, soggetto_controllo, codTipoIndice);
+    }
+
+    @Override
+    @Nonnull
+    public NonConformityIndexCreateFluentHelper createNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex) {
+        return new NonConformityIndexCreateFluentHelper(servicePath, nonConformityIndex);
+    }
+
+    @Override
+    @Nonnull
+    public NonConformityIndexUpdateFluentHelper updateNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex) {
+        return new NonConformityIndexUpdateFluentHelper(servicePath, nonConformityIndex);
+    }
+
+    @Override
+    @Nonnull
+    public NonConformityIndexDeleteFluentHelper deleteNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex) {
+        return new NonConformityIndexDeleteFluentHelper(servicePath, nonConformityIndex);
+    }
+
+    @Override
+    @Nonnull
     public CqiImpresaFluentHelper getAllCqiImpresa() {
         return new CqiImpresaFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public CqiImpresaByKeyFluentHelper getCqiImpresaByKey(final String impresa, final String contratto) {
-        return new CqiImpresaByKeyFluentHelper(servicePath, impresa, contratto);
+    public CqiImpresaByKeyFluentHelper getCqiImpresaByKey(final String companyCode, final String impresa, final String contratto) {
+        return new CqiImpresaByKeyFluentHelper(servicePath, companyCode, impresa, contratto);
     }
 
     @Override
@@ -191,8 +251,8 @@ public class DefaultInSCANMotoreCalcoloService
 
     @Override
     @Nonnull
-    public FrequenzaInfortuniImpresaByKeyFluentHelper getFrequenzaInfortuniImpresaByKey(final String soggetto_controllo, final String data) {
-        return new FrequenzaInfortuniImpresaByKeyFluentHelper(servicePath, soggetto_controllo, data);
+    public FrequenzaInfortuniImpresaByKeyFluentHelper getFrequenzaInfortuniImpresaByKey(final String companyCode, final String soggetto_controllo, final String data) {
+        return new FrequenzaInfortuniImpresaByKeyFluentHelper(servicePath, companyCode, soggetto_controllo, data);
     }
 
     @Override
@@ -227,8 +287,8 @@ public class DefaultInSCANMotoreCalcoloService
 
     @Override
     @Nonnull
-    public FrequenzaInfortuniImpresaRischioSpecByKeyFluentHelper getFrequenzaInfortuniImpresaRischioSpecByKey(final String soggetto_controllo, final String rischioSpecifico, final String data) {
-        return new FrequenzaInfortuniImpresaRischioSpecByKeyFluentHelper(servicePath, soggetto_controllo, rischioSpecifico, data);
+    public FrequenzaInfortuniImpresaRischioSpecByKeyFluentHelper getFrequenzaInfortuniImpresaRischioSpecByKey(final String companyCode, final String soggetto_controllo, final String rischioSpecifico, final String data) {
+        return new FrequenzaInfortuniImpresaRischioSpecByKeyFluentHelper(servicePath, companyCode, soggetto_controllo, rischioSpecifico, data);
     }
 
     @Override
@@ -257,14 +317,50 @@ public class DefaultInSCANMotoreCalcoloService
 
     @Override
     @Nonnull
+    public FrequenzaInfortuniUORischioSpecFluentHelper getAllFrequenzaInfortuniUORischioSpec() {
+        return new FrequenzaInfortuniUORischioSpecFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public FrequenzaInfortuniUORischioSpecByKeyFluentHelper getFrequenzaInfortuniUORischioSpecByKey(final String companyCode, final String unitaOperativa, final String rischioSpecifico, final String data) {
+        return new FrequenzaInfortuniUORischioSpecByKeyFluentHelper(servicePath, companyCode, unitaOperativa, rischioSpecifico, data);
+    }
+
+    @Override
+    @Nonnull
+    public FrequenzaInfortuniUORischioSpecCreateFluentHelper createFrequenzaInfortuniUORischioSpec(
+        @Nonnull
+        final FrequenzaInfortuniUORischioSpec frequenzaInfortuniUORischioSpec) {
+        return new FrequenzaInfortuniUORischioSpecCreateFluentHelper(servicePath, frequenzaInfortuniUORischioSpec);
+    }
+
+    @Override
+    @Nonnull
+    public FrequenzaInfortuniUORischioSpecUpdateFluentHelper updateFrequenzaInfortuniUORischioSpec(
+        @Nonnull
+        final FrequenzaInfortuniUORischioSpec frequenzaInfortuniUORischioSpec) {
+        return new FrequenzaInfortuniUORischioSpecUpdateFluentHelper(servicePath, frequenzaInfortuniUORischioSpec);
+    }
+
+    @Override
+    @Nonnull
+    public FrequenzaInfortuniUORischioSpecDeleteFluentHelper deleteFrequenzaInfortuniUORischioSpec(
+        @Nonnull
+        final FrequenzaInfortuniUORischioSpec frequenzaInfortuniUORischioSpec) {
+        return new FrequenzaInfortuniUORischioSpecDeleteFluentHelper(servicePath, frequenzaInfortuniUORischioSpec);
+    }
+
+    @Override
+    @Nonnull
     public FrequenzaInfortuniUnitaOperativaFluentHelper getAllFrequenzaInfortuniUnitaOperativa() {
         return new FrequenzaInfortuniUnitaOperativaFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public FrequenzaInfortuniUnitaOperativaByKeyFluentHelper getFrequenzaInfortuniUnitaOperativaByKey(final String unitaOperativa, final String data) {
-        return new FrequenzaInfortuniUnitaOperativaByKeyFluentHelper(servicePath, unitaOperativa, data);
+    public FrequenzaInfortuniUnitaOperativaByKeyFluentHelper getFrequenzaInfortuniUnitaOperativaByKey(final String companyCode, final String unitaOperativa, final String data) {
+        return new FrequenzaInfortuniUnitaOperativaByKeyFluentHelper(servicePath, companyCode, unitaOperativa, data);
     }
 
     @Override
@@ -299,8 +395,8 @@ public class DefaultInSCANMotoreCalcoloService
 
     @Override
     @Nonnull
-    public IndiceRischioInfortuniByKeyFluentHelper getIndiceRischioInfortuniByKey(final String soggetto_controllo, final String data) {
-        return new IndiceRischioInfortuniByKeyFluentHelper(servicePath, soggetto_controllo, data);
+    public IndiceRischioInfortuniByKeyFluentHelper getIndiceRischioInfortuniByKey(final String companyCode, final String soggetto_controllo, final String data) {
+        return new IndiceRischioInfortuniByKeyFluentHelper(servicePath, companyCode, soggetto_controllo, data);
     }
 
     @Override
@@ -335,8 +431,8 @@ public class DefaultInSCANMotoreCalcoloService
 
     @Override
     @Nonnull
-    public IndiciNonConformitaByKeyFluentHelper getIndiciNonConformitaByKey(final String soggetto_controllo) {
-        return new IndiciNonConformitaByKeyFluentHelper(servicePath, soggetto_controllo);
+    public IndiciNonConformitaByKeyFluentHelper getIndiciNonConformitaByKey(final String companyCode, final String soggetto_controllo) {
+        return new IndiciNonConformitaByKeyFluentHelper(servicePath, companyCode, soggetto_controllo);
     }
 
     @Override
@@ -365,14 +461,50 @@ public class DefaultInSCANMotoreCalcoloService
 
     @Override
     @Nonnull
+    public MatchingIndexFluentHelper getAllMatchingIndex() {
+        return new MatchingIndexFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public MatchingIndexByKeyFluentHelper getMatchingIndexByKey(final String companyCode, final String idCantiere, final String idControllore) {
+        return new MatchingIndexByKeyFluentHelper(servicePath, companyCode, idCantiere, idControllore);
+    }
+
+    @Override
+    @Nonnull
+    public MatchingIndexCreateFluentHelper createMatchingIndex(
+        @Nonnull
+        final MatchingIndex matchingIndex) {
+        return new MatchingIndexCreateFluentHelper(servicePath, matchingIndex);
+    }
+
+    @Override
+    @Nonnull
+    public MatchingIndexUpdateFluentHelper updateMatchingIndex(
+        @Nonnull
+        final MatchingIndex matchingIndex) {
+        return new MatchingIndexUpdateFluentHelper(servicePath, matchingIndex);
+    }
+
+    @Override
+    @Nonnull
+    public MatchingIndexDeleteFluentHelper deleteMatchingIndex(
+        @Nonnull
+        final MatchingIndex matchingIndex) {
+        return new MatchingIndexDeleteFluentHelper(servicePath, matchingIndex);
+    }
+
+    @Override
+    @Nonnull
     public NonConformitaPrepostiFluentHelper getAllNonConformitaPreposti() {
         return new NonConformitaPrepostiFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public NonConformitaPrepostiByKeyFluentHelper getNonConformitaPrepostiByKey(final String preposto) {
-        return new NonConformitaPrepostiByKeyFluentHelper(servicePath, preposto);
+    public NonConformitaPrepostiByKeyFluentHelper getNonConformitaPrepostiByKey(final String companyCode, final String preposto) {
+        return new NonConformitaPrepostiByKeyFluentHelper(servicePath, companyCode, preposto);
     }
 
     @Override
@@ -407,8 +539,8 @@ public class DefaultInSCANMotoreCalcoloService
 
     @Override
     @Nonnull
-    public NonConformitaUnitaOperativaByKeyFluentHelper getNonConformitaUnitaOperativaByKey(final String unitaOperativa, final String rischioSpecifico) {
-        return new NonConformitaUnitaOperativaByKeyFluentHelper(servicePath, unitaOperativa, rischioSpecifico);
+    public NonConformitaUnitaOperativaByKeyFluentHelper getNonConformitaUnitaOperativaByKey(final String companyCode, final String unitaOperativa, final String rischioSpecifico) {
+        return new NonConformitaUnitaOperativaByKeyFluentHelper(servicePath, companyCode, unitaOperativa, rischioSpecifico);
     }
 
     @Override
@@ -443,8 +575,8 @@ public class DefaultInSCANMotoreCalcoloService
 
     @Override
     @Nonnull
-    public NumeroMinimoControlliByKeyFluentHelper getNumeroMinimoControlliByKey(final String soggetto_controllo, final String contratto, final String gruppoMerceologico) {
-        return new NumeroMinimoControlliByKeyFluentHelper(servicePath, soggetto_controllo, contratto, gruppoMerceologico);
+    public NumeroMinimoControlliByKeyFluentHelper getNumeroMinimoControlliByKey(final String companyCode, final String soggetto_controllo, final String contratto, final String gruppoMerceologico) {
+        return new NumeroMinimoControlliByKeyFluentHelper(servicePath, companyCode, soggetto_controllo, contratto, gruppoMerceologico);
     }
 
     @Override
@@ -479,8 +611,8 @@ public class DefaultInSCANMotoreCalcoloService
 
     @Override
     @Nonnull
-    public NumeroMinimoControlliDaEseguireByKeyFluentHelper getNumeroMinimoControlliDaEseguireByKey(final String soggetto_controllo, final String contratto) {
-        return new NumeroMinimoControlliDaEseguireByKeyFluentHelper(servicePath, soggetto_controllo, contratto);
+    public NumeroMinimoControlliDaEseguireByKeyFluentHelper getNumeroMinimoControlliDaEseguireByKey(final String companyCode, final String soggetto_controllo, final String contratto) {
+        return new NumeroMinimoControlliDaEseguireByKeyFluentHelper(servicePath, companyCode, soggetto_controllo, contratto);
     }
 
     @Override
@@ -515,8 +647,8 @@ public class DefaultInSCANMotoreCalcoloService
 
     @Override
     @Nonnull
-    public NumeroOperativiUOByKeyFluentHelper getNumeroOperativiUOByKey(final String unitaOperativa) {
-        return new NumeroOperativiUOByKeyFluentHelper(servicePath, unitaOperativa);
+    public NumeroOperativiUOByKeyFluentHelper getNumeroOperativiUOByKey(final String companyCode, final String unitaOperativa) {
+        return new NumeroOperativiUOByKeyFluentHelper(servicePath, companyCode, unitaOperativa);
     }
 
     @Override
@@ -545,14 +677,50 @@ public class DefaultInSCANMotoreCalcoloService
 
     @Override
     @Nonnull
+    public OreLavorateUOFluentHelper getAllOreLavorateUO() {
+        return new OreLavorateUOFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public OreLavorateUOByKeyFluentHelper getOreLavorateUOByKey(final String companyCode, final String unitaOperativa, final String annoMeseCaricamento) {
+        return new OreLavorateUOByKeyFluentHelper(servicePath, companyCode, unitaOperativa, annoMeseCaricamento);
+    }
+
+    @Override
+    @Nonnull
+    public OreLavorateUOCreateFluentHelper createOreLavorateUO(
+        @Nonnull
+        final OreLavorateUO oreLavorateUO) {
+        return new OreLavorateUOCreateFluentHelper(servicePath, oreLavorateUO);
+    }
+
+    @Override
+    @Nonnull
+    public OreLavorateUOUpdateFluentHelper updateOreLavorateUO(
+        @Nonnull
+        final OreLavorateUO oreLavorateUO) {
+        return new OreLavorateUOUpdateFluentHelper(servicePath, oreLavorateUO);
+    }
+
+    @Override
+    @Nonnull
+    public OreLavorateUODeleteFluentHelper deleteOreLavorateUO(
+        @Nonnull
+        final OreLavorateUO oreLavorateUO) {
+        return new OreLavorateUODeleteFluentHelper(servicePath, oreLavorateUO);
+    }
+
+    @Override
+    @Nonnull
     public SafetyIndexFluentHelper getAllSafetyIndex() {
         return new SafetyIndexFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public SafetyIndexByKeyFluentHelper getSafetyIndexByKey(final String impresa) {
-        return new SafetyIndexByKeyFluentHelper(servicePath, impresa);
+    public SafetyIndexByKeyFluentHelper getSafetyIndexByKey(final String companyCode, final String impresa) {
+        return new SafetyIndexByKeyFluentHelper(servicePath, companyCode, impresa);
     }
 
     @Override
@@ -587,8 +755,8 @@ public class DefaultInSCANMotoreCalcoloService
 
     @Override
     @Nonnull
-    public SafetyIndexAnnuiUEByKeyFluentHelper getSafetyIndexAnnuiUEByKey(final String unitaOperativa, final String dataEstrazionea) {
-        return new SafetyIndexAnnuiUEByKeyFluentHelper(servicePath, unitaOperativa, dataEstrazionea);
+    public SafetyIndexAnnuiUEByKeyFluentHelper getSafetyIndexAnnuiUEByKey(final String companyCode, final String unitaOperativa, final String dataEstrazionea) {
+        return new SafetyIndexAnnuiUEByKeyFluentHelper(servicePath, companyCode, unitaOperativa, dataEstrazionea);
     }
 
     @Override
@@ -623,8 +791,8 @@ public class DefaultInSCANMotoreCalcoloService
 
     @Override
     @Nonnull
-    public SafetyIndexEnelByKeyFluentHelper getSafetyIndexEnelByKey(final String unitaOperativa) {
-        return new SafetyIndexEnelByKeyFluentHelper(servicePath, unitaOperativa);
+    public SafetyIndexEnelByKeyFluentHelper getSafetyIndexEnelByKey(final String companyCode, final String unitaOperativa) {
+        return new SafetyIndexEnelByKeyFluentHelper(servicePath, companyCode, unitaOperativa);
     }
 
     @Override

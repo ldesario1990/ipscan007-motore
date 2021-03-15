@@ -17,6 +17,7 @@ import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
 
+import com.enel.ipscan.connection.DestSingleton;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
@@ -75,7 +76,8 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
 
 			  // Recupero tutte le unità operative che hanno controlli
 			  final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli.getAllListaUnitaOperative()
-			        .select().execute(new ErpConfigContext("destinazioneControlli"));
+			        .select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+			        // .select().execute(new ErpConfigContext("destinazioneControlli"));
 			
 			listaUnitaOperative.forEach( list -> {
 			  	try {
@@ -91,7 +93,8 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
 					
 					final List<SafetyIndexEnel> safetyIndexEnel = servizioMotoreDiCalcolo.getAllSafetyIndexEnel().select()
 					      .filter(SafetyIndexEnel.UNITA_OPERATIVA.eq(unitaOperativa))
-						  .execute(new ErpConfigContext("destinazioneMotore"));
+						  .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						  //.execute(new ErpConfigContext("destinazioneMotore"));
 					
 					safetyIndexEnel.forEach( valore -> { safetyIndex  = Float.valueOf(valore.getSafetyIndex().toString());});
 						  
@@ -99,7 +102,8 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
 					
 					final List<NumeroOperativiUO> listNumeroOperai = servizioMotoreDiCalcolo.getAllNumeroOperativiUO().select()
 					      .filter(NumeroOperativiUO.UNITA_OPERATIVA.eq(unitaOperativa))
-						  .execute(new ErpConfigContext("destinazioneMotore"));
+						  .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						  //.execute(new ErpConfigContext("destinazioneMotore"));
 					
 					listNumeroOperai.forEach( numero -> { numeroOperai  = numero.getNumeroOperai();});
 						  
@@ -124,14 +128,16 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
 					try {
 						//Nuovo inserimento
 						sJobOutput += "Inizio inserimento \n";
-						new DefaultInSCANMotoreCalcoloService().createSafetyIndexAnnuiUE(nuovoValoreVFEi).execute(new ErpConfigContext("destinazioneMotore"));	
+						new DefaultInSCANMotoreCalcoloService().createSafetyIndexAnnuiUE(nuovoValoreVFEi).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));	
+						// new DefaultInSCANMotoreCalcoloService().createSafetyIndexAnnuiUE(nuovoValoreVFEi).execute(new ErpConfigContext("destinazioneMotore"));	
 						sJobOutput += "Inserimento OK \n";
 					}
 					catch (Exception e) {
 						try {
 							sJobOutput += "Inizio modifica \n" ;
 							new DefaultInSCANMotoreCalcoloService().updateSafetyIndexAnnuiUE(nuovoValoreVFEi)
-							.modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+							.modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							// .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 							sJobOutput += "Modifica OK \n";
 						} catch (ODataException ODataException1)  {
 							// --- 
@@ -156,7 +162,8 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 			
 			// Preparo l'header della chimata di aggiornamento dello stato del JOB
-			HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+			HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");
 			putRequest.setEntity(requestBodyToString);

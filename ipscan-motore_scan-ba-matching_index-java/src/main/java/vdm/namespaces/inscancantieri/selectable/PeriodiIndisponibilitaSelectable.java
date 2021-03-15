@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.PeriodiIndisponibilita;
  * <li>{@link vdm.namespaces.inscancantieri.PeriodiIndisponibilita#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PeriodiIndisponibilita#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PeriodiIndisponibilita#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.PeriodiIndisponibilita#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PeriodiIndisponibilita#ID_PERIODO ID_PERIODO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PeriodiIndisponibilita#USER USER}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PeriodiIndisponibilita#INIZIO_VALIDITA INIZIO_VALIDITA}</li>

@@ -156,6 +156,23 @@ public class Testata_Template
      */
     public final static Testata_TemplateField<String> MODIFIED_BY = new Testata_TemplateField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @return
+     *     The companyCode contained in this entity.
+     */
+    @Key
+    @SerializedName("companyCode")
+    @JsonProperty("companyCode")
+    @Nullable
+    @ODataField(odataName = "companyCode")
+    private String companyCode;
+    /**
+     * Use with available fluent helpers to apply the <b>companyCode</b> field to query operations.
+     * 
+     */
+    public final static Testata_TemplateField<String> COMPANY_CODE = new Testata_TemplateField<String>("companyCode");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>id_controllo</b></p>
      * 
      * @return
@@ -205,22 +222,6 @@ public class Testata_Template
      * 
      */
     public final static Testata_TemplateField<String> ID_TIPOLOGIA = new Testata_TemplateField<String>("idTipologia");
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrizioneTemplate</b></p>
-     * 
-     * @return
-     *     The descrizioneTemplate contained in this entity.
-     */
-    @SerializedName("descrizioneTemplate")
-    @JsonProperty("descrizioneTemplate")
-    @Nullable
-    @ODataField(odataName = "descrizioneTemplate")
-    private String descrizioneTemplate;
-    /**
-     * Use with available fluent helpers to apply the <b>descrizioneTemplate</b> field to query operations.
-     * 
-     */
-    public final static Testata_TemplateField<String> DESCRIZIONE_TEMPLATE = new Testata_TemplateField<String>("descrizioneTemplate");
     /**
      * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>statoTemplate</b></p>
      * 
@@ -446,20 +447,20 @@ public class Testata_Template
      */
     public final static Testata_TemplateField<String> FLAG_UPDATE = new Testata_TemplateField<String>("flagUpdate");
     /**
-     * Navigation property <b>Posizione_Template</b> for <b>Testata_Template</b> to multiple <b>Posizione_Template</b>.
+     * Navigation property <b>joinPosTemplate</b> for <b>Testata_Template</b> to multiple <b>JoinPosTemplate</b>.
      * 
      */
-    @SerializedName("Posizione_Template")
-    @JsonProperty("Posizione_Template")
-    @ODataField(odataName = "Posizione_Template")
+    @SerializedName("joinPosTemplate")
+    @JsonProperty("joinPosTemplate")
+    @ODataField(odataName = "joinPosTemplate")
     @Getter(AccessLevel.NONE)
     @Setter(AccessLevel.NONE)
-    private List<Posizione_Template> toPosizione_Template;
+    private List<JoinPosTemplate> toJoinPosTemplate;
     /**
-     * Use with available fluent helpers to apply the <b>Posizione_Template</b> navigation property to query operations.
+     * Use with available fluent helpers to apply the <b>joinPosTemplate</b> navigation property to query operations.
      * 
      */
-    public final static Testata_TemplateLink<Posizione_Template> TO_POSIZIONE_TEMPLATE = new Testata_TemplateLink<Posizione_Template>("Posizione_Template");
+    public final static Testata_TemplateLink<JoinPosTemplate> TO_JOIN_POS_TEMPLATE = new Testata_TemplateLink<JoinPosTemplate>("joinPosTemplate");
 
     /**
      * {@inheritDoc}
@@ -524,6 +525,19 @@ public class Testata_Template
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @param companyCode
+     *     The companyCode to set.
+     */
+    public void setCompanyCode(
+        @Nullable
+        final String companyCode) {
+        rememberChangedField("companyCode", this.companyCode);
+        this.companyCode = companyCode;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>id_controllo</b></p>
      * 
      * @param id_controllo
@@ -560,19 +574,6 @@ public class Testata_Template
         final String idTipologia) {
         rememberChangedField("idTipologia", this.idTipologia);
         this.idTipologia = idTipologia;
-    }
-
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrizioneTemplate</b></p>
-     * 
-     * @param descrizioneTemplate
-     *     The descrizioneTemplate to set.
-     */
-    public void setDescrizioneTemplate(
-        @Nullable
-        final String descrizioneTemplate) {
-        rememberChangedField("descrizioneTemplate", this.descrizioneTemplate);
-        this.descrizioneTemplate = descrizioneTemplate;
     }
 
     /**
@@ -766,6 +767,7 @@ public class Testata_Template
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("companyCode", getCompanyCode());
         result.put("id_controllo", getId_controllo());
         result.put("idTemplate", getIdTemplate());
         return result;
@@ -779,10 +781,10 @@ public class Testata_Template
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("companyCode", getCompanyCode());
         values.put("id_controllo", getId_controllo());
         values.put("idTemplate", getIdTemplate());
         values.put("idTipologia", getIdTipologia());
-        values.put("descrizioneTemplate", getDescrizioneTemplate());
         values.put("statoTemplate", getStatoTemplate());
         values.put("utente", getUtente());
         values.put("data", getData());
@@ -829,6 +831,12 @@ public class Testata_Template
                     setModifiedBy(((String) value));
                 }
             }
+            if (values.containsKey("companyCode")) {
+                final Object value = values.remove("companyCode");
+                if ((value == null)||(!value.equals(getCompanyCode()))) {
+                    setCompanyCode(((String) value));
+                }
+            }
             if (values.containsKey("id_controllo")) {
                 final Object value = values.remove("id_controllo");
                 if ((value == null)||(!value.equals(getId_controllo()))) {
@@ -845,12 +853,6 @@ public class Testata_Template
                 final Object value = values.remove("idTipologia");
                 if ((value == null)||(!value.equals(getIdTipologia()))) {
                     setIdTipologia(((String) value));
-                }
-            }
-            if (values.containsKey("descrizioneTemplate")) {
-                final Object value = values.remove("descrizioneTemplate");
-                if ((value == null)||(!value.equals(getDescrizioneTemplate()))) {
-                    setDescrizioneTemplate(((String) value));
                 }
             }
             if (values.containsKey("statoTemplate")) {
@@ -943,25 +945,25 @@ public class Testata_Template
         }
         // navigation properties
         {
-            if ((values).containsKey("Posizione_Template")) {
-                final Object value = (values).remove("Posizione_Template");
+            if ((values).containsKey("joinPosTemplate")) {
+                final Object value = (values).remove("joinPosTemplate");
                 if (value instanceof Iterable) {
-                    if (toPosizione_Template == null) {
-                        toPosizione_Template = Lists.newArrayList();
+                    if (toJoinPosTemplate == null) {
+                        toJoinPosTemplate = Lists.newArrayList();
                     } else {
-                        toPosizione_Template = Lists.newArrayList(toPosizione_Template);
+                        toJoinPosTemplate = Lists.newArrayList(toJoinPosTemplate);
                     }
                     int i = 0;
                     for (Object item: ((Iterable<?> ) value)) {
                         if (!(item instanceof Map)) {
                             continue;
                         }
-                        Posizione_Template entity;
-                        if (toPosizione_Template.size()>i) {
-                            entity = toPosizione_Template.get(i);
+                        JoinPosTemplate entity;
+                        if (toJoinPosTemplate.size()>i) {
+                            entity = toJoinPosTemplate.get(i);
                         } else {
-                            entity = new Posizione_Template();
-                            toPosizione_Template.add(entity);
+                            entity = new JoinPosTemplate();
+                            toJoinPosTemplate.add(entity);
                         }
                         i = (i + 1);
                         @SuppressWarnings("unchecked")
@@ -1062,118 +1064,120 @@ public class Testata_Template
     @Override
     protected Map<String, Object> toMapOfNavigationProperties() {
         final Map<String, Object> values = super.toMapOfNavigationProperties();
-        if (toPosizione_Template!= null) {
-            (values).put("Posizione_Template", toPosizione_Template);
+        if (toJoinPosTemplate!= null) {
+            (values).put("joinPosTemplate", toJoinPosTemplate);
         }
         return values;
     }
 
     /**
-     * Fetches the <b>Posizione_Template</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>Posizione_Template</b>.
+     * Fetches the <b>JoinPosTemplate</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>joinPosTemplate</b>.
      * <p>
      * Please note: This method will not cache or persist the query results.
      * 
      * @return
-     *     List containing one or more associated <b>Posizione_Template</b> entities. If no entities are associated then an empty list is returned. 
+     *     List containing one or more associated <b>JoinPosTemplate</b> entities. If no entities are associated then an empty list is returned. 
      * @throws ODataException
      *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
      */
     @Nonnull
-    public List<Posizione_Template> fetchPosizione_Template()
+    public List<JoinPosTemplate> fetchJoinPosTemplate()
         throws ODataException
     {
         final ErpConfigContext erpConfigContext = getErpConfigContext();
         if (erpConfigContext == null) {
-            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type Posizione_Template.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
+            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type JoinPosTemplate.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_controllo=");
+        odataResourceUrl.append("companyCode=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(companyCode));
+        odataResourceUrl.append(",id_controllo=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_controllo));
         odataResourceUrl.append(",idTemplate=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(idTemplate));
         odataResourceUrl.append(")/");
-        odataResourceUrl.append("Posizione_Template");
+        odataResourceUrl.append("joinPosTemplate");
         final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();
         final ODataQuery query = builder.build();
         final ODataQueryResult result = query.execute(erpConfigContext);
-        final List<Posizione_Template> entityList = result.asList(Posizione_Template.class);
-        for (Posizione_Template entity: entityList) {
+        final List<JoinPosTemplate> entityList = result.asList(JoinPosTemplate.class);
+        for (JoinPosTemplate entity: entityList) {
             entity.attachToService(getServicePathForFetch(), erpConfigContext);
         }
         return entityList;
     }
 
     /**
-     * Retrieval of associated <b>Posizione_Template</b> entities (one to many). This corresponds to the OData navigation property <b>Posizione_Template</b>.
+     * Retrieval of associated <b>JoinPosTemplate</b> entities (one to many). This corresponds to the OData navigation property <b>joinPosTemplate</b>.
      * <p>
-     * If the navigation property <b>Posizione_Template</b> of a queried <b>Testata_Template</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * If the navigation property <b>joinPosTemplate</b> of a queried <b>Testata_Template</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
      * <p>
      * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
      * 
      * @return
-     *     List of associated <b>Posizione_Template</b> entities.
+     *     List of associated <b>JoinPosTemplate</b> entities.
      * @throws ODataException
      *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
      */
     @Nonnull
-    public List<Posizione_Template> getPosizione_TemplateOrFetch()
+    public List<JoinPosTemplate> getJoinPosTemplateOrFetch()
         throws ODataException
     {
-        if (toPosizione_Template == null) {
-            toPosizione_Template = fetchPosizione_Template();
+        if (toJoinPosTemplate == null) {
+            toJoinPosTemplate = fetchJoinPosTemplate();
         }
-        return toPosizione_Template;
+        return toJoinPosTemplate;
     }
 
     /**
-     * Retrieval of associated <b>Posizione_Template</b> entities (one to many). This corresponds to the OData navigation property <b>Posizione_Template</b>.
+     * Retrieval of associated <b>JoinPosTemplate</b> entities (one to many). This corresponds to the OData navigation property <b>joinPosTemplate</b>.
      * <p>
      * If the navigation property for an entity <b>Testata_Template</b> has not been resolved yet, this method will <b>not query</b> further information. Instead its <code>Optional</code> result state will be <code>empty</code>.
      * 
      * @return
-     *     If the information for navigation property <b>Posizione_Template</b> is already loaded, the result will contain the <b>Posizione_Template</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
+     *     If the information for navigation property <b>joinPosTemplate</b> is already loaded, the result will contain the <b>JoinPosTemplate</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
      */
     @Nonnull
-    public Optional<List<Posizione_Template>> getPosizione_TemplateIfPresent() {
-        return Optional.ofNullable(toPosizione_Template);
+    public Optional<List<JoinPosTemplate>> getJoinPosTemplateIfPresent() {
+        return Optional.ofNullable(toJoinPosTemplate);
     }
 
     /**
-     * Overwrites the list of associated <b>Posizione_Template</b> entities for the loaded navigation property <b>Posizione_Template</b>.
+     * Overwrites the list of associated <b>JoinPosTemplate</b> entities for the loaded navigation property <b>joinPosTemplate</b>.
      * <p>
-     * If the navigation property <b>Posizione_Template</b> of a queried <b>Testata_Template</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * If the navigation property <b>joinPosTemplate</b> of a queried <b>Testata_Template</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
      * <p>
      * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
      * 
      * @param value
-     *     List of <b>Posizione_Template</b> entities.
+     *     List of <b>JoinPosTemplate</b> entities.
      */
-    public void setPosizione_Template(
+    public void setJoinPosTemplate(
         @Nonnull
-        final List<Posizione_Template> value) {
-        if (toPosizione_Template == null) {
-            toPosizione_Template = Lists.newArrayList();
+        final List<JoinPosTemplate> value) {
+        if (toJoinPosTemplate == null) {
+            toJoinPosTemplate = Lists.newArrayList();
         }
-        toPosizione_Template.clear();
-        toPosizione_Template.addAll(value);
+        toJoinPosTemplate.clear();
+        toJoinPosTemplate.addAll(value);
     }
 
     /**
-     * Adds elements to the list of associated <b>Posizione_Template</b> entities. This corresponds to the OData navigation property <b>Posizione_Template</b>.
+     * Adds elements to the list of associated <b>JoinPosTemplate</b> entities. This corresponds to the OData navigation property <b>joinPosTemplate</b>.
      * <p>
-     * If the navigation property <b>Posizione_Template</b> of a queried <b>Testata_Template</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * If the navigation property <b>joinPosTemplate</b> of a queried <b>Testata_Template</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
      * <p>
      * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
      * 
      * @param entity
-     *     Array of <b>Posizione_Template</b> entities.
+     *     Array of <b>JoinPosTemplate</b> entities.
      */
-    public void addPosizione_Template(Posizione_Template... entity) {
-        if (toPosizione_Template == null) {
-            toPosizione_Template = Lists.newArrayList();
+    public void addJoinPosTemplate(JoinPosTemplate... entity) {
+        if (toJoinPosTemplate == null) {
+            toJoinPosTemplate = Lists.newArrayList();
         }
-        toPosizione_Template.addAll(Lists.newArrayList(entity));
+        toJoinPosTemplate.addAll(Lists.newArrayList(entity));
     }
 
 
@@ -1183,24 +1187,24 @@ public class Testata_Template
      */
     public final static class Testata_TemplateBuilder {
 
-        private List<Posizione_Template> toPosizione_Template = Lists.newArrayList();
+        private List<JoinPosTemplate> toJoinPosTemplate = Lists.newArrayList();
 
-        private Testata_Template.Testata_TemplateBuilder toPosizione_Template(final List<Posizione_Template> value) {
-            toPosizione_Template.addAll(value);
+        private Testata_Template.Testata_TemplateBuilder toJoinPosTemplate(final List<JoinPosTemplate> value) {
+            toJoinPosTemplate.addAll(value);
             return this;
         }
 
         /**
-         * Navigation property <b>Posizione_Template</b> for <b>Testata_Template</b> to multiple <b>Posizione_Template</b>.
+         * Navigation property <b>joinPosTemplate</b> for <b>Testata_Template</b> to multiple <b>JoinPosTemplate</b>.
          * 
          * @param value
-         *     The Posizione_Templates to build this Testata_Template with.
+         *     The JoinPosTemplates to build this Testata_Template with.
          * @return
          *     This Builder to allow for a fluent interface.
          */
         @Nonnull
-        public Testata_Template.Testata_TemplateBuilder posizione_Template(Posizione_Template... value) {
-            return toPosizione_Template(Lists.newArrayList(value));
+        public Testata_Template.Testata_TemplateBuilder joinPosTemplate(JoinPosTemplate... value) {
+            return toJoinPosTemplate(Lists.newArrayList(value));
         }
 
     }

@@ -143,6 +143,23 @@ public class Feedbackpreposto
      */
     public final static FeedbackprepostoField<String> MODIFIED_BY = new FeedbackprepostoField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @return
+     *     The companyCode contained in this entity.
+     */
+    @Key
+    @SerializedName("companyCode")
+    @JsonProperty("companyCode")
+    @Nullable
+    @ODataField(odataName = "companyCode")
+    private String companyCode;
+    /**
+     * Use with available fluent helpers to apply the <b>companyCode</b> field to query operations.
+     * 
+     */
+    public final static FeedbackprepostoField<String> COMPANY_CODE = new FeedbackprepostoField<String>("companyCode");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>id_controllo</b></p>
      * 
      * @return
@@ -416,6 +433,38 @@ public class Feedbackpreposto
      */
     public final static FeedbackprepostoField<String> ORA_CONTROLLO = new FeedbackprepostoField<String>("ora_controllo");
     /**
+     * Constraints: Not nullable, Maximum length: 8 <p>Original property name from the Odata EDM: <b>data_rilascio_feedback</b></p>
+     * 
+     * @return
+     *     The data_rilascio_feedback contained in this entity.
+     */
+    @SerializedName("data_rilascio_feedback")
+    @JsonProperty("data_rilascio_feedback")
+    @Nullable
+    @ODataField(odataName = "data_rilascio_feedback")
+    private String data_rilascio_feedback;
+    /**
+     * Use with available fluent helpers to apply the <b>data_rilascio_feedback</b> field to query operations.
+     * 
+     */
+    public final static FeedbackprepostoField<String> DATA_RILASCIO_FEEDBACK = new FeedbackprepostoField<String>("data_rilascio_feedback");
+    /**
+     * Constraints: Not nullable, Maximum length: 8 <p>Original property name from the Odata EDM: <b>ora_rilascio_feedback</b></p>
+     * 
+     * @return
+     *     The ora_rilascio_feedback contained in this entity.
+     */
+    @SerializedName("ora_rilascio_feedback")
+    @JsonProperty("ora_rilascio_feedback")
+    @Nullable
+    @ODataField(odataName = "ora_rilascio_feedback")
+    private String ora_rilascio_feedback;
+    /**
+     * Use with available fluent helpers to apply the <b>ora_rilascio_feedback</b> field to query operations.
+     * 
+     */
+    public final static FeedbackprepostoField<String> ORA_RILASCIO_FEEDBACK = new FeedbackprepostoField<String>("ora_rilascio_feedback");
+    /**
      * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>Ragione_Sociale</b></p>
      * 
      * @return
@@ -431,6 +480,70 @@ public class Feedbackpreposto
      * 
      */
     public final static FeedbackprepostoField<String> RAGIONE_SOCIALE = new FeedbackprepostoField<String>("Ragione_Sociale");
+    /**
+     * Constraints: Not nullable, Maximum length: 12 <p>Original property name from the Odata EDM: <b>matricola_controllore</b></p>
+     * 
+     * @return
+     *     The matricola_controllore contained in this entity.
+     */
+    @SerializedName("matricola_controllore")
+    @JsonProperty("matricola_controllore")
+    @Nullable
+    @ODataField(odataName = "matricola_controllore")
+    private String matricola_controllore;
+    /**
+     * Use with available fluent helpers to apply the <b>matricola_controllore</b> field to query operations.
+     * 
+     */
+    public final static FeedbackprepostoField<String> MATRICOLA_CONTROLLORE = new FeedbackprepostoField<String>("matricola_controllore");
+    /**
+     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>nome_controllore</b></p>
+     * 
+     * @return
+     *     The nome_controllore contained in this entity.
+     */
+    @SerializedName("nome_controllore")
+    @JsonProperty("nome_controllore")
+    @Nullable
+    @ODataField(odataName = "nome_controllore")
+    private String nome_controllore;
+    /**
+     * Use with available fluent helpers to apply the <b>nome_controllore</b> field to query operations.
+     * 
+     */
+    public final static FeedbackprepostoField<String> NOME_CONTROLLORE = new FeedbackprepostoField<String>("nome_controllore");
+    /**
+     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>cognome_controllore</b></p>
+     * 
+     * @return
+     *     The cognome_controllore contained in this entity.
+     */
+    @SerializedName("cognome_controllore")
+    @JsonProperty("cognome_controllore")
+    @Nullable
+    @ODataField(odataName = "cognome_controllore")
+    private String cognome_controllore;
+    /**
+     * Use with available fluent helpers to apply the <b>cognome_controllore</b> field to query operations.
+     * 
+     */
+    public final static FeedbackprepostoField<String> COGNOME_CONTROLLORE = new FeedbackprepostoField<String>("cognome_controllore");
+    /**
+     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>notaFeedback</b></p>
+     * 
+     * @return
+     *     The notaFeedback contained in this entity.
+     */
+    @SerializedName("notaFeedback")
+    @JsonProperty("notaFeedback")
+    @Nullable
+    @ODataField(odataName = "notaFeedback")
+    private String notaFeedback;
+    /**
+     * Use with available fluent helpers to apply the <b>notaFeedback</b> field to query operations.
+     * 
+     */
+    public final static FeedbackprepostoField<String> NOTA_FEEDBACK = new FeedbackprepostoField<String>("notaFeedback");
 
     /**
      * {@inheritDoc}
@@ -492,6 +605,19 @@ public class Feedbackpreposto
         final String modifiedBy) {
         rememberChangedField("modifiedBy", this.modifiedBy);
         this.modifiedBy = modifiedBy;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @param companyCode
+     *     The companyCode to set.
+     */
+    public void setCompanyCode(
+        @Nullable
+        final String companyCode) {
+        rememberChangedField("companyCode", this.companyCode);
+        this.companyCode = companyCode;
     }
 
     /**
@@ -716,6 +842,32 @@ public class Feedbackpreposto
     }
 
     /**
+     * Constraints: Not nullable, Maximum length: 8 <p>Original property name from the Odata EDM: <b>data_rilascio_feedback</b></p>
+     * 
+     * @param data_rilascio_feedback
+     *     The data_rilascio_feedback to set.
+     */
+    public void setData_rilascio_feedback(
+        @Nullable
+        final String data_rilascio_feedback) {
+        rememberChangedField("data_rilascio_feedback", this.data_rilascio_feedback);
+        this.data_rilascio_feedback = data_rilascio_feedback;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 8 <p>Original property name from the Odata EDM: <b>ora_rilascio_feedback</b></p>
+     * 
+     * @param ora_rilascio_feedback
+     *     The ora_rilascio_feedback to set.
+     */
+    public void setOra_rilascio_feedback(
+        @Nullable
+        final String ora_rilascio_feedback) {
+        rememberChangedField("ora_rilascio_feedback", this.ora_rilascio_feedback);
+        this.ora_rilascio_feedback = ora_rilascio_feedback;
+    }
+
+    /**
      * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>Ragione_Sociale</b></p>
      * 
      * @param ragione_Sociale
@@ -728,6 +880,58 @@ public class Feedbackpreposto
         this.ragione_Sociale = ragione_Sociale;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 12 <p>Original property name from the Odata EDM: <b>matricola_controllore</b></p>
+     * 
+     * @param matricola_controllore
+     *     The matricola_controllore to set.
+     */
+    public void setMatricola_controllore(
+        @Nullable
+        final String matricola_controllore) {
+        rememberChangedField("matricola_controllore", this.matricola_controllore);
+        this.matricola_controllore = matricola_controllore;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>nome_controllore</b></p>
+     * 
+     * @param nome_controllore
+     *     The nome_controllore to set.
+     */
+    public void setNome_controllore(
+        @Nullable
+        final String nome_controllore) {
+        rememberChangedField("nome_controllore", this.nome_controllore);
+        this.nome_controllore = nome_controllore;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>cognome_controllore</b></p>
+     * 
+     * @param cognome_controllore
+     *     The cognome_controllore to set.
+     */
+    public void setCognome_controllore(
+        @Nullable
+        final String cognome_controllore) {
+        rememberChangedField("cognome_controllore", this.cognome_controllore);
+        this.cognome_controllore = cognome_controllore;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>notaFeedback</b></p>
+     * 
+     * @param notaFeedback
+     *     The notaFeedback to set.
+     */
+    public void setNotaFeedback(
+        @Nullable
+        final String notaFeedback) {
+        rememberChangedField("notaFeedback", this.notaFeedback);
+        this.notaFeedback = notaFeedback;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "Feedbackpreposto";
@@ -737,6 +941,7 @@ public class Feedbackpreposto
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("companyCode", getCompanyCode());
         result.put("id_controllo", getId_controllo());
         return result;
     }
@@ -749,6 +954,7 @@ public class Feedbackpreposto
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("companyCode", getCompanyCode());
         values.put("id_controllo", getId_controllo());
         values.put("area_controllore", getArea_controllore());
         values.put("unita_controllore", getUnita_controllore());
@@ -766,7 +972,13 @@ public class Feedbackpreposto
         values.put("numnonconformita", getNumnonconformita());
         values.put("data_controllo", getData_controllo());
         values.put("ora_controllo", getOra_controllo());
+        values.put("data_rilascio_feedback", getData_rilascio_feedback());
+        values.put("ora_rilascio_feedback", getOra_rilascio_feedback());
         values.put("Ragione_Sociale", getRagione_Sociale());
+        values.put("matricola_controllore", getMatricola_controllore());
+        values.put("nome_controllore", getNome_controllore());
+        values.put("cognome_controllore", getCognome_controllore());
+        values.put("notaFeedback", getNotaFeedback());
         return values;
     }
 
@@ -797,6 +1009,12 @@ public class Feedbackpreposto
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("companyCode")) {
+                final Object value = values.remove("companyCode");
+                if ((value == null)||(!value.equals(getCompanyCode()))) {
+                    setCompanyCode(((String) value));
                 }
             }
             if (values.containsKey("id_controllo")) {
@@ -901,10 +1119,46 @@ public class Feedbackpreposto
                     setOra_controllo(((String) value));
                 }
             }
+            if (values.containsKey("data_rilascio_feedback")) {
+                final Object value = values.remove("data_rilascio_feedback");
+                if ((value == null)||(!value.equals(getData_rilascio_feedback()))) {
+                    setData_rilascio_feedback(((String) value));
+                }
+            }
+            if (values.containsKey("ora_rilascio_feedback")) {
+                final Object value = values.remove("ora_rilascio_feedback");
+                if ((value == null)||(!value.equals(getOra_rilascio_feedback()))) {
+                    setOra_rilascio_feedback(((String) value));
+                }
+            }
             if (values.containsKey("Ragione_Sociale")) {
                 final Object value = values.remove("Ragione_Sociale");
                 if ((value == null)||(!value.equals(getRagione_Sociale()))) {
                     setRagione_Sociale(((String) value));
+                }
+            }
+            if (values.containsKey("matricola_controllore")) {
+                final Object value = values.remove("matricola_controllore");
+                if ((value == null)||(!value.equals(getMatricola_controllore()))) {
+                    setMatricola_controllore(((String) value));
+                }
+            }
+            if (values.containsKey("nome_controllore")) {
+                final Object value = values.remove("nome_controllore");
+                if ((value == null)||(!value.equals(getNome_controllore()))) {
+                    setNome_controllore(((String) value));
+                }
+            }
+            if (values.containsKey("cognome_controllore")) {
+                final Object value = values.remove("cognome_controllore");
+                if ((value == null)||(!value.equals(getCognome_controllore()))) {
+                    setCognome_controllore(((String) value));
+                }
+            }
+            if (values.containsKey("notaFeedback")) {
+                final Object value = values.remove("notaFeedback");
+                if ((value == null)||(!value.equals(getNotaFeedback()))) {
+                    setNotaFeedback(((String) value));
                 }
             }
         }

@@ -23,6 +23,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.ServletException;
 
+import ipscan.motore.scan.ba.matching.index.connection.DestSingleton;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.Order;
@@ -43,7 +44,7 @@ import com.google.gson.Gson;
 
 // MICROSERVIZIO CANTIERI
 import vdm.namespaces.inscancantieri.Cantiere;
-import vdm.namespaces.inscancantieri.AttivitaCantiere;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere;
 import vdm.namespaces.inscancantieri.ViewMatchingIndex;
 import vdm.namespaces.inscancantieri.PeriodiIndisponibilita;
 import vdm.services.DefaultInSCANCantieriService;
@@ -104,12 +105,14 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 			// Controllori abilitati al dispatching automatico
 			List<ViewMatchingIndex> listaControlloriTOT = servizioCantieri.getAllViewMatchingIndex()
 					.orderBy(ViewMatchingIndex.USER, Order.ASC).select()
-					.execute(new ErpConfigContext("destinazioneCantieri"));
+					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+					// .execute(new ErpConfigContext("destinazioneCantieri"));
 
 			// Leggo tutte le indisponibilità
 			List<PeriodiIndisponibilita> tPeriodiIndisponibilita = servizioCantieri.getAllPeriodiIndisponibilita()
 					.filter(PeriodiIndisponibilita.DELETED.ne("X"))
-					.execute(new ErpConfigContext("destinazioneCantieri"));
+					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+					// .execute(new ErpConfigContext("destinazioneCantieri"));
 
 			// Creo una lista con i soli controllori abilitati al dispactching che non si
 			// sono dichiarati indisponibili
@@ -124,7 +127,8 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 					.filter(Cantiere.NUM_CONTROLLI_PROPOSTI.eq(0)).filter(Cantiere.NUM_CONTROLLI_ACCETTATI.eq(0))
 					.filter(Cantiere.NUM_CONTROLLI_IN_CORSO.eq(0)).filter(Cantiere.NUM_CONTROLLI_CONCLUSI.eq(0))
 					.filter(Cantiere.ATTRIBUTO_CANTIERE.eq("00")).filter(Cantiere.DATA_PIANIFICATA.eq(sOggi))
-					.execute(new ErpConfigContext("destinazioneCantieri"));
+					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+					// .execute(new ErpConfigContext("destinazioneCantieri"));
 
 			jsonOut.addProperty("Cantieri", listaCantieri.size());
 
@@ -137,17 +141,19 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 				// Tutte se il cantiere e proposto, solo quelle selezionate dal preposto se è da
 				// aperto in poi
 
-				List<AttivitaCantiere> listaAttiviaCantiere = new ArrayList<>();
+				List<Attivita_Cantiere> listaAttiviaCantiere = new ArrayList<>();
 
 				if (oCantiere.getStato().equals("SC")) {
-					listaAttiviaCantiere = servizioCantieri.getAllAttivitaCantiere().select()
-							.filter(AttivitaCantiere.ID_CANTIERE.eq(oCantiere.getId_cantiere()))
-							.execute(new ErpConfigContext("destinazioneCantieri"));
+					listaAttiviaCantiere = servizioCantieri.getAllAttivita_Cantiere().select()
+							.filter(Attivita_Cantiere.ID_CANTIERE.eq(oCantiere.getId_cantiere()))
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+							// .execute(new ErpConfigContext("destinazioneCantieri"));
 				} else {
-					listaAttiviaCantiere = servizioCantieri.getAllAttivitaCantiere().select()
-							.filter(AttivitaCantiere.ID_CANTIERE.eq(oCantiere.getId_cantiere()))
-							.filter(AttivitaCantiere.SELEZIONATO_PREPOSTO.eq("X"))
-							.execute(new ErpConfigContext("destinazioneCantieri"));
+					listaAttiviaCantiere = servizioCantieri.getAllAttivita_Cantiere().select()
+							.filter(Attivita_Cantiere.ID_CANTIERE.eq(oCantiere.getId_cantiere()))
+							.filter(Attivita_Cantiere.SELEZIONATO_PREPOSTO.eq("X"))
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+							// .execute(new ErpConfigContext("destinazioneCantieri"));
 				}
 
 				// Per ogni attività leggo i rischi specifici per determinare se presenti o meno
@@ -158,13 +164,14 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 				//int presenzaUTS = 0;
 				int presenzaMR = 0;
 
-				for (int iAttivitaCantiere = 0; iAttivitaCantiere < listaAttiviaCantiere.size(); iAttivitaCantiere++) {
+				for (int iAttivita_Cantiere = 0; iAttivita_Cantiere < listaAttiviaCantiere.size(); iAttivita_Cantiere++) {
 
 					List<AttivitaRischio> listaAttivitaRischio = servizioCoefficientiCorrettivi.getAllAttivitaRischio()
 							.select()
 							.filter(AttivitaRischio.ID_ATTIVITA
-									.eq(listaAttiviaCantiere.get(iAttivitaCantiere).getCodice_attivita()))
-							.execute(new ErpConfigContext("destinazioneCoefficienti"));
+									.eq(listaAttiviaCantiere.get(iAttivita_Cantiere).getCodice_attivita()))
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+							// .execute(new ErpConfigContext("destinazioneCoefficienti"));
 
 					for (int iAttivitaRischio = 0; iAttivitaRischio < listaAttivitaRischio.size(); iAttivitaRischio++) {
 						if (Float.valueOf(listaAttivitaRischio.get(iAttivitaRischio).getPesoRischio()) > 0) {
@@ -216,8 +223,8 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 		StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 
 		// Preparo l'header della chimata di aggiornamento dello stato del JOB
-		HttpClient httpClient = HttpClientAccessor
-				.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+		HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 		HttpPut putRequest = new HttpPut(jobToUpdate);
 		putRequest.addHeader("content-type", "application/json");
 		putRequest.setEntity(requestBodyToString);
@@ -250,7 +257,8 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 			listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
 					.filter(Coefficienti.ID_COEFF.eq("detectionRateRS")
 							.or(Coefficienti.ID_COEFF.eq("detectionRateContr")))
-					.select().execute(new ErpConfigContext("destinazioneCoefficienti"));
+					.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+					// .select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 
 		} catch (ODataException erroreLetturaServizio) {
 			// ---
@@ -466,12 +474,14 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 					nuovoMatchingIndex.setMatchingIndex(BigDecimal.valueOf(fMatchingIndex));
 					try {
 						new DefaultInSCANMotoreCalcoloService().createMatchingIndex(nuovoMatchingIndex)
-								.execute(new ErpConfigContext("destinazioneMotore"));
+								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+								// .execute(new ErpConfigContext("destinazioneMotore"));
 					} catch (ODataException e1) {
 						e1.printStackTrace();
 						try {
 							new DefaultInSCANMotoreCalcoloService().updateMatchingIndex(nuovoMatchingIndex)
-									.modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+									.modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+									// .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 						} catch (ODataException e2) {
 							e2.printStackTrace();
 						}

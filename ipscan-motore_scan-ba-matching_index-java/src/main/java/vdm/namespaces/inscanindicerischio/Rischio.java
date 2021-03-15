@@ -73,26 +73,7 @@ public class Rischio
     }
     ;
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
-     * 
-     * @return
-     *     The modifiedAt contained in this entity.
-     */
-    @SerializedName("modifiedAt")
-    @JsonProperty("modifiedAt")
-    @Nullable
-    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
-    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
-    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
-    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
-    private ZonedDateTime modifiedAt;
-    /**
-     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
-     * 
-     */
-    public final static RischioField<ZonedDateTime> MODIFIED_AT = new RischioField<ZonedDateTime>("modifiedAt");
-    /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @return
      *     The createdAt contained in this entity.
@@ -127,6 +108,25 @@ public class Rischio
      */
     public final static RischioField<String> CREATED_BY = new RischioField<String>("createdBy");
     /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @return
+     *     The modifiedAt contained in this entity.
+     */
+    @SerializedName("modifiedAt")
+    @JsonProperty("modifiedAt")
+    @Nullable
+    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
+    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
+    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
+    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
+    private ZonedDateTime modifiedAt;
+    /**
+     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
+     * 
+     */
+    public final static RischioField<ZonedDateTime> MODIFIED_AT = new RischioField<ZonedDateTime>("modifiedAt");
+    /**
      * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>modifiedBy</b></p>
      * 
      * @return
@@ -142,6 +142,23 @@ public class Rischio
      * 
      */
     public final static RischioField<String> MODIFIED_BY = new RischioField<String>("modifiedBy");
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @return
+     *     The companyCode contained in this entity.
+     */
+    @Key
+    @SerializedName("companyCode")
+    @JsonProperty("companyCode")
+    @Nullable
+    @ODataField(odataName = "companyCode")
+    private String companyCode;
+    /**
+     * Use with available fluent helpers to apply the <b>companyCode</b> field to query operations.
+     * 
+     */
+    public final static RischioField<String> COMPANY_CODE = new RischioField<String>("companyCode");
     /**
      * (Key Field) Constraints: Not nullable, Maximum length: 5 <p>Original property name from the Odata EDM: <b>idRischio</b></p>
      * 
@@ -160,22 +177,6 @@ public class Rischio
      */
     public final static RischioField<String> ID_RISCHIO = new RischioField<String>("idRischio");
     /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrizioneRischio</b></p>
-     * 
-     * @return
-     *     The descrizioneRischio contained in this entity.
-     */
-    @SerializedName("descrizioneRischio")
-    @JsonProperty("descrizioneRischio")
-    @Nullable
-    @ODataField(odataName = "descrizioneRischio")
-    private String descrizioneRischio;
-    /**
-     * Use with available fluent helpers to apply the <b>descrizioneRischio</b> field to query operations.
-     * 
-     */
-    public final static RischioField<String> DESCRIZIONE_RISCHIO = new RischioField<String>("descrizioneRischio");
-    /**
      * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>statoRischio</b></p>
      * 
      * @return
@@ -191,6 +192,22 @@ public class Rischio
      * 
      */
     public final static RischioField<String> STATO_RISCHIO = new RischioField<String>("statoRischio");
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>calcoloIR</b></p>
+     * 
+     * @return
+     *     The calcoloIR contained in this entity.
+     */
+    @SerializedName("calcoloIR")
+    @JsonProperty("calcoloIR")
+    @Nullable
+    @ODataField(odataName = "calcoloIR")
+    private String calcoloIR;
+    /**
+     * Use with available fluent helpers to apply the <b>calcoloIR</b> field to query operations.
+     * 
+     */
+    public final static RischioField<String> CALCOLO_IR = new RischioField<String>("calcoloIR");
 
     /**
      * {@inheritDoc}
@@ -203,20 +220,7 @@ public class Rischio
     }
 
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
-     * 
-     * @param modifiedAt
-     *     The modifiedAt to set.
-     */
-    public void setModifiedAt(
-        @Nullable
-        final ZonedDateTime modifiedAt) {
-        rememberChangedField("modifiedAt", this.modifiedAt);
-        this.modifiedAt = modifiedAt;
-    }
-
-    /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @param createdAt
      *     The createdAt to set.
@@ -242,6 +246,19 @@ public class Rischio
     }
 
     /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @param modifiedAt
+     *     The modifiedAt to set.
+     */
+    public void setModifiedAt(
+        @Nullable
+        final ZonedDateTime modifiedAt) {
+        rememberChangedField("modifiedAt", this.modifiedAt);
+        this.modifiedAt = modifiedAt;
+    }
+
+    /**
      * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>modifiedBy</b></p>
      * 
      * @param modifiedBy
@@ -252,6 +269,19 @@ public class Rischio
         final String modifiedBy) {
         rememberChangedField("modifiedBy", this.modifiedBy);
         this.modifiedBy = modifiedBy;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @param companyCode
+     *     The companyCode to set.
+     */
+    public void setCompanyCode(
+        @Nullable
+        final String companyCode) {
+        rememberChangedField("companyCode", this.companyCode);
+        this.companyCode = companyCode;
     }
 
     /**
@@ -268,19 +298,6 @@ public class Rischio
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrizioneRischio</b></p>
-     * 
-     * @param descrizioneRischio
-     *     The descrizioneRischio to set.
-     */
-    public void setDescrizioneRischio(
-        @Nullable
-        final String descrizioneRischio) {
-        rememberChangedField("descrizioneRischio", this.descrizioneRischio);
-        this.descrizioneRischio = descrizioneRischio;
-    }
-
-    /**
      * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>statoRischio</b></p>
      * 
      * @param statoRischio
@@ -293,6 +310,19 @@ public class Rischio
         this.statoRischio = statoRischio;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>calcoloIR</b></p>
+     * 
+     * @param calcoloIR
+     *     The calcoloIR to set.
+     */
+    public void setCalcoloIR(
+        @Nullable
+        final String calcoloIR) {
+        rememberChangedField("calcoloIR", this.calcoloIR);
+        this.calcoloIR = calcoloIR;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "Rischio";
@@ -302,6 +332,7 @@ public class Rischio
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("companyCode", getCompanyCode());
         result.put("idRischio", getIdRischio());
         return result;
     }
@@ -310,13 +341,14 @@ public class Rischio
     @Override
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
-        values.put("modifiedAt", getModifiedAt());
         values.put("createdAt", getCreatedAt());
         values.put("createdBy", getCreatedBy());
+        values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("companyCode", getCompanyCode());
         values.put("idRischio", getIdRischio());
-        values.put("descrizioneRischio", getDescrizioneRischio());
         values.put("statoRischio", getStatoRischio());
+        values.put("calcoloIR", getCalcoloIR());
         return values;
     }
 
@@ -325,12 +357,6 @@ public class Rischio
         final Map<String, Object> values = Maps.newHashMap(inputValues);
         // simple properties
         {
-            if (values.containsKey("modifiedAt")) {
-                final Object value = values.remove("modifiedAt");
-                if ((value == null)||(!value.equals(getModifiedAt()))) {
-                    setModifiedAt(((ZonedDateTime) value));
-                }
-            }
             if (values.containsKey("createdAt")) {
                 final Object value = values.remove("createdAt");
                 if ((value == null)||(!value.equals(getCreatedAt()))) {
@@ -343,10 +369,22 @@ public class Rischio
                     setCreatedBy(((String) value));
                 }
             }
+            if (values.containsKey("modifiedAt")) {
+                final Object value = values.remove("modifiedAt");
+                if ((value == null)||(!value.equals(getModifiedAt()))) {
+                    setModifiedAt(((ZonedDateTime) value));
+                }
+            }
             if (values.containsKey("modifiedBy")) {
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("companyCode")) {
+                final Object value = values.remove("companyCode");
+                if ((value == null)||(!value.equals(getCompanyCode()))) {
+                    setCompanyCode(((String) value));
                 }
             }
             if (values.containsKey("idRischio")) {
@@ -355,16 +393,16 @@ public class Rischio
                     setIdRischio(((String) value));
                 }
             }
-            if (values.containsKey("descrizioneRischio")) {
-                final Object value = values.remove("descrizioneRischio");
-                if ((value == null)||(!value.equals(getDescrizioneRischio()))) {
-                    setDescrizioneRischio(((String) value));
-                }
-            }
             if (values.containsKey("statoRischio")) {
                 final Object value = values.remove("statoRischio");
                 if ((value == null)||(!value.equals(getStatoRischio()))) {
                     setStatoRischio(((String) value));
+                }
+            }
+            if (values.containsKey("calcoloIR")) {
+                final Object value = values.remove("calcoloIR");
+                if ((value == null)||(!value.equals(getCalcoloIR()))) {
+                    setCalcoloIR(((String) value));
                 }
             }
         }

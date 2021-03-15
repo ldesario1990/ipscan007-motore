@@ -16,6 +16,7 @@ import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
 
+import com.enel.ipscan.connection.DestSingleton;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext; 
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
@@ -71,7 +72,8 @@ public class calcoloCQI extends HttpServlet {
 			// Recupero i soggetti controlalti (IMPRESE)
 			final List<SoggettiControllati> listaSoggettiControllati = servizioControlli.getAllSoggettiControllati()
 				.filter(SoggettiControllati.SOGGETTO_CONTROLLO.ne(""))
-				.select().execute(new ErpConfigContext("destinazioneControlli")); 
+				.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli")); 
+				// .select().execute(new ErpConfigContext("destinazioneControlli")); 
 		
 			// Per ogni soggetto controllato (IMRPESA)
 			listaSoggettiControllati.forEach( soggettoControllato -> {
@@ -84,7 +86,8 @@ public class calcoloCQI extends HttpServlet {
 					final List<ViewCalcoloCQIperContratto> listaCalcoloCQI = 
 						servizioControlli.getAllViewCalcoloCQIperContratto()
 						.filter(ViewCalcoloCQIperContratto.SOGGETTO_CONTROLLO.eq(soggettoControllato.getSoggetto_controllo()))
-						.select().execute(new ErpConfigContext("destinazioneControlli"));
+						.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+						// .select().execute(new ErpConfigContext("destinazioneControlli"));
 						
 					regolaritaCQITotale = 0; irregolaritaCQITotale = 0;
 					
@@ -122,12 +125,14 @@ public class calcoloCQI extends HttpServlet {
 							
 							// SALVATAGGIO
 							try {
-								new DefaultInSCANMotoreCalcoloService().createCqiImpresa(cqiImpresaContratto).execute(new ErpConfigContext("destinazioneMotore"));
+								new DefaultInSCANMotoreCalcoloService().createCqiImpresa(cqiImpresaContratto).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+								// new DefaultInSCANMotoreCalcoloService().createCqiImpresa(cqiImpresaContratto).execute(new ErpConfigContext("destinazioneMotore"));
 							}
 							// MODIFICA in caso di record esistente
 							catch (Exception e) {
 								try {
-									new DefaultInSCANMotoreCalcoloService().updateCqiImpresa(cqiImpresaContratto).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+									new DefaultInSCANMotoreCalcoloService().updateCqiImpresa(cqiImpresaContratto).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+									// new DefaultInSCANMotoreCalcoloService().updateCqiImpresa(cqiImpresaContratto).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 								}
 								catch (ODataException erroreOdata) { }
 							}
@@ -148,11 +153,13 @@ public class calcoloCQI extends HttpServlet {
 					
 					// SALVATAGGIO
 					try {
-						new DefaultInSCANMotoreCalcoloService().createCqiImpresa(cqiImpresaTotale).execute(new ErpConfigContext("destinazioneMotore"));
+						new DefaultInSCANMotoreCalcoloService().createCqiImpresa(cqiImpresaTotale).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						// new DefaultInSCANMotoreCalcoloService().createCqiImpresa(cqiImpresaTotale).execute(new ErpConfigContext("destinazioneMotore"));
 					}
 					// MODIFICA
 					catch (Exception e) {
-						new DefaultInSCANMotoreCalcoloService().updateCqiImpresa(cqiImpresaTotale).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+						new DefaultInSCANMotoreCalcoloService().updateCqiImpresa(cqiImpresaTotale).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						// new DefaultInSCANMotoreCalcoloService().updateCqiImpresa(cqiImpresaTotale).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 					}
 					
 					sJobOutput += "Impresa: " + soggettoControllato.getSoggetto_controllo() + " OK \n";
@@ -174,7 +181,8 @@ public class calcoloCQI extends HttpServlet {
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 			
 			// Preparo l'header della chimata di aggiornamento dello stato del JOB
-			HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+			HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");
 			putRequest.setEntity(requestBodyToString);

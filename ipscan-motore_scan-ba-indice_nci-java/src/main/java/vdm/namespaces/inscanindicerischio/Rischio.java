@@ -143,6 +143,23 @@ public class Rischio
      */
     public final static RischioField<String> MODIFIED_BY = new RischioField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @return
+     *     The companyCode contained in this entity.
+     */
+    @Key
+    @SerializedName("companyCode")
+    @JsonProperty("companyCode")
+    @Nullable
+    @ODataField(odataName = "companyCode")
+    private String companyCode;
+    /**
+     * Use with available fluent helpers to apply the <b>companyCode</b> field to query operations.
+     * 
+     */
+    public final static RischioField<String> COMPANY_CODE = new RischioField<String>("companyCode");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 5 <p>Original property name from the Odata EDM: <b>idRischio</b></p>
      * 
      * @return
@@ -159,22 +176,6 @@ public class Rischio
      * 
      */
     public final static RischioField<String> ID_RISCHIO = new RischioField<String>("idRischio");
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrizioneRischio</b></p>
-     * 
-     * @return
-     *     The descrizioneRischio contained in this entity.
-     */
-    @SerializedName("descrizioneRischio")
-    @JsonProperty("descrizioneRischio")
-    @Nullable
-    @ODataField(odataName = "descrizioneRischio")
-    private String descrizioneRischio;
-    /**
-     * Use with available fluent helpers to apply the <b>descrizioneRischio</b> field to query operations.
-     * 
-     */
-    public final static RischioField<String> DESCRIZIONE_RISCHIO = new RischioField<String>("descrizioneRischio");
     /**
      * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>statoRischio</b></p>
      * 
@@ -271,6 +272,19 @@ public class Rischio
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @param companyCode
+     *     The companyCode to set.
+     */
+    public void setCompanyCode(
+        @Nullable
+        final String companyCode) {
+        rememberChangedField("companyCode", this.companyCode);
+        this.companyCode = companyCode;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 5 <p>Original property name from the Odata EDM: <b>idRischio</b></p>
      * 
      * @param idRischio
@@ -281,19 +295,6 @@ public class Rischio
         final String idRischio) {
         rememberChangedField("idRischio", this.idRischio);
         this.idRischio = idRischio;
-    }
-
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrizioneRischio</b></p>
-     * 
-     * @param descrizioneRischio
-     *     The descrizioneRischio to set.
-     */
-    public void setDescrizioneRischio(
-        @Nullable
-        final String descrizioneRischio) {
-        rememberChangedField("descrizioneRischio", this.descrizioneRischio);
-        this.descrizioneRischio = descrizioneRischio;
     }
 
     /**
@@ -331,6 +332,7 @@ public class Rischio
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("companyCode", getCompanyCode());
         result.put("idRischio", getIdRischio());
         return result;
     }
@@ -343,8 +345,8 @@ public class Rischio
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("companyCode", getCompanyCode());
         values.put("idRischio", getIdRischio());
-        values.put("descrizioneRischio", getDescrizioneRischio());
         values.put("statoRischio", getStatoRischio());
         values.put("calcoloIR", getCalcoloIR());
         return values;
@@ -379,16 +381,16 @@ public class Rischio
                     setModifiedBy(((String) value));
                 }
             }
+            if (values.containsKey("companyCode")) {
+                final Object value = values.remove("companyCode");
+                if ((value == null)||(!value.equals(getCompanyCode()))) {
+                    setCompanyCode(((String) value));
+                }
+            }
             if (values.containsKey("idRischio")) {
                 final Object value = values.remove("idRischio");
                 if ((value == null)||(!value.equals(getIdRischio()))) {
                     setIdRischio(((String) value));
-                }
-            }
-            if (values.containsKey("descrizioneRischio")) {
-                final Object value = values.remove("descrizioneRischio");
-                if ((value == null)||(!value.equals(getDescrizioneRischio()))) {
-                    setDescrizioneRischio(((String) value));
                 }
             }
             if (values.containsKey("statoRischio")) {

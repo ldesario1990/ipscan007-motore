@@ -21,10 +21,10 @@ import vdm.namespaces.inscancontrolli.Testata_Template;
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_Template#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_Template#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_Template#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Testata_Template#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_Template#ID_CONTROLLO ID_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_Template#ID_TEMPLATE ID_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_Template#ID_TIPOLOGIA ID_TIPOLOGIA}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.Testata_Template#DESCRIZIONE_TEMPLATE DESCRIZIONE_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_Template#STATO_TEMPLATE STATO_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_Template#UTENTE UTENTE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_Template#DATA DATA}</li>
@@ -39,7 +39,7 @@ import vdm.namespaces.inscancontrolli.Testata_Template;
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_Template#NUM_CONFORMITA NUM_CONFORMITA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_Template#NUM_NON_CONFORMITA NUM_NON_CONFORMITA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_Template#FLAG_UPDATE FLAG_UPDATE}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.Testata_Template#TO_POSIZIONE_TEMPLATE TO_POSIZIONE_TEMPLATE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Testata_Template#TO_JOIN_POS_TEMPLATE TO_JOIN_POS_TEMPLATE}</li>
  * </ul>
  * 
  */

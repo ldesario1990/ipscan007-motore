@@ -143,6 +143,23 @@ public class IndiciNonConformita
      */
     public final static IndiciNonConformitaField<String> MODIFIED_BY = new IndiciNonConformitaField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @return
+     *     The companyCode contained in this entity.
+     */
+    @Key
+    @SerializedName("companyCode")
+    @JsonProperty("companyCode")
+    @Nullable
+    @ODataField(odataName = "companyCode")
+    private String companyCode;
+    /**
+     * Use with available fluent helpers to apply the <b>companyCode</b> field to query operations.
+     * 
+     */
+    public final static IndiciNonConformitaField<String> COMPANY_CODE = new IndiciNonConformitaField<String>("companyCode");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>soggetto_controllo</b></p>
      * 
      * @return
@@ -239,6 +256,22 @@ public class IndiciNonConformita
      * 
      */
     public final static IndiciNonConformitaField<Integer> NUM_GR = new IndiciNonConformitaField<Integer>("numGR");
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>totRisposte</b></p>
+     * 
+     * @return
+     *     The totRisposte contained in this entity.
+     */
+    @SerializedName("totRisposte")
+    @JsonProperty("totRisposte")
+    @Nullable
+    @ODataField(odataName = "totRisposte")
+    private Integer totRisposte;
+    /**
+     * Use with available fluent helpers to apply the <b>totRisposte</b> field to query operations.
+     * 
+     */
+    public final static IndiciNonConformitaField<Integer> TOT_RISPOSTE = new IndiciNonConformitaField<Integer>("totRisposte");
     /**
      * Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>indiceNCIEL</b></p>
      * 
@@ -479,6 +512,22 @@ public class IndiciNonConformita
      * 
      */
     public final static IndiciNonConformitaField<String> NC_RISCHIO_UTS = new IndiciNonConformitaField<String>("NCRischioUTS");
+    /**
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>ragioneSociale</b></p>
+     * 
+     * @return
+     *     The ragioneSociale contained in this entity.
+     */
+    @SerializedName("ragioneSociale")
+    @JsonProperty("ragioneSociale")
+    @Nullable
+    @ODataField(odataName = "ragioneSociale")
+    private String ragioneSociale;
+    /**
+     * Use with available fluent helpers to apply the <b>ragioneSociale</b> field to query operations.
+     * 
+     */
+    public final static IndiciNonConformitaField<String> RAGIONE_SOCIALE = new IndiciNonConformitaField<String>("ragioneSociale");
 
     /**
      * {@inheritDoc}
@@ -540,6 +589,19 @@ public class IndiciNonConformita
         final String modifiedBy) {
         rememberChangedField("modifiedBy", this.modifiedBy);
         this.modifiedBy = modifiedBy;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @param companyCode
+     *     The companyCode to set.
+     */
+    public void setCompanyCode(
+        @Nullable
+        final String companyCode) {
+        rememberChangedField("companyCode", this.companyCode);
+        this.companyCode = companyCode;
     }
 
     /**
@@ -618,6 +680,19 @@ public class IndiciNonConformita
         final Integer numGR) {
         rememberChangedField("numGR", this.numGR);
         this.numGR = numGR;
+    }
+
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>totRisposte</b></p>
+     * 
+     * @param totRisposte
+     *     The totRisposte to set.
+     */
+    public void setTotRisposte(
+        @Nullable
+        final Integer totRisposte) {
+        rememberChangedField("totRisposte", this.totRisposte);
+        this.totRisposte = totRisposte;
     }
 
     /**
@@ -815,6 +890,19 @@ public class IndiciNonConformita
         this.nCRischioUTS = nCRischioUTS;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>ragioneSociale</b></p>
+     * 
+     * @param ragioneSociale
+     *     The ragioneSociale to set.
+     */
+    public void setRagioneSociale(
+        @Nullable
+        final String ragioneSociale) {
+        rememberChangedField("ragioneSociale", this.ragioneSociale);
+        this.ragioneSociale = ragioneSociale;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "indiciNonConformita";
@@ -824,6 +912,7 @@ public class IndiciNonConformita
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("companyCode", getCompanyCode());
         result.put("soggetto_controllo", getSoggetto_controllo());
         return result;
     }
@@ -836,12 +925,14 @@ public class IndiciNonConformita
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("companyCode", getCompanyCode());
         values.put("soggetto_controllo", getSoggetto_controllo());
         values.put("tipo", getTipo());
         values.put("indiceNCI", getIndiceNCI());
         values.put("numG", getNumG());
         values.put("numGG", getNumGG());
         values.put("numGR", getNumGR());
+        values.put("totRisposte", getTotRisposte());
         values.put("indiceNCIEL", getIndiceNCIEL());
         values.put("numGEL", getNumGEL());
         values.put("numGGEL", getNumGGEL());
@@ -857,6 +948,7 @@ public class IndiciNonConformita
         values.put("numGGUTS", getNumGGUTS());
         values.put("numGRUTS", getNumGRUTS());
         values.put("NCRischioUTS", getNCRischioUTS());
+        values.put("ragioneSociale", getRagioneSociale());
         return values;
     }
 
@@ -887,6 +979,12 @@ public class IndiciNonConformita
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("companyCode")) {
+                final Object value = values.remove("companyCode");
+                if ((value == null)||(!value.equals(getCompanyCode()))) {
+                    setCompanyCode(((String) value));
                 }
             }
             if (values.containsKey("soggetto_controllo")) {
@@ -923,6 +1021,12 @@ public class IndiciNonConformita
                 final Object value = values.remove("numGR");
                 if ((value == null)||(!value.equals(getNumGR()))) {
                     setNumGR(((Integer) value));
+                }
+            }
+            if (values.containsKey("totRisposte")) {
+                final Object value = values.remove("totRisposte");
+                if ((value == null)||(!value.equals(getTotRisposte()))) {
+                    setTotRisposte(((Integer) value));
                 }
             }
             if (values.containsKey("indiceNCIEL")) {
@@ -1013,6 +1117,12 @@ public class IndiciNonConformita
                 final Object value = values.remove("NCRischioUTS");
                 if ((value == null)||(!value.equals(getNCRischioUTS()))) {
                     setNCRischioUTS(((String) value));
+                }
+            }
+            if (values.containsKey("ragioneSociale")) {
+                final Object value = values.remove("ragioneSociale");
+                if ((value == null)||(!value.equals(getRagioneSociale()))) {
+                    setRagioneSociale(((String) value));
                 }
             }
         }

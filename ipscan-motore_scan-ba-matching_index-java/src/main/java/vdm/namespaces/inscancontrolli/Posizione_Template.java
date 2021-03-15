@@ -143,6 +143,23 @@ public class Posizione_Template
      */
     public final static Posizione_TemplateField<String> MODIFIED_BY = new Posizione_TemplateField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @return
+     *     The companyCode contained in this entity.
+     */
+    @Key
+    @SerializedName("companyCode")
+    @JsonProperty("companyCode")
+    @Nullable
+    @ODataField(odataName = "companyCode")
+    private String companyCode;
+    /**
+     * Use with available fluent helpers to apply the <b>companyCode</b> field to query operations.
+     * 
+     */
+    public final static Posizione_TemplateField<String> COMPANY_CODE = new Posizione_TemplateField<String>("companyCode");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>id_controllo</b></p>
      * 
      * @return
@@ -225,22 +242,6 @@ public class Posizione_Template
      * 
      */
     public final static Posizione_TemplateField<String> CODICE_IDENTIFICATIVO = new Posizione_TemplateField<String>("codiceIdentificativo");
-    /**
-     * Constraints: Not nullable, Maximum length: 500 <p>Original property name from the Odata EDM: <b>testoDomanda</b></p>
-     * 
-     * @return
-     *     The testoDomanda contained in this entity.
-     */
-    @SerializedName("testoDomanda")
-    @JsonProperty("testoDomanda")
-    @Nullable
-    @ODataField(odataName = "testoDomanda")
-    private String testoDomanda;
-    /**
-     * Use with available fluent helpers to apply the <b>testoDomanda</b> field to query operations.
-     * 
-     */
-    public final static Posizione_TemplateField<String> TESTO_DOMANDA = new Posizione_TemplateField<String>("testoDomanda");
     /**
      * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>risposta</b></p>
      * 
@@ -497,6 +498,19 @@ public class Posizione_Template
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @param companyCode
+     *     The companyCode to set.
+     */
+    public void setCompanyCode(
+        @Nullable
+        final String companyCode) {
+        rememberChangedField("companyCode", this.companyCode);
+        this.companyCode = companyCode;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>id_controllo</b></p>
      * 
      * @param id_controllo
@@ -559,19 +573,6 @@ public class Posizione_Template
         final String codiceIdentificativo) {
         rememberChangedField("codiceIdentificativo", this.codiceIdentificativo);
         this.codiceIdentificativo = codiceIdentificativo;
-    }
-
-    /**
-     * Constraints: Not nullable, Maximum length: 500 <p>Original property name from the Odata EDM: <b>testoDomanda</b></p>
-     * 
-     * @param testoDomanda
-     *     The testoDomanda to set.
-     */
-    public void setTestoDomanda(
-        @Nullable
-        final String testoDomanda) {
-        rememberChangedField("testoDomanda", this.testoDomanda);
-        this.testoDomanda = testoDomanda;
     }
 
     /**
@@ -739,6 +740,7 @@ public class Posizione_Template
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("companyCode", getCompanyCode());
         result.put("id_controllo", getId_controllo());
         result.put("idTemplate", getIdTemplate());
         result.put("idDomanda", getIdDomanda());
@@ -753,12 +755,12 @@ public class Posizione_Template
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("companyCode", getCompanyCode());
         values.put("id_controllo", getId_controllo());
         values.put("idTemplate", getIdTemplate());
         values.put("idDomanda", getIdDomanda());
         values.put("numeroDomanda", getNumeroDomanda());
         values.put("codiceIdentificativo", getCodiceIdentificativo());
-        values.put("testoDomanda", getTestoDomanda());
         values.put("risposta", getRisposta());
         values.put("pesoDomanda", getPesoDomanda());
         values.put("tipoRischio", getTipoRischio());
@@ -803,6 +805,12 @@ public class Posizione_Template
                     setModifiedBy(((String) value));
                 }
             }
+            if (values.containsKey("companyCode")) {
+                final Object value = values.remove("companyCode");
+                if ((value == null)||(!value.equals(getCompanyCode()))) {
+                    setCompanyCode(((String) value));
+                }
+            }
             if (values.containsKey("id_controllo")) {
                 final Object value = values.remove("id_controllo");
                 if ((value == null)||(!value.equals(getId_controllo()))) {
@@ -831,12 +839,6 @@ public class Posizione_Template
                 final Object value = values.remove("codiceIdentificativo");
                 if ((value == null)||(!value.equals(getCodiceIdentificativo()))) {
                     setCodiceIdentificativo(((String) value));
-                }
-            }
-            if (values.containsKey("testoDomanda")) {
-                final Object value = values.remove("testoDomanda");
-                if ((value == null)||(!value.equals(getTestoDomanda()))) {
-                    setTestoDomanda(((String) value));
                 }
             }
             if (values.containsKey("risposta")) {

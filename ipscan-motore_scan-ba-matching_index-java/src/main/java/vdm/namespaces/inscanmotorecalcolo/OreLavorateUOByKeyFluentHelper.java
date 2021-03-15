@@ -28,6 +28,8 @@ public class OreLavorateUOByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code OreLavorateUO}
      * @param annoMeseCaricamento
@@ -37,8 +39,9 @@ public class OreLavorateUOByKeyFluentHelper
      */
     public OreLavorateUOByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String unitaOperativa, final String annoMeseCaricamento) {
+        final String servicePath, final String companyCode, final String unitaOperativa, final String annoMeseCaricamento) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("unitaOperativa", unitaOperativa);
         this.key.put("annoMeseCaricamento", annoMeseCaricamento);
     }

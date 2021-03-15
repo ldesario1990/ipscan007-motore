@@ -156,6 +156,23 @@ public class PJE_Risp
      */
     public final static PJE_RispField<String> MODIFIED_BY = new PJE_RispField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static PJE_RispField<String> COMPANY_CODE = new PJE_RispField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 36 <p>Original property name from the Odata EDM: <b>idPJE</b></p>
      * 
      * @return
@@ -239,20 +256,20 @@ public class PJE_Risp
      */
     public final static PJE_RispField<String> FLAG_DELETE = new PJE_RispField<String>("flagDelete");
     /**
-     * Navigation property <b>PJE_Anagrafiche</b> for <b>PJE_Risp</b> to multiple <b>PJE_Anagrafiche</b>.
+     * Navigation property <b>join_PJE_Anagrafiche</b> for <b>PJE_Risp</b> to multiple <b>Join_PJE_Anagrafiche</b>.
      * 
      */
-    @SerializedName("PJE_Anagrafiche")
-    @JsonProperty("PJE_Anagrafiche")
-    @ODataField(odataName = "PJE_Anagrafiche")
+    @SerializedName("join_PJE_Anagrafiche")
+    @JsonProperty("join_PJE_Anagrafiche")
+    @ODataField(odataName = "join_PJE_Anagrafiche")
     @Getter(AccessLevel.NONE)
     @Setter(AccessLevel.NONE)
-    private List<PJE_Anagrafiche> toPJE_Anagrafiche;
+    private List<Join_PJE_Anagrafiche> toJoin_PJE_Anagrafiche;
     /**
-     * Use with available fluent helpers to apply the <b>PJE_Anagrafiche</b> navigation property to query operations.
+     * Use with available fluent helpers to apply the <b>join_PJE_Anagrafiche</b> navigation property to query operations.
      * 
      */
-    public final static PJE_RispLink<PJE_Anagrafiche> TO_PJE_ANAGRAFICHE = new PJE_RispLink<PJE_Anagrafiche>("PJE_Anagrafiche");
+    public final static PJE_RispLink<Join_PJE_Anagrafiche> TO_JOIN_PJE_ANAGRAFICHE = new PJE_RispLink<Join_PJE_Anagrafiche>("join_PJE_Anagrafiche");
 
     /**
      * {@inheritDoc}
@@ -314,6 +331,19 @@ public class PJE_Risp
         final String modifiedBy) {
         rememberChangedField("modifiedBy", this.modifiedBy);
         this.modifiedBy = modifiedBy;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
     }
 
     /**
@@ -390,6 +420,7 @@ public class PJE_Risp
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("idPJE", getIdPJE());
         result.put("codSezione", getCodSezione());
         result.put("codVoce", getCodVoce());
@@ -404,6 +435,7 @@ public class PJE_Risp
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("idPJE", getIdPJE());
         values.put("codSezione", getCodSezione());
         values.put("codVoce", getCodVoce());
@@ -439,6 +471,12 @@ public class PJE_Risp
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
                 }
             }
             if (values.containsKey("idPJE")) {
@@ -477,25 +515,25 @@ public class PJE_Risp
         }
         // navigation properties
         {
-            if ((values).containsKey("PJE_Anagrafiche")) {
-                final Object value = (values).remove("PJE_Anagrafiche");
+            if ((values).containsKey("join_PJE_Anagrafiche")) {
+                final Object value = (values).remove("join_PJE_Anagrafiche");
                 if (value instanceof Iterable) {
-                    if (toPJE_Anagrafiche == null) {
-                        toPJE_Anagrafiche = Lists.newArrayList();
+                    if (toJoin_PJE_Anagrafiche == null) {
+                        toJoin_PJE_Anagrafiche = Lists.newArrayList();
                     } else {
-                        toPJE_Anagrafiche = Lists.newArrayList(toPJE_Anagrafiche);
+                        toJoin_PJE_Anagrafiche = Lists.newArrayList(toJoin_PJE_Anagrafiche);
                     }
                     int i = 0;
                     for (Object item: ((Iterable<?> ) value)) {
                         if (!(item instanceof Map)) {
                             continue;
                         }
-                        PJE_Anagrafiche entity;
-                        if (toPJE_Anagrafiche.size()>i) {
-                            entity = toPJE_Anagrafiche.get(i);
+                        Join_PJE_Anagrafiche entity;
+                        if (toJoin_PJE_Anagrafiche.size()>i) {
+                            entity = toJoin_PJE_Anagrafiche.get(i);
                         } else {
-                            entity = new PJE_Anagrafiche();
-                            toPJE_Anagrafiche.add(entity);
+                            entity = new Join_PJE_Anagrafiche();
+                            toJoin_PJE_Anagrafiche.add(entity);
                         }
                         i = (i + 1);
                         @SuppressWarnings("unchecked")
@@ -596,120 +634,122 @@ public class PJE_Risp
     @Override
     protected Map<String, Object> toMapOfNavigationProperties() {
         final Map<String, Object> values = super.toMapOfNavigationProperties();
-        if (toPJE_Anagrafiche!= null) {
-            (values).put("PJE_Anagrafiche", toPJE_Anagrafiche);
+        if (toJoin_PJE_Anagrafiche!= null) {
+            (values).put("join_PJE_Anagrafiche", toJoin_PJE_Anagrafiche);
         }
         return values;
     }
 
     /**
-     * Fetches the <b>PJE_Anagrafiche</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>PJE_Anagrafiche</b>.
+     * Fetches the <b>Join_PJE_Anagrafiche</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>join_PJE_Anagrafiche</b>.
      * <p>
      * Please note: This method will not cache or persist the query results.
      * 
      * @return
-     *     List containing one or more associated <b>PJE_Anagrafiche</b> entities. If no entities are associated then an empty list is returned. 
+     *     List containing one or more associated <b>Join_PJE_Anagrafiche</b> entities. If no entities are associated then an empty list is returned. 
      * @throws ODataException
      *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
      */
     @Nonnull
-    public List<PJE_Anagrafiche> fetchPJE_Anagrafiche()
+    public List<Join_PJE_Anagrafiche> fetchJoin_PJE_Anagrafiche()
         throws ODataException
     {
         final ErpConfigContext erpConfigContext = getErpConfigContext();
         if (erpConfigContext == null) {
-            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type PJE_Anagrafiche.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
+            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type Join_PJE_Anagrafiche.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("idPJE=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",idPJE=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(idPJE));
         odataResourceUrl.append(",codSezione=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(codSezione));
         odataResourceUrl.append(",codVoce=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(codVoce));
         odataResourceUrl.append(")/");
-        odataResourceUrl.append("PJE_Anagrafiche");
+        odataResourceUrl.append("join_PJE_Anagrafiche");
         final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();
         final ODataQuery query = builder.build();
         final ODataQueryResult result = query.execute(erpConfigContext);
-        final List<PJE_Anagrafiche> entityList = result.asList(PJE_Anagrafiche.class);
-        for (PJE_Anagrafiche entity: entityList) {
+        final List<Join_PJE_Anagrafiche> entityList = result.asList(Join_PJE_Anagrafiche.class);
+        for (Join_PJE_Anagrafiche entity: entityList) {
             entity.attachToService(getServicePathForFetch(), erpConfigContext);
         }
         return entityList;
     }
 
     /**
-     * Retrieval of associated <b>PJE_Anagrafiche</b> entities (one to many). This corresponds to the OData navigation property <b>PJE_Anagrafiche</b>.
+     * Retrieval of associated <b>Join_PJE_Anagrafiche</b> entities (one to many). This corresponds to the OData navigation property <b>join_PJE_Anagrafiche</b>.
      * <p>
-     * If the navigation property <b>PJE_Anagrafiche</b> of a queried <b>PJE_Risp</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * If the navigation property <b>join_PJE_Anagrafiche</b> of a queried <b>PJE_Risp</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
      * <p>
      * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
      * 
      * @return
-     *     List of associated <b>PJE_Anagrafiche</b> entities.
+     *     List of associated <b>Join_PJE_Anagrafiche</b> entities.
      * @throws ODataException
      *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
      */
     @Nonnull
-    public List<PJE_Anagrafiche> getPJE_AnagraficheOrFetch()
+    public List<Join_PJE_Anagrafiche> getJoin_PJE_AnagraficheOrFetch()
         throws ODataException
     {
-        if (toPJE_Anagrafiche == null) {
-            toPJE_Anagrafiche = fetchPJE_Anagrafiche();
+        if (toJoin_PJE_Anagrafiche == null) {
+            toJoin_PJE_Anagrafiche = fetchJoin_PJE_Anagrafiche();
         }
-        return toPJE_Anagrafiche;
+        return toJoin_PJE_Anagrafiche;
     }
 
     /**
-     * Retrieval of associated <b>PJE_Anagrafiche</b> entities (one to many). This corresponds to the OData navigation property <b>PJE_Anagrafiche</b>.
+     * Retrieval of associated <b>Join_PJE_Anagrafiche</b> entities (one to many). This corresponds to the OData navigation property <b>join_PJE_Anagrafiche</b>.
      * <p>
      * If the navigation property for an entity <b>PJE_Risp</b> has not been resolved yet, this method will <b>not query</b> further information. Instead its <code>Optional</code> result state will be <code>empty</code>.
      * 
      * @return
-     *     If the information for navigation property <b>PJE_Anagrafiche</b> is already loaded, the result will contain the <b>PJE_Anagrafiche</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
+     *     If the information for navigation property <b>join_PJE_Anagrafiche</b> is already loaded, the result will contain the <b>Join_PJE_Anagrafiche</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
      */
     @Nonnull
-    public Optional<List<PJE_Anagrafiche>> getPJE_AnagraficheIfPresent() {
-        return Optional.ofNullable(toPJE_Anagrafiche);
+    public Optional<List<Join_PJE_Anagrafiche>> getJoin_PJE_AnagraficheIfPresent() {
+        return Optional.ofNullable(toJoin_PJE_Anagrafiche);
     }
 
     /**
-     * Overwrites the list of associated <b>PJE_Anagrafiche</b> entities for the loaded navigation property <b>PJE_Anagrafiche</b>.
+     * Overwrites the list of associated <b>Join_PJE_Anagrafiche</b> entities for the loaded navigation property <b>join_PJE_Anagrafiche</b>.
      * <p>
-     * If the navigation property <b>PJE_Anagrafiche</b> of a queried <b>PJE_Risp</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * If the navigation property <b>join_PJE_Anagrafiche</b> of a queried <b>PJE_Risp</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
      * <p>
      * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
      * 
      * @param value
-     *     List of <b>PJE_Anagrafiche</b> entities.
+     *     List of <b>Join_PJE_Anagrafiche</b> entities.
      */
-    public void setPJE_Anagrafiche(
+    public void setJoin_PJE_Anagrafiche(
         @Nonnull
-        final List<PJE_Anagrafiche> value) {
-        if (toPJE_Anagrafiche == null) {
-            toPJE_Anagrafiche = Lists.newArrayList();
+        final List<Join_PJE_Anagrafiche> value) {
+        if (toJoin_PJE_Anagrafiche == null) {
+            toJoin_PJE_Anagrafiche = Lists.newArrayList();
         }
-        toPJE_Anagrafiche.clear();
-        toPJE_Anagrafiche.addAll(value);
+        toJoin_PJE_Anagrafiche.clear();
+        toJoin_PJE_Anagrafiche.addAll(value);
     }
 
     /**
-     * Adds elements to the list of associated <b>PJE_Anagrafiche</b> entities. This corresponds to the OData navigation property <b>PJE_Anagrafiche</b>.
+     * Adds elements to the list of associated <b>Join_PJE_Anagrafiche</b> entities. This corresponds to the OData navigation property <b>join_PJE_Anagrafiche</b>.
      * <p>
-     * If the navigation property <b>PJE_Anagrafiche</b> of a queried <b>PJE_Risp</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * If the navigation property <b>join_PJE_Anagrafiche</b> of a queried <b>PJE_Risp</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
      * <p>
      * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
      * 
      * @param entity
-     *     Array of <b>PJE_Anagrafiche</b> entities.
+     *     Array of <b>Join_PJE_Anagrafiche</b> entities.
      */
-    public void addPJE_Anagrafiche(PJE_Anagrafiche... entity) {
-        if (toPJE_Anagrafiche == null) {
-            toPJE_Anagrafiche = Lists.newArrayList();
+    public void addJoin_PJE_Anagrafiche(Join_PJE_Anagrafiche... entity) {
+        if (toJoin_PJE_Anagrafiche == null) {
+            toJoin_PJE_Anagrafiche = Lists.newArrayList();
         }
-        toPJE_Anagrafiche.addAll(Lists.newArrayList(entity));
+        toJoin_PJE_Anagrafiche.addAll(Lists.newArrayList(entity));
     }
 
 
@@ -719,24 +759,24 @@ public class PJE_Risp
      */
     public final static class PJE_RispBuilder {
 
-        private List<PJE_Anagrafiche> toPJE_Anagrafiche = Lists.newArrayList();
+        private List<Join_PJE_Anagrafiche> toJoin_PJE_Anagrafiche = Lists.newArrayList();
 
-        private PJE_Risp.PJE_RispBuilder toPJE_Anagrafiche(final List<PJE_Anagrafiche> value) {
-            toPJE_Anagrafiche.addAll(value);
+        private PJE_Risp.PJE_RispBuilder toJoin_PJE_Anagrafiche(final List<Join_PJE_Anagrafiche> value) {
+            toJoin_PJE_Anagrafiche.addAll(value);
             return this;
         }
 
         /**
-         * Navigation property <b>PJE_Anagrafiche</b> for <b>PJE_Risp</b> to multiple <b>PJE_Anagrafiche</b>.
+         * Navigation property <b>join_PJE_Anagrafiche</b> for <b>PJE_Risp</b> to multiple <b>Join_PJE_Anagrafiche</b>.
          * 
          * @param value
-         *     The PJE_Anagrafiches to build this PJE_Risp with.
+         *     The Join_PJE_Anagrafiches to build this PJE_Risp with.
          * @return
          *     This Builder to allow for a fluent interface.
          */
         @Nonnull
-        public PJE_Risp.PJE_RispBuilder pjE_Anagrafiche(PJE_Anagrafiche... value) {
-            return toPJE_Anagrafiche(Lists.newArrayList(value));
+        public PJE_Risp.PJE_RispBuilder join_PJE_Anagrafiche(Join_PJE_Anagrafiche... value) {
+            return toJoin_PJE_Anagrafiche(Lists.newArrayList(value));
         }
 
     }

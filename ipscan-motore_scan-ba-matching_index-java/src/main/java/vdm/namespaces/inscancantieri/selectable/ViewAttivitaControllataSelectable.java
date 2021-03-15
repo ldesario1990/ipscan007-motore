@@ -22,7 +22,6 @@ import vdm.namespaces.inscancantieri.ViewAttivitaControllata;
  * <li>{@link vdm.namespaces.inscancantieri.ViewAttivitaControllata#IMPRESA_ESECUTRICE_LAVORI IMPRESA_ESECUTRICE_LAVORI}</li>
  * <li>{@link vdm.namespaces.inscancantieri.ViewAttivitaControllata#LCL LCL}</li>
  * <li>{@link vdm.namespaces.inscancantieri.ViewAttivitaControllata#SEDE_TECNICA SEDE_TECNICA}</li>
- * <li>{@link vdm.namespaces.inscancantieri.ViewAttivitaControllata#SEDE_TECNICA_DESCRIZIONE SEDE_TECNICA_DESCRIZIONE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.ViewAttivitaControllata#MATRICOLA_PREPOSTO MATRICOLA_PREPOSTO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.ViewAttivitaControllata#NOME_PREPOSTO NOME_PREPOSTO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.ViewAttivitaControllata#COGNOME_PREPOSTO COGNOME_PREPOSTO}</li>

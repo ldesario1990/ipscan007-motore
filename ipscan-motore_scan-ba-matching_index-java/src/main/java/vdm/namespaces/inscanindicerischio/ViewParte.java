@@ -86,22 +86,6 @@ public class ViewParte
      * 
      */
     public final static ViewParteField<String> PARTE = new ViewParteField<String>("parte");
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrParte</b></p>
-     * 
-     * @return
-     *     The descrParte contained in this entity.
-     */
-    @SerializedName("descrParte")
-    @JsonProperty("descrParte")
-    @Nullable
-    @ODataField(odataName = "descrParte")
-    private String descrParte;
-    /**
-     * Use with available fluent helpers to apply the <b>descrParte</b> field to query operations.
-     * 
-     */
-    public final static ViewParteField<String> DESCR_PARTE = new ViewParteField<String>("descrParte");
 
     /**
      * {@inheritDoc}
@@ -126,19 +110,6 @@ public class ViewParte
         this.parte = parte;
     }
 
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrParte</b></p>
-     * 
-     * @param descrParte
-     *     The descrParte to set.
-     */
-    public void setDescrParte(
-        @Nullable
-        final String descrParte) {
-        rememberChangedField("descrParte", this.descrParte);
-        this.descrParte = descrParte;
-    }
-
     @Override
     protected String getEntityCollection() {
         return "viewParte";
@@ -157,7 +128,6 @@ public class ViewParte
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
         values.put("parte", getParte());
-        values.put("descrParte", getDescrParte());
         return values;
     }
 
@@ -170,12 +140,6 @@ public class ViewParte
                 final Object value = values.remove("parte");
                 if ((value == null)||(!value.equals(getParte()))) {
                     setParte(((String) value));
-                }
-            }
-            if (values.containsKey("descrParte")) {
-                final Object value = values.remove("descrParte");
-                if ((value == null)||(!value.equals(getDescrParte()))) {
-                    setDescrParte(((String) value));
                 }
             }
         }

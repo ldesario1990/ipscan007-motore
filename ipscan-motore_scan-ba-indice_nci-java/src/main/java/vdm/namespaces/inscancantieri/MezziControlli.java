@@ -156,6 +156,23 @@ public class MezziControlli
      */
     public final static MezziControlliField<String> MODIFIED_BY = new MezziControlliField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static MezziControlliField<String> COMPANY_CODE = new MezziControlliField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 40 <p>Original property name from the Odata EDM: <b>id_cantiere</b></p>
      * 
      * @return
@@ -431,6 +448,22 @@ public class MezziControlli
      */
     public final static MezziControlliField<String> AUTORIZZAZIONE_ADR = new MezziControlliField<String>("autorizzazioneADR");
     /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flagConfermaDataASL</b></p>
+     * 
+     * @return
+     *     The flagConfermaDataASL contained in this entity.
+     */
+    @SerializedName("flagConfermaDataASL")
+    @JsonProperty("flagConfermaDataASL")
+    @Nullable
+    @ODataField(odataName = "flagConfermaDataASL")
+    private String flagConfermaDataASL;
+    /**
+     * Use with available fluent helpers to apply the <b>flagConfermaDataASL</b> field to query operations.
+     * 
+     */
+    public final static MezziControlliField<String> FLAG_CONFERMA_DATA_ASL = new MezziControlliField<String>("flagConfermaDataASL");
+    /**
      * Navigation property <b>StoricoMezzi</b> for <b>MezziControlli</b> to multiple <b>StoricoMezzi</b>.
      * 
      */
@@ -506,6 +539,19 @@ public class MezziControlli
         final String modifiedBy) {
         rememberChangedField("modifiedBy", this.modifiedBy);
         this.modifiedBy = modifiedBy;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
     }
 
     /**
@@ -729,6 +775,19 @@ public class MezziControlli
         this.autorizzazioneADR = autorizzazioneADR;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flagConfermaDataASL</b></p>
+     * 
+     * @param flagConfermaDataASL
+     *     The flagConfermaDataASL to set.
+     */
+    public void setFlagConfermaDataASL(
+        @Nullable
+        final String flagConfermaDataASL) {
+        rememberChangedField("flagConfermaDataASL", this.flagConfermaDataASL);
+        this.flagConfermaDataASL = flagConfermaDataASL;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "MezziControlli";
@@ -738,6 +797,7 @@ public class MezziControlli
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("id_cantiere", getId_cantiere());
         result.put("targa", getTarga());
         result.put("id_controllo", getId_controllo());
@@ -752,6 +812,7 @@ public class MezziControlli
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("id_cantiere", getId_cantiere());
         values.put("targa", getTarga());
         values.put("id_controllo", getId_controllo());
@@ -769,6 +830,7 @@ public class MezziControlli
         values.put("flagDesele", getFlagDesele());
         values.put("data_validitaASL", getData_validitaASL());
         values.put("autorizzazioneADR", getAutorizzazioneADR());
+        values.put("flagConfermaDataASL", getFlagConfermaDataASL());
         return values;
     }
 
@@ -799,6 +861,12 @@ public class MezziControlli
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
                 }
             }
             if (values.containsKey("id_cantiere")) {
@@ -901,6 +969,12 @@ public class MezziControlli
                 final Object value = values.remove("autorizzazioneADR");
                 if ((value == null)||(!value.equals(getAutorizzazioneADR()))) {
                     setAutorizzazioneADR(((String) value));
+                }
+            }
+            if (values.containsKey("flagConfermaDataASL")) {
+                final Object value = values.remove("flagConfermaDataASL");
+                if ((value == null)||(!value.equals(getFlagConfermaDataASL()))) {
+                    setFlagConfermaDataASL(((String) value));
                 }
             }
         }
@@ -1054,7 +1128,9 @@ public class MezziControlli
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_cantiere=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
         odataResourceUrl.append(",targa=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(targa));

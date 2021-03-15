@@ -17,10 +17,11 @@ import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresa;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresa#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresa#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresa#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresa#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresa#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresa#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresa#SOGGETTO_CONTROLLO SOGGETTO_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresa#DATA DATA}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresa#VALORE_F_RI VALORE_F_RI}</li>

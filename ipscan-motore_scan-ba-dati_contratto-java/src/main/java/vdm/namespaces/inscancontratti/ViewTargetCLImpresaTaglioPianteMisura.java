@@ -87,7 +87,7 @@ public class ViewTargetCLImpresaTaglioPianteMisura
      */
     public final static ViewTargetCLImpresaTaglioPianteMisuraField<String> CONTRATTO = new ViewTargetCLImpresaTaglioPianteMisuraField<String>("contratto");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>impresa_esecutrice_lavori</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>impresa_esecutrice_lavori</b></p>
      * 
      * @return
      *     The impresa_esecutrice_lavori contained in this entity.
@@ -176,7 +176,7 @@ public class ViewTargetCLImpresaTaglioPianteMisura
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>impresa_esecutrice_lavori</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>impresa_esecutrice_lavori</b></p>
      * 
      * @param impresa_esecutrice_lavori
      *     The impresa_esecutrice_lavori to set.

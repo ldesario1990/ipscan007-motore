@@ -28,6 +28,8 @@ public class SafetyIndexByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscanmotorecalcolo.SafetyIndex SafetyIndex} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param impresa
      *     
      * @param servicePath
@@ -35,8 +37,9 @@ public class SafetyIndexByKeyFluentHelper
      */
     public SafetyIndexByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String impresa) {
+        final String servicePath, final String companyCode, final String impresa) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("impresa", impresa);
     }
 

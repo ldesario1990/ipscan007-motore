@@ -32,6 +32,8 @@ public class FrequenzaIspezioniMGByKeyFluentHelper
      *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code FrequenzaIspezioniMG}
+     * @param company_code
+     *     
      * @param cQIsup
      *     
      * @param gruppoAttivita
@@ -39,8 +41,9 @@ public class FrequenzaIspezioniMGByKeyFluentHelper
      */
     public FrequenzaIspezioniMGByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String gruppoAttivita, final String cQIinf, final String cQIsup) {
+        final String servicePath, final String company_code, final String gruppoAttivita, final String cQIinf, final String cQIsup) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("gruppoAttivita", gruppoAttivita);
         this.key.put("CQIinf", cQIinf);
         this.key.put("CQIsup", cQIsup);

@@ -17,10 +17,11 @@ import vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio#ID_ATTIVITA ID_ATTIVITA}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio#ID_RISCHIO ID_RISCHIO}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio#DATA DATA}</li>
@@ -28,7 +29,7 @@ import vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio;
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio#PESO_RISCHIO PESO_RISCHIO}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio#UTENTE UTENTE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio#TO_ATTIVITA TO_ATTIVITA}</li>
- * <li>{@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio#TO_RISCHIO TO_RISCHIO}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio#TO_JOIN_RISCHIO TO_JOIN_RISCHIO}</li>
  * </ul>
  * 
  */

@@ -156,6 +156,23 @@ public class Profili
      */
     public final static ProfiliField<String> MODIFIED_BY = new ProfiliField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static ProfiliField<String> COMPANY_CODE = new ProfiliField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 36 <p>Original property name from the Odata EDM: <b>id_persona</b></p>
      * 
      * @return
@@ -256,20 +273,20 @@ public class Profili
      */
     public final static ProfiliField<String> ORA_FINE = new ProfiliField<String>("ora_Fine");
     /**
-     * Navigation property <b>AnagraficaProfili</b> for <b>Profili</b> to multiple <b>AnagraficaProfili</b>.
+     * Navigation property <b>joinAnagraficaProfili</b> for <b>Profili</b> to multiple <b>JoinAnagraficaProfili</b>.
      * 
      */
-    @SerializedName("AnagraficaProfili")
-    @JsonProperty("AnagraficaProfili")
-    @ODataField(odataName = "AnagraficaProfili")
+    @SerializedName("joinAnagraficaProfili")
+    @JsonProperty("joinAnagraficaProfili")
+    @ODataField(odataName = "joinAnagraficaProfili")
     @Getter(AccessLevel.NONE)
     @Setter(AccessLevel.NONE)
-    private List<AnagraficaProfili> toAnagraficaProfili;
+    private List<JoinAnagraficaProfili> toJoinAnagraficaProfili;
     /**
-     * Use with available fluent helpers to apply the <b>AnagraficaProfili</b> navigation property to query operations.
+     * Use with available fluent helpers to apply the <b>joinAnagraficaProfili</b> navigation property to query operations.
      * 
      */
-    public final static ProfiliLink<AnagraficaProfili> TO_ANAGRAFICA_PROFILI = new ProfiliLink<AnagraficaProfili>("AnagraficaProfili");
+    public final static ProfiliLink<JoinAnagraficaProfili> TO_JOIN_ANAGRAFICA_PROFILI = new ProfiliLink<JoinAnagraficaProfili>("joinAnagraficaProfili");
 
     /**
      * {@inheritDoc}
@@ -331,6 +348,19 @@ public class Profili
         final String modifiedBy) {
         rememberChangedField("modifiedBy", this.modifiedBy);
         this.modifiedBy = modifiedBy;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
     }
 
     /**
@@ -420,6 +450,7 @@ public class Profili
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("id_persona", getId_persona());
         result.put("id_profilo", getId_profilo());
         result.put("data_Inizio", getData_Inizio());
@@ -435,6 +466,7 @@ public class Profili
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("id_persona", getId_persona());
         values.put("id_profilo", getId_profilo());
         values.put("data_Inizio", getData_Inizio());
@@ -471,6 +503,12 @@ public class Profili
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
                 }
             }
             if (values.containsKey("id_persona")) {
@@ -515,25 +553,25 @@ public class Profili
         }
         // navigation properties
         {
-            if ((values).containsKey("AnagraficaProfili")) {
-                final Object value = (values).remove("AnagraficaProfili");
+            if ((values).containsKey("joinAnagraficaProfili")) {
+                final Object value = (values).remove("joinAnagraficaProfili");
                 if (value instanceof Iterable) {
-                    if (toAnagraficaProfili == null) {
-                        toAnagraficaProfili = Lists.newArrayList();
+                    if (toJoinAnagraficaProfili == null) {
+                        toJoinAnagraficaProfili = Lists.newArrayList();
                     } else {
-                        toAnagraficaProfili = Lists.newArrayList(toAnagraficaProfili);
+                        toJoinAnagraficaProfili = Lists.newArrayList(toJoinAnagraficaProfili);
                     }
                     int i = 0;
                     for (Object item: ((Iterable<?> ) value)) {
                         if (!(item instanceof Map)) {
                             continue;
                         }
-                        AnagraficaProfili entity;
-                        if (toAnagraficaProfili.size()>i) {
-                            entity = toAnagraficaProfili.get(i);
+                        JoinAnagraficaProfili entity;
+                        if (toJoinAnagraficaProfili.size()>i) {
+                            entity = toJoinAnagraficaProfili.get(i);
                         } else {
-                            entity = new AnagraficaProfili();
-                            toAnagraficaProfili.add(entity);
+                            entity = new JoinAnagraficaProfili();
+                            toJoinAnagraficaProfili.add(entity);
                         }
                         i = (i + 1);
                         @SuppressWarnings("unchecked")
@@ -634,33 +672,35 @@ public class Profili
     @Override
     protected Map<String, Object> toMapOfNavigationProperties() {
         final Map<String, Object> values = super.toMapOfNavigationProperties();
-        if (toAnagraficaProfili!= null) {
-            (values).put("AnagraficaProfili", toAnagraficaProfili);
+        if (toJoinAnagraficaProfili!= null) {
+            (values).put("joinAnagraficaProfili", toJoinAnagraficaProfili);
         }
         return values;
     }
 
     /**
-     * Fetches the <b>AnagraficaProfili</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>AnagraficaProfili</b>.
+     * Fetches the <b>JoinAnagraficaProfili</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>joinAnagraficaProfili</b>.
      * <p>
      * Please note: This method will not cache or persist the query results.
      * 
      * @return
-     *     List containing one or more associated <b>AnagraficaProfili</b> entities. If no entities are associated then an empty list is returned. 
+     *     List containing one or more associated <b>JoinAnagraficaProfili</b> entities. If no entities are associated then an empty list is returned. 
      * @throws ODataException
      *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
      */
     @Nonnull
-    public List<AnagraficaProfili> fetchAnagraficaProfili()
+    public List<JoinAnagraficaProfili> fetchJoinAnagraficaProfili()
         throws ODataException
     {
         final ErpConfigContext erpConfigContext = getErpConfigContext();
         if (erpConfigContext == null) {
-            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type AnagraficaProfili.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
+            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type JoinAnagraficaProfili.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_persona=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_persona=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_persona));
         odataResourceUrl.append(",id_profilo=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_profilo));
@@ -669,87 +709,87 @@ public class Profili
         odataResourceUrl.append(",ora_Inizio=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(ora_Inizio));
         odataResourceUrl.append(")/");
-        odataResourceUrl.append("AnagraficaProfili");
+        odataResourceUrl.append("joinAnagraficaProfili");
         final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();
         final ODataQuery query = builder.build();
         final ODataQueryResult result = query.execute(erpConfigContext);
-        final List<AnagraficaProfili> entityList = result.asList(AnagraficaProfili.class);
-        for (AnagraficaProfili entity: entityList) {
+        final List<JoinAnagraficaProfili> entityList = result.asList(JoinAnagraficaProfili.class);
+        for (JoinAnagraficaProfili entity: entityList) {
             entity.attachToService(getServicePathForFetch(), erpConfigContext);
         }
         return entityList;
     }
 
     /**
-     * Retrieval of associated <b>AnagraficaProfili</b> entities (one to many). This corresponds to the OData navigation property <b>AnagraficaProfili</b>.
+     * Retrieval of associated <b>JoinAnagraficaProfili</b> entities (one to many). This corresponds to the OData navigation property <b>joinAnagraficaProfili</b>.
      * <p>
-     * If the navigation property <b>AnagraficaProfili</b> of a queried <b>Profili</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * If the navigation property <b>joinAnagraficaProfili</b> of a queried <b>Profili</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
      * <p>
      * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
      * 
      * @return
-     *     List of associated <b>AnagraficaProfili</b> entities.
+     *     List of associated <b>JoinAnagraficaProfili</b> entities.
      * @throws ODataException
      *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
      */
     @Nonnull
-    public List<AnagraficaProfili> getAnagraficaProfiliOrFetch()
+    public List<JoinAnagraficaProfili> getJoinAnagraficaProfiliOrFetch()
         throws ODataException
     {
-        if (toAnagraficaProfili == null) {
-            toAnagraficaProfili = fetchAnagraficaProfili();
+        if (toJoinAnagraficaProfili == null) {
+            toJoinAnagraficaProfili = fetchJoinAnagraficaProfili();
         }
-        return toAnagraficaProfili;
+        return toJoinAnagraficaProfili;
     }
 
     /**
-     * Retrieval of associated <b>AnagraficaProfili</b> entities (one to many). This corresponds to the OData navigation property <b>AnagraficaProfili</b>.
+     * Retrieval of associated <b>JoinAnagraficaProfili</b> entities (one to many). This corresponds to the OData navigation property <b>joinAnagraficaProfili</b>.
      * <p>
      * If the navigation property for an entity <b>Profili</b> has not been resolved yet, this method will <b>not query</b> further information. Instead its <code>Optional</code> result state will be <code>empty</code>.
      * 
      * @return
-     *     If the information for navigation property <b>AnagraficaProfili</b> is already loaded, the result will contain the <b>AnagraficaProfili</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
+     *     If the information for navigation property <b>joinAnagraficaProfili</b> is already loaded, the result will contain the <b>JoinAnagraficaProfili</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
      */
     @Nonnull
-    public Optional<List<AnagraficaProfili>> getAnagraficaProfiliIfPresent() {
-        return Optional.ofNullable(toAnagraficaProfili);
+    public Optional<List<JoinAnagraficaProfili>> getJoinAnagraficaProfiliIfPresent() {
+        return Optional.ofNullable(toJoinAnagraficaProfili);
     }
 
     /**
-     * Overwrites the list of associated <b>AnagraficaProfili</b> entities for the loaded navigation property <b>AnagraficaProfili</b>.
+     * Overwrites the list of associated <b>JoinAnagraficaProfili</b> entities for the loaded navigation property <b>joinAnagraficaProfili</b>.
      * <p>
-     * If the navigation property <b>AnagraficaProfili</b> of a queried <b>Profili</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * If the navigation property <b>joinAnagraficaProfili</b> of a queried <b>Profili</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
      * <p>
      * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
      * 
      * @param value
-     *     List of <b>AnagraficaProfili</b> entities.
+     *     List of <b>JoinAnagraficaProfili</b> entities.
      */
-    public void setAnagraficaProfili(
+    public void setJoinAnagraficaProfili(
         @Nonnull
-        final List<AnagraficaProfili> value) {
-        if (toAnagraficaProfili == null) {
-            toAnagraficaProfili = Lists.newArrayList();
+        final List<JoinAnagraficaProfili> value) {
+        if (toJoinAnagraficaProfili == null) {
+            toJoinAnagraficaProfili = Lists.newArrayList();
         }
-        toAnagraficaProfili.clear();
-        toAnagraficaProfili.addAll(value);
+        toJoinAnagraficaProfili.clear();
+        toJoinAnagraficaProfili.addAll(value);
     }
 
     /**
-     * Adds elements to the list of associated <b>AnagraficaProfili</b> entities. This corresponds to the OData navigation property <b>AnagraficaProfili</b>.
+     * Adds elements to the list of associated <b>JoinAnagraficaProfili</b> entities. This corresponds to the OData navigation property <b>joinAnagraficaProfili</b>.
      * <p>
-     * If the navigation property <b>AnagraficaProfili</b> of a queried <b>Profili</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * If the navigation property <b>joinAnagraficaProfili</b> of a queried <b>Profili</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
      * <p>
      * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
      * 
      * @param entity
-     *     Array of <b>AnagraficaProfili</b> entities.
+     *     Array of <b>JoinAnagraficaProfili</b> entities.
      */
-    public void addAnagraficaProfili(AnagraficaProfili... entity) {
-        if (toAnagraficaProfili == null) {
-            toAnagraficaProfili = Lists.newArrayList();
+    public void addJoinAnagraficaProfili(JoinAnagraficaProfili... entity) {
+        if (toJoinAnagraficaProfili == null) {
+            toJoinAnagraficaProfili = Lists.newArrayList();
         }
-        toAnagraficaProfili.addAll(Lists.newArrayList(entity));
+        toJoinAnagraficaProfili.addAll(Lists.newArrayList(entity));
     }
 
 
@@ -759,24 +799,24 @@ public class Profili
      */
     public final static class ProfiliBuilder {
 
-        private List<AnagraficaProfili> toAnagraficaProfili = Lists.newArrayList();
+        private List<JoinAnagraficaProfili> toJoinAnagraficaProfili = Lists.newArrayList();
 
-        private Profili.ProfiliBuilder toAnagraficaProfili(final List<AnagraficaProfili> value) {
-            toAnagraficaProfili.addAll(value);
+        private Profili.ProfiliBuilder toJoinAnagraficaProfili(final List<JoinAnagraficaProfili> value) {
+            toJoinAnagraficaProfili.addAll(value);
             return this;
         }
 
         /**
-         * Navigation property <b>AnagraficaProfili</b> for <b>Profili</b> to multiple <b>AnagraficaProfili</b>.
+         * Navigation property <b>joinAnagraficaProfili</b> for <b>Profili</b> to multiple <b>JoinAnagraficaProfili</b>.
          * 
          * @param value
-         *     The AnagraficaProfilis to build this Profili with.
+         *     The JoinAnagraficaProfilis to build this Profili with.
          * @return
          *     This Builder to allow for a fluent interface.
          */
         @Nonnull
-        public Profili.ProfiliBuilder anagraficaProfili(AnagraficaProfili... value) {
-            return toAnagraficaProfili(Lists.newArrayList(value));
+        public Profili.ProfiliBuilder joinAnagraficaProfili(JoinAnagraficaProfili... value) {
+            return toJoinAnagraficaProfili(Lists.newArrayList(value));
         }
 
     }

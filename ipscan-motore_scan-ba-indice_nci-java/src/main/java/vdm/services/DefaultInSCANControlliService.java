@@ -53,6 +53,12 @@ import vdm.namespaces.inscancontrolli.FeedbackprepostoCreateFluentHelper;
 import vdm.namespaces.inscancontrolli.FeedbackprepostoDeleteFluentHelper;
 import vdm.namespaces.inscancontrolli.FeedbackprepostoFluentHelper;
 import vdm.namespaces.inscancontrolli.FeedbackprepostoUpdateFluentHelper;
+import vdm.namespaces.inscancontrolli.IrregolaritaRisorse;
+import vdm.namespaces.inscancontrolli.IrregolaritaRisorseByKeyFluentHelper;
+import vdm.namespaces.inscancontrolli.IrregolaritaRisorseCreateFluentHelper;
+import vdm.namespaces.inscancontrolli.IrregolaritaRisorseDeleteFluentHelper;
+import vdm.namespaces.inscancontrolli.IrregolaritaRisorseFluentHelper;
+import vdm.namespaces.inscancontrolli.IrregolaritaRisorseUpdateFluentHelper;
 import vdm.namespaces.inscancontrolli.ListaPreposti;
 import vdm.namespaces.inscancontrolli.ListaPrepostiByKeyFluentHelper;
 import vdm.namespaces.inscancontrolli.ListaPrepostiCreateFluentHelper;
@@ -167,6 +173,18 @@ import vdm.namespaces.inscancontrolli.Testata_TemplateQualitaDeleteFluentHelper;
 import vdm.namespaces.inscancontrolli.Testata_TemplateQualitaFluentHelper;
 import vdm.namespaces.inscancontrolli.Testata_TemplateQualitaUpdateFluentHelper;
 import vdm.namespaces.inscancontrolli.Testata_TemplateUpdateFluentHelper;
+import vdm.namespaces.inscancontrolli.Testata_Template_Descr;
+import vdm.namespaces.inscancontrolli.Testata_Template_DescrByKeyFluentHelper;
+import vdm.namespaces.inscancontrolli.Testata_Template_DescrCreateFluentHelper;
+import vdm.namespaces.inscancontrolli.Testata_Template_DescrDeleteFluentHelper;
+import vdm.namespaces.inscancontrolli.Testata_Template_DescrFluentHelper;
+import vdm.namespaces.inscancontrolli.Testata_Template_DescrUpdateFluentHelper;
+import vdm.namespaces.inscancontrolli.Testo_Domanda;
+import vdm.namespaces.inscancontrolli.Testo_DomandaByKeyFluentHelper;
+import vdm.namespaces.inscancontrolli.Testo_DomandaCreateFluentHelper;
+import vdm.namespaces.inscancontrolli.Testo_DomandaDeleteFluentHelper;
+import vdm.namespaces.inscancontrolli.Testo_DomandaFluentHelper;
+import vdm.namespaces.inscancontrolli.Testo_DomandaUpdateFluentHelper;
 import vdm.namespaces.inscancontrolli.UltimoStatoControllo;
 import vdm.namespaces.inscancontrolli.UltimoStatoControlloByKeyFluentHelper;
 import vdm.namespaces.inscancontrolli.UltimoStatoControlloCreateFluentHelper;
@@ -348,8 +366,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public AllegatiControlloByKeyFluentHelper getAllegatiControlloByKey(final UUID idAllegato, final String idControllo) {
-        return new AllegatiControlloByKeyFluentHelper(servicePath, idAllegato, idControllo);
+    public AllegatiControlloByKeyFluentHelper getAllegatiControlloByKey(final String companyCode, final UUID idAllegato, final String idControllo) {
+        return new AllegatiControlloByKeyFluentHelper(servicePath, companyCode, idAllegato, idControllo);
     }
 
     @Override
@@ -384,8 +402,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public ControlloByKeyFluentHelper getControlloByKey(final String id_controllo) {
-        return new ControlloByKeyFluentHelper(servicePath, id_controllo);
+    public ControlloByKeyFluentHelper getControlloByKey(final String companyCode, final String id_controllo) {
+        return new ControlloByKeyFluentHelper(servicePath, companyCode, id_controllo);
     }
 
     @Override
@@ -420,8 +438,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public ControlloDaPianificazioneByKeyFluentHelper getControlloDaPianificazioneByKey(final String id_controllo) {
-        return new ControlloDaPianificazioneByKeyFluentHelper(servicePath, id_controllo);
+    public ControlloDaPianificazioneByKeyFluentHelper getControlloDaPianificazioneByKey(final String companyCode, final String id_controllo) {
+        return new ControlloDaPianificazioneByKeyFluentHelper(servicePath, companyCode, id_controllo);
     }
 
     @Override
@@ -456,8 +474,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public ControlloPreChecklistByKeyFluentHelper getControlloPreChecklistByKey(final String id_controllo, final String idSezione, final String idRisposta) {
-        return new ControlloPreChecklistByKeyFluentHelper(servicePath, id_controllo, idSezione, idRisposta);
+    public ControlloPreChecklistByKeyFluentHelper getControlloPreChecklistByKey(final String companyCode, final String id_controllo, final String idSezione, final String idRisposta) {
+        return new ControlloPreChecklistByKeyFluentHelper(servicePath, companyCode, id_controllo, idSezione, idRisposta);
     }
 
     @Override
@@ -492,8 +510,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public FeedbackprepostoByKeyFluentHelper getFeedbackprepostoByKey(final String id_controllo) {
-        return new FeedbackprepostoByKeyFluentHelper(servicePath, id_controllo);
+    public FeedbackprepostoByKeyFluentHelper getFeedbackprepostoByKey(final String companyCode, final String id_controllo) {
+        return new FeedbackprepostoByKeyFluentHelper(servicePath, companyCode, id_controllo);
     }
 
     @Override
@@ -522,14 +540,50 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
+    public IrregolaritaRisorseFluentHelper getAllIrregolaritaRisorse() {
+        return new IrregolaritaRisorseFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public IrregolaritaRisorseByKeyFluentHelper getIrregolaritaRisorseByKey(final String companyCode, final String id_controllo, final String idTemplate, final String idDomanda, final String id_persona) {
+        return new IrregolaritaRisorseByKeyFluentHelper(servicePath, companyCode, id_controllo, idTemplate, idDomanda, id_persona);
+    }
+
+    @Override
+    @Nonnull
+    public IrregolaritaRisorseCreateFluentHelper createIrregolaritaRisorse(
+        @Nonnull
+        final IrregolaritaRisorse irregolaritaRisorse) {
+        return new IrregolaritaRisorseCreateFluentHelper(servicePath, irregolaritaRisorse);
+    }
+
+    @Override
+    @Nonnull
+    public IrregolaritaRisorseUpdateFluentHelper updateIrregolaritaRisorse(
+        @Nonnull
+        final IrregolaritaRisorse irregolaritaRisorse) {
+        return new IrregolaritaRisorseUpdateFluentHelper(servicePath, irregolaritaRisorse);
+    }
+
+    @Override
+    @Nonnull
+    public IrregolaritaRisorseDeleteFluentHelper deleteIrregolaritaRisorse(
+        @Nonnull
+        final IrregolaritaRisorse irregolaritaRisorse) {
+        return new IrregolaritaRisorseDeleteFluentHelper(servicePath, irregolaritaRisorse);
+    }
+
+    @Override
+    @Nonnull
     public NotaControlloFluentHelper getAllNotaControllo() {
         return new NotaControlloFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public NotaControlloByKeyFluentHelper getNotaControlloByKey(final String id_controllo, final UUID id_nota) {
-        return new NotaControlloByKeyFluentHelper(servicePath, id_controllo, id_nota);
+    public NotaControlloByKeyFluentHelper getNotaControlloByKey(final String companyCode, final String id_controllo, final UUID id_nota) {
+        return new NotaControlloByKeyFluentHelper(servicePath, companyCode, id_controllo, id_nota);
     }
 
     @Override
@@ -564,8 +618,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public OpzioniChiusuraControlloByKeyFluentHelper getOpzioniChiusuraControlloByKey(final String lingua, final String codice) {
-        return new OpzioniChiusuraControlloByKeyFluentHelper(servicePath, lingua, codice);
+    public OpzioniChiusuraControlloByKeyFluentHelper getOpzioniChiusuraControlloByKey(final String language_key, final String codice) {
+        return new OpzioniChiusuraControlloByKeyFluentHelper(servicePath, language_key, codice);
     }
 
     @Override
@@ -600,8 +654,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public OpzioniTipoCreazioneByKeyFluentHelper getOpzioniTipoCreazioneByKey(final String lingua, final String codice) {
-        return new OpzioniTipoCreazioneByKeyFluentHelper(servicePath, lingua, codice);
+    public OpzioniTipoCreazioneByKeyFluentHelper getOpzioniTipoCreazioneByKey(final String language_key, final String codice) {
+        return new OpzioniTipoCreazioneByKeyFluentHelper(servicePath, language_key, codice);
     }
 
     @Override
@@ -636,8 +690,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public Opzioni_RifiutaControlloByKeyFluentHelper getOpzioni_RifiutaControlloByKey(final String lingua, final String codice) {
-        return new Opzioni_RifiutaControlloByKeyFluentHelper(servicePath, lingua, codice);
+    public Opzioni_RifiutaControlloByKeyFluentHelper getOpzioni_RifiutaControlloByKey(final String language_key, final String codice) {
+        return new Opzioni_RifiutaControlloByKeyFluentHelper(servicePath, language_key, codice);
     }
 
     @Override
@@ -672,8 +726,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public Opzioni_TemplateNonEseguibileByKeyFluentHelper getOpzioni_TemplateNonEseguibileByKey(final String lingua, final String codice) {
-        return new Opzioni_TemplateNonEseguibileByKeyFluentHelper(servicePath, lingua, codice);
+    public Opzioni_TemplateNonEseguibileByKeyFluentHelper getOpzioni_TemplateNonEseguibileByKey(final String language_key, final String codice) {
+        return new Opzioni_TemplateNonEseguibileByKeyFluentHelper(servicePath, language_key, codice);
     }
 
     @Override
@@ -708,8 +762,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public Posizione_TemplateByKeyFluentHelper getPosizione_TemplateByKey(final String id_controllo, final String idTemplate, final String idDomanda) {
-        return new Posizione_TemplateByKeyFluentHelper(servicePath, id_controllo, idTemplate, idDomanda);
+    public Posizione_TemplateByKeyFluentHelper getPosizione_TemplateByKey(final String companyCode, final String id_controllo, final String idTemplate, final String idDomanda) {
+        return new Posizione_TemplateByKeyFluentHelper(servicePath, companyCode, id_controllo, idTemplate, idDomanda);
     }
 
     @Override
@@ -744,8 +798,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public RipresaDatiStoricoByKeyFluentHelper getRipresaDatiStoricoByKey(final String codiceSap, final String contratto, final String partitaIva, final Integer mese) {
-        return new RipresaDatiStoricoByKeyFluentHelper(servicePath, codiceSap, contratto, partitaIva, mese);
+    public RipresaDatiStoricoByKeyFluentHelper getRipresaDatiStoricoByKey(final String companyCode, final String codiceSap, final String contratto, final String partitaIva, final Integer mese) {
+        return new RipresaDatiStoricoByKeyFluentHelper(servicePath, companyCode, codiceSap, contratto, partitaIva, mese);
     }
 
     @Override
@@ -888,8 +942,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public Stato_ControlloByKeyFluentHelper getStato_ControlloByKey(final String lingua, final String id_stato_controllo) {
-        return new Stato_ControlloByKeyFluentHelper(servicePath, lingua, id_stato_controllo);
+    public Stato_ControlloByKeyFluentHelper getStato_ControlloByKey(final String language_key, final String id_stato_controllo) {
+        return new Stato_ControlloByKeyFluentHelper(servicePath, language_key, id_stato_controllo);
     }
 
     @Override
@@ -924,8 +978,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public Stato_TemplateByKeyFluentHelper getStato_TemplateByKey(final String lingua, final String statoTemplate) {
-        return new Stato_TemplateByKeyFluentHelper(servicePath, lingua, statoTemplate);
+    public Stato_TemplateByKeyFluentHelper getStato_TemplateByKey(final String language_key, final String statoTemplate) {
+        return new Stato_TemplateByKeyFluentHelper(servicePath, language_key, statoTemplate);
     }
 
     @Override
@@ -960,8 +1014,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public StoricoStatiControlloByKeyFluentHelper getStoricoStatiControlloByKey(final String id_controllo, final String stato, final String data, final String ora) {
-        return new StoricoStatiControlloByKeyFluentHelper(servicePath, id_controllo, stato, data, ora);
+    public StoricoStatiControlloByKeyFluentHelper getStoricoStatiControlloByKey(final String companyCode, final String id_controllo, final String stato, final String data, final String ora) {
+        return new StoricoStatiControlloByKeyFluentHelper(servicePath, companyCode, id_controllo, stato, data, ora);
     }
 
     @Override
@@ -996,8 +1050,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public TassoRilevamentoControlloreByKeyFluentHelper getTassoRilevamentoControlloreByKey(final String id_controllo, final String id_controllore, final String idTipologiaRischio, final String anno) {
-        return new TassoRilevamentoControlloreByKeyFluentHelper(servicePath, id_controllo, id_controllore, idTipologiaRischio, anno);
+    public TassoRilevamentoControlloreByKeyFluentHelper getTassoRilevamentoControlloreByKey(final String companyCode, final String id_controllo, final String id_controllore, final String idTipologiaRischio, final String anno, final String flagDelete, final String data, final String ora) {
+        return new TassoRilevamentoControlloreByKeyFluentHelper(servicePath, companyCode, id_controllo, id_controllore, idTipologiaRischio, anno, flagDelete, data, ora);
     }
 
     @Override
@@ -1032,8 +1086,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public Testata_TemplateByKeyFluentHelper getTestata_TemplateByKey(final String id_controllo, final String idTemplate) {
-        return new Testata_TemplateByKeyFluentHelper(servicePath, id_controllo, idTemplate);
+    public Testata_TemplateByKeyFluentHelper getTestata_TemplateByKey(final String companyCode, final String id_controllo, final String idTemplate) {
+        return new Testata_TemplateByKeyFluentHelper(servicePath, companyCode, id_controllo, idTemplate);
     }
 
     @Override
@@ -1068,8 +1122,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public Testata_TemplateAmbienteByKeyFluentHelper getTestata_TemplateAmbienteByKey(final String id_controllo, final String idTemplate) {
-        return new Testata_TemplateAmbienteByKeyFluentHelper(servicePath, id_controllo, idTemplate);
+    public Testata_TemplateAmbienteByKeyFluentHelper getTestata_TemplateAmbienteByKey(final String companyCode, final String id_controllo, final String idTemplate) {
+        return new Testata_TemplateAmbienteByKeyFluentHelper(servicePath, companyCode, id_controllo, idTemplate);
     }
 
     @Override
@@ -1104,8 +1158,8 @@ public class DefaultInSCANControlliService
 
     @Override
     @Nonnull
-    public Testata_TemplateQualitaByKeyFluentHelper getTestata_TemplateQualitaByKey(final String id_controllo, final String idTemplate) {
-        return new Testata_TemplateQualitaByKeyFluentHelper(servicePath, id_controllo, idTemplate);
+    public Testata_TemplateQualitaByKeyFluentHelper getTestata_TemplateQualitaByKey(final String companyCode, final String id_controllo, final String idTemplate) {
+        return new Testata_TemplateQualitaByKeyFluentHelper(servicePath, companyCode, id_controllo, idTemplate);
     }
 
     @Override
@@ -1130,6 +1184,78 @@ public class DefaultInSCANControlliService
         @Nonnull
         final Testata_TemplateQualita testata_TemplateQualita) {
         return new Testata_TemplateQualitaDeleteFluentHelper(servicePath, testata_TemplateQualita);
+    }
+
+    @Override
+    @Nonnull
+    public Testata_Template_DescrFluentHelper getAllTestata_Template_Descr() {
+        return new Testata_Template_DescrFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public Testata_Template_DescrByKeyFluentHelper getTestata_Template_DescrByKey(final String language_key, final String idTemplate) {
+        return new Testata_Template_DescrByKeyFluentHelper(servicePath, language_key, idTemplate);
+    }
+
+    @Override
+    @Nonnull
+    public Testata_Template_DescrCreateFluentHelper createTestata_Template_Descr(
+        @Nonnull
+        final Testata_Template_Descr testata_Template_Descr) {
+        return new Testata_Template_DescrCreateFluentHelper(servicePath, testata_Template_Descr);
+    }
+
+    @Override
+    @Nonnull
+    public Testata_Template_DescrUpdateFluentHelper updateTestata_Template_Descr(
+        @Nonnull
+        final Testata_Template_Descr testata_Template_Descr) {
+        return new Testata_Template_DescrUpdateFluentHelper(servicePath, testata_Template_Descr);
+    }
+
+    @Override
+    @Nonnull
+    public Testata_Template_DescrDeleteFluentHelper deleteTestata_Template_Descr(
+        @Nonnull
+        final Testata_Template_Descr testata_Template_Descr) {
+        return new Testata_Template_DescrDeleteFluentHelper(servicePath, testata_Template_Descr);
+    }
+
+    @Override
+    @Nonnull
+    public Testo_DomandaFluentHelper getAllTesto_Domanda() {
+        return new Testo_DomandaFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public Testo_DomandaByKeyFluentHelper getTesto_DomandaByKey(final String language_key, final String idDomanda) {
+        return new Testo_DomandaByKeyFluentHelper(servicePath, language_key, idDomanda);
+    }
+
+    @Override
+    @Nonnull
+    public Testo_DomandaCreateFluentHelper createTesto_Domanda(
+        @Nonnull
+        final Testo_Domanda testo_Domanda) {
+        return new Testo_DomandaCreateFluentHelper(servicePath, testo_Domanda);
+    }
+
+    @Override
+    @Nonnull
+    public Testo_DomandaUpdateFluentHelper updateTesto_Domanda(
+        @Nonnull
+        final Testo_Domanda testo_Domanda) {
+        return new Testo_DomandaUpdateFluentHelper(servicePath, testo_Domanda);
+    }
+
+    @Override
+    @Nonnull
+    public Testo_DomandaDeleteFluentHelper deleteTesto_Domanda(
+        @Nonnull
+        final Testo_Domanda testo_Domanda) {
+        return new Testo_DomandaDeleteFluentHelper(servicePath, testo_Domanda);
     }
 
     @Override

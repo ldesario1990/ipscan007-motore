@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.Macro_Attivita;
  * <li>{@link vdm.namespaces.inscancantieri.Macro_Attivita#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Macro_Attivita#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Macro_Attivita#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Macro_Attivita#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Macro_Attivita#ID_MACRO_ATTIVITA ID_MACRO_ATTIVITA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Macro_Attivita#DESC_MACRO_ATTIVITA DESC_MACRO_ATTIVITA}</li>
  * </ul>

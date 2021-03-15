@@ -4,6 +4,7 @@ import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPost;
+import ipscan.motore.scan.ba.matching.index.connection.DestSingleton;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 
@@ -39,7 +40,8 @@ public class CallSender {
 	 	String url = "/v1/in_SCAN_SendNotificaServlet";
 	 	
 	 	//recupero il client e la destinazione
-		HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneCantieri"));
+		HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneCantieri");
+		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneCantieri"));
 		
 		//Converto il body nel formato corretto
 		StringEntity requestBodyToString = null;

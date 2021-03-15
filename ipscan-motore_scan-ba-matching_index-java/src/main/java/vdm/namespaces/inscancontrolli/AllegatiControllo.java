@@ -144,6 +144,23 @@ public class AllegatiControllo
      */
     public final static AllegatiControlloField<String> MODIFIED_BY = new AllegatiControlloField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @return
+     *     The companyCode contained in this entity.
+     */
+    @Key
+    @SerializedName("companyCode")
+    @JsonProperty("companyCode")
+    @Nullable
+    @ODataField(odataName = "companyCode")
+    private String companyCode;
+    /**
+     * Use with available fluent helpers to apply the <b>companyCode</b> field to query operations.
+     * 
+     */
+    public final static AllegatiControlloField<String> COMPANY_CODE = new AllegatiControlloField<String>("companyCode");
+    /**
      * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idAllegato</b></p>
      * 
      * @return
@@ -434,6 +451,19 @@ public class AllegatiControllo
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @param companyCode
+     *     The companyCode to set.
+     */
+    public void setCompanyCode(
+        @Nullable
+        final String companyCode) {
+        rememberChangedField("companyCode", this.companyCode);
+        this.companyCode = companyCode;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idAllegato</b></p>
      * 
      * @param idAllegato
@@ -624,6 +654,7 @@ public class AllegatiControllo
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("companyCode", getCompanyCode());
         result.put("idAllegato", getIdAllegato());
         result.put("idControllo", getIdControllo());
         return result;
@@ -637,6 +668,7 @@ public class AllegatiControllo
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("companyCode", getCompanyCode());
         values.put("idAllegato", getIdAllegato());
         values.put("idControllo", getIdControllo());
         values.put("idTemplate", getIdTemplate());
@@ -681,6 +713,12 @@ public class AllegatiControllo
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("companyCode")) {
+                final Object value = values.remove("companyCode");
+                if ((value == null)||(!value.equals(getCompanyCode()))) {
+                    setCompanyCode(((String) value));
                 }
             }
             if (values.containsKey("idAllegato")) {

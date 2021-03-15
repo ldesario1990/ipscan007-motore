@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.Persone;
  * <li>{@link vdm.namespaces.inscancantieri.Persone#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Persone#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Persone#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Persone#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Persone#ID_PERSONA ID_PERSONA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Persone#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Persone#MATRICOLA MATRICOLA}</li>
@@ -55,8 +56,10 @@ import vdm.namespaces.inscancantieri.Persone;
  * <li>{@link vdm.namespaces.inscancantieri.Persone#OPERAZIONE OPERAZIONE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Persone#USER_MODIFICA USER_MODIFICA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Persone#AVVICENDAMENTO_PREPOSTO AVVICENDAMENTO_PREPOSTO}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Persone#FLAG_SOSPESO FLAG_SOSPESO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Persone#TO_STORICO_PERSONE TO_STORICO_PERSONE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Persone#TO_PROFILI TO_PROFILI}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Persone#TO_PERSONE_DPI TO_PERSONE_DPI}</li>
  * </ul>
  * 
  */

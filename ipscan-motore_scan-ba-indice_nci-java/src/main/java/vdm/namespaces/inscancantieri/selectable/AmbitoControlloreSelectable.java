@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.AmbitoControllore;
  * <li>{@link vdm.namespaces.inscancantieri.AmbitoControllore#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AmbitoControllore#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AmbitoControllore#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.AmbitoControllore#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AmbitoControllore#ID_CONTROLLORE ID_CONTROLLORE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AmbitoControllore#AREA_OPERATIVA AREA_OPERATIVA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AmbitoControllore#ZONA ZONA}</li>

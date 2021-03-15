@@ -143,6 +143,23 @@ public class AnagraficaProfili
      */
     public final static AnagraficaProfiliField<String> MODIFIED_BY = new AnagraficaProfiliField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static AnagraficaProfiliField<String> COMPANY_CODE = new AnagraficaProfiliField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>id_profilo</b></p>
      * 
      * @return
@@ -159,22 +176,6 @@ public class AnagraficaProfili
      * 
      */
     public final static AnagraficaProfiliField<String> ID_PROFILO = new AnagraficaProfiliField<String>("id_profilo");
-    /**
-     * Constraints: Not nullable, Maximum length: 100 <p>Original property name from the Odata EDM: <b>descProfilo</b></p>
-     * 
-     * @return
-     *     The descProfilo contained in this entity.
-     */
-    @SerializedName("descProfilo")
-    @JsonProperty("descProfilo")
-    @Nullable
-    @ODataField(odataName = "descProfilo")
-    private String descProfilo;
-    /**
-     * Use with available fluent helpers to apply the <b>descProfilo</b> field to query operations.
-     * 
-     */
-    public final static AnagraficaProfiliField<String> DESC_PROFILO = new AnagraficaProfiliField<String>("descProfilo");
     /**
      * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flagFigura</b></p>
      * 
@@ -319,6 +320,19 @@ public class AnagraficaProfili
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>id_profilo</b></p>
      * 
      * @param id_profilo
@@ -329,19 +343,6 @@ public class AnagraficaProfili
         final String id_profilo) {
         rememberChangedField("id_profilo", this.id_profilo);
         this.id_profilo = id_profilo;
-    }
-
-    /**
-     * Constraints: Not nullable, Maximum length: 100 <p>Original property name from the Odata EDM: <b>descProfilo</b></p>
-     * 
-     * @param descProfilo
-     *     The descProfilo to set.
-     */
-    public void setDescProfilo(
-        @Nullable
-        final String descProfilo) {
-        rememberChangedField("descProfilo", this.descProfilo);
-        this.descProfilo = descProfilo;
     }
 
     /**
@@ -418,6 +419,7 @@ public class AnagraficaProfili
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("id_profilo", getId_profilo());
         return result;
     }
@@ -430,8 +432,8 @@ public class AnagraficaProfili
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("id_profilo", getId_profilo());
-        values.put("descProfilo", getDescProfilo());
         values.put("flagFigura", getFlagFigura());
         values.put("flagAltro", getFlagAltro());
         values.put("flagLavoriMTBTATTP", getFlagLavoriMTBTATTP());
@@ -469,16 +471,16 @@ public class AnagraficaProfili
                     setModifiedBy(((String) value));
                 }
             }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
+                }
+            }
             if (values.containsKey("id_profilo")) {
                 final Object value = values.remove("id_profilo");
                 if ((value == null)||(!value.equals(getId_profilo()))) {
                     setId_profilo(((String) value));
-                }
-            }
-            if (values.containsKey("descProfilo")) {
-                final Object value = values.remove("descProfilo");
-                if ((value == null)||(!value.equals(getDescProfilo()))) {
-                    setDescProfilo(((String) value));
                 }
             }
             if (values.containsKey("flagFigura")) {

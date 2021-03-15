@@ -157,6 +157,23 @@ public class AllegatiCantiere
      */
     public final static AllegatiCantiereField<String> MODIFIED_BY = new AllegatiCantiereField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static AllegatiCantiereField<String> COMPANY_CODE = new AllegatiCantiereField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idAllegato</b></p>
      * 
      * @return
@@ -430,6 +447,19 @@ public class AllegatiCantiere
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idAllegato</b></p>
      * 
      * @param idAllegato
@@ -594,6 +624,7 @@ public class AllegatiCantiere
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("idAllegato", getIdAllegato());
         result.put("idCantiere", getIdCantiere());
         return result;
@@ -607,6 +638,7 @@ public class AllegatiCantiere
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("idAllegato", getIdAllegato());
         values.put("idCantiere", getIdCantiere());
         values.put("idOperazione", getIdOperazione());
@@ -649,6 +681,12 @@ public class AllegatiCantiere
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
                 }
             }
             if (values.containsKey("idAllegato")) {
@@ -874,7 +912,9 @@ public class AllegatiCantiere
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("idAllegato=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",idAllegato=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.Guid).toUri(idAllegato));
         odataResourceUrl.append(",idCantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(idCantiere));

@@ -87,7 +87,7 @@ public class ViewTargetCLImpresaGlobale
      */
     public final static ViewTargetCLImpresaGlobaleField<String> CONTRATTO = new ViewTargetCLImpresaGlobaleField<String>("contratto");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>impresa_esecutrice_lavori</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>impresa_esecutrice_lavori</b></p>
      * 
      * @return
      *     The impresa_esecutrice_lavori contained in this entity.
@@ -192,7 +192,7 @@ public class ViewTargetCLImpresaGlobale
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>impresa_esecutrice_lavori</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>impresa_esecutrice_lavori</b></p>
      * 
      * @param impresa_esecutrice_lavori
      *     The impresa_esecutrice_lavori to set.

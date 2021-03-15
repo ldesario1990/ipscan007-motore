@@ -13,6 +13,7 @@ import javax.servlet.ServletException;
 import javax.servlet.annotation.HttpConstraint;
 import javax.servlet.annotation.ServletSecurity;
 
+import com.enel.ipscan.connection.DestSingleton;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
@@ -54,13 +55,14 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 	private float sommaPuntiConsuntivati = 0f;
 	private int nInfortuniOP = 0;
 	private int nInfortuniEL = 0;
+	private int nInfortuniMR = 0;
 	private int nInfortuniCA = 0;
-	private int nInfortuniUR = 0;
+	/*private int nInfortuniUR = 0;
 	private int nInfortuniTA = 0;
 	private int nInfortuniSC = 0;
 	private int nInfortuniPR = 0;
 	private int nInfortuniCG = 0;
-	private int nInfortuniAT = 0;
+	private int nInfortuniAT = 0;*/
 	private String sJobOutput = "";
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -105,7 +107,8 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 			// contractors)
 			final List<SoggettiControllati> listaImprese = servizioControlli.getAllSoggettiControllati()
 					.filter(SoggettiControllati.SOGGETTO_CONTROLLO.ne("")).filter(SoggettiControllati.TIPO.eq("I"))
-					.select().execute(new ErpConfigContext("destinazioneControlli"));
+					.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+					// .select().execute(new ErpConfigContext("destinazioneControlli"));
 
 			// Per ogni IMRPESA
 			listaImprese.forEach(impresa -> {
@@ -113,19 +116,22 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 				// Recupero il numero degli infortuni operativi
 				nInfortuniOP = 0;
 				nInfortuniEL = 0;
+				nInfortuniMR = 0;
 				nInfortuniCA = 0;
+				/*
+				nInfortuniAT = 0;
 		     	nInfortuniUR = 0;
 				nInfortuniTA = 0;
 				nInfortuniSC = 0;
 				nInfortuniPR = 0;
-				nInfortuniCG = 0;
-				nInfortuniAT = 0;
+				nInfortuniCG = 0;*/
 				try {
 
 					final List<HS_ACCIDENT> listaInfortuni = servizioAida.getAllHS_ACCIDENT()
 							.filter(HS_ACCIDENT.ID_CONTRACTOR.eq(impresa.getSoggetto_controllo()))
 							.filter(HS_ACCIDENT.INCIDENT_STATUS.eq("O")).select()
-							.execute(new ErpConfigContext("destinazioneAida"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneAida"));
+							// .execute(new ErpConfigContext("destinazioneAida"));
 
 					listaInfortuni.forEach(infortunio -> {
 						nInfortuniOP++;
@@ -138,11 +144,19 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 							if (temp.getIncidentSubType().equals("B010") || temp.getIncidentSubType().equals("B009")) {
 								nInfortuniEL++;
 							}
+							//TODO verificare se unificare rischio MR in un unico calcolo
+							//meccanico (comprende TERMICO)
+							if (temp.getIncidentSubType().equals("B001") || temp.getIncidentSubType().equals("B002") ||
+							temp.getIncidentSubType().equals("B003") || temp.getIncidentSubType().equals("B004") ||
+							temp.getIncidentSubType().equals("B005") ||	temp.getIncidentSubType().equals("B011") || 
+							temp.getIncidentSubType().equals("B012")) {
+								nInfortuniMR++;
+							}
 							// caduta dall'alto
 							if (temp.getIncidentSubType().equals("B006")) {
 								nInfortuniCA++;
 							}
-							// urto
+							/*// urto
 							if (temp.getIncidentSubType().equals("B001")) {
 								nInfortuniUR++;
 							}
@@ -159,13 +173,13 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 								nInfortuniPR++;
 							}
 							// caduta grave
-							if (temp.getIncidentSubType().equals("B007")) {
+							if (temp.getIncidentSubType().equals("B005")) {
 								nInfortuniCG++;
 							}
 							// azione termica
 							if (temp.getIncidentSubType().equals("B011") || temp.getIncidentSubType().equals("B012")) {
 								nInfortuniAT++;
-							}
+							}*/
 						}
 					}
 
@@ -179,8 +193,8 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 				try {
 					List<ViewPuntiConsuntivati> listaPuntiConsuntivati = servizioContratti.getAllViewPuntiConsuntivati()
 							.filter(ViewPuntiConsuntivati.IMPRESA_ESECUTRICE_LAVORI.eq(impresa.getSoggetto_controllo()))
-							.select().execute(new ErpConfigContext("destinazioneContratti"));
-
+							.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneContratti"));
+							// .select().execute(new ErpConfigContext("destinazioneContratti"));
 					listaPuntiConsuntivati.forEach(riga -> {
 						sommaPuntiConsuntivati = riga.getSommaPuntiConsuntivati().floatValue();
 					});
@@ -195,12 +209,13 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 				BigDecimal FRiOP = this.calculateFRi(sommaPuntiConsuntivati, nInfortuniOP);
 				BigDecimal FRiEL = this.calculateFRi(sommaPuntiConsuntivati, nInfortuniEL);
 				BigDecimal FRiCA = this.calculateFRi(sommaPuntiConsuntivati, nInfortuniCA);
+				BigDecimal FRiMR = this.calculateFRi(sommaPuntiConsuntivati, nInfortuniMR);
+				/*BigDecimal FRiAT = this.calculateFRi(sommaPuntiConsuntivati, nInfortuniAT);
 				BigDecimal FRiUR = this.calculateFRi(sommaPuntiConsuntivati, nInfortuniUR);
 				BigDecimal FRiTA = this.calculateFRi(sommaPuntiConsuntivati, nInfortuniTA);
 				BigDecimal FRiSC = this.calculateFRi(sommaPuntiConsuntivati, nInfortuniSC);
 				BigDecimal FRiPR = this.calculateFRi(sommaPuntiConsuntivati, nInfortuniPR);
-				BigDecimal FRiCG = this.calculateFRi(sommaPuntiConsuntivati, nInfortuniCG);
-				BigDecimal FRiAT = this.calculateFRi(sommaPuntiConsuntivati, nInfortuniAT);
+				BigDecimal FRiCG = this.calculateFRi(sommaPuntiConsuntivati, nInfortuniCG);*/
 
 				// Calcolo il tasso di frequenza operativo degli infortuni
 
@@ -215,7 +230,8 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 
 				try {
 					new DefaultInSCANMotoreCalcoloService().createFrequenzaInfortuniImpresa(frequenzaInfortuni)
-							.execute(new ErpConfigContext("destinazioneMotore"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							// .execute(new ErpConfigContext("destinazioneMotore"));
 					sJobOutput += "Inserimento OK" + frequenzaInfortuni.getSoggetto_controllo() + "\n";
 				}
 
@@ -223,7 +239,8 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 				catch (ODataException erroreCreazione) {
 					try {
 						new DefaultInSCANMotoreCalcoloService().updateFrequenzaInfortuniImpresa(frequenzaInfortuni)
-								.modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+								.modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+								// .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "Modifica OK" + frequenzaInfortuni.getSoggetto_controllo() + "\n";
 					} catch (ODataException erroreUpdate) {
 						sJobOutput += "Errore Inserimento o modifica" + frequenzaInfortuni.getSoggetto_controllo()
@@ -231,7 +248,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 					}
 				}
 
-				// SALVATAGGIO FRI PER UO E ELETTRICO
+				// SALVATAGGIO FRI PER IMPRESA E ELETTRICO
 				// *************************************************************************
 
 				FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniEL = new FrequenzaInfortuniImpresaRischioSpec();
@@ -243,7 +260,8 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 				try {
 					new DefaultInSCANMotoreCalcoloService()
 							.createFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniEL)
-							.execute(new ErpConfigContext("destinazioneMotore"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							// .execute(new ErpConfigContext("destinazioneMotore"));
 					sJobOutput += "Inserimento EL OK: " + frequenzaInfortuniEL.getSoggetto_controllo() + "\n";
 				}
 
@@ -252,7 +270,8 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 					try {
 						new DefaultInSCANMotoreCalcoloService()
 								.updateFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniEL).modifyingEntity()
-								.execute(new ErpConfigContext("destinazioneMotore"));
+								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+								// .execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "Modifica EL OK: " + frequenzaInfortuniEL.getSoggetto_controllo() + "\n";
 					} catch (ODataException erroreUpdate) {
 						sJobOutput += "Errore EL Inserimento o modifica: "
@@ -261,9 +280,41 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 					}
 				}
 
-				// SALVATAGGIO FRI PER UO E CADUTA DALL'ALTO
+				// SALVATAGGIO FRI PER IMPRESA E RISCHIO MECCANICO
 				// ******************************************
 
+				FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniMR = new FrequenzaInfortuniImpresaRischioSpec();
+				frequenzaInfortuniMR.setSoggetto_controllo(impresa.getSoggetto_controllo());
+				frequenzaInfortuniMR.setData(oggi);
+				frequenzaInfortuniMR.setRischioSpecifico("MR");
+				frequenzaInfortuniMR.setValoreFRi(FRiMR.toString());
+
+				try {
+					new DefaultInSCANMotoreCalcoloService()
+							.createFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniMR)
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							// .execute(new ErpConfigContext("destinazioneMotore"));
+					sJobOutput += "Inserimento MR OK: " + frequenzaInfortuniMR.getSoggetto_controllo() + "\n";
+				}
+
+				// MODIFICA
+				catch (ODataException erroreCreazione) {
+					try {
+						new DefaultInSCANMotoreCalcoloService()
+								.updateFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniMR).modifyingEntity()
+								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+								// .execute(new ErpConfigContext("destinazioneMotore"));
+						sJobOutput += "Modifica MR OK: " + frequenzaInfortuniMR.getSoggetto_controllo() + "\n";
+					} catch (ODataException erroreUpdate) {
+						sJobOutput += "Errore MR Inserimento o modifica: "
+								+ frequenzaInfortuniMR.getSoggetto_controllo() + " -- " + erroreUpdate.getMessage()
+								+ "\n";
+					}
+				}
+				
+
+				// SALVATAGGIO FRI PER IMPRESA E CADUTA DALL'ALTO
+				// ******************************************
 				FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniCA = new FrequenzaInfortuniImpresaRischioSpec();
 				frequenzaInfortuniCA.setSoggetto_controllo(impresa.getSoggetto_controllo());
 				frequenzaInfortuniCA.setData(oggi);
@@ -273,7 +324,8 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 				try {
 					new DefaultInSCANMotoreCalcoloService()
 							.createFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniCA)
-							.execute(new ErpConfigContext("destinazioneMotore"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							// .execute(new ErpConfigContext("destinazioneMotore"));
 					sJobOutput += "Inserimento CA OK: " + frequenzaInfortuniCA.getSoggetto_controllo() + "\n";
 				}
 
@@ -282,7 +334,8 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 					try {
 						new DefaultInSCANMotoreCalcoloService()
 								.updateFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniCA).modifyingEntity()
-								.execute(new ErpConfigContext("destinazioneMotore"));
+								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+								// .execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "Modifica CA OK: " + frequenzaInfortuniCA.getSoggetto_controllo() + "\n";
 					} catch (ODataException erroreUpdate) {
 						sJobOutput += "Errore CA Inserimento o modifica: "
@@ -290,8 +343,38 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 								+ "\n";
 					}
 				}
+				/*
+                // SALVATAGGIO FRI PER IMPRESA E AZIONE TERMICA
+                // ******************************************
 
-				// SALVATAGGIO FRI PER UO E URTO
+                FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniAT = new FrequenzaInfortuniImpresaRischioSpec();
+                frequenzaInfortuniAT.setSoggetto_controllo(impresa.getSoggetto_controllo());
+                frequenzaInfortuniAT.setData(oggi);
+                frequenzaInfortuniAT.setRischioSpecifico("MR");
+                frequenzaInfortuniAT.setValoreFRi(FRiAT.toString());
+
+                try {
+                    new DefaultInSCANMotoreCalcoloService()
+                            .createFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniAT)
+                            .execute(new ErpConfigContext("destinazioneMotore"));
+                    sJobOutput += "Inserimento AT OK: " + frequenzaInfortuniAT.getSoggetto_controllo() + "\n";
+                }
+
+                // MODIFICA
+                catch (ODataException erroreCreazione) {
+                    try {
+                        new DefaultInSCANMotoreCalcoloService()
+                                .updateFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniAT).modifyingEntity()
+                                .execute(new ErpConfigContext("destinazioneMotore"));
+                        sJobOutput += "Modifica AT OK: " + frequenzaInfortuniAT.getSoggetto_controllo() + "\n";
+                    } catch (ODataException erroreUpdate) {
+                        sJobOutput += "Errore AT Inserimento o modifica: "
+                                + frequenzaInfortuniAT.getSoggetto_controllo() + " -- " + erroreUpdate.getMessage()
+                                + "\n";
+                    }
+                }
+
+				// SALVATAGGIO FRI PER IMPRESA E URTO
 				// ******************************************
 
 				FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniUR = new FrequenzaInfortuniImpresaRischioSpec();
@@ -321,7 +404,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 					}
 				}
 			
-            	// SALVATAGGIO FRI PER UO E TAGLIO
+            	// SALVATAGGIO FRI PER IMPRESA E TAGLIO
                 // ******************************************
                 FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniTA = new FrequenzaInfortuniImpresaRischioSpec();
                 frequenzaInfortuniTA.setSoggetto_controllo(impresa.getSoggetto_controllo());
@@ -349,7 +432,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                     }
                 }
 
-                // SALVATAGGIO FRI PER UO E SCHIACCIAMENTO(INTRAPPOLAMENTO)
+                // SALVATAGGIO FRI PER IMPRESA E SCHIACCIAMENTO(INTRAPPOLAMENTO)
                 // ******************************************
 
                 FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniSC = new FrequenzaInfortuniImpresaRischioSpec();
@@ -379,7 +462,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                     }
                 }
 
-                // SALVATAGGIO FRI PER UO E PROIEZIONI
+                // SALVATAGGIO FRI PER IMPRESA E PROIEZIONI
                 // ******************************************
 
                 FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniPR = new FrequenzaInfortuniImpresaRischioSpec();
@@ -409,7 +492,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                     }
                 }
 
-                // SALVATAGGIO FRI PER UO E CADUTE GRAVI
+                // SALVATAGGIO FRI PER IMPRESA E CADUTE GRAVI
                 // ******************************************
 
                 FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniCG = new FrequenzaInfortuniImpresaRischioSpec();
@@ -438,36 +521,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                                 + "\n";
                     }
                 }
-
-                // SALVATAGGIO FRI PER UO E AZIONE TERMICA
-                // ******************************************
-
-                FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniAT = new FrequenzaInfortuniImpresaRischioSpec();
-                frequenzaInfortuniAT.setSoggetto_controllo(impresa.getSoggetto_controllo());
-                frequenzaInfortuniAT.setData(oggi);
-                frequenzaInfortuniAT.setRischioSpecifico("MR");
-                frequenzaInfortuniAT.setValoreFRi(FRiAT.toString());
-
-                try {
-                    new DefaultInSCANMotoreCalcoloService()
-                            .createFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniAT)
-                            .execute(new ErpConfigContext("destinazioneMotore"));
-                    sJobOutput += "Inserimento AT OK: " + frequenzaInfortuniAT.getSoggetto_controllo() + "\n";
-                }
-
-                // MODIFICA
-                catch (ODataException erroreCreazione) {
-                    try {
-                        new DefaultInSCANMotoreCalcoloService()
-                                .updateFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniAT).modifyingEntity()
-                                .execute(new ErpConfigContext("destinazioneMotore"));
-                        sJobOutput += "Modifica AT OK: " + frequenzaInfortuniAT.getSoggetto_controllo() + "\n";
-                    } catch (ODataException erroreUpdate) {
-                        sJobOutput += "Errore AT Inserimento o modifica: "
-                                + frequenzaInfortuniAT.getSoggetto_controllo() + " -- " + erroreUpdate.getMessage()
-                                + "\n";
-                    }
-                }
+                */
             });
 
 		} catch (ODataException erroreUpdate) {
@@ -486,8 +540,8 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 		StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 
 		// Preparo l'header della chimata di aggiornamento dello stato del JOB
-		HttpClient httpClient = HttpClientAccessor
-				.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+		HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 		HttpPut putRequest = new HttpPut(jobToUpdate);
 		putRequest.addHeader("content-type", "application/json");
 		putRequest.setEntity(requestBodyToString);

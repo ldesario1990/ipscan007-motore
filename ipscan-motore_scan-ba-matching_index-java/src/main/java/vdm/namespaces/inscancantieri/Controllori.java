@@ -143,6 +143,23 @@ public class Controllori
      */
     public final static ControlloriField<String> MODIFIED_BY = new ControlloriField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static ControlloriField<String> COMPANY_CODE = new ControlloriField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 12 <p>Original property name from the Odata EDM: <b>user</b></p>
      * 
      * @return
@@ -687,6 +704,22 @@ public class Controllori
      * 
      */
     public final static ControlloriField<String> EMAIL_RESPONSABILE_HSE = new ControlloriField<String>("emailResponsabileHSE");
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flag_controlloreFamigliaHSE</b></p>
+     * 
+     * @return
+     *     The flag_controlloreFamigliaHSE contained in this entity.
+     */
+    @SerializedName("flag_controlloreFamigliaHSE")
+    @JsonProperty("flag_controlloreFamigliaHSE")
+    @Nullable
+    @ODataField(odataName = "flag_controlloreFamigliaHSE")
+    private String flag_controlloreFamigliaHSE;
+    /**
+     * Use with available fluent helpers to apply the <b>flag_controlloreFamigliaHSE</b> field to query operations.
+     * 
+     */
+    public final static ControlloriField<String> FLAG_CONTROLLORE_FAMIGLIA_HSE = new ControlloriField<String>("flag_controlloreFamigliaHSE");
 
     /**
      * {@inheritDoc}
@@ -748,6 +781,19 @@ public class Controllori
         final String modifiedBy) {
         rememberChangedField("modifiedBy", this.modifiedBy);
         this.modifiedBy = modifiedBy;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
     }
 
     /**
@@ -1192,6 +1238,19 @@ public class Controllori
         this.emailResponsabileHSE = emailResponsabileHSE;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flag_controlloreFamigliaHSE</b></p>
+     * 
+     * @param flag_controlloreFamigliaHSE
+     *     The flag_controlloreFamigliaHSE to set.
+     */
+    public void setFlag_controlloreFamigliaHSE(
+        @Nullable
+        final String flag_controlloreFamigliaHSE) {
+        rememberChangedField("flag_controlloreFamigliaHSE", this.flag_controlloreFamigliaHSE);
+        this.flag_controlloreFamigliaHSE = flag_controlloreFamigliaHSE;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "Controllori";
@@ -1201,6 +1260,7 @@ public class Controllori
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("user", getUser());
         return result;
     }
@@ -1213,6 +1273,7 @@ public class Controllori
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("user", getUser());
         values.put("inizio_val", getInizio_val());
         values.put("fine_val", getFine_val());
@@ -1247,6 +1308,7 @@ public class Controllori
         values.put("matricolaResponsabileHSE", getMatricolaResponsabileHSE());
         values.put("nominativoResponsabileHSE", getNominativoResponsabileHSE());
         values.put("emailResponsabileHSE", getEmailResponsabileHSE());
+        values.put("flag_controlloreFamigliaHSE", getFlag_controlloreFamigliaHSE());
         return values;
     }
 
@@ -1277,6 +1339,12 @@ public class Controllori
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
                 }
             }
             if (values.containsKey("user")) {
@@ -1481,6 +1549,12 @@ public class Controllori
                 final Object value = values.remove("emailResponsabileHSE");
                 if ((value == null)||(!value.equals(getEmailResponsabileHSE()))) {
                     setEmailResponsabileHSE(((String) value));
+                }
+            }
+            if (values.containsKey("flag_controlloreFamigliaHSE")) {
+                final Object value = values.remove("flag_controlloreFamigliaHSE");
+                if ((value == null)||(!value.equals(getFlag_controlloreFamigliaHSE()))) {
+                    setFlag_controlloreFamigliaHSE(((String) value));
                 }
             }
         }

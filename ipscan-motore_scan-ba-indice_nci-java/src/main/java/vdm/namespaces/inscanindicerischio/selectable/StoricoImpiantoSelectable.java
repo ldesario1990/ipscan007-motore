@@ -21,15 +21,13 @@ import vdm.namespaces.inscanindicerischio.StoricoImpianto;
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoImpianto#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoImpianto#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoImpianto#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.StoricoImpianto#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoImpianto#ID_IMPIANTO ID_IMPIANTO}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoImpianto#DATA DATA}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoImpianto#ORA ORA}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoImpianto#TIPOLOGIA_IMPIANTO TIPOLOGIA_IMPIANTO}</li>
- * <li>{@link vdm.namespaces.inscanindicerischio.StoricoImpianto#DESCR_TIPOLOGIA DESCR_TIPOLOGIA}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoImpianto#SEZIONE SEZIONE}</li>
- * <li>{@link vdm.namespaces.inscanindicerischio.StoricoImpianto#DESCR_SEZIONE DESCR_SEZIONE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoImpianto#PARTE PARTE}</li>
- * <li>{@link vdm.namespaces.inscanindicerischio.StoricoImpianto#DESCR_PARTE DESCR_PARTE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoImpianto#RISCHIO RISCHIO}</li>
  * </ul>
  * 

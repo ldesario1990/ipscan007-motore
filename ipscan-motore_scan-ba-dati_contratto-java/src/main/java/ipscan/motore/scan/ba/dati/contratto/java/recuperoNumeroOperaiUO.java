@@ -17,6 +17,7 @@ import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
 
+import ipscan.motore.scan.ba.dati.contratto.java.connection.DestSingleton;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext; 
 import com.sap.cloud.sdk.odatav2.connectivity.ODataQueryBuilder;
@@ -60,7 +61,8 @@ public class recuperoNumeroOperaiUO extends HttpServlet {
 			
 			final List<NumeroOperai> UnitaOperativa = 
 				ODataQueryBuilder.withEntity("/sap/opu/odata/sap/ZSCA_SMARTCONTROL_SRV", "numeroOperaiSet")
-				.build().execute(new ErpConfigContext("IPSCAN_HTTP_sap_contabile_ita_SCM")).asList(NumeroOperai.class);
+				.build().execute(DestSingleton.getInstance().getErpHttpDestination("IPSCAN_HTTP_sap_contabile_ita_SCM")).asList(NumeroOperai.class);
+				// .build().execute(new ErpConfigContext("IPSCAN_HTTP_sap_contabile_ita_SCM")).asList(NumeroOperai.class);
 
 			sJobOutput += "Record estratti: " + String.valueOf( UnitaOperativa.size() ) + "\n";
 		
@@ -75,12 +77,14 @@ public class recuperoNumeroOperaiUO extends HttpServlet {
 				
 				// Provo l'inserimento, in caso di errore faccio update del record
 				try {
-					new DefaultInSCANMotoreCalcoloService().createNumeroOperativiUO(numeroOperatiDaInserire).execute(new ErpConfigContext("destinazioneMotore"));
+					new DefaultInSCANMotoreCalcoloService().createNumeroOperativiUO(numeroOperatiDaInserire).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+					// new DefaultInSCANMotoreCalcoloService().createNumeroOperativiUO(numeroOperatiDaInserire).execute(new ErpConfigContext("destinazioneMotore"));
 					sJobOutput += "UO " + listUO.getZzclav() + "inserita correttamente \n";
 				} 
 				catch (ODataException erroreCreazione) {
 					try {
-						new DefaultInSCANMotoreCalcoloService().updateNumeroOperativiUO(numeroOperatiDaInserire).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+						new DefaultInSCANMotoreCalcoloService().updateNumeroOperativiUO(numeroOperatiDaInserire).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						// new DefaultInSCANMotoreCalcoloService().updateNumeroOperativiUO(numeroOperatiDaInserire).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "UO " + listUO.getZzclav() + "modificata correttamente \n";
 					}
 					catch (ODataException erroreUpdate) {
@@ -107,7 +111,8 @@ public class recuperoNumeroOperaiUO extends HttpServlet {
 		StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 		
 		// Preparo l'header della chimata di aggiornamento dello stato del JOB
-		HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+		HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 		HttpPut putRequest = new HttpPut(jobToUpdate);
 		putRequest.addHeader("content-type", "application/json");
 		putRequest.setEntity(requestBodyToString);

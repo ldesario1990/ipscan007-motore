@@ -151,22 +151,6 @@ public class ViewAttivitaControllata
      */
     public final static ViewAttivitaControllataField<String> SEDE_TECNICA = new ViewAttivitaControllataField<String>("SedeTecnica");
     /**
-     * Constraints: Not nullable, Maximum length: 40 <p>Original property name from the Odata EDM: <b>SedeTecnicaDescrizione</b></p>
-     * 
-     * @return
-     *     The sedeTecnicaDescrizione contained in this entity.
-     */
-    @SerializedName("SedeTecnicaDescrizione")
-    @JsonProperty("SedeTecnicaDescrizione")
-    @Nullable
-    @ODataField(odataName = "SedeTecnicaDescrizione")
-    private String sedeTecnicaDescrizione;
-    /**
-     * Use with available fluent helpers to apply the <b>SedeTecnicaDescrizione</b> field to query operations.
-     * 
-     */
-    public final static ViewAttivitaControllataField<String> SEDE_TECNICA_DESCRIZIONE = new ViewAttivitaControllataField<String>("SedeTecnicaDescrizione");
-    /**
      * Constraints: Not nullable, Maximum length: 8 <p>Original property name from the Odata EDM: <b>matricola_preposto</b></p>
      * 
      * @return
@@ -291,19 +275,6 @@ public class ViewAttivitaControllata
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 40 <p>Original property name from the Odata EDM: <b>SedeTecnicaDescrizione</b></p>
-     * 
-     * @param sedeTecnicaDescrizione
-     *     The sedeTecnicaDescrizione to set.
-     */
-    public void setSedeTecnicaDescrizione(
-        @Nullable
-        final String sedeTecnicaDescrizione) {
-        rememberChangedField("SedeTecnicaDescrizione", this.sedeTecnicaDescrizione);
-        this.sedeTecnicaDescrizione = sedeTecnicaDescrizione;
-    }
-
-    /**
      * Constraints: Not nullable, Maximum length: 8 <p>Original property name from the Odata EDM: <b>matricola_preposto</b></p>
      * 
      * @param matricola_preposto
@@ -364,7 +335,6 @@ public class ViewAttivitaControllata
         values.put("impresa_esecutrice_lavori", getImpresa_esecutrice_lavori());
         values.put("lcl", getLcl());
         values.put("SedeTecnica", getSedeTecnica());
-        values.put("SedeTecnicaDescrizione", getSedeTecnicaDescrizione());
         values.put("matricola_preposto", getMatricola_preposto());
         values.put("nome_preposto", getNome_preposto());
         values.put("cognome_preposto", getCognome_preposto());
@@ -404,12 +374,6 @@ public class ViewAttivitaControllata
                 final Object value = values.remove("SedeTecnica");
                 if ((value == null)||(!value.equals(getSedeTecnica()))) {
                     setSedeTecnica(((String) value));
-                }
-            }
-            if (values.containsKey("SedeTecnicaDescrizione")) {
-                final Object value = values.remove("SedeTecnicaDescrizione");
-                if ((value == null)||(!value.equals(getSedeTecnicaDescrizione()))) {
-                    setSedeTecnicaDescrizione(((String) value));
                 }
             }
             if (values.containsKey("matricola_preposto")) {

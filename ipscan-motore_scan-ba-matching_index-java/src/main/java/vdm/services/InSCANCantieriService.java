@@ -27,28 +27,40 @@ import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno;
 import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoCreateFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr;
+import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescrByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescrCreateFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescrDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescrFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescrUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaProfili;
 import vdm.namespaces.inscancantieri.AnagraficaProfiliByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControlloreByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControlloreCreateFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControlloreDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControlloreFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControlloreUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_DescrByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_DescrCreateFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_DescrDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_DescrFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_DescrUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaProfiliCreateFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaProfiliDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliDescr;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliDescrByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliDescrCreateFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliDescrDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliDescrFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliDescrUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaProfiliFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaProfiliUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.Area;
-import vdm.namespaces.inscancantieri.AreaByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.AreaCreateFluentHelper;
-import vdm.namespaces.inscancantieri.AreaDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.AreaFluentHelper;
-import vdm.namespaces.inscancantieri.AreaUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.Attivita;
 import vdm.namespaces.inscancantieri.AttivitaByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.AttivitaCantiere;
-import vdm.namespaces.inscancantieri.AttivitaCantiereByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.AttivitaCantiereCreateFluentHelper;
-import vdm.namespaces.inscancantieri.AttivitaCantiereDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.AttivitaCantiereFluentHelper;
-import vdm.namespaces.inscancantieri.AttivitaCantiereUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.AttivitaCreateFluentHelper;
 import vdm.namespaces.inscancantieri.AttivitaDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.AttivitaFluentHelper;
@@ -56,21 +68,33 @@ import vdm.namespaces.inscancantieri.AttivitaRilevata;
 import vdm.namespaces.inscancantieri.AttivitaRilevataByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.AttivitaRilevataCreateFluentHelper;
 import vdm.namespaces.inscancantieri.AttivitaRilevataDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.AttivitaRilevataDescr;
+import vdm.namespaces.inscancantieri.AttivitaRilevataDescrByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.AttivitaRilevataDescrCreateFluentHelper;
+import vdm.namespaces.inscancantieri.AttivitaRilevataDescrDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.AttivitaRilevataDescrFluentHelper;
+import vdm.namespaces.inscancantieri.AttivitaRilevataDescrUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.AttivitaRilevataFluentHelper;
 import vdm.namespaces.inscancantieri.AttivitaRilevataUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.AttivitaUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere;
+import vdm.namespaces.inscancantieri.Attivita_CantiereByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.Attivita_CantiereControlli;
 import vdm.namespaces.inscancantieri.Attivita_CantiereControlliByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.Attivita_CantiereControlliCreateFluentHelper;
 import vdm.namespaces.inscancantieri.Attivita_CantiereControlliDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.Attivita_CantiereControlliFluentHelper;
 import vdm.namespaces.inscancantieri.Attivita_CantiereControlliUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.CFT;
-import vdm.namespaces.inscancantieri.CFTByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.CFTCreateFluentHelper;
-import vdm.namespaces.inscancantieri.CFTDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.CFTFluentHelper;
-import vdm.namespaces.inscancantieri.CFTUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_CantiereCreateFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_CantiereDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_CantiereFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_CantiereUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere_DescrByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere_DescrCreateFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere_DescrDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere_DescrFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere_DescrUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.Cantiere;
 import vdm.namespaces.inscancantieri.CantiereByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.CantiereCreateFluentHelper;
@@ -83,12 +107,6 @@ import vdm.namespaces.inscancantieri.CondizioniSostegnoCreateFluentHelper;
 import vdm.namespaces.inscancantieri.CondizioniSostegnoDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.CondizioniSostegnoFluentHelper;
 import vdm.namespaces.inscancantieri.CondizioniSostegnoUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.Contratti;
-import vdm.namespaces.inscancantieri.ContrattiByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.ContrattiCreateFluentHelper;
-import vdm.namespaces.inscancantieri.ContrattiDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.ContrattiFluentHelper;
-import vdm.namespaces.inscancantieri.ContrattiUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.ControlloreRischioSpecifico;
 import vdm.namespaces.inscancantieri.ControlloreRischioSpecificoByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.ControlloreRischioSpecificoCreateFluentHelper;
@@ -113,12 +131,6 @@ import vdm.namespaces.inscancantieri.DocumentiCreateFluentHelper;
 import vdm.namespaces.inscancantieri.DocumentiDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.DocumentiFluentHelper;
 import vdm.namespaces.inscancantieri.DocumentiUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.Fornitore;
-import vdm.namespaces.inscancantieri.FornitoreByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.FornitoreCreateFluentHelper;
-import vdm.namespaces.inscancantieri.FornitoreDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.FornitoreFluentHelper;
-import vdm.namespaces.inscancantieri.FornitoreUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.FrequenzaIspezioniMG;
 import vdm.namespaces.inscancantieri.FrequenzaIspezioniMGByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.FrequenzaIspezioniMGCreateFluentHelper;
@@ -129,8 +141,68 @@ import vdm.namespaces.inscancantieri.Infortuni;
 import vdm.namespaces.inscancantieri.InfortuniByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.InfortuniCreateFluentHelper;
 import vdm.namespaces.inscancantieri.InfortuniDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.InfortuniDescr;
+import vdm.namespaces.inscancantieri.InfortuniDescrByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.InfortuniDescrCreateFluentHelper;
+import vdm.namespaces.inscancantieri.InfortuniDescrDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.InfortuniDescrFluentHelper;
+import vdm.namespaces.inscancantieri.InfortuniDescrUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.InfortuniFluentHelper;
 import vdm.namespaces.inscancantieri.InfortuniUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno;
+import vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegnoByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegnoCreateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegnoDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegnoFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegnoUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfili;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControlloreByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControlloreCreateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControlloreDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControlloreFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControlloreUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliCreateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAttivitaRilevata;
+import vdm.namespaces.inscancantieri.JoinAttivitaRilevataByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAttivitaRilevataCreateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAttivitaRilevataDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAttivitaRilevataFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAttivitaRilevataUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinInfortuni;
+import vdm.namespaces.inscancantieri.JoinInfortuniByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.JoinInfortuniCreateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinInfortuniDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.JoinInfortuniFluentHelper;
+import vdm.namespaces.inscancantieri.JoinInfortuniUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Attivita_Cantiere;
+import vdm.namespaces.inscancantieri.Join_Attivita_CantiereByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Attivita_CantiereCreateFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Attivita_CantiereDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Attivita_CantiereFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Attivita_CantiereUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche;
+import vdm.namespaces.inscancantieri.Join_PJE_AnagraficheByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.Join_PJE_AnagraficheCreateFluentHelper;
+import vdm.namespaces.inscancantieri.Join_PJE_AnagraficheDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.Join_PJE_AnagraficheFluentHelper;
+import vdm.namespaces.inscancantieri.Join_PJE_AnagraficheUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Regole_Oro;
+import vdm.namespaces.inscancantieri.Join_Regole_OroByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Regole_OroCreateFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Regole_OroDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Regole_OroFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Regole_OroUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.ListaControlloriNonHSE;
+import vdm.namespaces.inscancantieri.ListaControlloriNonHSEByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.ListaControlloriNonHSECreateFluentHelper;
+import vdm.namespaces.inscancantieri.ListaControlloriNonHSEDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.ListaControlloriNonHSEFluentHelper;
+import vdm.namespaces.inscancantieri.ListaControlloriNonHSEUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.ListaPreposti;
 import vdm.namespaces.inscancantieri.ListaPrepostiByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.ListaPrepostiCreateFluentHelper;
@@ -191,18 +263,6 @@ import vdm.namespaces.inscancantieri.Modello_TestataCreateFluentHelper;
 import vdm.namespaces.inscancantieri.Modello_TestataDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.Modello_TestataFluentHelper;
 import vdm.namespaces.inscancantieri.Modello_TestataUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.Monitoring;
-import vdm.namespaces.inscancantieri.MonitoringByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.MonitoringCreateFluentHelper;
-import vdm.namespaces.inscancantieri.MonitoringDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.MonitoringFluentHelper;
-import vdm.namespaces.inscancantieri.MonitoringUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.Odm;
-import vdm.namespaces.inscancantieri.OdmByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.OdmCreateFluentHelper;
-import vdm.namespaces.inscancantieri.OdmDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.OdmFluentHelper;
-import vdm.namespaces.inscancantieri.OdmUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.PJC_lista;
 import vdm.namespaces.inscancantieri.PJC_listaByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.PJC_listaCreateFluentHelper;
@@ -227,6 +287,12 @@ import vdm.namespaces.inscancantieri.PJE_AnagraficheCreateFluentHelper;
 import vdm.namespaces.inscancantieri.PJE_AnagraficheDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.PJE_AnagraficheFluentHelper;
 import vdm.namespaces.inscancantieri.PJE_AnagraficheUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr;
+import vdm.namespaces.inscancantieri.PJE_Anagrafiche_DescrByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_Anagrafiche_DescrCreateFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_Anagrafiche_DescrDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_Anagrafiche_DescrFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_Anagrafiche_DescrUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.PJE_ODM;
 import vdm.namespaces.inscancantieri.PJE_ODMByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.PJE_ODMCreateFluentHelper;
@@ -262,10 +328,22 @@ import vdm.namespaces.inscancantieri.PersoneControllerUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneControlli;
 import vdm.namespaces.inscancantieri.PersoneControlliByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneControlliCreateFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneControlliDPI;
+import vdm.namespaces.inscancantieri.PersoneControlliDPIByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneControlliDPICreateFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneControlliDPIDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneControlliDPIFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneControlliDPIUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneControlliDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneControlliFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneControlliUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneCreateFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneDPI;
+import vdm.namespaces.inscancantieri.PersoneDPIByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneDPICreateFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneDPIDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneDPIFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneDPIUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneUpdateFluentHelper;
@@ -287,12 +365,18 @@ import vdm.namespaces.inscancantieri.RegoleCantiereCreateFluentHelper;
 import vdm.namespaces.inscancantieri.RegoleCantiereDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.RegoleCantiereFluentHelper;
 import vdm.namespaces.inscancantieri.RegoleCantiereUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.RegoleOro;
-import vdm.namespaces.inscancantieri.RegoleOroByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.RegoleOroCreateFluentHelper;
-import vdm.namespaces.inscancantieri.RegoleOroDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.RegoleOroFluentHelper;
-import vdm.namespaces.inscancantieri.RegoleOroUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_Oro;
+import vdm.namespaces.inscancantieri.Regole_OroByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_OroCreateFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_OroDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_OroFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_OroUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_Oro_Descr;
+import vdm.namespaces.inscancantieri.Regole_Oro_DescrByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_Oro_DescrCreateFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_Oro_DescrDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_Oro_DescrFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_Oro_DescrUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.Sezionamento;
 import vdm.namespaces.inscancantieri.SezionamentoByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.SezionamentoCreateFluentHelper;
@@ -341,12 +425,6 @@ import vdm.namespaces.inscancantieri.StoricoStatiCantiereCreateFluentHelper;
 import vdm.namespaces.inscancantieri.StoricoStatiCantiereDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.StoricoStatiCantiereFluentHelper;
 import vdm.namespaces.inscancantieri.StoricoStatiCantiereUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.UOper;
-import vdm.namespaces.inscancantieri.UOperByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.UOperCreateFluentHelper;
-import vdm.namespaces.inscancantieri.UOperDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.UOperFluentHelper;
-import vdm.namespaces.inscancantieri.UOperUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.ViewAttivitaControllata;
 import vdm.namespaces.inscancantieri.ViewAttivitaControllataByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.ViewAttivitaControllataCreateFluentHelper;
@@ -431,12 +509,6 @@ import vdm.namespaces.inscancantieri.ViewStoricoCantieriCreateFluentHelper;
 import vdm.namespaces.inscancantieri.ViewStoricoCantieriDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.ViewStoricoCantieriFluentHelper;
 import vdm.namespaces.inscancantieri.ViewStoricoCantieriUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.Zona;
-import vdm.namespaces.inscancantieri.ZonaByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.ZonaCreateFluentHelper;
-import vdm.namespaces.inscancantieri.ZonaDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.ZonaFluentHelper;
-import vdm.namespaces.inscancantieri.ZonaUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.batch.InSCANCantieriServiceBatch;
 
 
@@ -452,7 +524,7 @@ public interface InSCANCantieriService
      * If no other path was provided via the {@link #withServicePath(String)} method, this is the default service path used to access the endpoint.
      * 
      */
-    String DEFAULT_SERVICE_PATH = "/v1/in_SCAN_Cantieri";
+    String DEFAULT_SERVICE_PATH = "/in_SCAN_Cantieri";
 
     /**
      * Overrides the default service path and returns a new service instance with the specified service path. Also adjusts the respective entity URLs.
@@ -483,11 +555,13 @@ public interface InSCANCantieriService
      *     
      * @param idAllegato
      *     
+     * @param company_code
+     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.AllegatiCantiere AllegatiCantiere} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AllegatiCantiereByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    AllegatiCantiereByKeyFluentHelper getAllegatiCantiereByKey(final UUID idAllegato, final String idCantiere);
+    AllegatiCantiereByKeyFluentHelper getAllegatiCantiereByKey(final String company_code, final UUID idAllegato, final String idCantiere);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.AllegatiCantiere AllegatiCantiere} entity and save it to the S/4HANA system.
@@ -548,6 +622,8 @@ public interface InSCANCantieriService
      *     
      * @param ora_Inizio
      *     
+     * @param company_code
+     *     
      * @param area_operativa
      *     
      * @param data_Inizio
@@ -556,7 +632,7 @@ public interface InSCANCantieriService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.AmbitoControllore AmbitoControllore} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AmbitoControlloreByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    AmbitoControlloreByKeyFluentHelper getAmbitoControlloreByKey(final String idControllore, final String area_operativa, final String zona, final String unita_operativa, final String data_Inizio, final String ora_Inizio);
+    AmbitoControlloreByKeyFluentHelper getAmbitoControlloreByKey(final String company_code, final String idControllore, final String area_operativa, final String zona, final String unita_operativa, final String data_Inizio, final String ora_Inizio);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.AmbitoControllore AmbitoControllore} entity and save it to the S/4HANA system.
@@ -611,11 +687,13 @@ public interface InSCANCantieriService
      * 
      * @param idCodice
      *     
+     * @param company_code
+     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno AnagraficaCondizioniSostegno} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    AnagraficaCondizioniSostegnoByKeyFluentHelper getAnagraficaCondizioniSostegnoByKey(final String idCodice);
+    AnagraficaCondizioniSostegnoByKeyFluentHelper getAnagraficaCondizioniSostegnoByKey(final String company_code, final String idCodice);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno AnagraficaCondizioniSostegno} entity and save it to the S/4HANA system.
@@ -657,6 +735,67 @@ public interface InSCANCantieriService
         final AnagraficaCondizioniSostegno anagraficaCondizioniSostegno);
 
     /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescrFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AnagraficaCondizioniSostegnoDescrFluentHelper getAllAnagraficaCondizioniSostegnoDescr();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entity using key fields.
+     * 
+     * @param idCodice
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescrByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AnagraficaCondizioniSostegnoDescrByKeyFluentHelper getAnagraficaCondizioniSostegnoDescrByKey(final String language_key, final String idCodice);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entity and save it to the S/4HANA system.
+     * 
+     * @param anagraficaCondizioniSostegnoDescr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescrCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AnagraficaCondizioniSostegnoDescrCreateFluentHelper createAnagraficaCondizioniSostegnoDescr(
+        @Nonnull
+        final AnagraficaCondizioniSostegnoDescr anagraficaCondizioniSostegnoDescr);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entity and save it to the S/4HANA system.
+     * 
+     * @param anagraficaCondizioniSostegnoDescr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescrUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AnagraficaCondizioniSostegnoDescrUpdateFluentHelper updateAnagraficaCondizioniSostegnoDescr(
+        @Nonnull
+        final AnagraficaCondizioniSostegnoDescr anagraficaCondizioniSostegnoDescr);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entity in the S/4HANA system.
+     * 
+     * @param anagraficaCondizioniSostegnoDescr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescrDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AnagraficaCondizioniSostegnoDescrDeleteFluentHelper deleteAnagraficaCondizioniSostegnoDescr(
+        @Nonnull
+        final AnagraficaCondizioniSostegnoDescr anagraficaCondizioniSostegnoDescr);
+
+    /**
      * Fetch multiple {@link vdm.namespaces.inscancantieri.AnagraficaProfili AnagraficaProfili} entities.
      * 
      * @return
@@ -670,11 +809,13 @@ public interface InSCANCantieriService
      * 
      * @param id_profilo
      *     
+     * @param company_code
+     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.AnagraficaProfili AnagraficaProfili} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaProfiliByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    AnagraficaProfiliByKeyFluentHelper getAnagraficaProfiliByKey(final String id_profilo);
+    AnagraficaProfiliByKeyFluentHelper getAnagraficaProfiliByKey(final String company_code, final String id_profilo);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.AnagraficaProfili AnagraficaProfili} entity and save it to the S/4HANA system.
@@ -716,63 +857,187 @@ public interface InSCANCantieriService
         final AnagraficaProfili anagraficaProfili);
 
     /**
-     * Fetch multiple {@link vdm.namespaces.inscancantieri.Area Area} entities.
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entities.
      * 
      * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.Area Area} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AreaFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControlloreFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    AreaFluentHelper getAllArea();
+    AnagraficaProfiliControlloreFluentHelper getAllAnagraficaProfiliControllore();
 
     /**
-     * Fetch a single {@link vdm.namespaces.inscancantieri.Area Area} entity using key fields.
+     * Fetch a single {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entity using key fields.
      * 
-     * @param werks
+     * @param company_code
+     *     
+     * @param codiceProfilo
      *     
      * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Area Area} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AreaByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControlloreByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    AreaByKeyFluentHelper getAreaByKey(final String werks);
+    AnagraficaProfiliControlloreByKeyFluentHelper getAnagraficaProfiliControlloreByKey(final String company_code, final String codiceProfilo);
 
     /**
-     * Create a new {@link vdm.namespaces.inscancantieri.Area Area} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entity and save it to the S/4HANA system.
      * 
-     * @param area
-     *     {@link vdm.namespaces.inscancantieri.Area Area} entity object that will be created in the S/4HANA system.
+     * @param anagraficaProfiliControllore
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entity object that will be created in the S/4HANA system.
      * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.Area Area} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AreaCreateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControlloreCreateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    AreaCreateFluentHelper createArea(
+    AnagraficaProfiliControlloreCreateFluentHelper createAnagraficaProfiliControllore(
         @Nonnull
-        final Area area);
+        final AnagraficaProfiliControllore anagraficaProfiliControllore);
 
     /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.Area Area} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entity and save it to the S/4HANA system.
      * 
-     * @param area
-     *     {@link vdm.namespaces.inscancantieri.Area Area} entity object that will be updated in the S/4HANA system.
+     * @param anagraficaProfiliControllore
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entity object that will be updated in the S/4HANA system.
      * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.Area Area} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AreaUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControlloreUpdateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    AreaUpdateFluentHelper updateArea(
+    AnagraficaProfiliControlloreUpdateFluentHelper updateAnagraficaProfiliControllore(
         @Nonnull
-        final Area area);
+        final AnagraficaProfiliControllore anagraficaProfiliControllore);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.Area Area} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entity in the S/4HANA system.
      * 
-     * @param area
-     *     {@link vdm.namespaces.inscancantieri.Area Area} entity object that will be deleted in the S/4HANA system.
+     * @param anagraficaProfiliControllore
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entity object that will be deleted in the S/4HANA system.
      * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.Area Area} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AreaDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControlloreDeleteFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    AreaDeleteFluentHelper deleteArea(
+    AnagraficaProfiliControlloreDeleteFluentHelper deleteAnagraficaProfiliControllore(
         @Nonnull
-        final Area area);
+        final AnagraficaProfiliControllore anagraficaProfiliControllore);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_DescrFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AnagraficaProfiliControllore_DescrFluentHelper getAllAnagraficaProfiliControllore_Descr();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entity using key fields.
+     * 
+     * @param codiceProfilo
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_DescrByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AnagraficaProfiliControllore_DescrByKeyFluentHelper getAnagraficaProfiliControllore_DescrByKey(final String language_key, final String codiceProfilo);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entity and save it to the S/4HANA system.
+     * 
+     * @param anagraficaProfiliControllore_Descr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_DescrCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AnagraficaProfiliControllore_DescrCreateFluentHelper createAnagraficaProfiliControllore_Descr(
+        @Nonnull
+        final AnagraficaProfiliControllore_Descr anagraficaProfiliControllore_Descr);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entity and save it to the S/4HANA system.
+     * 
+     * @param anagraficaProfiliControllore_Descr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_DescrUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AnagraficaProfiliControllore_DescrUpdateFluentHelper updateAnagraficaProfiliControllore_Descr(
+        @Nonnull
+        final AnagraficaProfiliControllore_Descr anagraficaProfiliControllore_Descr);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entity in the S/4HANA system.
+     * 
+     * @param anagraficaProfiliControllore_Descr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_DescrDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AnagraficaProfiliControllore_DescrDeleteFluentHelper deleteAnagraficaProfiliControllore_Descr(
+        @Nonnull
+        final AnagraficaProfiliControllore_Descr anagraficaProfiliControllore_Descr);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescrFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AnagraficaProfiliDescrFluentHelper getAllAnagraficaProfiliDescr();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entity using key fields.
+     * 
+     * @param id_profilo
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescrByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AnagraficaProfiliDescrByKeyFluentHelper getAnagraficaProfiliDescrByKey(final String language_key, final String id_profilo);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entity and save it to the S/4HANA system.
+     * 
+     * @param anagraficaProfiliDescr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescrCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AnagraficaProfiliDescrCreateFluentHelper createAnagraficaProfiliDescr(
+        @Nonnull
+        final AnagraficaProfiliDescr anagraficaProfiliDescr);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entity and save it to the S/4HANA system.
+     * 
+     * @param anagraficaProfiliDescr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescrUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AnagraficaProfiliDescrUpdateFluentHelper updateAnagraficaProfiliDescr(
+        @Nonnull
+        final AnagraficaProfiliDescr anagraficaProfiliDescr);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entity in the S/4HANA system.
+     * 
+     * @param anagraficaProfiliDescr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescrDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AnagraficaProfiliDescrDeleteFluentHelper deleteAnagraficaProfiliDescr(
+        @Nonnull
+        final AnagraficaProfiliDescr anagraficaProfiliDescr);
 
     /**
      * Fetch multiple {@link vdm.namespaces.inscancantieri.Attivita Attivita} entities.
@@ -788,11 +1053,13 @@ public interface InSCANCantieriService
      * 
      * @param item_attivita
      *     
+     * @param company_code
+     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Attivita Attivita} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AttivitaByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    AttivitaByKeyFluentHelper getAttivitaByKey(final String item_attivita);
+    AttivitaByKeyFluentHelper getAttivitaByKey(final String company_code, final String item_attivita);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Attivita Attivita} entity and save it to the S/4HANA system.
@@ -834,67 +1101,6 @@ public interface InSCANCantieriService
         final Attivita attivita);
 
     /**
-     * Fetch multiple {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AttivitaCantiereFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AttivitaCantiereFluentHelper getAllAttivitaCantiere();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entity using key fields.
-     * 
-     * @param item_attivita
-     *     
-     * @param id_cantiere
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AttivitaCantiereByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AttivitaCantiereByKeyFluentHelper getAttivitaCantiereByKey(final String id_cantiere, final String item_attivita);
-
-    /**
-     * Create a new {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entity and save it to the S/4HANA system.
-     * 
-     * @param attivitaCantiere
-     *     {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AttivitaCantiereCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AttivitaCantiereCreateFluentHelper createAttivitaCantiere(
-        @Nonnull
-        final AttivitaCantiere attivitaCantiere);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entity and save it to the S/4HANA system.
-     * 
-     * @param attivitaCantiere
-     *     {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AttivitaCantiereUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AttivitaCantiereUpdateFluentHelper updateAttivitaCantiere(
-        @Nonnull
-        final AttivitaCantiere attivitaCantiere);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entity in the S/4HANA system.
-     * 
-     * @param attivitaCantiere
-     *     {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AttivitaCantiereDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AttivitaCantiereDeleteFluentHelper deleteAttivitaCantiere(
-        @Nonnull
-        final AttivitaCantiere attivitaCantiere);
-
-    /**
      * Fetch multiple {@link vdm.namespaces.inscancantieri.AttivitaRilevata AttivitaRilevata} entities.
      * 
      * @return
@@ -906,13 +1112,15 @@ public interface InSCANCantieriService
     /**
      * Fetch a single {@link vdm.namespaces.inscancantieri.AttivitaRilevata AttivitaRilevata} entity using key fields.
      * 
+     * @param company_code
+     *     
      * @param id_AttivitaRilevata
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.AttivitaRilevata AttivitaRilevata} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AttivitaRilevataByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    AttivitaRilevataByKeyFluentHelper getAttivitaRilevataByKey(final String id_AttivitaRilevata);
+    AttivitaRilevataByKeyFluentHelper getAttivitaRilevataByKey(final String company_code, final String id_AttivitaRilevata);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.AttivitaRilevata AttivitaRilevata} entity and save it to the S/4HANA system.
@@ -954,6 +1162,132 @@ public interface InSCANCantieriService
         final AttivitaRilevata attivitaRilevata);
 
     /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescrFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AttivitaRilevataDescrFluentHelper getAllAttivitaRilevataDescr();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entity using key fields.
+     * 
+     * @param id_AttivitaRilevata
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescrByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AttivitaRilevataDescrByKeyFluentHelper getAttivitaRilevataDescrByKey(final String language_key, final String id_AttivitaRilevata);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entity and save it to the S/4HANA system.
+     * 
+     * @param attivitaRilevataDescr
+     *     {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescrCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AttivitaRilevataDescrCreateFluentHelper createAttivitaRilevataDescr(
+        @Nonnull
+        final AttivitaRilevataDescr attivitaRilevataDescr);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entity and save it to the S/4HANA system.
+     * 
+     * @param attivitaRilevataDescr
+     *     {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescrUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AttivitaRilevataDescrUpdateFluentHelper updateAttivitaRilevataDescr(
+        @Nonnull
+        final AttivitaRilevataDescr attivitaRilevataDescr);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entity in the S/4HANA system.
+     * 
+     * @param attivitaRilevataDescr
+     *     {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescrDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AttivitaRilevataDescrDeleteFluentHelper deleteAttivitaRilevataDescr(
+        @Nonnull
+        final AttivitaRilevataDescr attivitaRilevataDescr);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Attivita_CantiereFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Attivita_CantiereFluentHelper getAllAttivita_Cantiere();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity using key fields.
+     * 
+     * @param num_doc_sap_origine
+     *     
+     * @param item_attivita
+     *     
+     * @param company_code
+     *     
+     * @param id_cantiere
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Attivita_CantiereByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Attivita_CantiereByKeyFluentHelper getAttivita_CantiereByKey(final String company_code, final String id_cantiere, final String item_attivita, final String num_doc_sap_origine);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity and save it to the S/4HANA system.
+     * 
+     * @param attivita_Cantiere
+     *     {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Attivita_CantiereCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Attivita_CantiereCreateFluentHelper createAttivita_Cantiere(
+        @Nonnull
+        final Attivita_Cantiere attivita_Cantiere);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity and save it to the S/4HANA system.
+     * 
+     * @param attivita_Cantiere
+     *     {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Attivita_CantiereUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Attivita_CantiereUpdateFluentHelper updateAttivita_Cantiere(
+        @Nonnull
+        final Attivita_Cantiere attivita_Cantiere);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity in the S/4HANA system.
+     * 
+     * @param attivita_Cantiere
+     *     {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Attivita_CantiereDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Attivita_CantiereDeleteFluentHelper deleteAttivita_Cantiere(
+        @Nonnull
+        final Attivita_Cantiere attivita_Cantiere);
+
+    /**
      * Fetch multiple {@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli Attivita_CantiereControlli} entities.
      * 
      * @return
@@ -965,7 +1299,11 @@ public interface InSCANCantieriService
     /**
      * Fetch a single {@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli Attivita_CantiereControlli} entity using key fields.
      * 
+     * @param num_doc_sap_origine
+     *     
      * @param item_attivita
+     *     
+     * @param company_code
      *     
      * @param id_cantiere
      *     
@@ -975,7 +1313,7 @@ public interface InSCANCantieriService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli Attivita_CantiereControlli} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Attivita_CantiereControlliByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Attivita_CantiereControlliByKeyFluentHelper getAttivita_CantiereControlliByKey(final String id_cantiere, final String item_attivita, final String id_controllo);
+    Attivita_CantiereControlliByKeyFluentHelper getAttivita_CantiereControlliByKey(final String company_code, final String id_cantiere, final String item_attivita, final String id_controllo, final String num_doc_sap_origine);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli Attivita_CantiereControlli} entity and save it to the S/4HANA system.
@@ -1017,63 +1355,65 @@ public interface InSCANCantieriService
         final Attivita_CantiereControlli attivita_CantiereControlli);
 
     /**
-     * Fetch multiple {@link vdm.namespaces.inscancantieri.CFT CFT} entities.
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entities.
      * 
      * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.CFT CFT} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.CFTFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_DescrFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CFTFluentHelper getAllCFT();
+    Attivita_Cantiere_DescrFluentHelper getAllAttivita_Cantiere_Descr();
 
     /**
-     * Fetch a single {@link vdm.namespaces.inscancantieri.CFT CFT} entity using key fields.
+     * Fetch a single {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entity using key fields.
      * 
-     * @param werks
+     * @param item_attivita
+     *     
+     * @param language_key
      *     
      * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.CFT CFT} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.CFTByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_DescrByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CFTByKeyFluentHelper getCFTByKey(final String werks);
+    Attivita_Cantiere_DescrByKeyFluentHelper getAttivita_Cantiere_DescrByKey(final String language_key, final String item_attivita);
 
     /**
-     * Create a new {@link vdm.namespaces.inscancantieri.CFT CFT} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entity and save it to the S/4HANA system.
      * 
-     * @param cFT
-     *     {@link vdm.namespaces.inscancantieri.CFT CFT} entity object that will be created in the S/4HANA system.
+     * @param attivita_Cantiere_Descr
+     *     {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entity object that will be created in the S/4HANA system.
      * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.CFT CFT} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.CFTCreateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_DescrCreateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CFTCreateFluentHelper createCFT(
+    Attivita_Cantiere_DescrCreateFluentHelper createAttivita_Cantiere_Descr(
         @Nonnull
-        final CFT cFT);
+        final Attivita_Cantiere_Descr attivita_Cantiere_Descr);
 
     /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.CFT CFT} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entity and save it to the S/4HANA system.
      * 
-     * @param cFT
-     *     {@link vdm.namespaces.inscancantieri.CFT CFT} entity object that will be updated in the S/4HANA system.
+     * @param attivita_Cantiere_Descr
+     *     {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entity object that will be updated in the S/4HANA system.
      * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.CFT CFT} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.CFTUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_DescrUpdateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CFTUpdateFluentHelper updateCFT(
+    Attivita_Cantiere_DescrUpdateFluentHelper updateAttivita_Cantiere_Descr(
         @Nonnull
-        final CFT cFT);
+        final Attivita_Cantiere_Descr attivita_Cantiere_Descr);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.CFT CFT} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entity in the S/4HANA system.
      * 
-     * @param cFT
-     *     {@link vdm.namespaces.inscancantieri.CFT CFT} entity object that will be deleted in the S/4HANA system.
+     * @param attivita_Cantiere_Descr
+     *     {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entity object that will be deleted in the S/4HANA system.
      * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.CFT CFT} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.CFTDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_DescrDeleteFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CFTDeleteFluentHelper deleteCFT(
+    Attivita_Cantiere_DescrDeleteFluentHelper deleteAttivita_Cantiere_Descr(
         @Nonnull
-        final CFT cFT);
+        final Attivita_Cantiere_Descr attivita_Cantiere_Descr);
 
     /**
      * Fetch multiple {@link vdm.namespaces.inscancantieri.Cantiere Cantiere} entities.
@@ -1087,13 +1427,15 @@ public interface InSCANCantieriService
     /**
      * Fetch a single {@link vdm.namespaces.inscancantieri.Cantiere Cantiere} entity using key fields.
      * 
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Cantiere Cantiere} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.CantiereByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CantiereByKeyFluentHelper getCantiereByKey(final String id_cantiere);
+    CantiereByKeyFluentHelper getCantiereByKey(final String company_code, final String id_cantiere);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Cantiere Cantiere} entity and save it to the S/4HANA system.
@@ -1150,11 +1492,13 @@ public interface InSCANCantieriService
      *     
      * @param idCodice
      *     
+     * @param company_code
+     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.CondizioniSostegno CondizioniSostegno} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.CondizioniSostegnoByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CondizioniSostegnoByKeyFluentHelper getCondizioniSostegnoByKey(final UUID idSostegno, final String idCodice);
+    CondizioniSostegnoByKeyFluentHelper getCondizioniSostegnoByKey(final String company_code, final UUID idSostegno, final String idCodice);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.CondizioniSostegno CondizioniSostegno} entity and save it to the S/4HANA system.
@@ -1196,65 +1540,6 @@ public interface InSCANCantieriService
         final CondizioniSostegno condizioniSostegno);
 
     /**
-     * Fetch multiple {@link vdm.namespaces.inscancantieri.Contratti Contratti} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.Contratti Contratti} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.ContrattiFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    ContrattiFluentHelper getAllContratti();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inscancantieri.Contratti Contratti} entity using key fields.
-     * 
-     * @param konnr
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Contratti Contratti} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.ContrattiByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    ContrattiByKeyFluentHelper getContrattiByKey(final String konnr);
-
-    /**
-     * Create a new {@link vdm.namespaces.inscancantieri.Contratti Contratti} entity and save it to the S/4HANA system.
-     * 
-     * @param contratti
-     *     {@link vdm.namespaces.inscancantieri.Contratti Contratti} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.Contratti Contratti} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.ContrattiCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    ContrattiCreateFluentHelper createContratti(
-        @Nonnull
-        final Contratti contratti);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.Contratti Contratti} entity and save it to the S/4HANA system.
-     * 
-     * @param contratti
-     *     {@link vdm.namespaces.inscancantieri.Contratti Contratti} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.Contratti Contratti} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.ContrattiUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    ContrattiUpdateFluentHelper updateContratti(
-        @Nonnull
-        final Contratti contratti);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.Contratti Contratti} entity in the S/4HANA system.
-     * 
-     * @param contratti
-     *     {@link vdm.namespaces.inscancantieri.Contratti Contratti} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.Contratti Contratti} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.ContrattiDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    ContrattiDeleteFluentHelper deleteContratti(
-        @Nonnull
-        final Contratti contratti);
-
-    /**
      * Fetch multiple {@link vdm.namespaces.inscancantieri.ControlloreRischioSpecifico ControlloreRischioSpecifico} entities.
      * 
      * @return
@@ -1270,13 +1555,15 @@ public interface InSCANCantieriService
      *     
      * @param codRischio
      *     
+     * @param company_code
+     *     
      * @param user
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.ControlloreRischioSpecifico ControlloreRischioSpecifico} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.ControlloreRischioSpecificoByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    ControlloreRischioSpecificoByKeyFluentHelper getControlloreRischioSpecificoByKey(final String user, final String codRischio, final String anno);
+    ControlloreRischioSpecificoByKeyFluentHelper getControlloreRischioSpecificoByKey(final String company_code, final String user, final String codRischio, final String anno);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.ControlloreRischioSpecifico ControlloreRischioSpecifico} entity and save it to the S/4HANA system.
@@ -1329,13 +1616,15 @@ public interface InSCANCantieriService
     /**
      * Fetch a single {@link vdm.namespaces.inscancantieri.Controllori Controllori} entity using key fields.
      * 
+     * @param company_code
+     *     
      * @param user
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Controllori Controllori} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.ControlloriByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    ControlloriByKeyFluentHelper getControlloriByKey(final String user);
+    ControlloriByKeyFluentHelper getControlloriByKey(final String company_code, final String user);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Controllori Controllori} entity and save it to the S/4HANA system.
@@ -1390,6 +1679,8 @@ public interface InSCANCantieriService
      * 
      * @param tipo_documento
      *     
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
      * @param id_file
@@ -1398,7 +1689,7 @@ public interface InSCANCantieriService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Documenti Documenti} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.DocumentiByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    DocumentiByKeyFluentHelper getDocumentiByKey(final String id_cantiere, final String id_file, final String tipo_documento);
+    DocumentiByKeyFluentHelper getDocumentiByKey(final String company_code, final String id_cantiere, final String id_file, final String tipo_documento);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Documenti Documenti} entity and save it to the S/4HANA system.
@@ -1440,65 +1731,6 @@ public interface InSCANCantieriService
         final Documenti documenti);
 
     /**
-     * Fetch multiple {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.FornitoreFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    FornitoreFluentHelper getAllFornitore();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entity using key fields.
-     * 
-     * @param lifnr
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.FornitoreByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    FornitoreByKeyFluentHelper getFornitoreByKey(final String lifnr);
-
-    /**
-     * Create a new {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entity and save it to the S/4HANA system.
-     * 
-     * @param fornitore
-     *     {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.FornitoreCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    FornitoreCreateFluentHelper createFornitore(
-        @Nonnull
-        final Fornitore fornitore);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entity and save it to the S/4HANA system.
-     * 
-     * @param fornitore
-     *     {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.FornitoreUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    FornitoreUpdateFluentHelper updateFornitore(
-        @Nonnull
-        final Fornitore fornitore);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entity in the S/4HANA system.
-     * 
-     * @param fornitore
-     *     {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.FornitoreDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    FornitoreDeleteFluentHelper deleteFornitore(
-        @Nonnull
-        final Fornitore fornitore);
-
-    /**
      * Fetch multiple {@link vdm.namespaces.inscancantieri.Infortuni Infortuni} entities.
      * 
      * @return
@@ -1514,11 +1746,13 @@ public interface InSCANCantieriService
      *     
      * @param impresa
      *     
+     * @param company_code
+     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Infortuni Infortuni} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.InfortuniByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    InfortuniByKeyFluentHelper getInfortuniByKey(final String idInfortunio, final String impresa);
+    InfortuniByKeyFluentHelper getInfortuniByKey(final String company_code, final String idInfortunio, final String impresa);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Infortuni Infortuni} entity and save it to the S/4HANA system.
@@ -1560,6 +1794,67 @@ public interface InSCANCantieriService
         final Infortuni infortuni);
 
     /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.InfortuniDescrFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    InfortuniDescrFluentHelper getAllInfortuniDescr();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entity using key fields.
+     * 
+     * @param idInfortunio
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.InfortuniDescrByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    InfortuniDescrByKeyFluentHelper getInfortuniDescrByKey(final String language_key, final String idInfortunio);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entity and save it to the S/4HANA system.
+     * 
+     * @param infortuniDescr
+     *     {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.InfortuniDescrCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    InfortuniDescrCreateFluentHelper createInfortuniDescr(
+        @Nonnull
+        final InfortuniDescr infortuniDescr);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entity and save it to the S/4HANA system.
+     * 
+     * @param infortuniDescr
+     *     {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.InfortuniDescrUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    InfortuniDescrUpdateFluentHelper updateInfortuniDescr(
+        @Nonnull
+        final InfortuniDescr infortuniDescr);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entity in the S/4HANA system.
+     * 
+     * @param infortuniDescr
+     *     {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.InfortuniDescrDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    InfortuniDescrDeleteFluentHelper deleteInfortuniDescr(
+        @Nonnull
+        final InfortuniDescr infortuniDescr);
+
+    /**
      * Fetch multiple {@link vdm.namespaces.inscancantieri.LuogoInfissione LuogoInfissione} entities.
      * 
      * @return
@@ -1573,11 +1868,13 @@ public interface InSCANCantieriService
      * 
      * @param idSostegno
      *     
+     * @param company_code
+     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.LuogoInfissione LuogoInfissione} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.LuogoInfissioneByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    LuogoInfissioneByKeyFluentHelper getLuogoInfissioneByKey(final UUID idSostegno);
+    LuogoInfissioneByKeyFluentHelper getLuogoInfissioneByKey(final String company_code, final UUID idSostegno);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.LuogoInfissione LuogoInfissione} entity and save it to the S/4HANA system.
@@ -1689,6 +1986,8 @@ public interface InSCANCantieriService
     /**
      * Fetch a single {@link vdm.namespaces.inscancantieri.Mezzi Mezzi} entity using key fields.
      * 
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
      * @param targa
@@ -1697,7 +1996,7 @@ public interface InSCANCantieriService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Mezzi Mezzi} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.MezziByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    MezziByKeyFluentHelper getMezziByKey(final String id_cantiere, final String targa);
+    MezziByKeyFluentHelper getMezziByKey(final String company_code, final String id_cantiere, final String targa);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Mezzi Mezzi} entity and save it to the S/4HANA system.
@@ -1750,6 +2049,8 @@ public interface InSCANCantieriService
     /**
      * Fetch a single {@link vdm.namespaces.inscancantieri.MezziController MezziController} entity using key fields.
      * 
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
      * @param targa
@@ -1758,7 +2059,7 @@ public interface InSCANCantieriService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.MezziController MezziController} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.MezziControllerByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    MezziControllerByKeyFluentHelper getMezziControllerByKey(final String id_cantiere, final String targa);
+    MezziControllerByKeyFluentHelper getMezziControllerByKey(final String company_code, final String id_cantiere, final String targa);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.MezziController MezziController} entity and save it to the S/4HANA system.
@@ -1811,6 +2112,8 @@ public interface InSCANCantieriService
     /**
      * Fetch a single {@link vdm.namespaces.inscancantieri.MezziControlli MezziControlli} entity using key fields.
      * 
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
      * @param id_controllo
@@ -1821,7 +2124,7 @@ public interface InSCANCantieriService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.MezziControlli MezziControlli} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.MezziControlliByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    MezziControlliByKeyFluentHelper getMezziControlliByKey(final String id_cantiere, final String targa, final String id_controllo);
+    MezziControlliByKeyFluentHelper getMezziControlliByKey(final String company_code, final String id_cantiere, final String targa, final String id_controllo);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.MezziControlli MezziControlli} entity and save it to the S/4HANA system.
@@ -1878,11 +2181,13 @@ public interface InSCANCantieriService
      *     
      * @param idSostegno
      *     
+     * @param company_code
+     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Modello_Sostegni Modello_Sostegni} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Modello_SostegniByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Modello_SostegniByKeyFluentHelper getModello_SostegniByKey(final UUID idModello, final UUID idSostegno);
+    Modello_SostegniByKeyFluentHelper getModello_SostegniByKey(final String company_code, final UUID idModello, final UUID idSostegno);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Modello_Sostegni Modello_Sostegni} entity and save it to the S/4HANA system.
@@ -1937,11 +2242,13 @@ public interface InSCANCantieriService
      * 
      * @param idModello
      *     
+     * @param company_code
+     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Modello_Testata Modello_Testata} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Modello_TestataByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Modello_TestataByKeyFluentHelper getModello_TestataByKey(final UUID idModello);
+    Modello_TestataByKeyFluentHelper getModello_TestataByKey(final String company_code, final UUID idModello);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Modello_Testata Modello_Testata} entity and save it to the S/4HANA system.
@@ -1983,124 +2290,6 @@ public interface InSCANCantieriService
         final Modello_Testata modello_Testata);
 
     /**
-     * Fetch multiple {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.MonitoringFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    MonitoringFluentHelper getAllMonitoring();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entity using key fields.
-     * 
-     * @param ebeln
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.MonitoringByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    MonitoringByKeyFluentHelper getMonitoringByKey(final String ebeln);
-
-    /**
-     * Create a new {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entity and save it to the S/4HANA system.
-     * 
-     * @param monitoring
-     *     {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.MonitoringCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    MonitoringCreateFluentHelper createMonitoring(
-        @Nonnull
-        final Monitoring monitoring);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entity and save it to the S/4HANA system.
-     * 
-     * @param monitoring
-     *     {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.MonitoringUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    MonitoringUpdateFluentHelper updateMonitoring(
-        @Nonnull
-        final Monitoring monitoring);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entity in the S/4HANA system.
-     * 
-     * @param monitoring
-     *     {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.MonitoringDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    MonitoringDeleteFluentHelper deleteMonitoring(
-        @Nonnull
-        final Monitoring monitoring);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inscancantieri.Odm Odm} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.Odm Odm} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.OdmFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    OdmFluentHelper getAllOdm();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inscancantieri.Odm Odm} entity using key fields.
-     * 
-     * @param inOrder
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Odm Odm} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.OdmByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    OdmByKeyFluentHelper getOdmByKey(final String inOrder);
-
-    /**
-     * Create a new {@link vdm.namespaces.inscancantieri.Odm Odm} entity and save it to the S/4HANA system.
-     * 
-     * @param odm
-     *     {@link vdm.namespaces.inscancantieri.Odm Odm} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.Odm Odm} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.OdmCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    OdmCreateFluentHelper createOdm(
-        @Nonnull
-        final Odm odm);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.Odm Odm} entity and save it to the S/4HANA system.
-     * 
-     * @param odm
-     *     {@link vdm.namespaces.inscancantieri.Odm Odm} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.Odm Odm} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.OdmUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    OdmUpdateFluentHelper updateOdm(
-        @Nonnull
-        final Odm odm);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.Odm Odm} entity in the S/4HANA system.
-     * 
-     * @param odm
-     *     {@link vdm.namespaces.inscancantieri.Odm Odm} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.Odm Odm} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.OdmDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    OdmDeleteFluentHelper deleteOdm(
-        @Nonnull
-        final Odm odm);
-
-    /**
      * Fetch multiple {@link vdm.namespaces.inscancantieri.PJC_lista PJC_lista} entities.
      * 
      * @return
@@ -2114,11 +2303,13 @@ public interface InSCANCantieriService
      * 
      * @param id_codice
      *     
+     * @param language_key
+     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.PJC_lista PJC_lista} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.PJC_listaByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    PJC_listaByKeyFluentHelper getPJC_listaByKey(final Integer id_codice);
+    PJC_listaByKeyFluentHelper getPJC_listaByKey(final String language_key, final Integer id_codice);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.PJC_lista PJC_lista} entity and save it to the S/4HANA system.
@@ -2175,6 +2366,8 @@ public interface InSCANCantieriService
      *     
      * @param id_codice
      *     
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
      * @param ora
@@ -2183,7 +2376,7 @@ public interface InSCANCantieriService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.PJC_lista_Cantiere PJC_lista_Cantiere} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.PJC_lista_CantiereByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    PJC_lista_CantiereByKeyFluentHelper getPJC_lista_CantiereByKey(final String id_cantiere, final String id_codice, final String data, final String ora);
+    PJC_lista_CantiereByKeyFluentHelper getPJC_lista_CantiereByKey(final String company_code, final String id_cantiere, final String id_codice, final String data, final String ora);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.PJC_lista_Cantiere PJC_lista_Cantiere} entity and save it to the S/4HANA system.
@@ -2238,6 +2431,8 @@ public interface InSCANCantieriService
      * 
      * @param data
      *     
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
      * @param ora
@@ -2246,7 +2441,7 @@ public interface InSCANCantieriService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.PJC_testata PJC_testata} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.PJC_testataByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    PJC_testataByKeyFluentHelper getPJC_testataByKey(final String id_cantiere, final String data, final String ora);
+    PJC_testataByKeyFluentHelper getPJC_testataByKey(final String company_code, final String id_cantiere, final String data, final String ora);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.PJC_testata PJC_testata} entity and save it to the S/4HANA system.
@@ -2301,13 +2496,15 @@ public interface InSCANCantieriService
      * 
      * @param codSezione
      *     
+     * @param company_code
+     *     
      * @param codVoce
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche PJE_Anagrafiche} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.PJE_AnagraficheByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    PJE_AnagraficheByKeyFluentHelper getPJE_AnagraficheByKey(final String codSezione, final String codVoce);
+    PJE_AnagraficheByKeyFluentHelper getPJE_AnagraficheByKey(final String company_code, final String codSezione, final String codVoce);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche PJE_Anagrafiche} entity and save it to the S/4HANA system.
@@ -2349,6 +2546,69 @@ public interface InSCANCantieriService
         final PJE_Anagrafiche pJE_Anagrafiche);
 
     /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_DescrFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    PJE_Anagrafiche_DescrFluentHelper getAllPJE_Anagrafiche_Descr();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entity using key fields.
+     * 
+     * @param codSezione
+     *     
+     * @param language_key
+     *     
+     * @param codVoce
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_DescrByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    PJE_Anagrafiche_DescrByKeyFluentHelper getPJE_Anagrafiche_DescrByKey(final String language_key, final String codSezione, final String codVoce);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entity and save it to the S/4HANA system.
+     * 
+     * @param pJE_Anagrafiche_Descr
+     *     {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_DescrCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    PJE_Anagrafiche_DescrCreateFluentHelper createPJE_Anagrafiche_Descr(
+        @Nonnull
+        final PJE_Anagrafiche_Descr pJE_Anagrafiche_Descr);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entity and save it to the S/4HANA system.
+     * 
+     * @param pJE_Anagrafiche_Descr
+     *     {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_DescrUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    PJE_Anagrafiche_DescrUpdateFluentHelper updatePJE_Anagrafiche_Descr(
+        @Nonnull
+        final PJE_Anagrafiche_Descr pJE_Anagrafiche_Descr);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entity in the S/4HANA system.
+     * 
+     * @param pJE_Anagrafiche_Descr
+     *     {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_DescrDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    PJE_Anagrafiche_DescrDeleteFluentHelper deletePJE_Anagrafiche_Descr(
+        @Nonnull
+        final PJE_Anagrafiche_Descr pJE_Anagrafiche_Descr);
+
+    /**
      * Fetch multiple {@link vdm.namespaces.inscancantieri.PJE_ODM PJE_ODM} entities.
      * 
      * @return
@@ -2364,11 +2624,13 @@ public interface InSCANCantieriService
      *     
      * @param odm
      *     
+     * @param company_code
+     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.PJE_ODM PJE_ODM} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.PJE_ODMByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    PJE_ODMByKeyFluentHelper getPJE_ODMByKey(final String idPJE, final String odm);
+    PJE_ODMByKeyFluentHelper getPJE_ODMByKey(final String company_code, final String idPJE, final String odm);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.PJE_ODM PJE_ODM} entity and save it to the S/4HANA system.
@@ -2425,13 +2687,15 @@ public interface InSCANCantieriService
      *     
      * @param idPJE
      *     
+     * @param company_code
+     *     
      * @param codVoce
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.PJE_Risp PJE_Risp} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.PJE_RispByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    PJE_RispByKeyFluentHelper getPJE_RispByKey(final String idPJE, final String codSezione, final String codVoce);
+    PJE_RispByKeyFluentHelper getPJE_RispByKey(final String company_code, final String idPJE, final String codSezione, final String codVoce);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.PJE_Risp PJE_Risp} entity and save it to the S/4HANA system.
@@ -2486,11 +2750,13 @@ public interface InSCANCantieriService
      * 
      * @param idPJE
      *     
+     * @param company_code
+     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.PJE_Testata PJE_Testata} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.PJE_TestataByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    PJE_TestataByKeyFluentHelper getPJE_TestataByKey(final UUID idPJE);
+    PJE_TestataByKeyFluentHelper getPJE_TestataByKey(final String company_code, final UUID idPJE);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.PJE_Testata PJE_Testata} entity and save it to the S/4HANA system.
@@ -2545,11 +2811,13 @@ public interface InSCANCantieriService
      * 
      * @param idPeriodo
      *     
+     * @param company_code
+     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.PeriodiIndisponibilita PeriodiIndisponibilita} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.PeriodiIndisponibilitaByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    PeriodiIndisponibilitaByKeyFluentHelper getPeriodiIndisponibilitaByKey(final String idPeriodo);
+    PeriodiIndisponibilitaByKeyFluentHelper getPeriodiIndisponibilitaByKey(final String company_code, final String idPeriodo);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.PeriodiIndisponibilita PeriodiIndisponibilita} entity and save it to the S/4HANA system.
@@ -2604,13 +2872,15 @@ public interface InSCANCantieriService
      * 
      * @param id_persona
      *     
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Persone Persone} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.PersoneByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    PersoneByKeyFluentHelper getPersoneByKey(final String id_persona, final String id_cantiere);
+    PersoneByKeyFluentHelper getPersoneByKey(final String company_code, final String id_persona, final String id_cantiere);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Persone Persone} entity and save it to the S/4HANA system.
@@ -2665,13 +2935,15 @@ public interface InSCANCantieriService
      * 
      * @param id_persona
      *     
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.PersoneController PersoneController} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.PersoneControllerByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    PersoneControllerByKeyFluentHelper getPersoneControllerByKey(final String id_persona, final String id_cantiere);
+    PersoneControllerByKeyFluentHelper getPersoneControllerByKey(final String company_code, final String id_persona, final String id_cantiere);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.PersoneController PersoneController} entity and save it to the S/4HANA system.
@@ -2726,6 +2998,8 @@ public interface InSCANCantieriService
      * 
      * @param id_persona
      *     
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
      * @param id_controllo
@@ -2734,7 +3008,7 @@ public interface InSCANCantieriService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.PersoneControlli PersoneControlli} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.PersoneControlliByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    PersoneControlliByKeyFluentHelper getPersoneControlliByKey(final String id_persona, final String id_cantiere, final String id_controllo);
+    PersoneControlliByKeyFluentHelper getPersoneControlliByKey(final String company_code, final String id_persona, final String id_cantiere, final String id_controllo);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.PersoneControlli PersoneControlli} entity and save it to the S/4HANA system.
@@ -2776,6 +3050,138 @@ public interface InSCANCantieriService
         final PersoneControlli personeControlli);
 
     /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.PersoneControlliDPIFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    PersoneControlliDPIFluentHelper getAllPersoneControlliDPI();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entity using key fields.
+     * 
+     * @param id_persona
+     *     
+     * @param dotazioniId
+     *     
+     * @param company_code
+     *     
+     * @param id_cantiere
+     *     
+     * @param id_controllo
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.PersoneControlliDPIByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    PersoneControlliDPIByKeyFluentHelper getPersoneControlliDPIByKey(final String company_code, final String id_persona, final String id_cantiere, final String id_controllo, final String dotazioniId);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entity and save it to the S/4HANA system.
+     * 
+     * @param personeControlliDPI
+     *     {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.PersoneControlliDPICreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    PersoneControlliDPICreateFluentHelper createPersoneControlliDPI(
+        @Nonnull
+        final PersoneControlliDPI personeControlliDPI);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entity and save it to the S/4HANA system.
+     * 
+     * @param personeControlliDPI
+     *     {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.PersoneControlliDPIUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    PersoneControlliDPIUpdateFluentHelper updatePersoneControlliDPI(
+        @Nonnull
+        final PersoneControlliDPI personeControlliDPI);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entity in the S/4HANA system.
+     * 
+     * @param personeControlliDPI
+     *     {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.PersoneControlliDPIDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    PersoneControlliDPIDeleteFluentHelper deletePersoneControlliDPI(
+        @Nonnull
+        final PersoneControlliDPI personeControlliDPI);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.PersoneDPIFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    PersoneDPIFluentHelper getAllPersoneDPI();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entity using key fields.
+     * 
+     * @param id_persona
+     *     
+     * @param dotazioniId
+     *     
+     * @param company_code
+     *     
+     * @param id_cantiere
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.PersoneDPIByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    PersoneDPIByKeyFluentHelper getPersoneDPIByKey(final String company_code, final String id_persona, final String id_cantiere, final String dotazioniId);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entity and save it to the S/4HANA system.
+     * 
+     * @param personeDPI
+     *     {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.PersoneDPICreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    PersoneDPICreateFluentHelper createPersoneDPI(
+        @Nonnull
+        final PersoneDPI personeDPI);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entity and save it to the S/4HANA system.
+     * 
+     * @param personeDPI
+     *     {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.PersoneDPIUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    PersoneDPIUpdateFluentHelper updatePersoneDPI(
+        @Nonnull
+        final PersoneDPI personeDPI);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entity in the S/4HANA system.
+     * 
+     * @param personeDPI
+     *     {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.PersoneDPIDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    PersoneDPIDeleteFluentHelper deletePersoneDPI(
+        @Nonnull
+        final PersoneDPI personeDPI);
+
+    /**
      * Fetch multiple {@link vdm.namespaces.inscancantieri.Profili Profili} entities.
      * 
      * @return
@@ -2793,13 +3199,15 @@ public interface InSCANCantieriService
      *     
      * @param ora_Inizio
      *     
+     * @param company_code
+     *     
      * @param data_Inizio
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Profili Profili} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.ProfiliByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    ProfiliByKeyFluentHelper getProfiliByKey(final String id_persona, final String id_profilo, final String data_Inizio, final String ora_Inizio);
+    ProfiliByKeyFluentHelper getProfiliByKey(final String company_code, final String id_persona, final String id_profilo, final String data_Inizio, final String ora_Inizio);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Profili Profili} entity and save it to the S/4HANA system.
@@ -2911,6 +3319,8 @@ public interface InSCANCantieriService
     /**
      * Fetch a single {@link vdm.namespaces.inscancantieri.RegoleCantiere RegoleCantiere} entity using key fields.
      * 
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
      * @param id
@@ -2919,7 +3329,7 @@ public interface InSCANCantieriService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.RegoleCantiere RegoleCantiere} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.RegoleCantiereByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    RegoleCantiereByKeyFluentHelper getRegoleCantiereByKey(final String id_cantiere, final UUID id);
+    RegoleCantiereByKeyFluentHelper getRegoleCantiereByKey(final String company_code, final String id_cantiere, final UUID id);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.RegoleCantiere RegoleCantiere} entity and save it to the S/4HANA system.
@@ -2961,63 +3371,126 @@ public interface InSCANCantieriService
         final RegoleCantiere regoleCantiere);
 
     /**
-     * Fetch multiple {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entities.
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entities.
      * 
      * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.RegoleOroFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Regole_OroFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    RegoleOroFluentHelper getAllRegoleOro();
+    Regole_OroFluentHelper getAllRegole_Oro();
 
     /**
-     * Fetch a single {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entity using key fields.
+     * Fetch a single {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entity using key fields.
      * 
+     * @param company_code
+     *     
      * @param id_regola
      *     
      * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.RegoleOroByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Regole_OroByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    RegoleOroByKeyFluentHelper getRegoleOroByKey(final String id_regola);
+    Regole_OroByKeyFluentHelper getRegole_OroByKey(final String company_code, final String id_regola);
 
     /**
-     * Create a new {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entity and save it to the S/4HANA system.
      * 
-     * @param regoleOro
-     *     {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entity object that will be created in the S/4HANA system.
+     * @param regole_Oro
+     *     {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entity object that will be created in the S/4HANA system.
      * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.RegoleOroCreateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Regole_OroCreateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    RegoleOroCreateFluentHelper createRegoleOro(
+    Regole_OroCreateFluentHelper createRegole_Oro(
         @Nonnull
-        final RegoleOro regoleOro);
+        final Regole_Oro regole_Oro);
 
     /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entity and save it to the S/4HANA system.
      * 
-     * @param regoleOro
-     *     {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entity object that will be updated in the S/4HANA system.
+     * @param regole_Oro
+     *     {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entity object that will be updated in the S/4HANA system.
      * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.RegoleOroUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Regole_OroUpdateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    RegoleOroUpdateFluentHelper updateRegoleOro(
+    Regole_OroUpdateFluentHelper updateRegole_Oro(
         @Nonnull
-        final RegoleOro regoleOro);
+        final Regole_Oro regole_Oro);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entity in the S/4HANA system.
      * 
-     * @param regoleOro
-     *     {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entity object that will be deleted in the S/4HANA system.
+     * @param regole_Oro
+     *     {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entity object that will be deleted in the S/4HANA system.
      * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.RegoleOroDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Regole_OroDeleteFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    RegoleOroDeleteFluentHelper deleteRegoleOro(
+    Regole_OroDeleteFluentHelper deleteRegole_Oro(
         @Nonnull
-        final RegoleOro regoleOro);
+        final Regole_Oro regole_Oro);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Regole_Oro_DescrFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Regole_Oro_DescrFluentHelper getAllRegole_Oro_Descr();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entity using key fields.
+     * 
+     * @param id_regola
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Regole_Oro_DescrByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Regole_Oro_DescrByKeyFluentHelper getRegole_Oro_DescrByKey(final String language_key, final String id_regola);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entity and save it to the S/4HANA system.
+     * 
+     * @param regole_Oro_Descr
+     *     {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Regole_Oro_DescrCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Regole_Oro_DescrCreateFluentHelper createRegole_Oro_Descr(
+        @Nonnull
+        final Regole_Oro_Descr regole_Oro_Descr);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entity and save it to the S/4HANA system.
+     * 
+     * @param regole_Oro_Descr
+     *     {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Regole_Oro_DescrUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Regole_Oro_DescrUpdateFluentHelper updateRegole_Oro_Descr(
+        @Nonnull
+        final Regole_Oro_Descr regole_Oro_Descr);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entity in the S/4HANA system.
+     * 
+     * @param regole_Oro_Descr
+     *     {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Regole_Oro_DescrDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Regole_Oro_DescrDeleteFluentHelper deleteRegole_Oro_Descr(
+        @Nonnull
+        final Regole_Oro_Descr regole_Oro_Descr);
 
     /**
      * Fetch multiple {@link vdm.namespaces.inscancantieri.Sezionamento Sezionamento} entities.
@@ -3033,13 +3506,15 @@ public interface InSCANCantieriService
      * 
      * @param idCantiere
      *     
+     * @param company_code
+     *     
      * @param idSezionamento
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Sezionamento Sezionamento} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.SezionamentoByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    SezionamentoByKeyFluentHelper getSezionamentoByKey(final UUID idSezionamento, final String idCantiere);
+    SezionamentoByKeyFluentHelper getSezionamentoByKey(final String company_code, final UUID idSezionamento, final String idCantiere);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Sezionamento Sezionamento} entity and save it to the S/4HANA system.
@@ -3092,6 +3567,8 @@ public interface InSCANCantieriService
     /**
      * Fetch a single {@link vdm.namespaces.inscancantieri.SezionamentoRegole SezionamentoRegole} entity using key fields.
      * 
+     * @param company_code
+     *     
      * @param idSezionamento
      *     
      * @param idRegola
@@ -3100,7 +3577,7 @@ public interface InSCANCantieriService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.SezionamentoRegole SezionamentoRegole} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.SezionamentoRegoleByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    SezionamentoRegoleByKeyFluentHelper getSezionamentoRegoleByKey(final UUID idSezionamento, final String idRegola);
+    SezionamentoRegoleByKeyFluentHelper getSezionamentoRegoleByKey(final String company_code, final UUID idSezionamento, final String idRegola);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.SezionamentoRegole SezionamentoRegole} entity and save it to the S/4HANA system.
@@ -3155,13 +3632,13 @@ public interface InSCANCantieriService
      * 
      * @param id_stato_cantiere
      *     
-     * @param lingua
+     * @param language_key
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.StatoCantiere StatoCantiere} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.StatoCantiereByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    StatoCantiereByKeyFluentHelper getStatoCantiereByKey(final String lingua, final String id_stato_cantiere);
+    StatoCantiereByKeyFluentHelper getStatoCantiereByKey(final String language_key, final String id_stato_cantiere);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.StatoCantiere StatoCantiere} entity and save it to the S/4HANA system.
@@ -3214,15 +3691,15 @@ public interface InSCANCantieriService
     /**
      * Fetch a single {@link vdm.namespaces.inscancantieri.StatoControllo StatoControllo} entity using key fields.
      * 
-     * @param lingua
-     *     
      * @param id_stato_controllo
+     *     
+     * @param language_key
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.StatoControllo StatoControllo} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.StatoControlloByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    StatoControlloByKeyFluentHelper getStatoControlloByKey(final String lingua, final String id_stato_controllo);
+    StatoControlloByKeyFluentHelper getStatoControlloByKey(final String language_key, final String id_stato_controllo);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.StatoControllo StatoControllo} entity and save it to the S/4HANA system.
@@ -3275,15 +3752,15 @@ public interface InSCANCantieriService
     /**
      * Fetch a single {@link vdm.namespaces.inscancantieri.StatoControllori StatoControllori} entity using key fields.
      * 
-     * @param lingua
-     *     
      * @param stato_controllore
+     *     
+     * @param language_key
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.StatoControllori StatoControllori} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.StatoControlloriByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    StatoControlloriByKeyFluentHelper getStatoControlloriByKey(final String lingua, final String stato_controllore);
+    StatoControlloriByKeyFluentHelper getStatoControlloriByKey(final String language_key, final String stato_controllore);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.StatoControllori StatoControllori} entity and save it to the S/4HANA system.
@@ -3338,6 +3815,8 @@ public interface InSCANCantieriService
      * 
      * @param dataInserimento
      *     
+     * @param company_code
+     *     
      * @param oraInserimento
      *     
      * @param id_cantiere
@@ -3350,7 +3829,7 @@ public interface InSCANCantieriService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.StoricoMezzi StoricoMezzi} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.StoricoMezziByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    StoricoMezziByKeyFluentHelper getStoricoMezziByKey(final String targa, final String id_cantiere, final String id_controllo, final String dataInserimento, final String oraInserimento);
+    StoricoMezziByKeyFluentHelper getStoricoMezziByKey(final String company_code, final String targa, final String id_cantiere, final String id_controllo, final String dataInserimento, final String oraInserimento);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.StoricoMezzi StoricoMezzi} entity and save it to the S/4HANA system.
@@ -3407,6 +3886,8 @@ public interface InSCANCantieriService
      *     
      * @param dataInserimento
      *     
+     * @param company_code
+     *     
      * @param oraInserimento
      *     
      * @param id_cantiere
@@ -3417,7 +3898,7 @@ public interface InSCANCantieriService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.StoricoPersone StoricoPersone} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.StoricoPersoneByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    StoricoPersoneByKeyFluentHelper getStoricoPersoneByKey(final String id_persona, final String id_cantiere, final String id_controllo, final String dataInserimento, final String oraInserimento);
+    StoricoPersoneByKeyFluentHelper getStoricoPersoneByKey(final String company_code, final String id_persona, final String id_cantiere, final String id_controllo, final String dataInserimento, final String oraInserimento);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.StoricoPersone StoricoPersone} entity and save it to the S/4HANA system.
@@ -3472,6 +3953,8 @@ public interface InSCANCantieriService
      * 
      * @param data
      *     
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
      * @param ora
@@ -3480,7 +3963,7 @@ public interface InSCANCantieriService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.StoricoStatiCantiere StoricoStatiCantiere} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.StoricoStatiCantiereByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    StoricoStatiCantiereByKeyFluentHelper getStoricoStatiCantiereByKey(final String id_cantiere, final String data, final String ora);
+    StoricoStatiCantiereByKeyFluentHelper getStoricoStatiCantiereByKey(final String company_code, final String id_cantiere, final String data, final String ora);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.StoricoStatiCantiere StoricoStatiCantiere} entity and save it to the S/4HANA system.
@@ -3520,71 +4003,6 @@ public interface InSCANCantieriService
     StoricoStatiCantiereDeleteFluentHelper deleteStoricoStatiCantiere(
         @Nonnull
         final StoricoStatiCantiere storicoStatiCantiere);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inscancantieri.UOper UOper} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.UOper UOper} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.UOperFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    UOperFluentHelper getAllUOper();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inscancantieri.UOper UOper} entity using key fields.
-     * 
-     * @param zzcLav
-     *     
-     * @param zzgaRe
-     *     
-     * @param zzeknam
-     *     
-     * @param spras
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.UOper UOper} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.UOperByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    UOperByKeyFluentHelper getUOperByKey(final String spras, final String zzgaRe, final String zzcLav, final String zzeknam);
-
-    /**
-     * Create a new {@link vdm.namespaces.inscancantieri.UOper UOper} entity and save it to the S/4HANA system.
-     * 
-     * @param uOper
-     *     {@link vdm.namespaces.inscancantieri.UOper UOper} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.UOper UOper} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.UOperCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    UOperCreateFluentHelper createUOper(
-        @Nonnull
-        final UOper uOper);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.UOper UOper} entity and save it to the S/4HANA system.
-     * 
-     * @param uOper
-     *     {@link vdm.namespaces.inscancantieri.UOper UOper} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.UOper UOper} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.UOperUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    UOperUpdateFluentHelper updateUOper(
-        @Nonnull
-        final UOper uOper);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.UOper UOper} entity in the S/4HANA system.
-     * 
-     * @param uOper
-     *     {@link vdm.namespaces.inscancantieri.UOper UOper} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.UOper UOper} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.UOperDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    UOperDeleteFluentHelper deleteUOper(
-        @Nonnull
-        final UOper uOper);
 
     /**
      * Fetch multiple {@link vdm.namespaces.inscancantieri.ViewIndiceRischio ViewIndiceRischio} entities.
@@ -3644,67 +4062,6 @@ public interface InSCANCantieriService
     ViewIndiceRischioDeleteFluentHelper deleteViewIndiceRischio(
         @Nonnull
         final ViewIndiceRischio viewIndiceRischio);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inscancantieri.Zona Zona} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.Zona Zona} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.ZonaFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    ZonaFluentHelper getAllZona();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inscancantieri.Zona Zona} entity using key fields.
-     * 
-     * @param ingrp
-     *     
-     * @param iwerk
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Zona Zona} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.ZonaByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    ZonaByKeyFluentHelper getZonaByKey(final String iwerk, final String ingrp);
-
-    /**
-     * Create a new {@link vdm.namespaces.inscancantieri.Zona Zona} entity and save it to the S/4HANA system.
-     * 
-     * @param zona
-     *     {@link vdm.namespaces.inscancantieri.Zona Zona} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.Zona Zona} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.ZonaCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    ZonaCreateFluentHelper createZona(
-        @Nonnull
-        final Zona zona);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.Zona Zona} entity and save it to the S/4HANA system.
-     * 
-     * @param zona
-     *     {@link vdm.namespaces.inscancantieri.Zona Zona} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.Zona Zona} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.ZonaUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    ZonaUpdateFluentHelper updateZona(
-        @Nonnull
-        final Zona zona);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.Zona Zona} entity in the S/4HANA system.
-     * 
-     * @param zona
-     *     {@link vdm.namespaces.inscancantieri.Zona Zona} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.Zona Zona} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.ZonaDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    ZonaDeleteFluentHelper deleteZona(
-        @Nonnull
-        final Zona zona);
 
     /**
      * Fetch multiple {@link vdm.namespaces.inscancantieri.CountCantieriCheckIn CountCantieriCheckIn} entities.
@@ -3779,6 +4136,8 @@ public interface InSCANCantieriService
      * 
      * @param cQIinf
      *     
+     * @param company_code
+     *     
      * @param cQIsup
      *     
      * @param gruppoAttivita
@@ -3787,7 +4146,7 @@ public interface InSCANCantieriService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.FrequenzaIspezioniMG FrequenzaIspezioniMG} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.FrequenzaIspezioniMGByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    FrequenzaIspezioniMGByKeyFluentHelper getFrequenzaIspezioniMGByKey(final String gruppoAttivita, final String cQIinf, final String cQIsup);
+    FrequenzaIspezioniMGByKeyFluentHelper getFrequenzaIspezioniMGByKey(final String company_code, final String gruppoAttivita, final String cQIinf, final String cQIsup);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.FrequenzaIspezioniMG FrequenzaIspezioniMG} entity and save it to the S/4HANA system.
@@ -3827,6 +4186,577 @@ public interface InSCANCantieriService
     FrequenzaIspezioniMGDeleteFluentHelper deleteFrequenzaIspezioniMG(
         @Nonnull
         final FrequenzaIspezioniMG frequenzaIspezioniMG);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegnoFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAnagraficaCondizioniSostegnoFluentHelper getAllJoinAnagraficaCondizioniSostegno();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity using key fields.
+     * 
+     * @param idCodice
+     *     
+     * @param company_code
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegnoByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAnagraficaCondizioniSostegnoByKeyFluentHelper getJoinAnagraficaCondizioniSostegnoByKey(final String idCodice, final String company_code, final String language_key);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity and save it to the S/4HANA system.
+     * 
+     * @param joinAnagraficaCondizioniSostegno
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegnoCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAnagraficaCondizioniSostegnoCreateFluentHelper createJoinAnagraficaCondizioniSostegno(
+        @Nonnull
+        final JoinAnagraficaCondizioniSostegno joinAnagraficaCondizioniSostegno);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity and save it to the S/4HANA system.
+     * 
+     * @param joinAnagraficaCondizioniSostegno
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegnoUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAnagraficaCondizioniSostegnoUpdateFluentHelper updateJoinAnagraficaCondizioniSostegno(
+        @Nonnull
+        final JoinAnagraficaCondizioniSostegno joinAnagraficaCondizioniSostegno);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity in the S/4HANA system.
+     * 
+     * @param joinAnagraficaCondizioniSostegno
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegnoDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAnagraficaCondizioniSostegnoDeleteFluentHelper deleteJoinAnagraficaCondizioniSostegno(
+        @Nonnull
+        final JoinAnagraficaCondizioniSostegno joinAnagraficaCondizioniSostegno);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAnagraficaProfiliFluentHelper getAllJoinAnagraficaProfili();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity using key fields.
+     * 
+     * @param id_profilo
+     *     
+     * @param company_code
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAnagraficaProfiliByKeyFluentHelper getJoinAnagraficaProfiliByKey(final String id_profilo, final String company_code, final String language_key);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity and save it to the S/4HANA system.
+     * 
+     * @param joinAnagraficaProfili
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAnagraficaProfiliCreateFluentHelper createJoinAnagraficaProfili(
+        @Nonnull
+        final JoinAnagraficaProfili joinAnagraficaProfili);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity and save it to the S/4HANA system.
+     * 
+     * @param joinAnagraficaProfili
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAnagraficaProfiliUpdateFluentHelper updateJoinAnagraficaProfili(
+        @Nonnull
+        final JoinAnagraficaProfili joinAnagraficaProfili);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity in the S/4HANA system.
+     * 
+     * @param joinAnagraficaProfili
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAnagraficaProfiliDeleteFluentHelper deleteJoinAnagraficaProfili(
+        @Nonnull
+        final JoinAnagraficaProfili joinAnagraficaProfili);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControlloreFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAnagraficaProfiliControlloreFluentHelper getAllJoinAnagraficaProfiliControllore();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity using key fields.
+     * 
+     * @param company_code
+     *     
+     * @param codiceProfilo
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControlloreByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAnagraficaProfiliControlloreByKeyFluentHelper getJoinAnagraficaProfiliControlloreByKey(final String codiceProfilo, final String company_code, final String language_key);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity and save it to the S/4HANA system.
+     * 
+     * @param joinAnagraficaProfiliControllore
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControlloreCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAnagraficaProfiliControlloreCreateFluentHelper createJoinAnagraficaProfiliControllore(
+        @Nonnull
+        final JoinAnagraficaProfiliControllore joinAnagraficaProfiliControllore);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity and save it to the S/4HANA system.
+     * 
+     * @param joinAnagraficaProfiliControllore
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControlloreUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAnagraficaProfiliControlloreUpdateFluentHelper updateJoinAnagraficaProfiliControllore(
+        @Nonnull
+        final JoinAnagraficaProfiliControllore joinAnagraficaProfiliControllore);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity in the S/4HANA system.
+     * 
+     * @param joinAnagraficaProfiliControllore
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControlloreDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAnagraficaProfiliControlloreDeleteFluentHelper deleteJoinAnagraficaProfiliControllore(
+        @Nonnull
+        final JoinAnagraficaProfiliControllore joinAnagraficaProfiliControllore);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevataFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAttivitaRilevataFluentHelper getAllJoinAttivitaRilevata();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity using key fields.
+     * 
+     * @param company_code
+     *     
+     * @param id_AttivitaRilevata
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevataByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAttivitaRilevataByKeyFluentHelper getJoinAttivitaRilevataByKey(final String id_AttivitaRilevata, final String company_code, final String language_key);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity and save it to the S/4HANA system.
+     * 
+     * @param joinAttivitaRilevata
+     *     {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevataCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAttivitaRilevataCreateFluentHelper createJoinAttivitaRilevata(
+        @Nonnull
+        final JoinAttivitaRilevata joinAttivitaRilevata);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity and save it to the S/4HANA system.
+     * 
+     * @param joinAttivitaRilevata
+     *     {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevataUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAttivitaRilevataUpdateFluentHelper updateJoinAttivitaRilevata(
+        @Nonnull
+        final JoinAttivitaRilevata joinAttivitaRilevata);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity in the S/4HANA system.
+     * 
+     * @param joinAttivitaRilevata
+     *     {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevataDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinAttivitaRilevataDeleteFluentHelper deleteJoinAttivitaRilevata(
+        @Nonnull
+        final JoinAttivitaRilevata joinAttivitaRilevata);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinInfortuniFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinInfortuniFluentHelper getAllJoinInfortuni();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity using key fields.
+     * 
+     * @param idInfortunio
+     *     
+     * @param impresa
+     *     
+     * @param company_code
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinInfortuniByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinInfortuniByKeyFluentHelper getJoinInfortuniByKey(final String idInfortunio, final String company_code, final String impresa, final String language_key);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity and save it to the S/4HANA system.
+     * 
+     * @param joinInfortuni
+     *     {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinInfortuniCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinInfortuniCreateFluentHelper createJoinInfortuni(
+        @Nonnull
+        final JoinInfortuni joinInfortuni);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity and save it to the S/4HANA system.
+     * 
+     * @param joinInfortuni
+     *     {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinInfortuniUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinInfortuniUpdateFluentHelper updateJoinInfortuni(
+        @Nonnull
+        final JoinInfortuni joinInfortuni);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity in the S/4HANA system.
+     * 
+     * @param joinInfortuni
+     *     {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinInfortuniDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinInfortuniDeleteFluentHelper deleteJoinInfortuni(
+        @Nonnull
+        final JoinInfortuni joinInfortuni);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_Attivita_CantiereFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Join_Attivita_CantiereFluentHelper getAllJoin_Attivita_Cantiere();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity using key fields.
+     * 
+     * @param num_doc_sap_origine
+     *     
+     * @param item_attivita
+     *     
+     * @param company_code
+     *     
+     * @param id_cantiere
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_Attivita_CantiereByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Join_Attivita_CantiereByKeyFluentHelper getJoin_Attivita_CantiereByKey(final String item_attivita, final String company_code, final String id_cantiere, final String num_doc_sap_origine, final String language_key);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity and save it to the S/4HANA system.
+     * 
+     * @param join_Attivita_Cantiere
+     *     {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_Attivita_CantiereCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Join_Attivita_CantiereCreateFluentHelper createJoin_Attivita_Cantiere(
+        @Nonnull
+        final Join_Attivita_Cantiere join_Attivita_Cantiere);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity and save it to the S/4HANA system.
+     * 
+     * @param join_Attivita_Cantiere
+     *     {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_Attivita_CantiereUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Join_Attivita_CantiereUpdateFluentHelper updateJoin_Attivita_Cantiere(
+        @Nonnull
+        final Join_Attivita_Cantiere join_Attivita_Cantiere);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity in the S/4HANA system.
+     * 
+     * @param join_Attivita_Cantiere
+     *     {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_Attivita_CantiereDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Join_Attivita_CantiereDeleteFluentHelper deleteJoin_Attivita_Cantiere(
+        @Nonnull
+        final Join_Attivita_Cantiere join_Attivita_Cantiere);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_PJE_AnagraficheFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Join_PJE_AnagraficheFluentHelper getAllJoin_PJE_Anagrafiche();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity using key fields.
+     * 
+     * @param codSezione
+     *     
+     * @param company_code
+     *     
+     * @param language_key
+     *     
+     * @param codVoce
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_PJE_AnagraficheByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Join_PJE_AnagraficheByKeyFluentHelper getJoin_PJE_AnagraficheByKey(final String codVoce, final String company_code, final String codSezione, final String language_key);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity and save it to the S/4HANA system.
+     * 
+     * @param join_PJE_Anagrafiche
+     *     {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_PJE_AnagraficheCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Join_PJE_AnagraficheCreateFluentHelper createJoin_PJE_Anagrafiche(
+        @Nonnull
+        final Join_PJE_Anagrafiche join_PJE_Anagrafiche);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity and save it to the S/4HANA system.
+     * 
+     * @param join_PJE_Anagrafiche
+     *     {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_PJE_AnagraficheUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Join_PJE_AnagraficheUpdateFluentHelper updateJoin_PJE_Anagrafiche(
+        @Nonnull
+        final Join_PJE_Anagrafiche join_PJE_Anagrafiche);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity in the S/4HANA system.
+     * 
+     * @param join_PJE_Anagrafiche
+     *     {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_PJE_AnagraficheDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Join_PJE_AnagraficheDeleteFluentHelper deleteJoin_PJE_Anagrafiche(
+        @Nonnull
+        final Join_PJE_Anagrafiche join_PJE_Anagrafiche);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_Regole_OroFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Join_Regole_OroFluentHelper getAllJoin_Regole_Oro();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity using key fields.
+     * 
+     * @param company_code
+     *     
+     * @param id_regola
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_Regole_OroByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Join_Regole_OroByKeyFluentHelper getJoin_Regole_OroByKey(final String id_regola, final String company_code, final String language_key);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity and save it to the S/4HANA system.
+     * 
+     * @param join_Regole_Oro
+     *     {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_Regole_OroCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Join_Regole_OroCreateFluentHelper createJoin_Regole_Oro(
+        @Nonnull
+        final Join_Regole_Oro join_Regole_Oro);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity and save it to the S/4HANA system.
+     * 
+     * @param join_Regole_Oro
+     *     {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_Regole_OroUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Join_Regole_OroUpdateFluentHelper updateJoin_Regole_Oro(
+        @Nonnull
+        final Join_Regole_Oro join_Regole_Oro);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity in the S/4HANA system.
+     * 
+     * @param join_Regole_Oro
+     *     {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_Regole_OroDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Join_Regole_OroDeleteFluentHelper deleteJoin_Regole_Oro(
+        @Nonnull
+        final Join_Regole_Oro join_Regole_Oro);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSEFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ListaControlloriNonHSEFluentHelper getAllListaControlloriNonHSE();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entity using key fields.
+     * 
+     * @param profilo
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSEByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ListaControlloriNonHSEByKeyFluentHelper getListaControlloriNonHSEByKey(final String profilo);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entity and save it to the S/4HANA system.
+     * 
+     * @param listaControlloriNonHSE
+     *     {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSECreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ListaControlloriNonHSECreateFluentHelper createListaControlloriNonHSE(
+        @Nonnull
+        final ListaControlloriNonHSE listaControlloriNonHSE);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entity and save it to the S/4HANA system.
+     * 
+     * @param listaControlloriNonHSE
+     *     {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSEUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ListaControlloriNonHSEUpdateFluentHelper updateListaControlloriNonHSE(
+        @Nonnull
+        final ListaControlloriNonHSE listaControlloriNonHSE);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entity in the S/4HANA system.
+     * 
+     * @param listaControlloriNonHSE
+     *     {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entity. To perform execution, call the {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSEDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ListaControlloriNonHSEDeleteFluentHelper deleteListaControlloriNonHSE(
+        @Nonnull
+        final ListaControlloriNonHSE listaControlloriNonHSE);
 
     /**
      * Fetch multiple {@link vdm.namespaces.inscancantieri.ListaPreposti ListaPreposti} entities.

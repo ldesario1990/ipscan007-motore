@@ -28,6 +28,8 @@ public class ControlloDaPianificazioneByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione ControlloDaPianificazione} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code ControlloDaPianificazione}
      * @param id_controllo
@@ -35,8 +37,9 @@ public class ControlloDaPianificazioneByKeyFluentHelper
      */
     public ControlloDaPianificazioneByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_controllo) {
+        final String servicePath, final String companyCode, final String id_controllo) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("id_controllo", id_controllo);
     }
 

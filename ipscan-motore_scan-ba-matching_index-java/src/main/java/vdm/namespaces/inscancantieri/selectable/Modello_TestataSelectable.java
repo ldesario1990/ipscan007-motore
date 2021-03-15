@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.Modello_Testata;
  * <li>{@link vdm.namespaces.inscancantieri.Modello_Testata#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Modello_Testata#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Modello_Testata#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Modello_Testata#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Modello_Testata#ID_MODELLO ID_MODELLO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Modello_Testata#AREA AREA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Modello_Testata#ZONA ZONA}</li>

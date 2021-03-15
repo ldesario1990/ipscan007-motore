@@ -17,11 +17,12 @@ import vdm.namespaces.inscanchecklist.TipologiaControllo;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanchecklist.TipologiaControllo#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TipologiaControllo#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TipologiaControllo#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.TipologiaControllo#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TipologiaControllo#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TipologiaControllo#ID_TIPOLOGIA ID_TIPOLOGIA}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.TipologiaControllo#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.TipologiaControllo#DESCRIZIONE DESCRIZIONE}</li>
  * </ul>
  * 

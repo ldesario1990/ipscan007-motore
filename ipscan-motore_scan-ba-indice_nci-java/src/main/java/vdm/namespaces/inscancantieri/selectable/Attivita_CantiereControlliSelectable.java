@@ -21,11 +21,11 @@ import vdm.namespaces.inscancantieri.Attivita_CantiereControlli;
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#ITEM_ATTIVITA ITEM_ATTIVITA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#ID_CONTROLLO ID_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#CODICE_ATTIVITA CODICE_ATTIVITA}</li>
- * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#DESCRIZIONE_ATTIVITA DESCRIZIONE_ATTIVITA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#STATO_ATTIVITA STATO_ATTIVITA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#POSIZIONE_LCL POSIZIONE_LCL}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#NOTA NOTA}</li>
@@ -33,15 +33,12 @@ import vdm.namespaces.inscancantieri.Attivita_CantiereControlli;
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#DATA_STATO DATA_STATO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#ORA_STATO ORA_STATO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#CODICE_IMPIANTO CODICE_IMPIANTO}</li>
- * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#DESCRIZIONE_IMPIANTO DESCRIZIONE_IMPIANTO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#SELEZIONATO_PREPOSTO SELEZIONATO_PREPOSTO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#SELEZIONATO_CONTROLLORE SELEZIONATO_CONTROLLORE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#NUM_DOC_SAP_ORIGINE NUM_DOC_SAP_ORIGINE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#CFT_UBICAZIONE CFT_UBICAZIONE}</li>
- * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#CFT_DESCRIZIONE CFT_DESCRIZIONE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#GRUPPO_MERCI GRUPPO_MERCI}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#SEDE_TECNICA SEDE_TECNICA}</li>
- * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#SEDE_TECNICA_DESCRIZIONE SEDE_TECNICA_DESCRIZIONE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#TIPOLOGIA_IMPIANTO TIPOLOGIA_IMPIANTO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#SEZIONE SEZIONE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#PARTE PARTE}</li>

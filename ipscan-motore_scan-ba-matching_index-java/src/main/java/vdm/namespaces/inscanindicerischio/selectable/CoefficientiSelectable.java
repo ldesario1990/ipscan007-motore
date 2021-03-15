@@ -17,13 +17,13 @@ import vdm.namespaces.inscanindicerischio.Coefficienti;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanindicerischio.Coefficienti#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Coefficienti#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Coefficienti#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.Coefficienti#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Coefficienti#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.Coefficienti#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Coefficienti#ID_TAB ID_TAB}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Coefficienti#ID_COEFF ID_COEFF}</li>
- * <li>{@link vdm.namespaces.inscanindicerischio.Coefficienti#DESCRIZIONE DESCRIZIONE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Coefficienti#VALORE VALORE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Coefficienti#ORDINAMENTO_CAMPO ORDINAMENTO_CAMPO}</li>
  * </ul>

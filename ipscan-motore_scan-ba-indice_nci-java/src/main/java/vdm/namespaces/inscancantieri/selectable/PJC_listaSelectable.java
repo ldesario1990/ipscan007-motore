@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.PJC_lista;
  * <li>{@link vdm.namespaces.inscancantieri.PJC_lista#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJC_lista#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJC_lista#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.PJC_lista#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJC_lista#ID_CODICE ID_CODICE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJC_lista#DESCRIZIONE DESCRIZIONE}</li>
  * </ul>

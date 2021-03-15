@@ -17,10 +17,11 @@ import vdm.namespaces.inscanindicerischio.CoefficientiCorrettivi;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanindicerischio.CoefficientiCorrettivi#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.CoefficientiCorrettivi#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.CoefficientiCorrettivi#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.CoefficientiCorrettivi#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.CoefficientiCorrettivi#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.CoefficientiCorrettivi#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.CoefficientiCorrettivi#ID_INSERIMENTO ID_INSERIMENTO}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.CoefficientiCorrettivi#COEFF_ATTIVITA COEFF_ATTIVITA}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.CoefficientiCorrettivi#COEFF_IMPIANTI COEFF_IMPIANTI}</li>

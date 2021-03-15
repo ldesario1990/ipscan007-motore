@@ -156,6 +156,23 @@ public class RegoleCantiere
      */
     public final static RegoleCantiereField<String> MODIFIED_BY = new RegoleCantiereField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static RegoleCantiereField<String> COMPANY_CODE = new RegoleCantiereField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 40 <p>Original property name from the Odata EDM: <b>id_cantiere</b></p>
      * 
      * @return
@@ -542,21 +559,21 @@ public class RegoleCantiere
      */
     public final static RegoleCantiereField<String> REGOLA_CONFERMATA = new RegoleCantiereField<String>("regolaConfermata");
     /**
-     * Navigation property <b>Regole_Oro</b> for <b>RegoleCantiere</b> to single <b>RegoleOro</b>.
+     * Navigation property <b>join_Regole_Oro</b> for <b>RegoleCantiere</b> to single <b>Join_Regole_Oro</b>.
      * 
      */
-    @SerializedName("Regole_Oro")
-    @JsonProperty("Regole_Oro")
-    @ODataField(odataName = "Regole_Oro")
+    @SerializedName("join_Regole_Oro")
+    @JsonProperty("join_Regole_Oro")
+    @ODataField(odataName = "join_Regole_Oro")
     @Nullable
     @Getter(AccessLevel.NONE)
     @Setter(AccessLevel.NONE)
-    private RegoleOro toRegole_Oro;
+    private Join_Regole_Oro toJoin_Regole_Oro;
     /**
-     * Use with available fluent helpers to apply the <b>Regole_Oro</b> navigation property to query operations.
+     * Use with available fluent helpers to apply the <b>join_Regole_Oro</b> navigation property to query operations.
      * 
      */
-    public final static RegoleCantiereOneToOneLink<RegoleOro> TO_REGOLE_ORO = new RegoleCantiereOneToOneLink<RegoleOro>("Regole_Oro");
+    public final static RegoleCantiereOneToOneLink<Join_Regole_Oro> TO_JOIN_REGOLE_ORO = new RegoleCantiereOneToOneLink<Join_Regole_Oro>("join_Regole_Oro");
 
     /**
      * {@inheritDoc}
@@ -618,6 +635,19 @@ public class RegoleCantiere
         final String modifiedBy) {
         rememberChangedField("modifiedBy", this.modifiedBy);
         this.modifiedBy = modifiedBy;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
     }
 
     /**
@@ -941,6 +971,7 @@ public class RegoleCantiere
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("id_cantiere", getId_cantiere());
         result.put("id", getId());
         return result;
@@ -954,6 +985,7 @@ public class RegoleCantiere
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("id_cantiere", getId_cantiere());
         values.put("id", getId());
         values.put("id_regola", getId_regola());
@@ -1008,6 +1040,12 @@ public class RegoleCantiere
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
                 }
             }
             if (values.containsKey("id_cantiere")) {
@@ -1160,15 +1198,15 @@ public class RegoleCantiere
         }
         // navigation properties
         {
-            if ((values).containsKey("Regole_Oro")) {
-                final Object value = (values).remove("Regole_Oro");
+            if ((values).containsKey("join_Regole_Oro")) {
+                final Object value = (values).remove("join_Regole_Oro");
                 if (value instanceof Map) {
-                    if (toRegole_Oro == null) {
-                        toRegole_Oro = new RegoleOro();
+                    if (toJoin_Regole_Oro == null) {
+                        toJoin_Regole_Oro = new Join_Regole_Oro();
                     }
                     @SuppressWarnings("unchecked")
                     final Map<String, Object> inputMap = ((Map<String, Object> ) value);
-                    toRegole_Oro.fromMap(inputMap);
+                    toJoin_Regole_Oro.fromMap(inputMap);
                 }
             }
         }
@@ -1263,89 +1301,91 @@ public class RegoleCantiere
     @Override
     protected Map<String, Object> toMapOfNavigationProperties() {
         final Map<String, Object> values = super.toMapOfNavigationProperties();
-        if (toRegole_Oro!= null) {
-            (values).put("Regole_Oro", toRegole_Oro);
+        if (toJoin_Regole_Oro!= null) {
+            (values).put("join_Regole_Oro", toJoin_Regole_Oro);
         }
         return values;
     }
 
     /**
-     * Fetches the <b>RegoleOro</b> entity (one to one) associated with this entity. This corresponds to the OData navigation property <b>Regole_Oro</b>.
+     * Fetches the <b>Join_Regole_Oro</b> entity (one to one) associated with this entity. This corresponds to the OData navigation property <b>join_Regole_Oro</b>.
      * <p>
      * Please note: This method will not cache or persist the query results.
      * 
      * @return
-     *     The single associated <b>RegoleOro</b> entity, or {@code null} if an entity is not associated. 
+     *     The single associated <b>Join_Regole_Oro</b> entity, or {@code null} if an entity is not associated. 
      * @throws ODataException
      *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
      */
     @Nullable
-    public RegoleOro fetchRegole_Oro()
+    public Join_Regole_Oro fetchJoin_Regole_Oro()
         throws ODataException
     {
         final ErpConfigContext erpConfigContext = getErpConfigContext();
         if (erpConfigContext == null) {
-            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type RegoleOro.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
+            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type Join_Regole_Oro.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
         }
         final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
         odataResourceUrl.append("(");
-        odataResourceUrl.append("id_cantiere=");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_cantiere=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
         odataResourceUrl.append(",id=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.Guid).toUri(id));
         odataResourceUrl.append(")/");
-        odataResourceUrl.append("Regole_Oro");
+        odataResourceUrl.append("join_Regole_Oro");
         final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();
         final ODataQuery query = builder.build();
         final ODataQueryResult result = query.execute(erpConfigContext);
-        final RegoleOro entity = result.as(RegoleOro.class);
+        final Join_Regole_Oro entity = result.as(Join_Regole_Oro.class);
         entity.attachToService(getServicePathForFetch(), erpConfigContext);
         return entity;
     }
 
     /**
-     * Retrieval of associated <b>RegoleOro</b> entity (one to one). This corresponds to the OData navigation property <b>Regole_Oro</b>.
+     * Retrieval of associated <b>Join_Regole_Oro</b> entity (one to one). This corresponds to the OData navigation property <b>join_Regole_Oro</b>.
      * <p>
-     * If the navigation property <b>Regole_Oro</b> of a queried <b>RegoleCantiere</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * If the navigation property <b>join_Regole_Oro</b> of a queried <b>RegoleCantiere</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
      * <p>
      * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
      * 
      * @return
-     *     List of associated <b>RegoleOro</b> entity.
+     *     List of associated <b>Join_Regole_Oro</b> entity.
      * @throws ODataException
      *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
      */
     @Nullable
-    public RegoleOro getRegole_OroOrFetch()
+    public Join_Regole_Oro getJoin_Regole_OroOrFetch()
         throws ODataException
     {
-        if (toRegole_Oro == null) {
-            toRegole_Oro = fetchRegole_Oro();
+        if (toJoin_Regole_Oro == null) {
+            toJoin_Regole_Oro = fetchJoin_Regole_Oro();
         }
-        return toRegole_Oro;
+        return toJoin_Regole_Oro;
     }
 
     /**
-     * Retrieval of associated <b>RegoleOro</b> entity (one to one). This corresponds to the OData navigation property <b>Regole_Oro</b>.
+     * Retrieval of associated <b>Join_Regole_Oro</b> entity (one to one). This corresponds to the OData navigation property <b>join_Regole_Oro</b>.
      * <p>
      * If the navigation property for an entity <b>RegoleCantiere</b> has not been resolved yet, this method will <b>not query</b> further information. Instead its <code>Optional</code> result state will be <code>empty</code>.
      * 
      * @return
-     *     If the information for navigation property <b>Regole_Oro</b> is already loaded, the result will contain the <b>RegoleOro</b> entity. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
+     *     If the information for navigation property <b>join_Regole_Oro</b> is already loaded, the result will contain the <b>Join_Regole_Oro</b> entity. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
      */
     @Nonnull
-    public Optional<RegoleOro> getRegole_OroIfPresent() {
-        return Optional.ofNullable(toRegole_Oro);
+    public Optional<Join_Regole_Oro> getJoin_Regole_OroIfPresent() {
+        return Optional.ofNullable(toJoin_Regole_Oro);
     }
 
     /**
-     * Overwrites the associated <b>RegoleOro</b> entity for the loaded navigation property <b>Regole_Oro</b>.
+     * Overwrites the associated <b>Join_Regole_Oro</b> entity for the loaded navigation property <b>join_Regole_Oro</b>.
      * 
      * @param value
-     *     New <b>RegoleOro</b> entity.
+     *     New <b>Join_Regole_Oro</b> entity.
      */
-    public void setRegole_Oro(final RegoleOro value) {
-        toRegole_Oro = value;
+    public void setJoin_Regole_Oro(final Join_Regole_Oro value) {
+        toJoin_Regole_Oro = value;
     }
 
 
@@ -1355,24 +1395,24 @@ public class RegoleCantiere
      */
     public final static class RegoleCantiereBuilder {
 
-        private RegoleOro toRegole_Oro;
+        private Join_Regole_Oro toJoin_Regole_Oro;
 
-        private RegoleCantiere.RegoleCantiereBuilder toRegole_Oro(final RegoleOro value) {
-            toRegole_Oro = value;
+        private RegoleCantiere.RegoleCantiereBuilder toJoin_Regole_Oro(final Join_Regole_Oro value) {
+            toJoin_Regole_Oro = value;
             return this;
         }
 
         /**
-         * Navigation property <b>Regole_Oro</b> for <b>RegoleCantiere</b> to single <b>RegoleOro</b>.
+         * Navigation property <b>join_Regole_Oro</b> for <b>RegoleCantiere</b> to single <b>Join_Regole_Oro</b>.
          * 
          * @param value
-         *     The RegoleOro to build this RegoleCantiere with.
+         *     The Join_Regole_Oro to build this RegoleCantiere with.
          * @return
          *     This Builder to allow for a fluent interface.
          */
         @Nonnull
-        public RegoleCantiere.RegoleCantiereBuilder regole_Oro(final RegoleOro value) {
-            return toRegole_Oro(value);
+        public RegoleCantiere.RegoleCantiereBuilder join_Regole_Oro(final Join_Regole_Oro value) {
+            return toJoin_Regole_Oro(value);
         }
 
     }

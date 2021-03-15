@@ -189,6 +189,22 @@ public class Attivita
      */
     public final static AttivitaField<String> DESCRIZIONE_ATTIVITA = new AttivitaField<String>("descrizioneAttivita");
     /**
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * 
+     * @return
+     *     The language_key contained in this entity.
+     */
+    @SerializedName("language_key")
+    @JsonProperty("language_key")
+    @Nullable
+    @ODataField(odataName = "language_key")
+    private String language_key;
+    /**
+     * Use with available fluent helpers to apply the <b>language_key</b> field to query operations.
+     * 
+     */
+    public final static AttivitaField<String> LANGUAGE_KEY = new AttivitaField<String>("language_key");
+    /**
      * Navigation property <b>AttivitaRischio</b> for <b>Attivita</b> to multiple <b>AttivitaRischio</b>.
      * 
      */
@@ -292,6 +308,19 @@ public class Attivita
         this.descrizioneAttivita = descrizioneAttivita;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * 
+     * @param language_key
+     *     The language_key to set.
+     */
+    public void setLanguage_key(
+        @Nullable
+        final String language_key) {
+        rememberChangedField("language_key", this.language_key);
+        this.language_key = language_key;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "Attivita";
@@ -315,6 +344,7 @@ public class Attivita
         values.put("modifiedBy", getModifiedBy());
         values.put("idAttivita", getIdAttivita());
         values.put("descrizioneAttivita", getDescrizioneAttivita());
+        values.put("language_key", getLanguage_key());
         return values;
     }
 
@@ -357,6 +387,12 @@ public class Attivita
                 final Object value = values.remove("descrizioneAttivita");
                 if ((value == null)||(!value.equals(getDescrizioneAttivita()))) {
                     setDescrizioneAttivita(((String) value));
+                }
+            }
+            if (values.containsKey("language_key")) {
+                final Object value = values.remove("language_key");
+                if ((value == null)||(!value.equals(getLanguage_key()))) {
+                    setLanguage_key(((String) value));
                 }
             }
         }

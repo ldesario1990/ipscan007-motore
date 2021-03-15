@@ -28,6 +28,8 @@ public class RipresaDatiStoricoByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscancontrolli.RipresaDatiStorico RipresaDatiStorico} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param contratto
      *     
      * @param partitaIva
@@ -41,8 +43,9 @@ public class RipresaDatiStoricoByKeyFluentHelper
      */
     public RipresaDatiStoricoByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String codiceSap, final String contratto, final String partitaIva, final Integer mese) {
+        final String servicePath, final String companyCode, final String codiceSap, final String contratto, final String partitaIva, final Integer mese) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("codiceSap", codiceSap);
         this.key.put("contratto", contratto);
         this.key.put("partitaIva", partitaIva);

@@ -1,796 +1,886 @@
 {
-    "version": {
-        "csn": "1.0"
+  "definitions": {
+    "in_SCAN_Motore_Calcolo": {
+      "kind": "service"
     },
-    "definitions": {
-        "CatalogServiceMSC.NonConformityIndex": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "soggetto_controllo": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 20
-                },
-                "CodTipoIndice": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "tipo": {
-                    "type": "cds.String",
-                    "length": 1
-                },
-                "Indice": {
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "numG": {
-                    "type": "cds.Integer"
-                },
-                "numGG": {
-                    "type": "cds.Integer"
-                },
-                "numGR": {
-                    "type": "cds.Integer"
-                },
-                "NCRischio": {
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "ragioneSociale": {
-                    "type": "cds.String",
-                    "length": 255
-                }
-            }
+    "in_SCAN_Motore_Calcolo.NonConformityIndex": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
         },
-        "CatalogServiceMSC.cqiImpresa": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "impresa": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 20
-                },
-                "contratto": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 50
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "cqi": {
-                    "type": "cds.String",
-                    "length": 10
-                }
-            }
+        "soggetto_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
         },
-        "CatalogServiceMSC.frequenzaInfortuniImpresa": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "soggetto_controllo": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 20
-                },
-                "data": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 8
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "valoreFRi": {
-                    "type": "cds.String",
-                    "length": 10
-                }
-            }
+        "CodTipoIndice": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
         },
-        "CatalogServiceMSC.frequenzaInfortuniImpresaRischioSpec": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "soggetto_controllo": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 20
-                },
-                "rischioSpecifico": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 5
-                },
-                "data": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 8
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "valoreFRi": {
-                    "type": "cds.String",
-                    "length": 10
-                }
-            }
+        "createdAt": {
+          "type": "cds.Timestamp"
         },
-        "CatalogServiceMSC.frequenzaInfortuniUORischioSpec": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "unitaOperativa": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "rischioSpecifico": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 5
-                },
-                "data": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 8
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "valoreFRi": {
-                    "type": "cds.String",
-                    "length": 10
-                }
-            }
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
         },
-        "CatalogServiceMSC.frequenzaInfortuniUnitaOperativa": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "unitaOperativa": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "data": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 8
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "valoreFRi": {
-                    "type": "cds.String",
-                    "length": 10
-                }
-            }
+        "modifiedAt": {
+          "type": "cds.Timestamp"
         },
-        "CatalogServiceMSC.indiceRischioInfortuni": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "soggetto_controllo": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 20
-                },
-                "data": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 8
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "indiceDiRischio": {
-                    "type": "cds.String",
-                    "length": 10
-                }
-            }
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
         },
-        "CatalogServiceMSC.indiciNonConformita": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "soggetto_controllo": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 20
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "tipo": {
-                    "type": "cds.String",
-                    "length": 1
-                },
-                "indiceNCI": {
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "numG": {
-                    "type": "cds.Integer"
-                },
-                "numGG": {
-                    "type": "cds.Integer"
-                },
-                "numGR": {
-                    "type": "cds.Integer"
-                },
-                "totRisposte": {
-                    "type": "cds.Integer"
-                },
-                "indiceNCIEL": {
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "numGEL": {
-                    "type": "cds.Integer"
-                },
-                "numGGEL": {
-                    "type": "cds.Integer"
-                },
-                "numGREL": {
-                    "type": "cds.Integer"
-                },
-                "NCRischioEL": {
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "indiceNCIHT": {
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "numGHT": {
-                    "type": "cds.Integer"
-                },
-                "numGGHT": {
-                    "type": "cds.Integer"
-                },
-                "numGRHT": {
-                    "type": "cds.Integer"
-                },
-                "NCRischioHT": {
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "indiceNCIUTS": {
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "numGUTS": {
-                    "type": "cds.Integer"
-                },
-                "numGGUTS": {
-                    "type": "cds.Integer"
-                },
-                "numGRUTS": {
-                    "type": "cds.Integer"
-                },
-                "NCRischioUTS": {
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "ragioneSociale": {
-                    "type": "cds.String",
-                    "length": 255
-                }
-            }
+        "tipo": {
+          "type": "cds.String",
+          "length": 1
         },
-        "CatalogServiceMSC.matchingIndex": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "idCantiere": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 40
-                },
-                "idControllore": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 12
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "matchingIndex": {
-                    "type": "cds.DecimalFloat"
-                }
-            }
+        "Indice": {
+          "type": "cds.String",
+          "length": 10
         },
-        "CatalogServiceMSC.nonConformitaPreposti": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "preposto": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 12
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "tipo": {
-                    "type": "cds.String",
-                    "length": 1
-                },
-                "data": {
-                    "type": "cds.String",
-                    "length": 8
-                },
-                "sommaG": {
-                    "type": "cds.Integer"
-                },
-                "sommaGG": {
-                    "type": "cds.Integer"
-                },
-                "sommaGR": {
-                    "type": "cds.Integer"
-                },
-                "totaleIrregolarita": {
-                    "type": "cds.Integer"
-                },
-                "totaleDomande": {
-                    "type": "cds.Integer"
-                },
-                "nciPreposto": {
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "numeroRisposteEL": {
-                    "type": "cds.Integer"
-                },
-                "numeroIrregEL": {
-                    "type": "cds.Integer"
-                },
-                "nciEL": {
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "numeroRisposteHT": {
-                    "type": "cds.Integer"
-                },
-                "numeroIrregHT": {
-                    "type": "cds.Integer"
-                },
-                "nciHT": {
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "numeroRisposteUTS": {
-                    "type": "cds.Integer"
-                },
-                "numeroIrregUTS": {
-                    "type": "cds.Integer"
-                },
-                "nciUTS": {
-                    "type": "cds.String",
-                    "length": 10
-                }
-            }
+        "numG": {
+          "type": "cds.Integer"
         },
-        "CatalogServiceMSC.nonConformitaUnitaOperativa": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "unitaOperativa": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "rischioSpecifico": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 5
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "indiceNCI": {
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "numG": {
-                    "type": "cds.Integer"
-                },
-                "numGG": {
-                    "type": "cds.Integer"
-                },
-                "numGR": {
-                    "type": "cds.Integer"
-                },
-                "totaleRisposte": {
-                    "type": "cds.Integer"
-                }
-            }
+        "numGG": {
+          "type": "cds.Integer"
         },
-        "CatalogServiceMSC.numeroMinimoControlli": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "soggetto_controllo": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 20
-                },
-                "contratto": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 50
-                },
-                "gruppoMerceologico": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 20
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "valoreVLCi": {
-                    "type": "cds.String",
-                    "length": 10
-                }
-            }
+        "numGR": {
+          "type": "cds.Integer"
         },
-        "CatalogServiceMSC.numeroMinimoControlliDaEseguire": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "soggetto_controllo": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 20
-                },
-                "contratto": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 50
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "numeroMinimoControlli": {
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "controlliDaEseguire": {
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "controlliDaEseguireSafety": {
-                    "type": "cds.String",
-                    "length": 10
-                }
-            }
+        "NCRischio": {
+          "type": "cds.String",
+          "length": 10
         },
-        "CatalogServiceMSC.numeroOperativiUO": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "unitaOperativa": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 20
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "numeroOperai": {
-                    "type": "cds.Integer"
-                }
-            }
-        },
-        "CatalogServiceMSC.oreLavorateUO": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "unitaOperativa": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "annoMeseCaricamento": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 6
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "oreLavorate": {
-                    "type": "cds.String",
-                    "length": 10
-                }
-            }
-        },
-        "CatalogServiceMSC.safetyIndex": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "impresa": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 20
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "safetyIndex": {
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "fatali": {
-                    "type": "cds.Integer"
-                },
-                "severi": {
-                    "type": "cds.Integer"
-                },
-                "significanti": {
-                    "type": "cds.Integer"
-                },
-                "ordinari": {
-                    "type": "cds.Integer"
-                }
-            }
-        },
-        "CatalogServiceMSC.safetyIndexAnnuiUE": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "unitaOperativa": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 20
-                },
-                "dataEstrazionea": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 8
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "safetyIndexUO": {
-                    "type": "cds.String",
-                    "length": 10
-                }
-            }
-        },
-        "CatalogServiceMSC.safetyIndexEnel": {
-            "kind": "entity",
-            "@cds.persistence.skip": true,
-            "elements": {
-                "unitaOperativa": {
-                    "key": true,
-                    "type": "cds.String",
-                    "length": 20
-                },
-                "createdAt": {
-                    "type": "cds.Timestamp"
-                },
-                "createdBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "modifiedAt": {
-                    "type": "cds.Timestamp"
-                },
-                "modifiedBy": {
-                    "type": "cds.String",
-                    "length": 255
-                },
-                "safetyIndex": {
-                    "type": "cds.String",
-                    "length": 10
-                },
-                "fatali": {
-                    "type": "cds.Integer"
-                },
-                "severi": {
-                    "type": "cds.Integer"
-                },
-                "significanti": {
-                    "type": "cds.Integer"
-                },
-                "ordinari": {
-                    "type": "cds.Integer"
-                }
-            }
+        "ragioneSociale": {
+          "type": "cds.String",
+          "length": 255
         }
+      }
+    },
+    "in_SCAN_Motore_Calcolo.cqiImpresa": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "impresa": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "contratto": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "cqi": {
+          "type": "cds.String",
+          "length": 10
+        }
+      }
+    },
+    "in_SCAN_Motore_Calcolo.frequenzaInfortuniImpresa": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "soggetto_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "data": {
+          "key": true,
+          "type": "cds.String",
+          "length": 8
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "valoreFRi": {
+          "type": "cds.String",
+          "length": 10
+        }
+      }
+    },
+    "in_SCAN_Motore_Calcolo.frequenzaInfortuniImpresaRischioSpec": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "soggetto_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "rischioSpecifico": {
+          "key": true,
+          "type": "cds.String",
+          "length": 5
+        },
+        "data": {
+          "key": true,
+          "type": "cds.String",
+          "length": 8
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "valoreFRi": {
+          "type": "cds.String",
+          "length": 10
+        }
+      }
+    },
+    "in_SCAN_Motore_Calcolo.frequenzaInfortuniUORischioSpec": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "unitaOperativa": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "rischioSpecifico": {
+          "key": true,
+          "type": "cds.String",
+          "length": 5
+        },
+        "data": {
+          "key": true,
+          "type": "cds.String",
+          "length": 8
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "valoreFRi": {
+          "type": "cds.String",
+          "length": 10
+        }
+      }
+    },
+    "in_SCAN_Motore_Calcolo.frequenzaInfortuniUnitaOperativa": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "unitaOperativa": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "data": {
+          "key": true,
+          "type": "cds.String",
+          "length": 8
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "valoreFRi": {
+          "type": "cds.String",
+          "length": 10
+        }
+      }
+    },
+    "in_SCAN_Motore_Calcolo.indiceRischioInfortuni": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "soggetto_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "data": {
+          "key": true,
+          "type": "cds.String",
+          "length": 8
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "indiceDiRischio": {
+          "type": "cds.String",
+          "length": 10
+        }
+      }
+    },
+    "in_SCAN_Motore_Calcolo.indiciNonConformita": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "soggetto_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "tipo": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "indiceNCI": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "numG": {
+          "type": "cds.Integer"
+        },
+        "numGG": {
+          "type": "cds.Integer"
+        },
+        "numGR": {
+          "type": "cds.Integer"
+        },
+        "totRisposte": {
+          "type": "cds.Integer"
+        },
+        "indiceNCIEL": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "numGEL": {
+          "type": "cds.Integer"
+        },
+        "numGGEL": {
+          "type": "cds.Integer"
+        },
+        "numGREL": {
+          "type": "cds.Integer"
+        },
+        "NCRischioEL": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "indiceNCIHT": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "numGHT": {
+          "type": "cds.Integer"
+        },
+        "numGGHT": {
+          "type": "cds.Integer"
+        },
+        "numGRHT": {
+          "type": "cds.Integer"
+        },
+        "NCRischioHT": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "indiceNCIUTS": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "numGUTS": {
+          "type": "cds.Integer"
+        },
+        "numGGUTS": {
+          "type": "cds.Integer"
+        },
+        "numGRUTS": {
+          "type": "cds.Integer"
+        },
+        "NCRischioUTS": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "ragioneSociale": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    },
+    "in_SCAN_Motore_Calcolo.matchingIndex": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "idCantiere": {
+          "key": true,
+          "type": "cds.String",
+          "length": 40
+        },
+        "idControllore": {
+          "key": true,
+          "type": "cds.String",
+          "length": 12
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "matchingIndex": {
+          "type": "cds.DecimalFloat"
+        }
+      }
+    },
+    "in_SCAN_Motore_Calcolo.nonConformitaPreposti": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "preposto": {
+          "key": true,
+          "type": "cds.String",
+          "length": 12
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "tipo": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "data": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "sommaG": {
+          "type": "cds.Integer"
+        },
+        "sommaGG": {
+          "type": "cds.Integer"
+        },
+        "sommaGR": {
+          "type": "cds.Integer"
+        },
+        "totaleIrregolarita": {
+          "type": "cds.Integer"
+        },
+        "totaleDomande": {
+          "type": "cds.Integer"
+        },
+        "nciPreposto": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "numeroRisposteEL": {
+          "type": "cds.Integer"
+        },
+        "numeroIrregEL": {
+          "type": "cds.Integer"
+        },
+        "nciEL": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "numeroRisposteHT": {
+          "type": "cds.Integer"
+        },
+        "numeroIrregHT": {
+          "type": "cds.Integer"
+        },
+        "nciHT": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "numeroRisposteUTS": {
+          "type": "cds.Integer"
+        },
+        "numeroIrregUTS": {
+          "type": "cds.Integer"
+        },
+        "nciUTS": {
+          "type": "cds.String",
+          "length": 10
+        }
+      }
+    },
+    "in_SCAN_Motore_Calcolo.nonConformitaUnitaOperativa": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "unitaOperativa": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "rischioSpecifico": {
+          "key": true,
+          "type": "cds.String",
+          "length": 5
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "indiceNCI": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "numG": {
+          "type": "cds.Integer"
+        },
+        "numGG": {
+          "type": "cds.Integer"
+        },
+        "numGR": {
+          "type": "cds.Integer"
+        },
+        "totaleRisposte": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "in_SCAN_Motore_Calcolo.numeroMinimoControlli": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "soggetto_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "contratto": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "gruppoMerceologico": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "valoreVLCi": {
+          "type": "cds.String",
+          "length": 10
+        }
+      }
+    },
+    "in_SCAN_Motore_Calcolo.numeroMinimoControlliDaEseguire": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "soggetto_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "contratto": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "numeroMinimoControlli": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "controlliDaEseguire": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "controlliDaEseguireSafety": {
+          "type": "cds.String",
+          "length": 10
+        }
+      }
+    },
+    "in_SCAN_Motore_Calcolo.numeroOperativiUO": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "unitaOperativa": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "numeroOperai": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "in_SCAN_Motore_Calcolo.oreLavorateUO": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "unitaOperativa": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "annoMeseCaricamento": {
+          "key": true,
+          "type": "cds.String",
+          "length": 6
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "oreLavorate": {
+          "type": "cds.String",
+          "length": 10
+        }
+      }
+    },
+    "in_SCAN_Motore_Calcolo.safetyIndex": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "impresa": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "safetyIndex": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "fatali": {
+          "type": "cds.Integer"
+        },
+        "severi": {
+          "type": "cds.Integer"
+        },
+        "significanti": {
+          "type": "cds.Integer"
+        },
+        "ordinari": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "in_SCAN_Motore_Calcolo.safetyIndexAnnuiUE": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "unitaOperativa": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "dataEstrazionea": {
+          "key": true,
+          "type": "cds.String",
+          "length": 8
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "safetyIndexUO": {
+          "type": "cds.String",
+          "length": 10
+        }
+      }
+    },
+    "in_SCAN_Motore_Calcolo.safetyIndexEnel": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "unitaOperativa": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "safetyIndex": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "fatali": {
+          "type": "cds.Integer"
+        },
+        "severi": {
+          "type": "cds.Integer"
+        },
+        "significanti": {
+          "type": "cds.Integer"
+        },
+        "ordinari": {
+          "type": "cds.Integer"
+        }
+      }
     }
+  }
 }

@@ -21,6 +21,7 @@ import vdm.namespaces.inscancontrolli.NotaControllo;
  * <li>{@link vdm.namespaces.inscancontrolli.NotaControllo#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.NotaControllo#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.NotaControllo#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.NotaControllo#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.NotaControllo#ID_CONTROLLO ID_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.NotaControllo#ID_NOTA ID_NOTA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.NotaControllo#CONTROLLORE CONTROLLORE}</li>

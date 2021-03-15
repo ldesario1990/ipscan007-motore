@@ -87,26 +87,7 @@ public class Template
     }
     ;
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
-     * 
-     * @return
-     *     The modifiedAt contained in this entity.
-     */
-    @SerializedName("modifiedAt")
-    @JsonProperty("modifiedAt")
-    @Nullable
-    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
-    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
-    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
-    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
-    private ZonedDateTime modifiedAt;
-    /**
-     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
-     * 
-     */
-    public final static TemplateField<ZonedDateTime> MODIFIED_AT = new TemplateField<ZonedDateTime>("modifiedAt");
-    /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @return
      *     The createdAt contained in this entity.
@@ -140,6 +121,25 @@ public class Template
      * 
      */
     public final static TemplateField<String> CREATED_BY = new TemplateField<String>("createdBy");
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @return
+     *     The modifiedAt contained in this entity.
+     */
+    @SerializedName("modifiedAt")
+    @JsonProperty("modifiedAt")
+    @Nullable
+    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
+    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
+    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
+    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
+    private ZonedDateTime modifiedAt;
+    /**
+     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
+     * 
+     */
+    public final static TemplateField<ZonedDateTime> MODIFIED_AT = new TemplateField<ZonedDateTime>("modifiedAt");
     /**
      * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>modifiedBy</b></p>
      * 
@@ -334,6 +334,22 @@ public class Template
      */
     public final static TemplateField<String> CALCOLO_CQI = new TemplateField<String>("calcoloCQI");
     /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flagEnel</b></p>
+     * 
+     * @return
+     *     The flagEnel contained in this entity.
+     */
+    @SerializedName("flagEnel")
+    @JsonProperty("flagEnel")
+    @Nullable
+    @ODataField(odataName = "flagEnel")
+    private String flagEnel;
+    /**
+     * Use with available fluent helpers to apply the <b>flagEnel</b> field to query operations.
+     * 
+     */
+    public final static TemplateField<String> FLAG_ENEL = new TemplateField<String>("flagEnel");
+    /**
      * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>idTipologia</b></p>
      * 
      * @return
@@ -365,6 +381,22 @@ public class Template
      * 
      */
     public final static TemplateField<String> SICUREZZA = new TemplateField<String>("sicurezza");
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flagRaggruppamento</b></p>
+     * 
+     * @return
+     *     The flagRaggruppamento contained in this entity.
+     */
+    @SerializedName("flagRaggruppamento")
+    @JsonProperty("flagRaggruppamento")
+    @Nullable
+    @ODataField(odataName = "flagRaggruppamento")
+    private String flagRaggruppamento;
+    /**
+     * Use with available fluent helpers to apply the <b>flagRaggruppamento</b> field to query operations.
+     * 
+     */
+    public final static TemplateField<String> FLAG_RAGGRUPPAMENTO = new TemplateField<String>("flagRaggruppamento");
     /**
      * Navigation property <b>TemplateDomanda</b> for <b>Template</b> to multiple <b>TemplateDomanda</b>.
      * 
@@ -438,20 +470,7 @@ public class Template
     }
 
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
-     * 
-     * @param modifiedAt
-     *     The modifiedAt to set.
-     */
-    public void setModifiedAt(
-        @Nullable
-        final ZonedDateTime modifiedAt) {
-        rememberChangedField("modifiedAt", this.modifiedAt);
-        this.modifiedAt = modifiedAt;
-    }
-
-    /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @param createdAt
      *     The createdAt to set.
@@ -474,6 +493,19 @@ public class Template
         final String createdBy) {
         rememberChangedField("createdBy", this.createdBy);
         this.createdBy = createdBy;
+    }
+
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @param modifiedAt
+     *     The modifiedAt to set.
+     */
+    public void setModifiedAt(
+        @Nullable
+        final ZonedDateTime modifiedAt) {
+        rememberChangedField("modifiedAt", this.modifiedAt);
+        this.modifiedAt = modifiedAt;
     }
 
     /**
@@ -633,6 +665,19 @@ public class Template
     }
 
     /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flagEnel</b></p>
+     * 
+     * @param flagEnel
+     *     The flagEnel to set.
+     */
+    public void setFlagEnel(
+        @Nullable
+        final String flagEnel) {
+        rememberChangedField("flagEnel", this.flagEnel);
+        this.flagEnel = flagEnel;
+    }
+
+    /**
      * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>idTipologia</b></p>
      * 
      * @param idTipologia
@@ -658,6 +703,19 @@ public class Template
         this.sicurezza = sicurezza;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>flagRaggruppamento</b></p>
+     * 
+     * @param flagRaggruppamento
+     *     The flagRaggruppamento to set.
+     */
+    public void setFlagRaggruppamento(
+        @Nullable
+        final String flagRaggruppamento) {
+        rememberChangedField("flagRaggruppamento", this.flagRaggruppamento);
+        this.flagRaggruppamento = flagRaggruppamento;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "Template";
@@ -675,9 +733,9 @@ public class Template
     @Override
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
-        values.put("modifiedAt", getModifiedAt());
         values.put("createdAt", getCreatedAt());
         values.put("createdBy", getCreatedBy());
+        values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
         values.put("idTemplate", getIdTemplate());
         values.put("descrizioneTemplate", getDescrizioneTemplate());
@@ -690,8 +748,10 @@ public class Template
         values.put("statoSalvataggio", getStatoSalvataggio());
         values.put("calcoloNC", getCalcoloNC());
         values.put("calcoloCQI", getCalcoloCQI());
+        values.put("flagEnel", getFlagEnel());
         values.put("idTipologia", getIdTipologia());
         values.put("sicurezza", getSicurezza());
+        values.put("flagRaggruppamento", getFlagRaggruppamento());
         return values;
     }
 
@@ -700,12 +760,6 @@ public class Template
         final Map<String, Object> values = Maps.newHashMap(inputValues);
         // simple properties
         {
-            if (values.containsKey("modifiedAt")) {
-                final Object value = values.remove("modifiedAt");
-                if ((value == null)||(!value.equals(getModifiedAt()))) {
-                    setModifiedAt(((ZonedDateTime) value));
-                }
-            }
             if (values.containsKey("createdAt")) {
                 final Object value = values.remove("createdAt");
                 if ((value == null)||(!value.equals(getCreatedAt()))) {
@@ -716,6 +770,12 @@ public class Template
                 final Object value = values.remove("createdBy");
                 if ((value == null)||(!value.equals(getCreatedBy()))) {
                     setCreatedBy(((String) value));
+                }
+            }
+            if (values.containsKey("modifiedAt")) {
+                final Object value = values.remove("modifiedAt");
+                if ((value == null)||(!value.equals(getModifiedAt()))) {
+                    setModifiedAt(((ZonedDateTime) value));
                 }
             }
             if (values.containsKey("modifiedBy")) {
@@ -790,6 +850,12 @@ public class Template
                     setCalcoloCQI(((String) value));
                 }
             }
+            if (values.containsKey("flagEnel")) {
+                final Object value = values.remove("flagEnel");
+                if ((value == null)||(!value.equals(getFlagEnel()))) {
+                    setFlagEnel(((String) value));
+                }
+            }
             if (values.containsKey("idTipologia")) {
                 final Object value = values.remove("idTipologia");
                 if ((value == null)||(!value.equals(getIdTipologia()))) {
@@ -800,6 +866,12 @@ public class Template
                 final Object value = values.remove("sicurezza");
                 if ((value == null)||(!value.equals(getSicurezza()))) {
                     setSicurezza(((String) value));
+                }
+            }
+            if (values.containsKey("flagRaggruppamento")) {
+                final Object value = values.remove("flagRaggruppamento");
+                if ((value == null)||(!value.equals(getFlagRaggruppamento()))) {
+                    setFlagRaggruppamento(((String) value));
                 }
             }
         }

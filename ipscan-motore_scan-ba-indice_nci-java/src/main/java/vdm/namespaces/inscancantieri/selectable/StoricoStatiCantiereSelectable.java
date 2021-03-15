@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.StoricoStatiCantiere;
  * <li>{@link vdm.namespaces.inscancantieri.StoricoStatiCantiere#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoStatiCantiere#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoStatiCantiere#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.StoricoStatiCantiere#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoStatiCantiere#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoStatiCantiere#DATA DATA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoStatiCantiere#ORA ORA}</li>
@@ -30,6 +31,7 @@ import vdm.namespaces.inscancantieri.StoricoStatiCantiere;
  * <li>{@link vdm.namespaces.inscancantieri.StoricoStatiCantiere#NOTA NOTA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoStatiCantiere#FLAG_PJC FLAG_PJC}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoStatiCantiere#FLAG_5_R_O FLAG_5_R_O}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.StoricoStatiCantiere#FLAG_PJE FLAG_PJE}</li>
  * </ul>
  * 
  */

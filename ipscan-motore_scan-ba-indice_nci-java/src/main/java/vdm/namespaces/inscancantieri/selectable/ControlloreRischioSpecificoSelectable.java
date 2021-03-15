@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.ControlloreRischioSpecifico;
  * <li>{@link vdm.namespaces.inscancantieri.ControlloreRischioSpecifico#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.ControlloreRischioSpecifico#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.ControlloreRischioSpecifico#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.ControlloreRischioSpecifico#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.ControlloreRischioSpecifico#USER USER}</li>
  * <li>{@link vdm.namespaces.inscancantieri.ControlloreRischioSpecifico#COD_RISCHIO COD_RISCHIO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.ControlloreRischioSpecifico#ANNO ANNO}</li>

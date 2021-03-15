@@ -17,17 +17,15 @@ import vdm.namespaces.inscanindicerischio.Impianto;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanindicerischio.Impianto#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Impianto#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Impianto#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.Impianto#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Impianto#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.Impianto#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Impianto#ID_IMPIANTO ID_IMPIANTO}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Impianto#TIPOLOGIA_IMPIANTO TIPOLOGIA_IMPIANTO}</li>
- * <li>{@link vdm.namespaces.inscanindicerischio.Impianto#DESCR_TIPOLOGIA DESCR_TIPOLOGIA}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Impianto#SEZIONE SEZIONE}</li>
- * <li>{@link vdm.namespaces.inscanindicerischio.Impianto#DESCR_SEZIONE DESCR_SEZIONE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Impianto#PARTE PARTE}</li>
- * <li>{@link vdm.namespaces.inscanindicerischio.Impianto#DESCR_PARTE DESCR_PARTE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.Impianto#RISCHIO RISCHIO}</li>
  * </ul>
  * 

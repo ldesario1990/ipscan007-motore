@@ -21,7 +21,7 @@ import vdm.namespaces.inscancontrolli.OpzioniTipoCreazione;
  * <li>{@link vdm.namespaces.inscancontrolli.OpzioniTipoCreazione#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.OpzioniTipoCreazione#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.OpzioniTipoCreazione#MODIFIED_BY MODIFIED_BY}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.OpzioniTipoCreazione#LINGUA LINGUA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.OpzioniTipoCreazione#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.OpzioniTipoCreazione#CODICE CODICE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.OpzioniTipoCreazione#DEFINIZIONE DEFINIZIONE}</li>
  * </ul>

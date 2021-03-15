@@ -28,6 +28,8 @@ public class FrequenzaInfortuniUORischioSpecByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param data
      *     
      * @param servicePath
@@ -39,8 +41,9 @@ public class FrequenzaInfortuniUORischioSpecByKeyFluentHelper
      */
     public FrequenzaInfortuniUORischioSpecByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String unitaOperativa, final String rischioSpecifico, final String data) {
+        final String servicePath, final String companyCode, final String unitaOperativa, final String rischioSpecifico, final String data) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("unitaOperativa", unitaOperativa);
         this.key.put("rischioSpecifico", rischioSpecifico);
         this.key.put("data", data);

@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.PersoneControlli;
  * <li>{@link vdm.namespaces.inscancantieri.PersoneControlli#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PersoneControlli#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PersoneControlli#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.PersoneControlli#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PersoneControlli#ID_PERSONA ID_PERSONA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PersoneControlli#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PersoneControlli#ID_CONTROLLO ID_CONTROLLO}</li>
@@ -57,8 +58,10 @@ import vdm.namespaces.inscancantieri.PersoneControlli;
  * <li>{@link vdm.namespaces.inscancantieri.PersoneControlli#OPERAZIONE OPERAZIONE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PersoneControlli#USER_MODIFICA USER_MODIFICA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PersoneControlli#FLAG_DESELE FLAG_DESELE}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.PersoneControlli#FLAG_SOSPESO FLAG_SOSPESO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PersoneControlli#TO_STORICO_PERSONE TO_STORICO_PERSONE}</li>
- * <li>{@link vdm.namespaces.inscancantieri.PersoneControlli#TO_ATTIVITA_RILEVATA TO_ATTIVITA_RILEVATA}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.PersoneControlli#TO_JOIN_ATTIVITA_RILEVATA TO_JOIN_ATTIVITA_RILEVATA}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.PersoneControlli#TO_PERSONE_CONTROLLI_DPI TO_PERSONE_CONTROLLI_DPI}</li>
  * </ul>
  * 
  */

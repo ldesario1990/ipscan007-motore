@@ -21,6 +21,7 @@ import vdm.namespaces.inscancontrolli.AllegatiControllo;
  * <li>{@link vdm.namespaces.inscancontrolli.AllegatiControllo#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.AllegatiControllo#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.AllegatiControllo#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.AllegatiControllo#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.AllegatiControllo#ID_ALLEGATO ID_ALLEGATO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.AllegatiControllo#ID_CONTROLLO ID_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.AllegatiControllo#ID_TEMPLATE ID_TEMPLATE}</li>

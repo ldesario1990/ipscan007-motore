@@ -21,7 +21,7 @@ import vdm.namespaces.inscancontrolli.Opzioni_RifiutaControllo;
  * <li>{@link vdm.namespaces.inscancontrolli.Opzioni_RifiutaControllo#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Opzioni_RifiutaControllo#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Opzioni_RifiutaControllo#MODIFIED_BY MODIFIED_BY}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.Opzioni_RifiutaControllo#LINGUA LINGUA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Opzioni_RifiutaControllo#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Opzioni_RifiutaControllo#CODICE CODICE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Opzioni_RifiutaControllo#DEFINIZIONE DEFINIZIONE}</li>
  * </ul>

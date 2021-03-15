@@ -13,23 +13,35 @@ import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.batch.FluentHelperBatchEn
 import vdm.namespaces.inscancantieri.AllegatiCantiere;
 import vdm.namespaces.inscancantieri.AmbitoControllore;
 import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno;
+import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr;
 import vdm.namespaces.inscancantieri.AnagraficaProfili;
-import vdm.namespaces.inscancantieri.Area;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliDescr;
 import vdm.namespaces.inscancantieri.Attivita;
-import vdm.namespaces.inscancantieri.AttivitaCantiere;
 import vdm.namespaces.inscancantieri.AttivitaRilevata;
+import vdm.namespaces.inscancantieri.AttivitaRilevataDescr;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere;
 import vdm.namespaces.inscancantieri.Attivita_CantiereControlli;
-import vdm.namespaces.inscancantieri.CFT;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr;
 import vdm.namespaces.inscancantieri.Cantiere;
 import vdm.namespaces.inscancantieri.CondizioniSostegno;
-import vdm.namespaces.inscancantieri.Contratti;
 import vdm.namespaces.inscancantieri.ControlloreRischioSpecifico;
 import vdm.namespaces.inscancantieri.Controllori;
 import vdm.namespaces.inscancantieri.CountCantieriCheckIn;
 import vdm.namespaces.inscancantieri.Documenti;
-import vdm.namespaces.inscancantieri.Fornitore;
 import vdm.namespaces.inscancantieri.FrequenzaIspezioniMG;
 import vdm.namespaces.inscancantieri.Infortuni;
+import vdm.namespaces.inscancantieri.InfortuniDescr;
+import vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfili;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore;
+import vdm.namespaces.inscancantieri.JoinAttivitaRilevata;
+import vdm.namespaces.inscancantieri.JoinInfortuni;
+import vdm.namespaces.inscancantieri.Join_Attivita_Cantiere;
+import vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche;
+import vdm.namespaces.inscancantieri.Join_Regole_Oro;
+import vdm.namespaces.inscancantieri.ListaControlloriNonHSE;
 import vdm.namespaces.inscancantieri.ListaPreposti;
 import vdm.namespaces.inscancantieri.ListaResponsabili;
 import vdm.namespaces.inscancantieri.ListaResponsabiliHSE;
@@ -40,12 +52,11 @@ import vdm.namespaces.inscancantieri.MezziController;
 import vdm.namespaces.inscancantieri.MezziControlli;
 import vdm.namespaces.inscancantieri.Modello_Sostegni;
 import vdm.namespaces.inscancantieri.Modello_Testata;
-import vdm.namespaces.inscancantieri.Monitoring;
-import vdm.namespaces.inscancantieri.Odm;
 import vdm.namespaces.inscancantieri.PJC_lista;
 import vdm.namespaces.inscancantieri.PJC_lista_Cantiere;
 import vdm.namespaces.inscancantieri.PJC_testata;
 import vdm.namespaces.inscancantieri.PJE_Anagrafiche;
+import vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr;
 import vdm.namespaces.inscancantieri.PJE_ODM;
 import vdm.namespaces.inscancantieri.PJE_Risp;
 import vdm.namespaces.inscancantieri.PJE_Testata;
@@ -53,10 +64,13 @@ import vdm.namespaces.inscancantieri.PeriodiIndisponibilita;
 import vdm.namespaces.inscancantieri.Persone;
 import vdm.namespaces.inscancantieri.PersoneController;
 import vdm.namespaces.inscancantieri.PersoneControlli;
+import vdm.namespaces.inscancantieri.PersoneControlliDPI;
+import vdm.namespaces.inscancantieri.PersoneDPI;
 import vdm.namespaces.inscancantieri.Profili;
 import vdm.namespaces.inscancantieri.Provincia;
 import vdm.namespaces.inscancantieri.RegoleCantiere;
-import vdm.namespaces.inscancantieri.RegoleOro;
+import vdm.namespaces.inscancantieri.Regole_Oro;
+import vdm.namespaces.inscancantieri.Regole_Oro_Descr;
 import vdm.namespaces.inscancantieri.Sezionamento;
 import vdm.namespaces.inscancantieri.SezionamentoRegole;
 import vdm.namespaces.inscancantieri.StatoCantiere;
@@ -65,7 +79,6 @@ import vdm.namespaces.inscancantieri.StatoControllori;
 import vdm.namespaces.inscancantieri.StoricoMezzi;
 import vdm.namespaces.inscancantieri.StoricoPersone;
 import vdm.namespaces.inscancantieri.StoricoStatiCantiere;
-import vdm.namespaces.inscancantieri.UOper;
 import vdm.namespaces.inscancantieri.ViewAttivitaControllata;
 import vdm.namespaces.inscancantieri.ViewControlloriAssistitaUo;
 import vdm.namespaces.inscancantieri.ViewIndiceRischio;
@@ -80,7 +93,6 @@ import vdm.namespaces.inscancantieri.ViewPersone;
 import vdm.namespaces.inscancantieri.ViewPersoneControlli;
 import vdm.namespaces.inscancantieri.ViewPersoneEsitoControllo;
 import vdm.namespaces.inscancantieri.ViewStoricoCantieri;
-import vdm.namespaces.inscancantieri.Zona;
 
 
 /**
@@ -210,6 +222,45 @@ public interface InSCANCantieriServiceBatchChangeSet
         final AnagraficaCondizioniSostegno anagraficaCondizioniSostegno);
 
     /**
+     * Create a new {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entity and save it to the S/4HANA system.
+     * 
+     * @param anagraficaCondizioniSostegnoDescr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createAnagraficaCondizioniSostegnoDescr(
+        @Nonnull
+        final AnagraficaCondizioniSostegnoDescr anagraficaCondizioniSostegnoDescr);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entity and save it to the S/4HANA system.
+     * 
+     * @param anagraficaCondizioniSostegnoDescr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updateAnagraficaCondizioniSostegnoDescr(
+        @Nonnull
+        final AnagraficaCondizioniSostegnoDescr anagraficaCondizioniSostegnoDescr);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entity in the S/4HANA system.
+     * 
+     * @param anagraficaCondizioniSostegnoDescr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr AnagraficaCondizioniSostegnoDescr} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deleteAnagraficaCondizioniSostegnoDescr(
+        @Nonnull
+        final AnagraficaCondizioniSostegnoDescr anagraficaCondizioniSostegnoDescr);
+
+    /**
      * Create a new {@link vdm.namespaces.inscancantieri.AnagraficaProfili AnagraficaProfili} entity and save it to the S/4HANA system.
      * 
      * @param anagraficaProfili
@@ -249,43 +300,121 @@ public interface InSCANCantieriServiceBatchChangeSet
         final AnagraficaProfili anagraficaProfili);
 
     /**
-     * Create a new {@link vdm.namespaces.inscancantieri.Area Area} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entity and save it to the S/4HANA system.
      * 
-     * @param area
-     *     {@link vdm.namespaces.inscancantieri.Area Area} entity object that will be created in the S/4HANA system.
+     * @param anagraficaProfiliControllore
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entity object that will be created in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InSCANCantieriServiceBatchChangeSet createArea(
+    InSCANCantieriServiceBatchChangeSet createAnagraficaProfiliControllore(
         @Nonnull
-        final Area area);
+        final AnagraficaProfiliControllore anagraficaProfiliControllore);
 
     /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.Area Area} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entity and save it to the S/4HANA system.
      * 
-     * @param area
-     *     {@link vdm.namespaces.inscancantieri.Area Area} entity object that will be updated in the S/4HANA system.
+     * @param anagraficaProfiliControllore
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entity object that will be updated in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InSCANCantieriServiceBatchChangeSet updateArea(
+    InSCANCantieriServiceBatchChangeSet updateAnagraficaProfiliControllore(
         @Nonnull
-        final Area area);
+        final AnagraficaProfiliControllore anagraficaProfiliControllore);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.Area Area} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entity in the S/4HANA system.
      * 
-     * @param area
-     *     {@link vdm.namespaces.inscancantieri.Area Area} entity object that will be deleted in the S/4HANA system.
+     * @param anagraficaProfiliControllore
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore AnagraficaProfiliControllore} entity object that will be deleted in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InSCANCantieriServiceBatchChangeSet deleteArea(
+    InSCANCantieriServiceBatchChangeSet deleteAnagraficaProfiliControllore(
         @Nonnull
-        final Area area);
+        final AnagraficaProfiliControllore anagraficaProfiliControllore);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entity and save it to the S/4HANA system.
+     * 
+     * @param anagraficaProfiliControllore_Descr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createAnagraficaProfiliControllore_Descr(
+        @Nonnull
+        final AnagraficaProfiliControllore_Descr anagraficaProfiliControllore_Descr);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entity and save it to the S/4HANA system.
+     * 
+     * @param anagraficaProfiliControllore_Descr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updateAnagraficaProfiliControllore_Descr(
+        @Nonnull
+        final AnagraficaProfiliControllore_Descr anagraficaProfiliControllore_Descr);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entity in the S/4HANA system.
+     * 
+     * @param anagraficaProfiliControllore_Descr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr AnagraficaProfiliControllore_Descr} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deleteAnagraficaProfiliControllore_Descr(
+        @Nonnull
+        final AnagraficaProfiliControllore_Descr anagraficaProfiliControllore_Descr);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entity and save it to the S/4HANA system.
+     * 
+     * @param anagraficaProfiliDescr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createAnagraficaProfiliDescr(
+        @Nonnull
+        final AnagraficaProfiliDescr anagraficaProfiliDescr);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entity and save it to the S/4HANA system.
+     * 
+     * @param anagraficaProfiliDescr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updateAnagraficaProfiliDescr(
+        @Nonnull
+        final AnagraficaProfiliDescr anagraficaProfiliDescr);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entity in the S/4HANA system.
+     * 
+     * @param anagraficaProfiliDescr
+     *     {@link vdm.namespaces.inscancantieri.AnagraficaProfiliDescr AnagraficaProfiliDescr} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deleteAnagraficaProfiliDescr(
+        @Nonnull
+        final AnagraficaProfiliDescr anagraficaProfiliDescr);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Attivita Attivita} entity and save it to the S/4HANA system.
@@ -327,45 +456,6 @@ public interface InSCANCantieriServiceBatchChangeSet
         final Attivita attivita);
 
     /**
-     * Create a new {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entity and save it to the S/4HANA system.
-     * 
-     * @param attivitaCantiere
-     *     {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet createAttivitaCantiere(
-        @Nonnull
-        final AttivitaCantiere attivitaCantiere);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entity and save it to the S/4HANA system.
-     * 
-     * @param attivitaCantiere
-     *     {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet updateAttivitaCantiere(
-        @Nonnull
-        final AttivitaCantiere attivitaCantiere);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entity in the S/4HANA system.
-     * 
-     * @param attivitaCantiere
-     *     {@link vdm.namespaces.inscancantieri.AttivitaCantiere AttivitaCantiere} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet deleteAttivitaCantiere(
-        @Nonnull
-        final AttivitaCantiere attivitaCantiere);
-
-    /**
      * Create a new {@link vdm.namespaces.inscancantieri.AttivitaRilevata AttivitaRilevata} entity and save it to the S/4HANA system.
      * 
      * @param attivitaRilevata
@@ -403,6 +493,84 @@ public interface InSCANCantieriServiceBatchChangeSet
     InSCANCantieriServiceBatchChangeSet deleteAttivitaRilevata(
         @Nonnull
         final AttivitaRilevata attivitaRilevata);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entity and save it to the S/4HANA system.
+     * 
+     * @param attivitaRilevataDescr
+     *     {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createAttivitaRilevataDescr(
+        @Nonnull
+        final AttivitaRilevataDescr attivitaRilevataDescr);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entity and save it to the S/4HANA system.
+     * 
+     * @param attivitaRilevataDescr
+     *     {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updateAttivitaRilevataDescr(
+        @Nonnull
+        final AttivitaRilevataDescr attivitaRilevataDescr);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entity in the S/4HANA system.
+     * 
+     * @param attivitaRilevataDescr
+     *     {@link vdm.namespaces.inscancantieri.AttivitaRilevataDescr AttivitaRilevataDescr} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deleteAttivitaRilevataDescr(
+        @Nonnull
+        final AttivitaRilevataDescr attivitaRilevataDescr);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity and save it to the S/4HANA system.
+     * 
+     * @param attivita_Cantiere
+     *     {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createAttivita_Cantiere(
+        @Nonnull
+        final Attivita_Cantiere attivita_Cantiere);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity and save it to the S/4HANA system.
+     * 
+     * @param attivita_Cantiere
+     *     {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updateAttivita_Cantiere(
+        @Nonnull
+        final Attivita_Cantiere attivita_Cantiere);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity in the S/4HANA system.
+     * 
+     * @param attivita_Cantiere
+     *     {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deleteAttivita_Cantiere(
+        @Nonnull
+        final Attivita_Cantiere attivita_Cantiere);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli Attivita_CantiereControlli} entity and save it to the S/4HANA system.
@@ -444,43 +612,43 @@ public interface InSCANCantieriServiceBatchChangeSet
         final Attivita_CantiereControlli attivita_CantiereControlli);
 
     /**
-     * Create a new {@link vdm.namespaces.inscancantieri.CFT CFT} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entity and save it to the S/4HANA system.
      * 
-     * @param cFT
-     *     {@link vdm.namespaces.inscancantieri.CFT CFT} entity object that will be created in the S/4HANA system.
+     * @param attivita_Cantiere_Descr
+     *     {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entity object that will be created in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InSCANCantieriServiceBatchChangeSet createCFT(
+    InSCANCantieriServiceBatchChangeSet createAttivita_Cantiere_Descr(
         @Nonnull
-        final CFT cFT);
+        final Attivita_Cantiere_Descr attivita_Cantiere_Descr);
 
     /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.CFT CFT} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entity and save it to the S/4HANA system.
      * 
-     * @param cFT
-     *     {@link vdm.namespaces.inscancantieri.CFT CFT} entity object that will be updated in the S/4HANA system.
+     * @param attivita_Cantiere_Descr
+     *     {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entity object that will be updated in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InSCANCantieriServiceBatchChangeSet updateCFT(
+    InSCANCantieriServiceBatchChangeSet updateAttivita_Cantiere_Descr(
         @Nonnull
-        final CFT cFT);
+        final Attivita_Cantiere_Descr attivita_Cantiere_Descr);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.CFT CFT} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entity in the S/4HANA system.
      * 
-     * @param cFT
-     *     {@link vdm.namespaces.inscancantieri.CFT CFT} entity object that will be deleted in the S/4HANA system.
+     * @param attivita_Cantiere_Descr
+     *     {@link vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr Attivita_Cantiere_Descr} entity object that will be deleted in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InSCANCantieriServiceBatchChangeSet deleteCFT(
+    InSCANCantieriServiceBatchChangeSet deleteAttivita_Cantiere_Descr(
         @Nonnull
-        final CFT cFT);
+        final Attivita_Cantiere_Descr attivita_Cantiere_Descr);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Cantiere Cantiere} entity and save it to the S/4HANA system.
@@ -559,45 +727,6 @@ public interface InSCANCantieriServiceBatchChangeSet
     InSCANCantieriServiceBatchChangeSet deleteCondizioniSostegno(
         @Nonnull
         final CondizioniSostegno condizioniSostegno);
-
-    /**
-     * Create a new {@link vdm.namespaces.inscancantieri.Contratti Contratti} entity and save it to the S/4HANA system.
-     * 
-     * @param contratti
-     *     {@link vdm.namespaces.inscancantieri.Contratti Contratti} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet createContratti(
-        @Nonnull
-        final Contratti contratti);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.Contratti Contratti} entity and save it to the S/4HANA system.
-     * 
-     * @param contratti
-     *     {@link vdm.namespaces.inscancantieri.Contratti Contratti} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet updateContratti(
-        @Nonnull
-        final Contratti contratti);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.Contratti Contratti} entity in the S/4HANA system.
-     * 
-     * @param contratti
-     *     {@link vdm.namespaces.inscancantieri.Contratti Contratti} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet deleteContratti(
-        @Nonnull
-        final Contratti contratti);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.ControlloreRischioSpecifico ControlloreRischioSpecifico} entity and save it to the S/4HANA system.
@@ -717,45 +846,6 @@ public interface InSCANCantieriServiceBatchChangeSet
         final Documenti documenti);
 
     /**
-     * Create a new {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entity and save it to the S/4HANA system.
-     * 
-     * @param fornitore
-     *     {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet createFornitore(
-        @Nonnull
-        final Fornitore fornitore);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entity and save it to the S/4HANA system.
-     * 
-     * @param fornitore
-     *     {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet updateFornitore(
-        @Nonnull
-        final Fornitore fornitore);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entity in the S/4HANA system.
-     * 
-     * @param fornitore
-     *     {@link vdm.namespaces.inscancantieri.Fornitore Fornitore} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet deleteFornitore(
-        @Nonnull
-        final Fornitore fornitore);
-
-    /**
      * Create a new {@link vdm.namespaces.inscancantieri.Infortuni Infortuni} entity and save it to the S/4HANA system.
      * 
      * @param infortuni
@@ -793,6 +883,45 @@ public interface InSCANCantieriServiceBatchChangeSet
     InSCANCantieriServiceBatchChangeSet deleteInfortuni(
         @Nonnull
         final Infortuni infortuni);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entity and save it to the S/4HANA system.
+     * 
+     * @param infortuniDescr
+     *     {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createInfortuniDescr(
+        @Nonnull
+        final InfortuniDescr infortuniDescr);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entity and save it to the S/4HANA system.
+     * 
+     * @param infortuniDescr
+     *     {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updateInfortuniDescr(
+        @Nonnull
+        final InfortuniDescr infortuniDescr);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entity in the S/4HANA system.
+     * 
+     * @param infortuniDescr
+     *     {@link vdm.namespaces.inscancantieri.InfortuniDescr InfortuniDescr} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deleteInfortuniDescr(
+        @Nonnull
+        final InfortuniDescr infortuniDescr);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.LuogoInfissione LuogoInfissione} entity and save it to the S/4HANA system.
@@ -1068,84 +1197,6 @@ public interface InSCANCantieriServiceBatchChangeSet
         final Modello_Testata modello_Testata);
 
     /**
-     * Create a new {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entity and save it to the S/4HANA system.
-     * 
-     * @param monitoring
-     *     {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet createMonitoring(
-        @Nonnull
-        final Monitoring monitoring);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entity and save it to the S/4HANA system.
-     * 
-     * @param monitoring
-     *     {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet updateMonitoring(
-        @Nonnull
-        final Monitoring monitoring);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entity in the S/4HANA system.
-     * 
-     * @param monitoring
-     *     {@link vdm.namespaces.inscancantieri.Monitoring Monitoring} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet deleteMonitoring(
-        @Nonnull
-        final Monitoring monitoring);
-
-    /**
-     * Create a new {@link vdm.namespaces.inscancantieri.Odm Odm} entity and save it to the S/4HANA system.
-     * 
-     * @param odm
-     *     {@link vdm.namespaces.inscancantieri.Odm Odm} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet createOdm(
-        @Nonnull
-        final Odm odm);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.Odm Odm} entity and save it to the S/4HANA system.
-     * 
-     * @param odm
-     *     {@link vdm.namespaces.inscancantieri.Odm Odm} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet updateOdm(
-        @Nonnull
-        final Odm odm);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.Odm Odm} entity in the S/4HANA system.
-     * 
-     * @param odm
-     *     {@link vdm.namespaces.inscancantieri.Odm Odm} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet deleteOdm(
-        @Nonnull
-        final Odm odm);
-
-    /**
      * Create a new {@link vdm.namespaces.inscancantieri.PJC_lista PJC_lista} entity and save it to the S/4HANA system.
      * 
      * @param pJC_lista
@@ -1300,6 +1351,45 @@ public interface InSCANCantieriServiceBatchChangeSet
     InSCANCantieriServiceBatchChangeSet deletePJE_Anagrafiche(
         @Nonnull
         final PJE_Anagrafiche pJE_Anagrafiche);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entity and save it to the S/4HANA system.
+     * 
+     * @param pJE_Anagrafiche_Descr
+     *     {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createPJE_Anagrafiche_Descr(
+        @Nonnull
+        final PJE_Anagrafiche_Descr pJE_Anagrafiche_Descr);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entity and save it to the S/4HANA system.
+     * 
+     * @param pJE_Anagrafiche_Descr
+     *     {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updatePJE_Anagrafiche_Descr(
+        @Nonnull
+        final PJE_Anagrafiche_Descr pJE_Anagrafiche_Descr);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entity in the S/4HANA system.
+     * 
+     * @param pJE_Anagrafiche_Descr
+     *     {@link vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr PJE_Anagrafiche_Descr} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deletePJE_Anagrafiche_Descr(
+        @Nonnull
+        final PJE_Anagrafiche_Descr pJE_Anagrafiche_Descr);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.PJE_ODM PJE_ODM} entity and save it to the S/4HANA system.
@@ -1575,6 +1665,84 @@ public interface InSCANCantieriServiceBatchChangeSet
         final PersoneControlli personeControlli);
 
     /**
+     * Create a new {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entity and save it to the S/4HANA system.
+     * 
+     * @param personeControlliDPI
+     *     {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createPersoneControlliDPI(
+        @Nonnull
+        final PersoneControlliDPI personeControlliDPI);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entity and save it to the S/4HANA system.
+     * 
+     * @param personeControlliDPI
+     *     {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updatePersoneControlliDPI(
+        @Nonnull
+        final PersoneControlliDPI personeControlliDPI);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entity in the S/4HANA system.
+     * 
+     * @param personeControlliDPI
+     *     {@link vdm.namespaces.inscancantieri.PersoneControlliDPI PersoneControlliDPI} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deletePersoneControlliDPI(
+        @Nonnull
+        final PersoneControlliDPI personeControlliDPI);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entity and save it to the S/4HANA system.
+     * 
+     * @param personeDPI
+     *     {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createPersoneDPI(
+        @Nonnull
+        final PersoneDPI personeDPI);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entity and save it to the S/4HANA system.
+     * 
+     * @param personeDPI
+     *     {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updatePersoneDPI(
+        @Nonnull
+        final PersoneDPI personeDPI);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entity in the S/4HANA system.
+     * 
+     * @param personeDPI
+     *     {@link vdm.namespaces.inscancantieri.PersoneDPI PersoneDPI} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deletePersoneDPI(
+        @Nonnull
+        final PersoneDPI personeDPI);
+
+    /**
      * Create a new {@link vdm.namespaces.inscancantieri.Profili Profili} entity and save it to the S/4HANA system.
      * 
      * @param profili
@@ -1692,43 +1860,82 @@ public interface InSCANCantieriServiceBatchChangeSet
         final RegoleCantiere regoleCantiere);
 
     /**
-     * Create a new {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entity and save it to the S/4HANA system.
      * 
-     * @param regoleOro
-     *     {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entity object that will be created in the S/4HANA system.
+     * @param regole_Oro
+     *     {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entity object that will be created in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InSCANCantieriServiceBatchChangeSet createRegoleOro(
+    InSCANCantieriServiceBatchChangeSet createRegole_Oro(
         @Nonnull
-        final RegoleOro regoleOro);
+        final Regole_Oro regole_Oro);
 
     /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entity and save it to the S/4HANA system.
      * 
-     * @param regoleOro
-     *     {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entity object that will be updated in the S/4HANA system.
+     * @param regole_Oro
+     *     {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entity object that will be updated in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InSCANCantieriServiceBatchChangeSet updateRegoleOro(
+    InSCANCantieriServiceBatchChangeSet updateRegole_Oro(
         @Nonnull
-        final RegoleOro regoleOro);
+        final Regole_Oro regole_Oro);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entity in the S/4HANA system.
      * 
-     * @param regoleOro
-     *     {@link vdm.namespaces.inscancantieri.RegoleOro RegoleOro} entity object that will be deleted in the S/4HANA system.
+     * @param regole_Oro
+     *     {@link vdm.namespaces.inscancantieri.Regole_Oro Regole_Oro} entity object that will be deleted in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InSCANCantieriServiceBatchChangeSet deleteRegoleOro(
+    InSCANCantieriServiceBatchChangeSet deleteRegole_Oro(
         @Nonnull
-        final RegoleOro regoleOro);
+        final Regole_Oro regole_Oro);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entity and save it to the S/4HANA system.
+     * 
+     * @param regole_Oro_Descr
+     *     {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createRegole_Oro_Descr(
+        @Nonnull
+        final Regole_Oro_Descr regole_Oro_Descr);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entity and save it to the S/4HANA system.
+     * 
+     * @param regole_Oro_Descr
+     *     {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updateRegole_Oro_Descr(
+        @Nonnull
+        final Regole_Oro_Descr regole_Oro_Descr);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entity in the S/4HANA system.
+     * 
+     * @param regole_Oro_Descr
+     *     {@link vdm.namespaces.inscancantieri.Regole_Oro_Descr Regole_Oro_Descr} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deleteRegole_Oro_Descr(
+        @Nonnull
+        final Regole_Oro_Descr regole_Oro_Descr);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Sezionamento Sezionamento} entity and save it to the S/4HANA system.
@@ -2043,45 +2250,6 @@ public interface InSCANCantieriServiceBatchChangeSet
         final StoricoStatiCantiere storicoStatiCantiere);
 
     /**
-     * Create a new {@link vdm.namespaces.inscancantieri.UOper UOper} entity and save it to the S/4HANA system.
-     * 
-     * @param uOper
-     *     {@link vdm.namespaces.inscancantieri.UOper UOper} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet createUOper(
-        @Nonnull
-        final UOper uOper);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.UOper UOper} entity and save it to the S/4HANA system.
-     * 
-     * @param uOper
-     *     {@link vdm.namespaces.inscancantieri.UOper UOper} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet updateUOper(
-        @Nonnull
-        final UOper uOper);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.UOper UOper} entity in the S/4HANA system.
-     * 
-     * @param uOper
-     *     {@link vdm.namespaces.inscancantieri.UOper UOper} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet deleteUOper(
-        @Nonnull
-        final UOper uOper);
-
-    /**
      * Create a new {@link vdm.namespaces.inscancantieri.ViewIndiceRischio ViewIndiceRischio} entity and save it to the S/4HANA system.
      * 
      * @param viewIndiceRischio
@@ -2119,45 +2287,6 @@ public interface InSCANCantieriServiceBatchChangeSet
     InSCANCantieriServiceBatchChangeSet deleteViewIndiceRischio(
         @Nonnull
         final ViewIndiceRischio viewIndiceRischio);
-
-    /**
-     * Create a new {@link vdm.namespaces.inscancantieri.Zona Zona} entity and save it to the S/4HANA system.
-     * 
-     * @param zona
-     *     {@link vdm.namespaces.inscancantieri.Zona Zona} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet createZona(
-        @Nonnull
-        final Zona zona);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inscancantieri.Zona Zona} entity and save it to the S/4HANA system.
-     * 
-     * @param zona
-     *     {@link vdm.namespaces.inscancantieri.Zona Zona} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet updateZona(
-        @Nonnull
-        final Zona zona);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inscancantieri.Zona Zona} entity in the S/4HANA system.
-     * 
-     * @param zona
-     *     {@link vdm.namespaces.inscancantieri.Zona Zona} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InSCANCantieriServiceBatchChangeSet deleteZona(
-        @Nonnull
-        final Zona zona);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.CountCantieriCheckIn CountCantieriCheckIn} entity and save it to the S/4HANA system.
@@ -2236,6 +2365,357 @@ public interface InSCANCantieriServiceBatchChangeSet
     InSCANCantieriServiceBatchChangeSet deleteFrequenzaIspezioniMG(
         @Nonnull
         final FrequenzaIspezioniMG frequenzaIspezioniMG);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity and save it to the S/4HANA system.
+     * 
+     * @param joinAnagraficaCondizioniSostegno
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createJoinAnagraficaCondizioniSostegno(
+        @Nonnull
+        final JoinAnagraficaCondizioniSostegno joinAnagraficaCondizioniSostegno);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity and save it to the S/4HANA system.
+     * 
+     * @param joinAnagraficaCondizioniSostegno
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updateJoinAnagraficaCondizioniSostegno(
+        @Nonnull
+        final JoinAnagraficaCondizioniSostegno joinAnagraficaCondizioniSostegno);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity in the S/4HANA system.
+     * 
+     * @param joinAnagraficaCondizioniSostegno
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deleteJoinAnagraficaCondizioniSostegno(
+        @Nonnull
+        final JoinAnagraficaCondizioniSostegno joinAnagraficaCondizioniSostegno);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity and save it to the S/4HANA system.
+     * 
+     * @param joinAnagraficaProfili
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createJoinAnagraficaProfili(
+        @Nonnull
+        final JoinAnagraficaProfili joinAnagraficaProfili);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity and save it to the S/4HANA system.
+     * 
+     * @param joinAnagraficaProfili
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updateJoinAnagraficaProfili(
+        @Nonnull
+        final JoinAnagraficaProfili joinAnagraficaProfili);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity in the S/4HANA system.
+     * 
+     * @param joinAnagraficaProfili
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deleteJoinAnagraficaProfili(
+        @Nonnull
+        final JoinAnagraficaProfili joinAnagraficaProfili);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity and save it to the S/4HANA system.
+     * 
+     * @param joinAnagraficaProfiliControllore
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createJoinAnagraficaProfiliControllore(
+        @Nonnull
+        final JoinAnagraficaProfiliControllore joinAnagraficaProfiliControllore);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity and save it to the S/4HANA system.
+     * 
+     * @param joinAnagraficaProfiliControllore
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updateJoinAnagraficaProfiliControllore(
+        @Nonnull
+        final JoinAnagraficaProfiliControllore joinAnagraficaProfiliControllore);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity in the S/4HANA system.
+     * 
+     * @param joinAnagraficaProfiliControllore
+     *     {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deleteJoinAnagraficaProfiliControllore(
+        @Nonnull
+        final JoinAnagraficaProfiliControllore joinAnagraficaProfiliControllore);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity and save it to the S/4HANA system.
+     * 
+     * @param joinAttivitaRilevata
+     *     {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createJoinAttivitaRilevata(
+        @Nonnull
+        final JoinAttivitaRilevata joinAttivitaRilevata);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity and save it to the S/4HANA system.
+     * 
+     * @param joinAttivitaRilevata
+     *     {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updateJoinAttivitaRilevata(
+        @Nonnull
+        final JoinAttivitaRilevata joinAttivitaRilevata);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity in the S/4HANA system.
+     * 
+     * @param joinAttivitaRilevata
+     *     {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deleteJoinAttivitaRilevata(
+        @Nonnull
+        final JoinAttivitaRilevata joinAttivitaRilevata);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity and save it to the S/4HANA system.
+     * 
+     * @param joinInfortuni
+     *     {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createJoinInfortuni(
+        @Nonnull
+        final JoinInfortuni joinInfortuni);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity and save it to the S/4HANA system.
+     * 
+     * @param joinInfortuni
+     *     {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updateJoinInfortuni(
+        @Nonnull
+        final JoinInfortuni joinInfortuni);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity in the S/4HANA system.
+     * 
+     * @param joinInfortuni
+     *     {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deleteJoinInfortuni(
+        @Nonnull
+        final JoinInfortuni joinInfortuni);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity and save it to the S/4HANA system.
+     * 
+     * @param join_Attivita_Cantiere
+     *     {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createJoin_Attivita_Cantiere(
+        @Nonnull
+        final Join_Attivita_Cantiere join_Attivita_Cantiere);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity and save it to the S/4HANA system.
+     * 
+     * @param join_Attivita_Cantiere
+     *     {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updateJoin_Attivita_Cantiere(
+        @Nonnull
+        final Join_Attivita_Cantiere join_Attivita_Cantiere);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity in the S/4HANA system.
+     * 
+     * @param join_Attivita_Cantiere
+     *     {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deleteJoin_Attivita_Cantiere(
+        @Nonnull
+        final Join_Attivita_Cantiere join_Attivita_Cantiere);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity and save it to the S/4HANA system.
+     * 
+     * @param join_PJE_Anagrafiche
+     *     {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createJoin_PJE_Anagrafiche(
+        @Nonnull
+        final Join_PJE_Anagrafiche join_PJE_Anagrafiche);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity and save it to the S/4HANA system.
+     * 
+     * @param join_PJE_Anagrafiche
+     *     {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updateJoin_PJE_Anagrafiche(
+        @Nonnull
+        final Join_PJE_Anagrafiche join_PJE_Anagrafiche);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity in the S/4HANA system.
+     * 
+     * @param join_PJE_Anagrafiche
+     *     {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deleteJoin_PJE_Anagrafiche(
+        @Nonnull
+        final Join_PJE_Anagrafiche join_PJE_Anagrafiche);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity and save it to the S/4HANA system.
+     * 
+     * @param join_Regole_Oro
+     *     {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createJoin_Regole_Oro(
+        @Nonnull
+        final Join_Regole_Oro join_Regole_Oro);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity and save it to the S/4HANA system.
+     * 
+     * @param join_Regole_Oro
+     *     {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updateJoin_Regole_Oro(
+        @Nonnull
+        final Join_Regole_Oro join_Regole_Oro);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity in the S/4HANA system.
+     * 
+     * @param join_Regole_Oro
+     *     {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deleteJoin_Regole_Oro(
+        @Nonnull
+        final Join_Regole_Oro join_Regole_Oro);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entity and save it to the S/4HANA system.
+     * 
+     * @param listaControlloriNonHSE
+     *     {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet createListaControlloriNonHSE(
+        @Nonnull
+        final ListaControlloriNonHSE listaControlloriNonHSE);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entity and save it to the S/4HANA system.
+     * 
+     * @param listaControlloriNonHSE
+     *     {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet updateListaControlloriNonHSE(
+        @Nonnull
+        final ListaControlloriNonHSE listaControlloriNonHSE);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entity in the S/4HANA system.
+     * 
+     * @param listaControlloriNonHSE
+     *     {@link vdm.namespaces.inscancantieri.ListaControlloriNonHSE ListaControlloriNonHSE} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCantieriServiceBatchChangeSet deleteListaControlloriNonHSE(
+        @Nonnull
+        final ListaControlloriNonHSE listaControlloriNonHSE);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.ListaPreposti ListaPreposti} entity and save it to the S/4HANA system.

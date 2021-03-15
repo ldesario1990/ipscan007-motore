@@ -143,6 +143,23 @@ public class FrequenzaInfortuniImpresa
      */
     public final static FrequenzaInfortuniImpresaField<String> MODIFIED_BY = new FrequenzaInfortuniImpresaField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @return
+     *     The companyCode contained in this entity.
+     */
+    @Key
+    @SerializedName("companyCode")
+    @JsonProperty("companyCode")
+    @Nullable
+    @ODataField(odataName = "companyCode")
+    private String companyCode;
+    /**
+     * Use with available fluent helpers to apply the <b>companyCode</b> field to query operations.
+     * 
+     */
+    public final static FrequenzaInfortuniImpresaField<String> COMPANY_CODE = new FrequenzaInfortuniImpresaField<String>("companyCode");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>soggetto_controllo</b></p>
      * 
      * @return
@@ -256,6 +273,19 @@ public class FrequenzaInfortuniImpresa
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @param companyCode
+     *     The companyCode to set.
+     */
+    public void setCompanyCode(
+        @Nullable
+        final String companyCode) {
+        rememberChangedField("companyCode", this.companyCode);
+        this.companyCode = companyCode;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>soggetto_controllo</b></p>
      * 
      * @param soggetto_controllo
@@ -303,6 +333,7 @@ public class FrequenzaInfortuniImpresa
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("companyCode", getCompanyCode());
         result.put("soggetto_controllo", getSoggetto_controllo());
         result.put("data", getData());
         return result;
@@ -316,6 +347,7 @@ public class FrequenzaInfortuniImpresa
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("companyCode", getCompanyCode());
         values.put("soggetto_controllo", getSoggetto_controllo());
         values.put("data", getData());
         values.put("valoreFRi", getValoreFRi());
@@ -349,6 +381,12 @@ public class FrequenzaInfortuniImpresa
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("companyCode")) {
+                final Object value = values.remove("companyCode");
+                if ((value == null)||(!value.equals(getCompanyCode()))) {
+                    setCompanyCode(((String) value));
                 }
             }
             if (values.containsKey("soggetto_controllo")) {

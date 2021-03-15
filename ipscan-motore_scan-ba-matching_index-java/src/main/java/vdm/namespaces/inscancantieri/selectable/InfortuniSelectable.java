@@ -21,9 +21,9 @@ import vdm.namespaces.inscancantieri.Infortuni;
  * <li>{@link vdm.namespaces.inscancantieri.Infortuni#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Infortuni#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Infortuni#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Infortuni#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Infortuni#ID_INFORTUNIO ID_INFORTUNIO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Infortuni#IMPRESA IMPRESA}</li>
- * <li>{@link vdm.namespaces.inscancantieri.Infortuni#DESCRIZIONE_INFORTUNIO DESCRIZIONE_INFORTUNIO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Infortuni#NUMERO_OCCORRENZE NUMERO_OCCORRENZE}</li>
  * </ul>
  * 

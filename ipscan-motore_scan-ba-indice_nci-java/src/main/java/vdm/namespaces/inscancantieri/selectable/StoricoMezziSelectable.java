@@ -21,12 +21,14 @@ import vdm.namespaces.inscancantieri.StoricoMezzi;
  * <li>{@link vdm.namespaces.inscancantieri.StoricoMezzi#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoMezzi#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoMezzi#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.StoricoMezzi#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoMezzi#TARGA TARGA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoMezzi#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoMezzi#ID_CONTROLLO ID_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoMezzi#DATA_INSERIMENTO DATA_INSERIMENTO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoMezzi#ORA_INSERIMENTO ORA_INSERIMENTO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.StoricoMezzi#AZIONE AZIONE}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.StoricoMezzi#DATA_VALIDITA_ASL DATA_VALIDITA_ASL}</li>
  * </ul>
  * 
  */

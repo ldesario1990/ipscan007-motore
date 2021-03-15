@@ -38,6 +38,8 @@ public class AmbitoControlloreByKeyFluentHelper
      *     Service path to be used to fetch a single {@code AmbitoControllore}
      * @param ora_Inizio
      *     
+     * @param company_code
+     *     
      * @param area_operativa
      *     
      * @param data_Inizio
@@ -45,8 +47,9 @@ public class AmbitoControlloreByKeyFluentHelper
      */
     public AmbitoControlloreByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idControllore, final String area_operativa, final String zona, final String unita_operativa, final String data_Inizio, final String ora_Inizio) {
+        final String servicePath, final String company_code, final String idControllore, final String area_operativa, final String zona, final String unita_operativa, final String data_Inizio, final String ora_Inizio) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("idControllore", idControllore);
         this.key.put("area_operativa", area_operativa);
         this.key.put("zona", zona);

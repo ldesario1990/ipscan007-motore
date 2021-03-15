@@ -21,6 +21,7 @@ import vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti;
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti#PREPOSTO PREPOSTO}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti#TIPO TIPO}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti#DATA DATA}</li>

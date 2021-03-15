@@ -17,6 +17,10 @@ import vdm.namespaces.inscancontratti.DatiCalcControlli;
  * 
  * <p>Available instances:
  * <ul>
+ * <li>{@link vdm.namespaces.inscancontratti.DatiCalcControlli#CREATED_AT CREATED_AT}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.DatiCalcControlli#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.DatiCalcControlli#MODIFIED_AT MODIFIED_AT}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.DatiCalcControlli#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontratti.DatiCalcControlli#MESE MESE}</li>
  * <li>{@link vdm.namespaces.inscancontratti.DatiCalcControlli#ANNO ANNO}</li>
  * <li>{@link vdm.namespaces.inscancontratti.DatiCalcControlli#CONTRATTO CONTRATTO}</li>

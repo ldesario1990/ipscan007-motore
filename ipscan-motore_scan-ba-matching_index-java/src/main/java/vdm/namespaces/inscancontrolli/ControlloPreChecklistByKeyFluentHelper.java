@@ -28,6 +28,8 @@ public class ControlloPreChecklistByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscancontrolli.ControlloPreChecklist ControlloPreChecklist} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param idSezione
      *     
      * @param idRisposta
@@ -39,8 +41,9 @@ public class ControlloPreChecklistByKeyFluentHelper
      */
     public ControlloPreChecklistByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_controllo, final String idSezione, final String idRisposta) {
+        final String servicePath, final String companyCode, final String id_controllo, final String idSezione, final String idRisposta) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("id_controllo", id_controllo);
         this.key.put("idSezione", idSezione);
         this.key.put("idRisposta", idRisposta);

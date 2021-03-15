@@ -32,12 +32,15 @@ public class TipologiaControlloByKeyFluentHelper
      *     Service path to be used to fetch a single {@code TipologiaControllo}
      * @param idTipologia
      *     
+     * @param language_key
+     *     
      */
     public TipologiaControlloByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idTipologia) {
+        final String servicePath, final String idTipologia, final String language_key) {
         super(servicePath);
         this.key.put("idTipologia", idTipologia);
+        this.key.put("language_key", language_key);
     }
 
     @Override

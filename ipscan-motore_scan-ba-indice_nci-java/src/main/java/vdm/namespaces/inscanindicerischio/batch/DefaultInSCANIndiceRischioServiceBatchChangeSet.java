@@ -15,8 +15,12 @@ import vdm.namespaces.inscanindicerischio.AttivitaRischio;
 import vdm.namespaces.inscanindicerischio.Coefficienti;
 import vdm.namespaces.inscanindicerischio.CoefficientiCorrettivi;
 import vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativa;
+import vdm.namespaces.inscanindicerischio.Descr_Coefficienti;
+import vdm.namespaces.inscanindicerischio.Descr_Rischio;
 import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI;
 import vdm.namespaces.inscanindicerischio.Impianto;
+import vdm.namespaces.inscanindicerischio.JoinCoefficienti;
+import vdm.namespaces.inscanindicerischio.JoinRischio;
 import vdm.namespaces.inscanindicerischio.Rischio;
 import vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio;
 import vdm.namespaces.inscanindicerischio.StoricoCoefficientiCorrettivi;
@@ -237,6 +241,78 @@ public class DefaultInSCANIndiceRischioServiceBatchChangeSet
         @Nonnull
         final CoefficientiUnitaOperativa coefficientiUnitaOperativa) {
         return addRequestDelete(service::deleteCoefficientiUnitaOperativa, coefficientiUnitaOperativa);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANIndiceRischioServiceBatchChangeSet createDescr_Coefficienti(
+        @Nonnull
+        final Descr_Coefficienti descr_Coefficienti) {
+        return addRequestCreate(service::createDescr_Coefficienti, descr_Coefficienti);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANIndiceRischioServiceBatchChangeSet updateDescr_Coefficienti(
+        @Nonnull
+        final Descr_Coefficienti descr_Coefficienti) {
+        return addRequestUpdate(service::updateDescr_Coefficienti, descr_Coefficienti);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANIndiceRischioServiceBatchChangeSet deleteDescr_Coefficienti(
+        @Nonnull
+        final Descr_Coefficienti descr_Coefficienti) {
+        return addRequestDelete(service::deleteDescr_Coefficienti, descr_Coefficienti);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANIndiceRischioServiceBatchChangeSet createDescr_Rischio(
+        @Nonnull
+        final Descr_Rischio descr_Rischio) {
+        return addRequestCreate(service::createDescr_Rischio, descr_Rischio);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANIndiceRischioServiceBatchChangeSet updateDescr_Rischio(
+        @Nonnull
+        final Descr_Rischio descr_Rischio) {
+        return addRequestUpdate(service::updateDescr_Rischio, descr_Rischio);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANIndiceRischioServiceBatchChangeSet deleteDescr_Rischio(
+        @Nonnull
+        final Descr_Rischio descr_Rischio) {
+        return addRequestDelete(service::deleteDescr_Rischio, descr_Rischio);
     }
 
     /**
@@ -489,6 +565,78 @@ public class DefaultInSCANIndiceRischioServiceBatchChangeSet
         @Nonnull
         final StoricoRischio storicoRischio) {
         return addRequestDelete(service::deleteStoricoRischio, storicoRischio);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANIndiceRischioServiceBatchChangeSet createJoinCoefficienti(
+        @Nonnull
+        final JoinCoefficienti joinCoefficienti) {
+        return addRequestCreate(service::createJoinCoefficienti, joinCoefficienti);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANIndiceRischioServiceBatchChangeSet updateJoinCoefficienti(
+        @Nonnull
+        final JoinCoefficienti joinCoefficienti) {
+        return addRequestUpdate(service::updateJoinCoefficienti, joinCoefficienti);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANIndiceRischioServiceBatchChangeSet deleteJoinCoefficienti(
+        @Nonnull
+        final JoinCoefficienti joinCoefficienti) {
+        return addRequestDelete(service::deleteJoinCoefficienti, joinCoefficienti);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANIndiceRischioServiceBatchChangeSet createJoinRischio(
+        @Nonnull
+        final JoinRischio joinRischio) {
+        return addRequestCreate(service::createJoinRischio, joinRischio);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANIndiceRischioServiceBatchChangeSet updateJoinRischio(
+        @Nonnull
+        final JoinRischio joinRischio) {
+        return addRequestUpdate(service::updateJoinRischio, joinRischio);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANIndiceRischioServiceBatchChangeSet deleteJoinRischio(
+        @Nonnull
+        final JoinRischio joinRischio) {
+        return addRequestDelete(service::deleteJoinRischio, joinRischio);
     }
 
     /**

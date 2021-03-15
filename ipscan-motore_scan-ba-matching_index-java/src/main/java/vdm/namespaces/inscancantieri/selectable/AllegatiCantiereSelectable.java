@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.AllegatiCantiere;
  * <li>{@link vdm.namespaces.inscancantieri.AllegatiCantiere#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AllegatiCantiere#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AllegatiCantiere#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.AllegatiCantiere#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AllegatiCantiere#ID_ALLEGATO ID_ALLEGATO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AllegatiCantiere#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AllegatiCantiere#ID_OPERAZIONE ID_OPERAZIONE}</li>

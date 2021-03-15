@@ -32,12 +32,15 @@ public class ProfiloByKeyFluentHelper
      *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code Profilo}
+     * @param language_key
+     *     
      */
     public ProfiloByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idProfilo) {
+        final String servicePath, final String idProfilo, final String language_key) {
         super(servicePath);
         this.key.put("idProfilo", idProfilo);
+        this.key.put("language_key", language_key);
     }
 
     @Override

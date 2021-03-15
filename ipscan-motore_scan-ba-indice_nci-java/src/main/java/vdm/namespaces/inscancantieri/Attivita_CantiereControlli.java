@@ -143,6 +143,23 @@ public class Attivita_CantiereControlli
      */
     public final static Attivita_CantiereControlliField<String> MODIFIED_BY = new Attivita_CantiereControlliField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static Attivita_CantiereControlliField<String> COMPANY_CODE = new Attivita_CantiereControlliField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 40 <p>Original property name from the Odata EDM: <b>id_cantiere</b></p>
      * 
      * @return
@@ -209,22 +226,6 @@ public class Attivita_CantiereControlli
      * 
      */
     public final static Attivita_CantiereControlliField<String> CODICE_ATTIVITA = new Attivita_CantiereControlliField<String>("codice_attivita");
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrizione_attivita</b></p>
-     * 
-     * @return
-     *     The descrizione_attivita contained in this entity.
-     */
-    @SerializedName("descrizione_attivita")
-    @JsonProperty("descrizione_attivita")
-    @Nullable
-    @ODataField(odataName = "descrizione_attivita")
-    private String descrizione_attivita;
-    /**
-     * Use with available fluent helpers to apply the <b>descrizione_attivita</b> field to query operations.
-     * 
-     */
-    public final static Attivita_CantiereControlliField<String> DESCRIZIONE_ATTIVITA = new Attivita_CantiereControlliField<String>("descrizione_attivita");
     /**
      * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>stato_attivita</b></p>
      * 
@@ -338,22 +339,6 @@ public class Attivita_CantiereControlli
      */
     public final static Attivita_CantiereControlliField<String> CODICE_IMPIANTO = new Attivita_CantiereControlliField<String>("codice_impianto");
     /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrizione_impianto</b></p>
-     * 
-     * @return
-     *     The descrizione_impianto contained in this entity.
-     */
-    @SerializedName("descrizione_impianto")
-    @JsonProperty("descrizione_impianto")
-    @Nullable
-    @ODataField(odataName = "descrizione_impianto")
-    private String descrizione_impianto;
-    /**
-     * Use with available fluent helpers to apply the <b>descrizione_impianto</b> field to query operations.
-     * 
-     */
-    public final static Attivita_CantiereControlliField<String> DESCRIZIONE_IMPIANTO = new Attivita_CantiereControlliField<String>("descrizione_impianto");
-    /**
      * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>selezionato_preposto</b></p>
      * 
      * @return
@@ -386,11 +371,12 @@ public class Attivita_CantiereControlli
      */
     public final static Attivita_CantiereControlliField<String> SELEZIONATO_CONTROLLORE = new Attivita_CantiereControlliField<String>("selezionato_controllore");
     /**
-     * Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>num_doc_sap_origine</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>num_doc_sap_origine</b></p>
      * 
      * @return
      *     The num_doc_sap_origine contained in this entity.
      */
+    @Key
     @SerializedName("num_doc_sap_origine")
     @JsonProperty("num_doc_sap_origine")
     @Nullable
@@ -417,22 +403,6 @@ public class Attivita_CantiereControlli
      * 
      */
     public final static Attivita_CantiereControlliField<String> CFT_UBICAZIONE = new Attivita_CantiereControlliField<String>("cft_ubicazione");
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>cft_descrizione</b></p>
-     * 
-     * @return
-     *     The cft_descrizione contained in this entity.
-     */
-    @SerializedName("cft_descrizione")
-    @JsonProperty("cft_descrizione")
-    @Nullable
-    @ODataField(odataName = "cft_descrizione")
-    private String cft_descrizione;
-    /**
-     * Use with available fluent helpers to apply the <b>cft_descrizione</b> field to query operations.
-     * 
-     */
-    public final static Attivita_CantiereControlliField<String> CFT_DESCRIZIONE = new Attivita_CantiereControlliField<String>("cft_descrizione");
     /**
      * Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>gruppo_merci</b></p>
      * 
@@ -465,22 +435,6 @@ public class Attivita_CantiereControlli
      * 
      */
     public final static Attivita_CantiereControlliField<String> SEDE_TECNICA = new Attivita_CantiereControlliField<String>("SedeTecnica");
-    /**
-     * Constraints: Not nullable, Maximum length: 40 <p>Original property name from the Odata EDM: <b>SedeTecnicaDescrizione</b></p>
-     * 
-     * @return
-     *     The sedeTecnicaDescrizione contained in this entity.
-     */
-    @SerializedName("SedeTecnicaDescrizione")
-    @JsonProperty("SedeTecnicaDescrizione")
-    @Nullable
-    @ODataField(odataName = "SedeTecnicaDescrizione")
-    private String sedeTecnicaDescrizione;
-    /**
-     * Use with available fluent helpers to apply the <b>SedeTecnicaDescrizione</b> field to query operations.
-     * 
-     */
-    public final static Attivita_CantiereControlliField<String> SEDE_TECNICA_DESCRIZIONE = new Attivita_CantiereControlliField<String>("SedeTecnicaDescrizione");
     /**
      * Constraints: Not nullable, Maximum length: 5 <p>Original property name from the Odata EDM: <b>tipologiaImpianto</b></p>
      * 
@@ -593,6 +547,19 @@ public class Attivita_CantiereControlli
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 40 <p>Original property name from the Odata EDM: <b>id_cantiere</b></p>
      * 
      * @param id_cantiere
@@ -642,19 +609,6 @@ public class Attivita_CantiereControlli
         final String codice_attivita) {
         rememberChangedField("codice_attivita", this.codice_attivita);
         this.codice_attivita = codice_attivita;
-    }
-
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrizione_attivita</b></p>
-     * 
-     * @param descrizione_attivita
-     *     The descrizione_attivita to set.
-     */
-    public void setDescrizione_attivita(
-        @Nullable
-        final String descrizione_attivita) {
-        rememberChangedField("descrizione_attivita", this.descrizione_attivita);
-        this.descrizione_attivita = descrizione_attivita;
     }
 
     /**
@@ -749,19 +703,6 @@ public class Attivita_CantiereControlli
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>descrizione_impianto</b></p>
-     * 
-     * @param descrizione_impianto
-     *     The descrizione_impianto to set.
-     */
-    public void setDescrizione_impianto(
-        @Nullable
-        final String descrizione_impianto) {
-        rememberChangedField("descrizione_impianto", this.descrizione_impianto);
-        this.descrizione_impianto = descrizione_impianto;
-    }
-
-    /**
      * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>selezionato_preposto</b></p>
      * 
      * @param selezionato_preposto
@@ -788,7 +729,7 @@ public class Attivita_CantiereControlli
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>num_doc_sap_origine</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>num_doc_sap_origine</b></p>
      * 
      * @param num_doc_sap_origine
      *     The num_doc_sap_origine to set.
@@ -811,19 +752,6 @@ public class Attivita_CantiereControlli
         final String cft_ubicazione) {
         rememberChangedField("cft_ubicazione", this.cft_ubicazione);
         this.cft_ubicazione = cft_ubicazione;
-    }
-
-    /**
-     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>cft_descrizione</b></p>
-     * 
-     * @param cft_descrizione
-     *     The cft_descrizione to set.
-     */
-    public void setCft_descrizione(
-        @Nullable
-        final String cft_descrizione) {
-        rememberChangedField("cft_descrizione", this.cft_descrizione);
-        this.cft_descrizione = cft_descrizione;
     }
 
     /**
@@ -850,19 +778,6 @@ public class Attivita_CantiereControlli
         final String sedeTecnica) {
         rememberChangedField("SedeTecnica", this.sedeTecnica);
         this.sedeTecnica = sedeTecnica;
-    }
-
-    /**
-     * Constraints: Not nullable, Maximum length: 40 <p>Original property name from the Odata EDM: <b>SedeTecnicaDescrizione</b></p>
-     * 
-     * @param sedeTecnicaDescrizione
-     *     The sedeTecnicaDescrizione to set.
-     */
-    public void setSedeTecnicaDescrizione(
-        @Nullable
-        final String sedeTecnicaDescrizione) {
-        rememberChangedField("SedeTecnicaDescrizione", this.sedeTecnicaDescrizione);
-        this.sedeTecnicaDescrizione = sedeTecnicaDescrizione;
     }
 
     /**
@@ -913,9 +828,11 @@ public class Attivita_CantiereControlli
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("id_cantiere", getId_cantiere());
         result.put("item_attivita", getItem_attivita());
         result.put("id_controllo", getId_controllo());
+        result.put("num_doc_sap_origine", getNum_doc_sap_origine());
         return result;
     }
 
@@ -927,11 +844,11 @@ public class Attivita_CantiereControlli
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("id_cantiere", getId_cantiere());
         values.put("item_attivita", getItem_attivita());
         values.put("id_controllo", getId_controllo());
         values.put("codice_attivita", getCodice_attivita());
-        values.put("descrizione_attivita", getDescrizione_attivita());
         values.put("stato_attivita", getStato_attivita());
         values.put("posizione_lcl", getPosizione_lcl());
         values.put("nota", getNota());
@@ -939,15 +856,12 @@ public class Attivita_CantiereControlli
         values.put("data_stato", getData_stato());
         values.put("ora_stato", getOra_stato());
         values.put("codice_impianto", getCodice_impianto());
-        values.put("descrizione_impianto", getDescrizione_impianto());
         values.put("selezionato_preposto", getSelezionato_preposto());
         values.put("selezionato_controllore", getSelezionato_controllore());
         values.put("num_doc_sap_origine", getNum_doc_sap_origine());
         values.put("cft_ubicazione", getCft_ubicazione());
-        values.put("cft_descrizione", getCft_descrizione());
         values.put("gruppo_merci", getGruppo_merci());
         values.put("SedeTecnica", getSedeTecnica());
-        values.put("SedeTecnicaDescrizione", getSedeTecnicaDescrizione());
         values.put("tipologiaImpianto", getTipologiaImpianto());
         values.put("sezione", getSezione());
         values.put("parte", getParte());
@@ -983,6 +897,12 @@ public class Attivita_CantiereControlli
                     setModifiedBy(((String) value));
                 }
             }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
+                }
+            }
             if (values.containsKey("id_cantiere")) {
                 final Object value = values.remove("id_cantiere");
                 if ((value == null)||(!value.equals(getId_cantiere()))) {
@@ -1005,12 +925,6 @@ public class Attivita_CantiereControlli
                 final Object value = values.remove("codice_attivita");
                 if ((value == null)||(!value.equals(getCodice_attivita()))) {
                     setCodice_attivita(((String) value));
-                }
-            }
-            if (values.containsKey("descrizione_attivita")) {
-                final Object value = values.remove("descrizione_attivita");
-                if ((value == null)||(!value.equals(getDescrizione_attivita()))) {
-                    setDescrizione_attivita(((String) value));
                 }
             }
             if (values.containsKey("stato_attivita")) {
@@ -1055,12 +969,6 @@ public class Attivita_CantiereControlli
                     setCodice_impianto(((String) value));
                 }
             }
-            if (values.containsKey("descrizione_impianto")) {
-                final Object value = values.remove("descrizione_impianto");
-                if ((value == null)||(!value.equals(getDescrizione_impianto()))) {
-                    setDescrizione_impianto(((String) value));
-                }
-            }
             if (values.containsKey("selezionato_preposto")) {
                 final Object value = values.remove("selezionato_preposto");
                 if ((value == null)||(!value.equals(getSelezionato_preposto()))) {
@@ -1085,12 +993,6 @@ public class Attivita_CantiereControlli
                     setCft_ubicazione(((String) value));
                 }
             }
-            if (values.containsKey("cft_descrizione")) {
-                final Object value = values.remove("cft_descrizione");
-                if ((value == null)||(!value.equals(getCft_descrizione()))) {
-                    setCft_descrizione(((String) value));
-                }
-            }
             if (values.containsKey("gruppo_merci")) {
                 final Object value = values.remove("gruppo_merci");
                 if ((value == null)||(!value.equals(getGruppo_merci()))) {
@@ -1101,12 +1003,6 @@ public class Attivita_CantiereControlli
                 final Object value = values.remove("SedeTecnica");
                 if ((value == null)||(!value.equals(getSedeTecnica()))) {
                     setSedeTecnica(((String) value));
-                }
-            }
-            if (values.containsKey("SedeTecnicaDescrizione")) {
-                final Object value = values.remove("SedeTecnicaDescrizione");
-                if ((value == null)||(!value.equals(getSedeTecnicaDescrizione()))) {
-                    setSedeTecnicaDescrizione(((String) value));
                 }
             }
             if (values.containsKey("tipologiaImpianto")) {

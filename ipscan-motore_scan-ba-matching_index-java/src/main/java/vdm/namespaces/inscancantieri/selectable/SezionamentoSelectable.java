@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.Sezionamento;
  * <li>{@link vdm.namespaces.inscancantieri.Sezionamento#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Sezionamento#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Sezionamento#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Sezionamento#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Sezionamento#ID_SEZIONAMENTO ID_SEZIONAMENTO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Sezionamento#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Sezionamento#INDICE INDICE}</li>

@@ -21,12 +21,32 @@ import vdm.namespaces.inscancantieri.RegoleCantiere;
  * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#ID_CANTIERE ID_CANTIERE}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#ID ID}</li>
  * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#ID_REGOLA ID_REGOLA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#DATA DATA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#ORA ORA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#FOTO_ALLEGATA FOTO_ALLEGATA}</li>
- * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#TO_REGOLE_ORO TO_REGOLE_ORO}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#ORDINE_INSERIMENTO ORDINE_INSERIMENTO}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#UBICAZIONE UBICAZIONE}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#MODALITA MODALITA}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#DESC_MODALITA DESC_MODALITA}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#SCHEDA_EM SCHEDA_EM}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#FLAG_EQUIP_REALIZZATA FLAG_EQUIP_REALIZZATA}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#UBICAZIONE_EQUIPOTENZIALITA UBICAZIONE_EQUIPOTENZIALITA}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#MODALITA_EQUIPOTENZIALITA MODALITA_EQUIPOTENZIALITA}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#DESC_MODALITA_EQUIP DESC_MODALITA_EQUIP}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#SCHEDA_EM_EQUIPOTENZIALITA SCHEDA_EM_EQUIPOTENZIALITA}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#EQUIPOTENZIALITA_MEZZO EQUIPOTENZIALITA_MEZZO}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#SCHEDA_EM_EQUIP_MEZZO SCHEDA_EM_EQUIP_MEZZO}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#NOTE_EQUIP_MEZZO NOTE_EQUIP_MEZZO}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#MISURE_TIPO_LAVORO MISURE_TIPO_LAVORO}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#IMPEDIMENTO_FISICO IMPEDIMENTO_FISICO}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#DISTANZA_SICURA DISTANZA_SICURA}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#MISURA_DELIMITAZIONE_ZONA MISURA_DELIMITAZIONE_ZONA}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#REGOLA_CONFERMATA REGOLA_CONFERMATA}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.RegoleCantiere#TO_JOIN_REGOLE_ORO TO_JOIN_REGOLE_ORO}</li>
  * </ul>
  * 
  */

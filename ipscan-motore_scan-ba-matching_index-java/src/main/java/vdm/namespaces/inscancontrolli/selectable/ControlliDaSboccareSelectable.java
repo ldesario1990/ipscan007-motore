@@ -24,11 +24,8 @@ import vdm.namespaces.inscancontrolli.ControlliDaSboccare;
  * <li>{@link vdm.namespaces.inscancontrolli.ControlliDaSboccare#NOME_CONTROLLORE NOME_CONTROLLORE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlliDaSboccare#COGNOME_CONTROLLORE COGNOME_CONTROLLORE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlliDaSboccare#AREA_OPERATIVA AREA_OPERATIVA}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.ControlliDaSboccare#DESCRIZIONE_AREA DESCRIZIONE_AREA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlliDaSboccare#ZONA ZONA}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.ControlliDaSboccare#DESCRIZIONE_ZONA DESCRIZIONE_ZONA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlliDaSboccare#UNITA_OPERATIVA UNITA_OPERATIVA}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.ControlliDaSboccare#DESCRIZIONE_UNITA_OPERATIVA DESCRIZIONE_UNITA_OPERATIVA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlliDaSboccare#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlliDaSboccare#DATA DATA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlliDaSboccare#STATO_CONTROLLO STATO_CONTROLLO}</li>

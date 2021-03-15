@@ -35,11 +35,14 @@ public class AllegatiCantiereByKeyFluentHelper
      *     Service path to be used to fetch a single {@code AllegatiCantiere}
      * @param idAllegato
      *     
+     * @param company_code
+     *     
      */
     public AllegatiCantiereByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final UUID idAllegato, final String idCantiere) {
+        final String servicePath, final String company_code, final UUID idAllegato, final String idCantiere) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("idAllegato", idAllegato);
         this.key.put("idCantiere", idCantiere);
     }

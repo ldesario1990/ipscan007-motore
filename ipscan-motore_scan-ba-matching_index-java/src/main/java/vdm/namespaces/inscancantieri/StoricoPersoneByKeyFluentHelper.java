@@ -34,6 +34,8 @@ public class StoricoPersoneByKeyFluentHelper
      *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code StoricoPersone}
+     * @param company_code
+     *     
      * @param oraInserimento
      *     
      * @param id_cantiere
@@ -43,8 +45,9 @@ public class StoricoPersoneByKeyFluentHelper
      */
     public StoricoPersoneByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_persona, final String id_cantiere, final String id_controllo, final String dataInserimento, final String oraInserimento) {
+        final String servicePath, final String company_code, final String id_persona, final String id_cantiere, final String id_controllo, final String dataInserimento, final String oraInserimento) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("id_persona", id_persona);
         this.key.put("id_cantiere", id_cantiere);
         this.key.put("id_controllo", id_controllo);

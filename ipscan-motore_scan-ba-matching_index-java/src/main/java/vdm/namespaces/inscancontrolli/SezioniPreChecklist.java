@@ -192,6 +192,22 @@ public class SezioniPreChecklist
      * 
      */
     public final static SezioniPreChecklistField<String> DESCRIZIONE = new SezioniPreChecklistField<String>("descrizione");
+    /**
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * 
+     * @return
+     *     The language_key contained in this entity.
+     */
+    @SerializedName("language_key")
+    @JsonProperty("language_key")
+    @Nullable
+    @ODataField(odataName = "language_key")
+    private String language_key;
+    /**
+     * Use with available fluent helpers to apply the <b>language_key</b> field to query operations.
+     * 
+     */
+    public final static SezioniPreChecklistField<String> LANGUAGE_KEY = new SezioniPreChecklistField<String>("language_key");
 
     /**
      * {@inheritDoc}
@@ -294,6 +310,19 @@ public class SezioniPreChecklist
         this.descrizione = descrizione;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * 
+     * @param language_key
+     *     The language_key to set.
+     */
+    public void setLanguage_key(
+        @Nullable
+        final String language_key) {
+        rememberChangedField("language_key", this.language_key);
+        this.language_key = language_key;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "SezioniPreChecklist";
@@ -319,6 +348,7 @@ public class SezioniPreChecklist
         values.put("idSezione", getIdSezione());
         values.put("idRisposta", getIdRisposta());
         values.put("descrizione", getDescrizione());
+        values.put("language_key", getLanguage_key());
         return values;
     }
 
@@ -367,6 +397,12 @@ public class SezioniPreChecklist
                 final Object value = values.remove("descrizione");
                 if ((value == null)||(!value.equals(getDescrizione()))) {
                     setDescrizione(((String) value));
+                }
+            }
+            if (values.containsKey("language_key")) {
+                final Object value = values.remove("language_key");
+                if ((value == null)||(!value.equals(getLanguage_key()))) {
+                    setLanguage_key(((String) value));
                 }
             }
         }

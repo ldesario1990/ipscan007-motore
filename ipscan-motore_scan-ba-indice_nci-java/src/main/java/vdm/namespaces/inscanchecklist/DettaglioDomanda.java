@@ -73,26 +73,7 @@ public class DettaglioDomanda
     }
     ;
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
-     * 
-     * @return
-     *     The modifiedAt contained in this entity.
-     */
-    @SerializedName("modifiedAt")
-    @JsonProperty("modifiedAt")
-    @Nullable
-    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
-    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
-    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
-    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
-    private ZonedDateTime modifiedAt;
-    /**
-     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
-     * 
-     */
-    public final static DettaglioDomandaField<ZonedDateTime> MODIFIED_AT = new DettaglioDomandaField<ZonedDateTime>("modifiedAt");
-    /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @return
      *     The createdAt contained in this entity.
@@ -127,6 +108,25 @@ public class DettaglioDomanda
      */
     public final static DettaglioDomandaField<String> CREATED_BY = new DettaglioDomandaField<String>("createdBy");
     /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @return
+     *     The modifiedAt contained in this entity.
+     */
+    @SerializedName("modifiedAt")
+    @JsonProperty("modifiedAt")
+    @Nullable
+    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
+    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
+    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
+    @ODataField(odataName = "modifiedAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
+    private ZonedDateTime modifiedAt;
+    /**
+     * Use with available fluent helpers to apply the <b>modifiedAt</b> field to query operations.
+     * 
+     */
+    public final static DettaglioDomandaField<ZonedDateTime> MODIFIED_AT = new DettaglioDomandaField<ZonedDateTime>("modifiedAt");
+    /**
      * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>modifiedBy</b></p>
      * 
      * @return
@@ -160,7 +160,24 @@ public class DettaglioDomanda
      */
     public final static DettaglioDomandaField<String> ID_DOMANDA = new DettaglioDomandaField<String>("idDomanda");
     /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>descrizioneDomanda</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * 
+     * @return
+     *     The language_key contained in this entity.
+     */
+    @Key
+    @SerializedName("language_key")
+    @JsonProperty("language_key")
+    @Nullable
+    @ODataField(odataName = "language_key")
+    private String language_key;
+    /**
+     * Use with available fluent helpers to apply the <b>language_key</b> field to query operations.
+     * 
+     */
+    public final static DettaglioDomandaField<String> LANGUAGE_KEY = new DettaglioDomandaField<String>("language_key");
+    /**
+     * Constraints: Not nullable, Maximum length: 2000 <p>Original property name from the Odata EDM: <b>descrizioneDomanda</b></p>
      * 
      * @return
      *     The descrizioneDomanda contained in this entity.
@@ -187,20 +204,7 @@ public class DettaglioDomanda
     }
 
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
-     * 
-     * @param modifiedAt
-     *     The modifiedAt to set.
-     */
-    public void setModifiedAt(
-        @Nullable
-        final ZonedDateTime modifiedAt) {
-        rememberChangedField("modifiedAt", this.modifiedAt);
-        this.modifiedAt = modifiedAt;
-    }
-
-    /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>createdAt</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @param createdAt
      *     The createdAt to set.
@@ -223,6 +227,19 @@ public class DettaglioDomanda
         final String createdBy) {
         rememberChangedField("createdBy", this.createdBy);
         this.createdBy = createdBy;
+    }
+
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
+     * 
+     * @param modifiedAt
+     *     The modifiedAt to set.
+     */
+    public void setModifiedAt(
+        @Nullable
+        final ZonedDateTime modifiedAt) {
+        rememberChangedField("modifiedAt", this.modifiedAt);
+        this.modifiedAt = modifiedAt;
     }
 
     /**
@@ -252,7 +269,20 @@ public class DettaglioDomanda
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>descrizioneDomanda</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * 
+     * @param language_key
+     *     The language_key to set.
+     */
+    public void setLanguage_key(
+        @Nullable
+        final String language_key) {
+        rememberChangedField("language_key", this.language_key);
+        this.language_key = language_key;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 2000 <p>Original property name from the Odata EDM: <b>descrizioneDomanda</b></p>
      * 
      * @param descrizioneDomanda
      *     The descrizioneDomanda to set.
@@ -274,6 +304,7 @@ public class DettaglioDomanda
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
         result.put("idDomanda", getIdDomanda());
+        result.put("language_key", getLanguage_key());
         return result;
     }
 
@@ -281,11 +312,12 @@ public class DettaglioDomanda
     @Override
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
-        values.put("modifiedAt", getModifiedAt());
         values.put("createdAt", getCreatedAt());
         values.put("createdBy", getCreatedBy());
+        values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
         values.put("idDomanda", getIdDomanda());
+        values.put("language_key", getLanguage_key());
         values.put("descrizioneDomanda", getDescrizioneDomanda());
         return values;
     }
@@ -295,12 +327,6 @@ public class DettaglioDomanda
         final Map<String, Object> values = Maps.newHashMap(inputValues);
         // simple properties
         {
-            if (values.containsKey("modifiedAt")) {
-                final Object value = values.remove("modifiedAt");
-                if ((value == null)||(!value.equals(getModifiedAt()))) {
-                    setModifiedAt(((ZonedDateTime) value));
-                }
-            }
             if (values.containsKey("createdAt")) {
                 final Object value = values.remove("createdAt");
                 if ((value == null)||(!value.equals(getCreatedAt()))) {
@@ -313,6 +339,12 @@ public class DettaglioDomanda
                     setCreatedBy(((String) value));
                 }
             }
+            if (values.containsKey("modifiedAt")) {
+                final Object value = values.remove("modifiedAt");
+                if ((value == null)||(!value.equals(getModifiedAt()))) {
+                    setModifiedAt(((ZonedDateTime) value));
+                }
+            }
             if (values.containsKey("modifiedBy")) {
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
@@ -323,6 +355,12 @@ public class DettaglioDomanda
                 final Object value = values.remove("idDomanda");
                 if ((value == null)||(!value.equals(getIdDomanda()))) {
                     setIdDomanda(((String) value));
+                }
+            }
+            if (values.containsKey("language_key")) {
+                final Object value = values.remove("language_key");
+                if ((value == null)||(!value.equals(getLanguage_key()))) {
+                    setLanguage_key(((String) value));
                 }
             }
             if (values.containsKey("descrizioneDomanda")) {

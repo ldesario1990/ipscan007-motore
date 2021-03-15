@@ -19,6 +19,7 @@ import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
 
+import com.enel.ipscan.connection.DestSingleton;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext; 
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
@@ -95,21 +96,24 @@ public class calcoloNCI extends HttpServlet {
 
 			// Coefficiente irregolarità GRAVI
 			List<Coefficienti> listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
-			.filter(Coefficienti.ID_COEFF.eq("coeffG")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
+			.filter(Coefficienti.ID_COEFF.eq("coeffG")).select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+			// .filter(Coefficienti.ID_COEFF.eq("coeffG")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 			listaCoefficienti.forEach( coefficiente -> {
 					coeffG  = Float.valueOf(coefficiente.getValore().toString());
 				}
 			);
 			// Coefficiente irregolarità GRAVISSIME
 			listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
-			.filter(Coefficienti.ID_COEFF.eq("coeffGG")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
+			.filter(Coefficienti.ID_COEFF.eq("coeffGG")).select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+			// .filter(Coefficienti.ID_COEFF.eq("coeffGG")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 			listaCoefficienti.forEach( coefficiente -> {
 					coeffGG  = Float.valueOf(coefficiente.getValore().toString());
 				}
 			);
 			// Coefficiente irregolarità RILEVANTI
 			listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
-			.filter(Coefficienti.ID_COEFF.eq("coeffGR")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
+			.filter(Coefficienti.ID_COEFF.eq("coeffGR")).select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+			// .filter(Coefficienti.ID_COEFF.eq("coeffGR")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 			listaCoefficienti.forEach( coefficiente -> {
 					coeffGR  = Float.valueOf(coefficiente.getValore().toString());
 				}
@@ -118,7 +122,8 @@ public class calcoloNCI extends HttpServlet {
 			// Recupero i soggetti controllati (IMPRESE)
 			final List<SoggettiControllati> listaSoggettiControllati = servizioControlli.getAllSoggettiControllati()
 				.filter(SoggettiControllati.SOGGETTO_CONTROLLO.ne(""))
-				.select().execute(new ErpConfigContext("destinazioneControlli")); 
+				.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli")); 
+				// .select().execute(new ErpConfigContext("destinazioneControlli")); 
 		
 			// Per ogni soggetto controllato (impresa)
 			listaSoggettiControllati.forEach( soggettoControllato -> {
@@ -152,7 +157,8 @@ public class calcoloNCI extends HttpServlet {
 					final List<Controllo> listaControlli = servizioControlli.getAllControllo().select()
 						.filter(Controllo.STATO_CONTROLLO.eq("AU"))
 						.filter(Controllo.SOGGETTO_CONTROLLO.eq(soggettoControllato.getSoggetto_controllo()))
-						.execute(new ErpConfigContext("destinazioneControlli"));
+						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+						// .execute(new ErpConfigContext("destinazioneControlli"));
 					
 					// Per ogni controllo leggo le testate delle checklist (template) rilevanti ai fini del calcolo dell NCI
 					listaControlli.forEach( controllo -> {
@@ -162,7 +168,8 @@ public class calcoloNCI extends HttpServlet {
 								final List<Testata_Template> listaTestataTemplate = servizioControlli.getAllTestata_Template().select()
 									.filter(Testata_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
 									.filter(Testata_Template.CALCOLO_NC.eq("Y"))
-									.execute(new ErpConfigContext("destinazioneControlli"));
+									.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+									// .execute(new ErpConfigContext("destinazioneControlli"));
 									
 								listaTestataTemplate.forEach( testataTemplateRilevante -> {
 									
@@ -179,7 +186,8 @@ public class calcoloNCI extends HttpServlet {
 												.filter(Posizione_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
 												.filter(Posizione_Template.ID_TEMPLATE.eq(testataTemplateRilevante.getIdTemplate()))
 												.filter(Posizione_Template.RISPOSTA.ne("na"))
-												.execute(new ErpConfigContext("destinazioneControlli"));
+												.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+												// .execute(new ErpConfigContext("destinazioneControlli"));
 												
 											totRisposte += listaRisposte.size();
 											
@@ -194,13 +202,17 @@ public class calcoloNCI extends HttpServlet {
 																if ( risposta.getRisposta().equals("no") ) {
 																	sommaGEL++;
 																}
-																totaleEL++;
+																if ( !risposta.getRisposta().equals("") && !risposta.getRisposta().equals(null) ) {
+																	totaleEL++;
+																}
 															} 
 															else if ( risposta.getTipoRischio().equals("HT") ) {
 																if ( risposta.getRisposta().equals("no") ) {
 																	sommaGHT++;
 																}
-																totaleHT++;
+																if ( !risposta.getRisposta().equals("") && !risposta.getRisposta().equals(null) ) {
+																	totaleHT++;
+																}
 															} 
 															//else if (risposta.getTipoRischio().equals("UTS") ) {
 															else if (risposta.getTipoRischio().equals("MR") ) {
@@ -209,7 +221,9 @@ public class calcoloNCI extends HttpServlet {
 																	sommaGMR++;
 																}
 																//totaleUTS++;
-																totaleMR++;
+																if ( !risposta.getRisposta().equals("") && !risposta.getRisposta().equals(null) ) {
+																	totaleMR++;
+																}
 															}
 															break;
 															
@@ -219,13 +233,17 @@ public class calcoloNCI extends HttpServlet {
 																if ( risposta.getRisposta().equals("no") ) {
 																	sommaGGEL++;
 																}
-																totaleEL++;
+																if ( !risposta.getRisposta().equals("") && !risposta.getRisposta().equals(null) ) {
+																	totaleEL++;
+																}
 															} 
 															else if ( risposta.getTipoRischio().equals("HT") ) {
 																if ( risposta.getRisposta().equals("no") ) {
 																	sommaGGHT++;
 																}
-																totaleHT++;
+																if ( !risposta.getRisposta().equals("") && !risposta.getRisposta().equals(null) ) {
+																	totaleHT++;
+																}
 															} 
 															//else if (risposta.getTipoRischio().equals("UTS") ) {
 															else if (risposta.getTipoRischio().equals("MR") ) {
@@ -234,7 +252,9 @@ public class calcoloNCI extends HttpServlet {
 																	sommaGGMR++;
 																}
 																//totaleUTS++;
-																totaleMR++;
+																if ( !risposta.getRisposta().equals("") && !risposta.getRisposta().equals(null) ) {
+																	totaleMR++;
+																}
 															}
 															break;
 
@@ -244,13 +264,17 @@ public class calcoloNCI extends HttpServlet {
 																if ( risposta.getRisposta().equals("no") ) {
 																	sommaGREL++;
 																}
-																totaleEL++;
+																if ( !risposta.getRisposta().equals("") && !risposta.getRisposta().equals(null) ) {
+																	totaleEL++;
+																}
 															} 
 															else if ( risposta.getTipoRischio().equals("HT") ) {
 																if ( risposta.getRisposta().equals("no") ) {
 																	sommaGRHT++;
 																}
-																totaleHT++;
+																if ( !risposta.getRisposta().equals("") && !risposta.getRisposta().equals(null) ) {
+																	totaleHT++;
+																}
 															} 
 															//else if (risposta.getTipoRischio().equals("UTS") ) {
 															else if (risposta.getTipoRischio().equals("MR") ) {
@@ -259,7 +283,9 @@ public class calcoloNCI extends HttpServlet {
 																	sommaGRMR++;
 																}
 																//totaleUTS++;
-																totaleMR++;
+																if ( !risposta.getRisposta().equals("") && !risposta.getRisposta().equals(null) ) {
+																	totaleMR++;
+																}
 															}
 															break;
 													}
@@ -327,9 +353,24 @@ public class calcoloNCI extends HttpServlet {
 						nciSoggettoControllatoMR = 0.000f; 
 					}
 					
+					sJobOutput += "Somma Gravi Elettrici: " + sommaGEL + "\n";
+					sJobOutput += "Somma Gravissimi Elettrici: " + sommaGGEL + "\n";
+					sJobOutput += "Somma Rilevanti Elettrici: " + sommaGREL + "\n";
+					sJobOutput += "Totale Elettrici: " + totaleEL + "\n";
+					sJobOutput += "NC Rischio Elettrico: " + NCRischioEL + "\n";
 					sJobOutput += "NCI EL: " + nciSoggettoControllatoEL + "\n";
+					sJobOutput += "Somma Gravi Altezza: " + sommaGHT + "\n";
+					sJobOutput += "Somma Gravissimi Altezza: " + sommaGGHT + "\n";
+					sJobOutput += "Somma Rilevanti Altezza: " + sommaGRHT + "\n";
+					sJobOutput += "Totale Altezza: " + totaleHT + "\n";
+					sJobOutput += "NC Rischio Altezza: " + NCRischioHT + "\n";
 					sJobOutput += "NCI HT: " + nciSoggettoControllatoHT + "\n";
 					//sJobOutput += "NCI UTS: " + nciSoggettoControllatoUTS + "\n";
+					sJobOutput += "Somma Gravi Meccanico: " + sommaGMR + "\n";
+					sJobOutput += "Somma Gravissimi Meccanico: " + sommaGGMR + "\n";
+					sJobOutput += "Somma Rilevanti Meccanico: " + sommaGRMR + "\n";
+					sJobOutput += "Totale Meccanico: " + totaleMR + "\n";
+					sJobOutput += "NC Rischio Meccanico: " + NCRischioMR + "\n";
 					sJobOutput += "NCI UTS: " + nciSoggettoControllatoMR + "\n";
 					
 	// ----- SALVATAGGIO DEI DATI A DB
@@ -371,11 +412,13 @@ public class calcoloNCI extends HttpServlet {
 						//indiciNCI.setNCRischioUTS( String.valueOf(NCRischioUTS) );
 						indiciNCI.setNCRischioUTS( Utility.roundToDecimalPosix(NCRischioMR, "8") );
 						
-						new DefaultInSCANMotoreCalcoloService().createIndiciNonConformita(indiciNCI).execute(new ErpConfigContext("destinazioneMotore")); 
+						new DefaultInSCANMotoreCalcoloService().createIndiciNonConformita(indiciNCI).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore")); 
+						// new DefaultInSCANMotoreCalcoloService().createIndiciNonConformita(indiciNCI).execute(new ErpConfigContext("destinazioneMotore")); 
 						
 					}
 					catch (Exception e) {
-						new DefaultInSCANMotoreCalcoloService().updateIndiciNonConformita(indiciNCI).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+						new DefaultInSCANMotoreCalcoloService().updateIndiciNonConformita(indiciNCI).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						// new DefaultInSCANMotoreCalcoloService().updateIndiciNonConformita(indiciNCI).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 					}
 						
 				} 
@@ -397,7 +440,8 @@ public class calcoloNCI extends HttpServlet {
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 			
 			// Preparo l'header della chimata di aggiornamento dello stato del JOB
-			HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+			HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");
 			putRequest.setEntity(requestBodyToString);

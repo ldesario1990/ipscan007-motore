@@ -28,6 +28,8 @@ public class NumeroMinimoControlliDaEseguireByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire NumeroMinimoControlliDaEseguire} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param soggetto_controllo
      *     
      * @param contratto
@@ -37,8 +39,9 @@ public class NumeroMinimoControlliDaEseguireByKeyFluentHelper
      */
     public NumeroMinimoControlliDaEseguireByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String soggetto_controllo, final String contratto) {
+        final String servicePath, final String companyCode, final String soggetto_controllo, final String contratto) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("soggetto_controllo", soggetto_controllo);
         this.key.put("contratto", contratto);
     }

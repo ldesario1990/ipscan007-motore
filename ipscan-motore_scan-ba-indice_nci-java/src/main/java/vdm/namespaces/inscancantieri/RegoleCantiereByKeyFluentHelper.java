@@ -9,6 +9,7 @@
 package vdm.namespaces.inscancantieri;
 
 import java.util.Map;
+import java.util.UUID;
 import javax.annotation.Nonnull;
 import com.google.common.collect.Maps;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.FluentHelperByKey;
@@ -30,17 +31,20 @@ public class RegoleCantiereByKeyFluentHelper
      * 
      * @param servicePath
      *     Service path to be used to fetch a single {@code RegoleCantiere}
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
-     * @param id_regola
+     * @param id
      *     
      */
     public RegoleCantiereByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_cantiere, final String id_regola) {
+        final String servicePath, final String company_code, final String id_cantiere, final UUID id) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("id_cantiere", id_cantiere);
-        this.key.put("id_regola", id_regola);
+        this.key.put("id", id);
     }
 
     @Override

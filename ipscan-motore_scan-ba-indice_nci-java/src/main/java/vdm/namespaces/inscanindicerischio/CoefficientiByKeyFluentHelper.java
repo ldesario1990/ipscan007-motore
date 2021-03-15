@@ -28,6 +28,8 @@ public class CoefficientiByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscanindicerischio.Coefficienti Coefficienti} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code Coefficienti}
      * @param id_Tab
@@ -37,8 +39,9 @@ public class CoefficientiByKeyFluentHelper
      */
     public CoefficientiByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_Tab, final String id_Coeff) {
+        final String servicePath, final String companyCode, final String id_Tab, final String id_Coeff) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("id_Tab", id_Tab);
         this.key.put("id_Coeff", id_Coeff);
     }

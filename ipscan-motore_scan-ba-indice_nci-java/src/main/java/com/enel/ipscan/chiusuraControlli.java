@@ -17,6 +17,7 @@ import org.apache.http.client.HttpClient;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
 
+import com.enel.ipscan.connection.DestSingleton;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext; 
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
@@ -83,7 +84,8 @@ public class chiusuraControlli extends HttpServlet {
 		StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 		
 		// Preparo l'header della chimata di aggiornamento dello stato del JOB
-		HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+		HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 		HttpPut putRequest = new HttpPut(jobToUpdate);
 		putRequest.addHeader("content-type", "application/json");
 		putRequest.setEntity(requestBodyToString);
@@ -122,7 +124,8 @@ public class chiusuraControlli extends HttpServlet {
 			// Estraggo tutti i controllori da rendere disponibili
 			final List<Controllori> listaControllori = servizioCantieri.getAllControllori().select()
 				.filter(Controllori.STATO_CONTROLLORE.ne("DI"))
-				.execute(new ErpConfigContext("destinazioneCantieri"));
+				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+				// .execute(new ErpConfigContext("destinazioneCantieri"));
 			
 			for (int i = 0; i < listaControllori.size(); i++ ) {
 				
@@ -155,7 +158,8 @@ public class chiusuraControlli extends HttpServlet {
 					
 					// Modifico lo stato a DB
 					try {
-						new DefaultInSCANCantieriService().updateControllori(listaControllori.get(i)).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
+						new DefaultInSCANCantieriService().updateControllori(listaControllori.get(i)).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+						// new DefaultInSCANCantieriService().updateControllori(listaControllori.get(i)).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 						sReturn += "Controllore " + listaControllori.get(i).getUser() + " ora disponibile. \n";
 					}
 					catch (ODataException erroreUpdate) {
@@ -210,7 +214,8 @@ public class chiusuraControlli extends HttpServlet {
 			
 			final List<Controllo> listaControlli = servizioControlli.getAllControllo().select()
 				.filter(Controllo.STATO_CONTROLLO.eq("CP").or( Controllo.STATO_CONTROLLO.eq("AC") ).or( Controllo.STATO_CONTROLLO.eq("IC") ))
-				.execute(new ErpConfigContext("destinazioneCantieri"));
+				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+				// .execute(new ErpConfigContext("destinazioneCantieri"));
 			
 			// Cambio lo stato di tutti questi controlli rimasti pending in NE -> Non Effettuato
 			
@@ -226,7 +231,8 @@ public class chiusuraControlli extends HttpServlet {
 				
 					// Modifico lo stato del controllo a DB	
 					
-					new DefaultInSCANControlliService().updateControllo(listaControlli.get(i)).modifyingEntity().execute(new ErpConfigContext("destinazioneControlli"));
+					new DefaultInSCANControlliService().updateControllo(listaControlli.get(i)).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+					// new DefaultInSCANControlliService().updateControllo(listaControlli.get(i)).modifyingEntity().execute(new ErpConfigContext("destinazioneControlli"));
 					sReturn += "Stato del controllo " + listaControlli.get(i).getId_controllo() + " modificato in Non effettuato. \n";
 					
 					// Se sono riuscito a cambiare lo stato del controllo --> allineo lo storico
@@ -242,7 +248,8 @@ public class chiusuraControlli extends HttpServlet {
 						nuovoStoricoControllo.setControllore(listaControlli.get(i).getControllore());
 						nuovoStoricoControllo.setTipoControllo(listaControlli.get(i).getTipo());
 						
-						new DefaultInSCANControlliService().createStoricoStatiControllo(nuovoStoricoControllo).execute(new ErpConfigContext("destinazioneControlli"));
+						new DefaultInSCANControlliService().createStoricoStatiControllo(nuovoStoricoControllo).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+						// new DefaultInSCANControlliService().createStoricoStatiControllo(nuovoStoricoControllo).execute(new ErpConfigContext("destinazioneControlli"));
 						sReturn += "Storico del controllo " + listaControlli.get(i).getId_controllo() + " modificato correttamente. \n";
 						
 					}
@@ -254,7 +261,8 @@ public class chiusuraControlli extends HttpServlet {
 					
 					final List<Cantiere> listaCantieri = servizioCantieri.getAllCantiere().select()
 						.filter(Cantiere.ID_CANTIERE.eq( listaControlli.get(i).getId_cantiere() ))
-						.execute(new ErpConfigContext("destinazioneCantieri"));
+						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+						// .execute(new ErpConfigContext("destinazioneCantieri"));
 						
 					// Se ho estratto il cantiere corrispondente (al massimo 1 cantiere visto che ID è chiave, posizione 0)
 					
@@ -271,7 +279,8 @@ public class chiusuraControlli extends HttpServlet {
 						
 						// Modifico il cantiere a DB
 						try {
-							new DefaultInSCANCantieriService().updateCantiere(listaCantieri.get(0)).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
+							new DefaultInSCANCantieriService().updateCantiere(listaCantieri.get(0)).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+							// new DefaultInSCANCantieriService().updateCantiere(listaCantieri.get(0)).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 							sReturn += "Cantiere " + listaCantieri.get(0).getId_cantiere() + " allineato. \n";
 						}
 						catch (ODataException erroreUpdate) {

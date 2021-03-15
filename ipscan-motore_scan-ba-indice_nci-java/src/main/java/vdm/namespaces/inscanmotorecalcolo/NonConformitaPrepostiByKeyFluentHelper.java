@@ -28,6 +28,8 @@ public class NonConformitaPrepostiByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti NonConformitaPreposti} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code NonConformitaPreposti}
      * @param preposto
@@ -35,8 +37,9 @@ public class NonConformitaPrepostiByKeyFluentHelper
      */
     public NonConformitaPrepostiByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String preposto) {
+        final String servicePath, final String companyCode, final String preposto) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("preposto", preposto);
     }
 

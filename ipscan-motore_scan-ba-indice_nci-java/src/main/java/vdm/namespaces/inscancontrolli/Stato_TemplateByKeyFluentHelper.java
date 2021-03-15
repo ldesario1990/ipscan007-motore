@@ -28,18 +28,18 @@ public class Stato_TemplateByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscancontrolli.Stato_Template Stato_Template} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
-     * @param lingua
-     *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code Stato_Template}
+     * @param language_key
+     *     
      * @param statoTemplate
      *     
      */
     public Stato_TemplateByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String lingua, final String statoTemplate) {
+        final String servicePath, final String language_key, final String statoTemplate) {
         super(servicePath);
-        this.key.put("lingua", lingua);
+        this.key.put("language_key", language_key);
         this.key.put("statoTemplate", statoTemplate);
     }
 

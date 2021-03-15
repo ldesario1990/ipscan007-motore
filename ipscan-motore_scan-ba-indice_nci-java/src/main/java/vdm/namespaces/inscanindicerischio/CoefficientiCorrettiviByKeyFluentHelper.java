@@ -28,6 +28,8 @@ public class CoefficientiCorrettiviByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscanindicerischio.CoefficientiCorrettivi CoefficientiCorrettivi} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code CoefficientiCorrettivi}
      * @param idInserimento
@@ -35,8 +37,9 @@ public class CoefficientiCorrettiviByKeyFluentHelper
      */
     public CoefficientiCorrettiviByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final Integer idInserimento) {
+        final String servicePath, final String companyCode, final Integer idInserimento) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("idInserimento", idInserimento);
     }
 

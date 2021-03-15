@@ -18,6 +18,7 @@ import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
 
+import com.enel.ipscan.connection.DestSingleton;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;  
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
@@ -85,7 +86,8 @@ public class calcoloNCIUOR extends HttpServlet {
 			// Recupero tutte le unità operative che hanno controlli
 			
 			final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli.getAllListaUnitaOperative()
-			.select().execute(new ErpConfigContext("destinazioneControlli"));
+			.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+			// .select().execute(new ErpConfigContext("destinazioneControlli"));
 			
 			// Per ogni unità operativa leggo i controlli autorizzati ENEL
 			
@@ -107,7 +109,8 @@ public class calcoloNCIUOR extends HttpServlet {
 						.filter(Controllo.STATO_CONTROLLO.eq("AU"))
 						.filter(Controllo.TIPO.eq("E"))
 						.filter(Controllo.UNITA_OPERATIVA.eq(listaUnitaOperative.get(UOIndex).getUnita_operativa()))
-						.execute(new ErpConfigContext("destinazioneControlli"));
+						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+						// .execute(new ErpConfigContext("destinazioneControlli"));
 				
 					// Per ogni controllo leggo l'associazione TESTATA_TEMPLATE che conserva il numero di non conformità
 					// e considero solo le testate checklist che riportano il flag di "utile ai fini del calcolo" ereditato dai template checklist
@@ -119,7 +122,8 @@ public class calcoloNCIUOR extends HttpServlet {
 							final List<Testata_Template> listaTestataTemplate = servizioControlli.getAllTestata_Template().select()
 							.filter(Testata_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
 							.filter(Testata_Template.CALCOLO_NC.eq("Y"))
-							.execute(new ErpConfigContext("destinazioneControlli"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+							// .execute(new ErpConfigContext("destinazioneControlli"));
 							
 							// Per ogni TESTATA_TEMPLATE SOMMO LE IRREGOLARITA'
 						
@@ -137,7 +141,8 @@ public class calcoloNCIUOR extends HttpServlet {
 										.filter(Posizione_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
 										.filter(Posizione_Template.ID_TEMPLATE.eq(testataTemplate.getIdTemplate()))
 										.filter(Posizione_Template.RISPOSTA.ne("na"))
-										.execute(new ErpConfigContext("destinazioneControlli"));
+										.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+										// .execute(new ErpConfigContext("destinazioneControlli"));
 										
 									totaleRisposte += listaRisposteTOT.size();
 								}
@@ -159,7 +164,8 @@ public class calcoloNCIUOR extends HttpServlet {
 										.filter(Posizione_Template.ID_TEMPLATE.eq(testataTemplate.getIdTemplate()))
 										.filter(Posizione_Template.RISPOSTA.ne("na"))
 										.filter(Posizione_Template.TIPO_RISCHIO.eq(rischioSpecifico))
-										.execute(new ErpConfigContext("destinazioneControlli"));
+										.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+										// .execute(new ErpConfigContext("destinazioneControlli"));
 
 										// Sommo le irregolarità (somma parziale, viene poi spostata nel sommatore per rischio specifico)
 										
@@ -242,15 +248,31 @@ public class calcoloNCIUOR extends HttpServlet {
 					nuovoNonConformitaUnitaOperativa.setRischioSpecifico(String.valueOf(aRischiSpeicfici.get(rischioSpecificoIndex)));
 					
 					if ( aRischiSpeicfici.get(rischioSpecificoIndex).equals("EL") ) 
-						{ nuovoNonConformitaUnitaOperativa.setIndiceNCI(String.valueOf(nciEL)); }
+						{ if (String.valueOf(nciEL).length() > 10) {
+							nuovoNonConformitaUnitaOperativa.setIndiceNCI(String.valueOf(nciEL).substring(0,10)); }
+						 else {
+							nuovoNonConformitaUnitaOperativa.setIndiceNCI(String.valueOf(nciEL)); }
+						}
 					else if ( aRischiSpeicfici.get(rischioSpecificoIndex).equals("HT") ) 
-						{ nuovoNonConformitaUnitaOperativa.setIndiceNCI(String.valueOf(nciHT)); }
+						{ if (String.valueOf(nciHT).length() > 10) {
+							nuovoNonConformitaUnitaOperativa.setIndiceNCI(String.valueOf(nciHT).substring(0,10)); }
+						 else {
+							nuovoNonConformitaUnitaOperativa.setIndiceNCI(String.valueOf(nciHT)); }
+						}
 					//else if ( aRischiSpeicfici.get(rischioSpecificoIndex).equals("UTS") )
 					else if ( aRischiSpeicfici.get(rischioSpecificoIndex).equals("MR") ) 
 						//{ nuovoNonConformitaUnitaOperativa.setIndiceNCI(String.valueOf(nciUTS)); }
-						{ nuovoNonConformitaUnitaOperativa.setIndiceNCI(String.valueOf(nciMR)); }
+						{ if (String.valueOf(nciMR).length() > 10) {
+							nuovoNonConformitaUnitaOperativa.setIndiceNCI(String.valueOf(nciMR).substring(0,10)); }
+						 else {
+							nuovoNonConformitaUnitaOperativa.setIndiceNCI(String.valueOf(nciMR)); }
+						}
 					else if ( aRischiSpeicfici.get(rischioSpecificoIndex).equals("TOTAL") ) { 
-						nuovoNonConformitaUnitaOperativa.setIndiceNCI(String.valueOf(nciUOR)); 
+						if (String.valueOf(nciMR).length() > 10) {
+							nuovoNonConformitaUnitaOperativa.setIndiceNCI(String.valueOf(nciUOR).substring(0,10)); 
+						} else {
+							nuovoNonConformitaUnitaOperativa.setIndiceNCI(String.valueOf(nciUOR)); 
+						}
 						nuovoNonConformitaUnitaOperativa.setNumG( (int) sommaG ); 
 						nuovoNonConformitaUnitaOperativa.setNumGG( (int) sommaGG ); 
 						nuovoNonConformitaUnitaOperativa.setNumGR( (int) sommaGR );
@@ -260,13 +282,15 @@ public class calcoloNCIUOR extends HttpServlet {
 					try {
 						
 						// Nuovo inserimento
-						new DefaultInSCANMotoreCalcoloService().createNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).execute(new ErpConfigContext("destinazioneMotore"));	
+						new DefaultInSCANMotoreCalcoloService().createNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));	
+						// new DefaultInSCANMotoreCalcoloService().createNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).execute(new ErpConfigContext("destinazioneMotore"));	
 						sJobOutput += "Inserimento riuscito \n";
 						
 					}
 					catch (Exception e) {
 						try {
-							new DefaultInSCANMotoreCalcoloService().updateNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+							new DefaultInSCANMotoreCalcoloService().updateNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							// new DefaultInSCANMotoreCalcoloService().updateNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 							sJobOutput += "Modifica riuscita \n";
 						} 
 						catch (ODataException ODataException)  {
@@ -290,7 +314,8 @@ public class calcoloNCIUOR extends HttpServlet {
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 				
 			// Preparo l'header della chimata di aggiornamento dello stato del JOB
-			HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+			HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");
 			putRequest.setEntity(requestBodyToString);

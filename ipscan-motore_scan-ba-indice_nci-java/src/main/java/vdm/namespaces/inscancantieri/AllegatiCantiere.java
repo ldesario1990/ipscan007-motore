@@ -12,27 +12,40 @@ import java.time.ZonedDateTime;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataExceptionType;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataQuery;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataQueryBuilder;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataQueryResult;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ODataField;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.annotation.Key;
+import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.ODataTypeValueSerializer;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.VdmEntity;
 import com.sap.cloud.sdk.typeconverter.TypeConverter;
+import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.ToString;
+import org.apache.olingo.odata2.api.edm.EdmSimpleTypeKind;
 import vdm.namespaces.inscancantieri.field.AllegatiCantiereField;
+import vdm.namespaces.inscancantieri.link.AllegatiCantiereLink;
 import vdm.namespaces.inscancantieri.selectable.AllegatiCantiereSelectable;
 import vdm.services.InSCANCantieriService;
 
@@ -144,6 +157,23 @@ public class AllegatiCantiere
      */
     public final static AllegatiCantiereField<String> MODIFIED_BY = new AllegatiCantiereField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static AllegatiCantiereField<String> COMPANY_CODE = new AllegatiCantiereField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idAllegato</b></p>
      * 
      * @return
@@ -178,7 +208,7 @@ public class AllegatiCantiere
      */
     public final static AllegatiCantiereField<String> ID_CANTIERE = new AllegatiCantiereField<String>("idCantiere");
     /**
-     * Constraints: Not nullable, Maximum length: 5 <p>Original property name from the Odata EDM: <b>idOperazione</b></p>
+     * Constraints: Not nullable, Maximum length: 40 <p>Original property name from the Odata EDM: <b>idOperazione</b></p>
      * 
      * @return
      *     The idOperazione contained in this entity.
@@ -338,6 +368,21 @@ public class AllegatiCantiere
      * 
      */
     public final static AllegatiCantiereField<String> FLAG_DELETE = new AllegatiCantiereField<String>("flagDelete");
+    /**
+     * Navigation property <b>Sezionamento</b> for <b>AllegatiCantiere</b> to multiple <b>Sezionamento</b>.
+     * 
+     */
+    @SerializedName("Sezionamento")
+    @JsonProperty("Sezionamento")
+    @ODataField(odataName = "Sezionamento")
+    @Getter(AccessLevel.NONE)
+    @Setter(AccessLevel.NONE)
+    private List<Sezionamento> toSezionamento;
+    /**
+     * Use with available fluent helpers to apply the <b>Sezionamento</b> navigation property to query operations.
+     * 
+     */
+    public final static AllegatiCantiereLink<Sezionamento> TO_SEZIONAMENTO = new AllegatiCantiereLink<Sezionamento>("Sezionamento");
 
     /**
      * {@inheritDoc}
@@ -402,6 +447,19 @@ public class AllegatiCantiere
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idAllegato</b></p>
      * 
      * @param idAllegato
@@ -428,7 +486,7 @@ public class AllegatiCantiere
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 5 <p>Original property name from the Odata EDM: <b>idOperazione</b></p>
+     * Constraints: Not nullable, Maximum length: 40 <p>Original property name from the Odata EDM: <b>idOperazione</b></p>
      * 
      * @param idOperazione
      *     The idOperazione to set.
@@ -566,6 +624,7 @@ public class AllegatiCantiere
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("idAllegato", getIdAllegato());
         result.put("idCantiere", getIdCantiere());
         return result;
@@ -579,6 +638,7 @@ public class AllegatiCantiere
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("idAllegato", getIdAllegato());
         values.put("idCantiere", getIdCantiere());
         values.put("idOperazione", getIdOperazione());
@@ -621,6 +681,12 @@ public class AllegatiCantiere
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
                 }
             }
             if (values.containsKey("idAllegato")) {
@@ -701,6 +767,33 @@ public class AllegatiCantiere
         }
         // navigation properties
         {
+            if ((values).containsKey("Sezionamento")) {
+                final Object value = (values).remove("Sezionamento");
+                if (value instanceof Iterable) {
+                    if (toSezionamento == null) {
+                        toSezionamento = Lists.newArrayList();
+                    } else {
+                        toSezionamento = Lists.newArrayList(toSezionamento);
+                    }
+                    int i = 0;
+                    for (Object item: ((Iterable<?> ) value)) {
+                        if (!(item instanceof Map)) {
+                            continue;
+                        }
+                        Sezionamento entity;
+                        if (toSezionamento.size()>i) {
+                            entity = toSezionamento.get(i);
+                        } else {
+                            entity = new Sezionamento();
+                            toSezionamento.add(entity);
+                        }
+                        i = (i + 1);
+                        @SuppressWarnings("unchecked")
+                        final Map<String, Object> inputMap = ((Map<String, Object> ) item);
+                        entity.fromMap(inputMap);
+                    }
+                }
+            }
         }
         super.fromMap(values);
     }
@@ -787,6 +880,155 @@ public class AllegatiCantiere
     @Override
     protected String getDefaultServicePath() {
         return InSCANCantieriService.DEFAULT_SERVICE_PATH;
+    }
+
+    @Nonnull
+    @Override
+    protected Map<String, Object> toMapOfNavigationProperties() {
+        final Map<String, Object> values = super.toMapOfNavigationProperties();
+        if (toSezionamento!= null) {
+            (values).put("Sezionamento", toSezionamento);
+        }
+        return values;
+    }
+
+    /**
+     * Fetches the <b>Sezionamento</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>Sezionamento</b>.
+     * <p>
+     * Please note: This method will not cache or persist the query results.
+     * 
+     * @return
+     *     List containing one or more associated <b>Sezionamento</b> entities. If no entities are associated then an empty list is returned. 
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<Sezionamento> fetchSezionamento()
+        throws ODataException
+    {
+        final ErpConfigContext erpConfigContext = getErpConfigContext();
+        if (erpConfigContext == null) {
+            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type Sezionamento.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
+        }
+        final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
+        odataResourceUrl.append("(");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",idAllegato=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.Guid).toUri(idAllegato));
+        odataResourceUrl.append(",idCantiere=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(idCantiere));
+        odataResourceUrl.append(")/");
+        odataResourceUrl.append("Sezionamento");
+        final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();
+        final ODataQuery query = builder.build();
+        final ODataQueryResult result = query.execute(erpConfigContext);
+        final List<Sezionamento> entityList = result.asList(Sezionamento.class);
+        for (Sezionamento entity: entityList) {
+            entity.attachToService(getServicePathForFetch(), erpConfigContext);
+        }
+        return entityList;
+    }
+
+    /**
+     * Retrieval of associated <b>Sezionamento</b> entities (one to many). This corresponds to the OData navigation property <b>Sezionamento</b>.
+     * <p>
+     * If the navigation property <b>Sezionamento</b> of a queried <b>AllegatiCantiere</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @return
+     *     List of associated <b>Sezionamento</b> entities.
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<Sezionamento> getSezionamentoOrFetch()
+        throws ODataException
+    {
+        if (toSezionamento == null) {
+            toSezionamento = fetchSezionamento();
+        }
+        return toSezionamento;
+    }
+
+    /**
+     * Retrieval of associated <b>Sezionamento</b> entities (one to many). This corresponds to the OData navigation property <b>Sezionamento</b>.
+     * <p>
+     * If the navigation property for an entity <b>AllegatiCantiere</b> has not been resolved yet, this method will <b>not query</b> further information. Instead its <code>Optional</code> result state will be <code>empty</code>.
+     * 
+     * @return
+     *     If the information for navigation property <b>Sezionamento</b> is already loaded, the result will contain the <b>Sezionamento</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
+     */
+    @Nonnull
+    public Optional<List<Sezionamento>> getSezionamentoIfPresent() {
+        return Optional.ofNullable(toSezionamento);
+    }
+
+    /**
+     * Overwrites the list of associated <b>Sezionamento</b> entities for the loaded navigation property <b>Sezionamento</b>.
+     * <p>
+     * If the navigation property <b>Sezionamento</b> of a queried <b>AllegatiCantiere</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param value
+     *     List of <b>Sezionamento</b> entities.
+     */
+    public void setSezionamento(
+        @Nonnull
+        final List<Sezionamento> value) {
+        if (toSezionamento == null) {
+            toSezionamento = Lists.newArrayList();
+        }
+        toSezionamento.clear();
+        toSezionamento.addAll(value);
+    }
+
+    /**
+     * Adds elements to the list of associated <b>Sezionamento</b> entities. This corresponds to the OData navigation property <b>Sezionamento</b>.
+     * <p>
+     * If the navigation property <b>Sezionamento</b> of a queried <b>AllegatiCantiere</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param entity
+     *     Array of <b>Sezionamento</b> entities.
+     */
+    public void addSezionamento(Sezionamento... entity) {
+        if (toSezionamento == null) {
+            toSezionamento = Lists.newArrayList();
+        }
+        toSezionamento.addAll(Lists.newArrayList(entity));
+    }
+
+
+    /**
+     * Helper class to allow for fluent creation of AllegatiCantiere instances.
+     * 
+     */
+    public final static class AllegatiCantiereBuilder {
+
+        private List<Sezionamento> toSezionamento = Lists.newArrayList();
+
+        private AllegatiCantiere.AllegatiCantiereBuilder toSezionamento(final List<Sezionamento> value) {
+            toSezionamento.addAll(value);
+            return this;
+        }
+
+        /**
+         * Navigation property <b>Sezionamento</b> for <b>AllegatiCantiere</b> to multiple <b>Sezionamento</b>.
+         * 
+         * @param value
+         *     The Sezionamentos to build this AllegatiCantiere with.
+         * @return
+         *     This Builder to allow for a fluent interface.
+         */
+        @Nonnull
+        public AllegatiCantiere.AllegatiCantiereBuilder sezionamento(Sezionamento... value) {
+            return toSezionamento(Lists.newArrayList(value));
+        }
+
     }
 
 }

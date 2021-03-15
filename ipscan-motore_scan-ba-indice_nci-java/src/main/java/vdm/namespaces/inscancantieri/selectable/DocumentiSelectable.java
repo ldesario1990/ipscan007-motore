@@ -21,6 +21,7 @@ import vdm.namespaces.inscancantieri.Documenti;
  * <li>{@link vdm.namespaces.inscancantieri.Documenti#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Documenti#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Documenti#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Documenti#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Documenti#ID_CANTIERE ID_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Documenti#ID_FILE ID_FILE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Documenti#TIPO_DOCUMENTO TIPO_DOCUMENTO}</li>

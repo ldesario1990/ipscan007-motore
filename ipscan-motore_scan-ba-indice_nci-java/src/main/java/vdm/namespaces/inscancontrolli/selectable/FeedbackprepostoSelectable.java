@@ -21,6 +21,7 @@ import vdm.namespaces.inscancontrolli.Feedbackpreposto;
  * <li>{@link vdm.namespaces.inscancontrolli.Feedbackpreposto#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Feedbackpreposto#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Feedbackpreposto#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Feedbackpreposto#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Feedbackpreposto#ID_CONTROLLO ID_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Feedbackpreposto#AREA_CONTROLLORE AREA_CONTROLLORE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Feedbackpreposto#UNITA_CONTROLLORE UNITA_CONTROLLORE}</li>
@@ -38,7 +39,13 @@ import vdm.namespaces.inscancontrolli.Feedbackpreposto;
  * <li>{@link vdm.namespaces.inscancontrolli.Feedbackpreposto#NUMNONCONFORMITA NUMNONCONFORMITA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Feedbackpreposto#DATA_CONTROLLO DATA_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Feedbackpreposto#ORA_CONTROLLO ORA_CONTROLLO}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Feedbackpreposto#DATA_RILASCIO_FEEDBACK DATA_RILASCIO_FEEDBACK}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Feedbackpreposto#ORA_RILASCIO_FEEDBACK ORA_RILASCIO_FEEDBACK}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Feedbackpreposto#RAGIONE_SOCIALE RAGIONE_SOCIALE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Feedbackpreposto#MATRICOLA_CONTROLLORE MATRICOLA_CONTROLLORE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Feedbackpreposto#NOME_CONTROLLORE NOME_CONTROLLORE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Feedbackpreposto#COGNOME_CONTROLLORE COGNOME_CONTROLLORE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Feedbackpreposto#NOTA_FEEDBACK NOTA_FEEDBACK}</li>
  * </ul>
  * 
  */

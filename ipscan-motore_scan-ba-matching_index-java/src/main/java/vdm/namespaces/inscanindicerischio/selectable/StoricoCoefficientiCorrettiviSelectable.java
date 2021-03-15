@@ -17,10 +17,11 @@ import vdm.namespaces.inscanindicerischio.StoricoCoefficientiCorrettivi;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanindicerischio.StoricoCoefficientiCorrettivi#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoCoefficientiCorrettivi#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoCoefficientiCorrettivi#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.StoricoCoefficientiCorrettivi#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoCoefficientiCorrettivi#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.StoricoCoefficientiCorrettivi#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoCoefficientiCorrettivi#ID_INSERIMENTO ID_INSERIMENTO}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoCoefficientiCorrettivi#DATA DATA}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.StoricoCoefficientiCorrettivi#ORA ORA}</li>

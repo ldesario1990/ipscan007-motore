@@ -28,6 +28,8 @@ public class MatchingIndexByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param idCantiere
      *     
      * @param idControllore
@@ -37,8 +39,9 @@ public class MatchingIndexByKeyFluentHelper
      */
     public MatchingIndexByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idCantiere, final String idControllore) {
+        final String servicePath, final String companyCode, final String idCantiere, final String idControllore) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("idCantiere", idCantiere);
         this.key.put("idControllore", idControllore);
     }

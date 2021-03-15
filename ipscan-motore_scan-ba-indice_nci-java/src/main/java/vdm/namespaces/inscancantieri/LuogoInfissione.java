@@ -144,6 +144,23 @@ public class LuogoInfissione
      */
     public final static LuogoInfissioneField<String> MODIFIED_BY = new LuogoInfissioneField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static LuogoInfissioneField<String> COMPANY_CODE = new LuogoInfissioneField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idSostegno</b></p>
      * 
      * @return
@@ -288,6 +305,19 @@ public class LuogoInfissione
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idSostegno</b></p>
      * 
      * @param idSostegno
@@ -361,6 +391,7 @@ public class LuogoInfissione
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("idSostegno", getIdSostegno());
         return result;
     }
@@ -373,6 +404,7 @@ public class LuogoInfissione
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("idSostegno", getIdSostegno());
         values.put("tipoSuolo", getTipoSuolo());
         values.put("tipoPavimentazione", getTipoPavimentazione());
@@ -408,6 +440,12 @@ public class LuogoInfissione
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
                 }
             }
             if (values.containsKey("idSostegno")) {

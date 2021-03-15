@@ -21,12 +21,13 @@ import vdm.namespaces.inscancantieri.PJE_Risp;
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Risp#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Risp#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Risp#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.PJE_Risp#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Risp#ID_PJE ID_PJE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Risp#COD_SEZIONE COD_SEZIONE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Risp#COD_VOCE COD_VOCE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Risp#NOTE NOTE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Risp#FLAG_DELETE FLAG_DELETE}</li>
- * <li>{@link vdm.namespaces.inscancantieri.PJE_Risp#TO_PJE_ANAGRAFICHE TO_PJE_ANAGRAFICHE}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.PJE_Risp#TO_JOIN_PJE_ANAGRAFICHE TO_JOIN_PJE_ANAGRAFICHE}</li>
  * </ul>
  * 
  */

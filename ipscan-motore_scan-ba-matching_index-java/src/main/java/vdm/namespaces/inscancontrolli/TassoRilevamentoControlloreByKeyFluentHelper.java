@@ -28,6 +28,8 @@ public class TassoRilevamentoControlloreByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscancontrolli.TassoRilevamentoControllore TassoRilevamentoControllore} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param anno
      *     
      * @param idTipologiaRischio
@@ -47,8 +49,9 @@ public class TassoRilevamentoControlloreByKeyFluentHelper
      */
     public TassoRilevamentoControlloreByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_controllo, final String id_controllore, final String idTipologiaRischio, final String anno, final String flagDelete, final String data, final String ora) {
+        final String servicePath, final String companyCode, final String id_controllo, final String id_controllore, final String idTipologiaRischio, final String anno, final String flagDelete, final String data, final String ora) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("id_controllo", id_controllo);
         this.key.put("id_controllore", id_controllore);
         this.key.put("idTipologiaRischio", idTipologiaRischio);

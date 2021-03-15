@@ -27,28 +27,40 @@ import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno;
 import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoCreateFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescr;
+import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescrByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescrCreateFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescrDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescrFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoDescrUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegnoUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaProfili;
 import vdm.namespaces.inscancantieri.AnagraficaProfiliByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControlloreByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControlloreCreateFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControlloreDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControlloreFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControlloreUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_Descr;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_DescrByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_DescrCreateFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_DescrDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_DescrFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore_DescrUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaProfiliCreateFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaProfiliDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliDescr;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliDescrByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliDescrCreateFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliDescrDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliDescrFluentHelper;
+import vdm.namespaces.inscancantieri.AnagraficaProfiliDescrUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaProfiliFluentHelper;
 import vdm.namespaces.inscancantieri.AnagraficaProfiliUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.Area;
-import vdm.namespaces.inscancantieri.AreaByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.AreaCreateFluentHelper;
-import vdm.namespaces.inscancantieri.AreaDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.AreaFluentHelper;
-import vdm.namespaces.inscancantieri.AreaUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.Attivita;
 import vdm.namespaces.inscancantieri.AttivitaByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.AttivitaCantiere;
-import vdm.namespaces.inscancantieri.AttivitaCantiereByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.AttivitaCantiereCreateFluentHelper;
-import vdm.namespaces.inscancantieri.AttivitaCantiereDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.AttivitaCantiereFluentHelper;
-import vdm.namespaces.inscancantieri.AttivitaCantiereUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.AttivitaCreateFluentHelper;
 import vdm.namespaces.inscancantieri.AttivitaDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.AttivitaFluentHelper;
@@ -56,21 +68,33 @@ import vdm.namespaces.inscancantieri.AttivitaRilevata;
 import vdm.namespaces.inscancantieri.AttivitaRilevataByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.AttivitaRilevataCreateFluentHelper;
 import vdm.namespaces.inscancantieri.AttivitaRilevataDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.AttivitaRilevataDescr;
+import vdm.namespaces.inscancantieri.AttivitaRilevataDescrByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.AttivitaRilevataDescrCreateFluentHelper;
+import vdm.namespaces.inscancantieri.AttivitaRilevataDescrDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.AttivitaRilevataDescrFluentHelper;
+import vdm.namespaces.inscancantieri.AttivitaRilevataDescrUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.AttivitaRilevataFluentHelper;
 import vdm.namespaces.inscancantieri.AttivitaRilevataUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.AttivitaUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere;
+import vdm.namespaces.inscancantieri.Attivita_CantiereByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.Attivita_CantiereControlli;
 import vdm.namespaces.inscancantieri.Attivita_CantiereControlliByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.Attivita_CantiereControlliCreateFluentHelper;
 import vdm.namespaces.inscancantieri.Attivita_CantiereControlliDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.Attivita_CantiereControlliFluentHelper;
 import vdm.namespaces.inscancantieri.Attivita_CantiereControlliUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.CFT;
-import vdm.namespaces.inscancantieri.CFTByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.CFTCreateFluentHelper;
-import vdm.namespaces.inscancantieri.CFTDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.CFTFluentHelper;
-import vdm.namespaces.inscancantieri.CFTUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_CantiereCreateFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_CantiereDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_CantiereFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_CantiereUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere_Descr;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere_DescrByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere_DescrCreateFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere_DescrDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere_DescrFluentHelper;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere_DescrUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.Cantiere;
 import vdm.namespaces.inscancantieri.CantiereByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.CantiereCreateFluentHelper;
@@ -83,12 +107,6 @@ import vdm.namespaces.inscancantieri.CondizioniSostegnoCreateFluentHelper;
 import vdm.namespaces.inscancantieri.CondizioniSostegnoDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.CondizioniSostegnoFluentHelper;
 import vdm.namespaces.inscancantieri.CondizioniSostegnoUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.Contratti;
-import vdm.namespaces.inscancantieri.ContrattiByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.ContrattiCreateFluentHelper;
-import vdm.namespaces.inscancantieri.ContrattiDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.ContrattiFluentHelper;
-import vdm.namespaces.inscancantieri.ContrattiUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.ControlloreRischioSpecifico;
 import vdm.namespaces.inscancantieri.ControlloreRischioSpecificoByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.ControlloreRischioSpecificoCreateFluentHelper;
@@ -113,12 +131,6 @@ import vdm.namespaces.inscancantieri.DocumentiCreateFluentHelper;
 import vdm.namespaces.inscancantieri.DocumentiDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.DocumentiFluentHelper;
 import vdm.namespaces.inscancantieri.DocumentiUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.Fornitore;
-import vdm.namespaces.inscancantieri.FornitoreByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.FornitoreCreateFluentHelper;
-import vdm.namespaces.inscancantieri.FornitoreDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.FornitoreFluentHelper;
-import vdm.namespaces.inscancantieri.FornitoreUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.FrequenzaIspezioniMG;
 import vdm.namespaces.inscancantieri.FrequenzaIspezioniMGByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.FrequenzaIspezioniMGCreateFluentHelper;
@@ -129,14 +141,86 @@ import vdm.namespaces.inscancantieri.Infortuni;
 import vdm.namespaces.inscancantieri.InfortuniByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.InfortuniCreateFluentHelper;
 import vdm.namespaces.inscancantieri.InfortuniDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.InfortuniDescr;
+import vdm.namespaces.inscancantieri.InfortuniDescrByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.InfortuniDescrCreateFluentHelper;
+import vdm.namespaces.inscancantieri.InfortuniDescrDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.InfortuniDescrFluentHelper;
+import vdm.namespaces.inscancantieri.InfortuniDescrUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.InfortuniFluentHelper;
 import vdm.namespaces.inscancantieri.InfortuniUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno;
+import vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegnoByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegnoCreateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegnoDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegnoFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegnoUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfili;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControlloreByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControlloreCreateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControlloreDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControlloreFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControlloreUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliCreateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAnagraficaProfiliUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAttivitaRilevata;
+import vdm.namespaces.inscancantieri.JoinAttivitaRilevataByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAttivitaRilevataCreateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAttivitaRilevataDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAttivitaRilevataFluentHelper;
+import vdm.namespaces.inscancantieri.JoinAttivitaRilevataUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinInfortuni;
+import vdm.namespaces.inscancantieri.JoinInfortuniByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.JoinInfortuniCreateFluentHelper;
+import vdm.namespaces.inscancantieri.JoinInfortuniDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.JoinInfortuniFluentHelper;
+import vdm.namespaces.inscancantieri.JoinInfortuniUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Attivita_Cantiere;
+import vdm.namespaces.inscancantieri.Join_Attivita_CantiereByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Attivita_CantiereCreateFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Attivita_CantiereDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Attivita_CantiereFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Attivita_CantiereUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche;
+import vdm.namespaces.inscancantieri.Join_PJE_AnagraficheByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.Join_PJE_AnagraficheCreateFluentHelper;
+import vdm.namespaces.inscancantieri.Join_PJE_AnagraficheDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.Join_PJE_AnagraficheFluentHelper;
+import vdm.namespaces.inscancantieri.Join_PJE_AnagraficheUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Regole_Oro;
+import vdm.namespaces.inscancantieri.Join_Regole_OroByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Regole_OroCreateFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Regole_OroDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Regole_OroFluentHelper;
+import vdm.namespaces.inscancantieri.Join_Regole_OroUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.ListaControlloriNonHSE;
+import vdm.namespaces.inscancantieri.ListaControlloriNonHSEByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.ListaControlloriNonHSECreateFluentHelper;
+import vdm.namespaces.inscancantieri.ListaControlloriNonHSEDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.ListaControlloriNonHSEFluentHelper;
+import vdm.namespaces.inscancantieri.ListaControlloriNonHSEUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.ListaPreposti;
 import vdm.namespaces.inscancantieri.ListaPrepostiByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.ListaPrepostiCreateFluentHelper;
 import vdm.namespaces.inscancantieri.ListaPrepostiDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.ListaPrepostiFluentHelper;
 import vdm.namespaces.inscancantieri.ListaPrepostiUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.ListaResponsabili;
+import vdm.namespaces.inscancantieri.ListaResponsabiliByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.ListaResponsabiliCreateFluentHelper;
+import vdm.namespaces.inscancantieri.ListaResponsabiliDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.ListaResponsabiliFluentHelper;
+import vdm.namespaces.inscancantieri.ListaResponsabiliHSE;
+import vdm.namespaces.inscancantieri.ListaResponsabiliHSEByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.ListaResponsabiliHSECreateFluentHelper;
+import vdm.namespaces.inscancantieri.ListaResponsabiliHSEDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.ListaResponsabiliHSEFluentHelper;
+import vdm.namespaces.inscancantieri.ListaResponsabiliHSEUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.ListaResponsabiliUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.LuogoInfissione;
 import vdm.namespaces.inscancantieri.LuogoInfissioneByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.LuogoInfissioneCreateFluentHelper;
@@ -179,18 +263,6 @@ import vdm.namespaces.inscancantieri.Modello_TestataCreateFluentHelper;
 import vdm.namespaces.inscancantieri.Modello_TestataDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.Modello_TestataFluentHelper;
 import vdm.namespaces.inscancantieri.Modello_TestataUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.Monitoring;
-import vdm.namespaces.inscancantieri.MonitoringByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.MonitoringCreateFluentHelper;
-import vdm.namespaces.inscancantieri.MonitoringDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.MonitoringFluentHelper;
-import vdm.namespaces.inscancantieri.MonitoringUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.Odm;
-import vdm.namespaces.inscancantieri.OdmByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.OdmCreateFluentHelper;
-import vdm.namespaces.inscancantieri.OdmDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.OdmFluentHelper;
-import vdm.namespaces.inscancantieri.OdmUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.PJC_lista;
 import vdm.namespaces.inscancantieri.PJC_listaByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.PJC_listaCreateFluentHelper;
@@ -209,6 +281,42 @@ import vdm.namespaces.inscancantieri.PJC_testataCreateFluentHelper;
 import vdm.namespaces.inscancantieri.PJC_testataDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.PJC_testataFluentHelper;
 import vdm.namespaces.inscancantieri.PJC_testataUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_Anagrafiche;
+import vdm.namespaces.inscancantieri.PJE_AnagraficheByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_AnagraficheCreateFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_AnagraficheDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_AnagraficheFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_AnagraficheUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_Anagrafiche_Descr;
+import vdm.namespaces.inscancantieri.PJE_Anagrafiche_DescrByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_Anagrafiche_DescrCreateFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_Anagrafiche_DescrDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_Anagrafiche_DescrFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_Anagrafiche_DescrUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_ODM;
+import vdm.namespaces.inscancantieri.PJE_ODMByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_ODMCreateFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_ODMDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_ODMFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_ODMUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_Risp;
+import vdm.namespaces.inscancantieri.PJE_RispByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_RispCreateFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_RispDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_RispFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_RispUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_Testata;
+import vdm.namespaces.inscancantieri.PJE_TestataByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_TestataCreateFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_TestataDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_TestataFluentHelper;
+import vdm.namespaces.inscancantieri.PJE_TestataUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.PeriodiIndisponibilita;
+import vdm.namespaces.inscancantieri.PeriodiIndisponibilitaByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.PeriodiIndisponibilitaCreateFluentHelper;
+import vdm.namespaces.inscancantieri.PeriodiIndisponibilitaDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.PeriodiIndisponibilitaFluentHelper;
+import vdm.namespaces.inscancantieri.PeriodiIndisponibilitaUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.Persone;
 import vdm.namespaces.inscancantieri.PersoneByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneController;
@@ -220,10 +328,22 @@ import vdm.namespaces.inscancantieri.PersoneControllerUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneControlli;
 import vdm.namespaces.inscancantieri.PersoneControlliByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneControlliCreateFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneControlliDPI;
+import vdm.namespaces.inscancantieri.PersoneControlliDPIByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneControlliDPICreateFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneControlliDPIDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneControlliDPIFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneControlliDPIUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneControlliDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneControlliFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneControlliUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneCreateFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneDPI;
+import vdm.namespaces.inscancantieri.PersoneDPIByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneDPICreateFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneDPIDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneDPIFluentHelper;
+import vdm.namespaces.inscancantieri.PersoneDPIUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneFluentHelper;
 import vdm.namespaces.inscancantieri.PersoneUpdateFluentHelper;
@@ -245,12 +365,30 @@ import vdm.namespaces.inscancantieri.RegoleCantiereCreateFluentHelper;
 import vdm.namespaces.inscancantieri.RegoleCantiereDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.RegoleCantiereFluentHelper;
 import vdm.namespaces.inscancantieri.RegoleCantiereUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.RegoleOro;
-import vdm.namespaces.inscancantieri.RegoleOroByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.RegoleOroCreateFluentHelper;
-import vdm.namespaces.inscancantieri.RegoleOroDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.RegoleOroFluentHelper;
-import vdm.namespaces.inscancantieri.RegoleOroUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_Oro;
+import vdm.namespaces.inscancantieri.Regole_OroByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_OroCreateFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_OroDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_OroFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_OroUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_Oro_Descr;
+import vdm.namespaces.inscancantieri.Regole_Oro_DescrByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_Oro_DescrCreateFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_Oro_DescrDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_Oro_DescrFluentHelper;
+import vdm.namespaces.inscancantieri.Regole_Oro_DescrUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.Sezionamento;
+import vdm.namespaces.inscancantieri.SezionamentoByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.SezionamentoCreateFluentHelper;
+import vdm.namespaces.inscancantieri.SezionamentoDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.SezionamentoFluentHelper;
+import vdm.namespaces.inscancantieri.SezionamentoRegole;
+import vdm.namespaces.inscancantieri.SezionamentoRegoleByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.SezionamentoRegoleCreateFluentHelper;
+import vdm.namespaces.inscancantieri.SezionamentoRegoleDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.SezionamentoRegoleFluentHelper;
+import vdm.namespaces.inscancantieri.SezionamentoRegoleUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.SezionamentoUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.StatoCantiere;
 import vdm.namespaces.inscancantieri.StatoCantiereByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.StatoCantiereCreateFluentHelper;
@@ -287,12 +425,12 @@ import vdm.namespaces.inscancantieri.StoricoStatiCantiereCreateFluentHelper;
 import vdm.namespaces.inscancantieri.StoricoStatiCantiereDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.StoricoStatiCantiereFluentHelper;
 import vdm.namespaces.inscancantieri.StoricoStatiCantiereUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.UOper;
-import vdm.namespaces.inscancantieri.UOperByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.UOperCreateFluentHelper;
-import vdm.namespaces.inscancantieri.UOperDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.UOperFluentHelper;
-import vdm.namespaces.inscancantieri.UOperUpdateFluentHelper;
+import vdm.namespaces.inscancantieri.ViewAttivitaControllata;
+import vdm.namespaces.inscancantieri.ViewAttivitaControllataByKeyFluentHelper;
+import vdm.namespaces.inscancantieri.ViewAttivitaControllataCreateFluentHelper;
+import vdm.namespaces.inscancantieri.ViewAttivitaControllataDeleteFluentHelper;
+import vdm.namespaces.inscancantieri.ViewAttivitaControllataFluentHelper;
+import vdm.namespaces.inscancantieri.ViewAttivitaControllataUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.ViewControlloriAssistitaUo;
 import vdm.namespaces.inscancantieri.ViewControlloriAssistitaUoByKeyFluentHelper;
 import vdm.namespaces.inscancantieri.ViewControlloriAssistitaUoCreateFluentHelper;
@@ -371,12 +509,6 @@ import vdm.namespaces.inscancantieri.ViewStoricoCantieriCreateFluentHelper;
 import vdm.namespaces.inscancantieri.ViewStoricoCantieriDeleteFluentHelper;
 import vdm.namespaces.inscancantieri.ViewStoricoCantieriFluentHelper;
 import vdm.namespaces.inscancantieri.ViewStoricoCantieriUpdateFluentHelper;
-import vdm.namespaces.inscancantieri.Zona;
-import vdm.namespaces.inscancantieri.ZonaByKeyFluentHelper;
-import vdm.namespaces.inscancantieri.ZonaCreateFluentHelper;
-import vdm.namespaces.inscancantieri.ZonaDeleteFluentHelper;
-import vdm.namespaces.inscancantieri.ZonaFluentHelper;
-import vdm.namespaces.inscancantieri.ZonaUpdateFluentHelper;
 import vdm.namespaces.inscancantieri.batch.DefaultInSCANCantieriServiceBatch;
 
 
@@ -438,8 +570,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public AllegatiCantiereByKeyFluentHelper getAllegatiCantiereByKey(final UUID idAllegato, final String idCantiere) {
-        return new AllegatiCantiereByKeyFluentHelper(servicePath, idAllegato, idCantiere);
+    public AllegatiCantiereByKeyFluentHelper getAllegatiCantiereByKey(final String company_code, final UUID idAllegato, final String idCantiere) {
+        return new AllegatiCantiereByKeyFluentHelper(servicePath, company_code, idAllegato, idCantiere);
     }
 
     @Override
@@ -474,8 +606,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public AmbitoControlloreByKeyFluentHelper getAmbitoControlloreByKey(final String idControllore, final String area_operativa, final String zona, final String unita_operativa, final String data_Inizio, final String ora_Inizio) {
-        return new AmbitoControlloreByKeyFluentHelper(servicePath, idControllore, area_operativa, zona, unita_operativa, data_Inizio, ora_Inizio);
+    public AmbitoControlloreByKeyFluentHelper getAmbitoControlloreByKey(final String company_code, final String idControllore, final String area_operativa, final String zona, final String unita_operativa, final String data_Inizio, final String ora_Inizio) {
+        return new AmbitoControlloreByKeyFluentHelper(servicePath, company_code, idControllore, area_operativa, zona, unita_operativa, data_Inizio, ora_Inizio);
     }
 
     @Override
@@ -510,8 +642,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public AnagraficaCondizioniSostegnoByKeyFluentHelper getAnagraficaCondizioniSostegnoByKey(final String idCodice) {
-        return new AnagraficaCondizioniSostegnoByKeyFluentHelper(servicePath, idCodice);
+    public AnagraficaCondizioniSostegnoByKeyFluentHelper getAnagraficaCondizioniSostegnoByKey(final String company_code, final String idCodice) {
+        return new AnagraficaCondizioniSostegnoByKeyFluentHelper(servicePath, company_code, idCodice);
     }
 
     @Override
@@ -540,14 +672,50 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
+    public AnagraficaCondizioniSostegnoDescrFluentHelper getAllAnagraficaCondizioniSostegnoDescr() {
+        return new AnagraficaCondizioniSostegnoDescrFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public AnagraficaCondizioniSostegnoDescrByKeyFluentHelper getAnagraficaCondizioniSostegnoDescrByKey(final String language_key, final String idCodice) {
+        return new AnagraficaCondizioniSostegnoDescrByKeyFluentHelper(servicePath, language_key, idCodice);
+    }
+
+    @Override
+    @Nonnull
+    public AnagraficaCondizioniSostegnoDescrCreateFluentHelper createAnagraficaCondizioniSostegnoDescr(
+        @Nonnull
+        final AnagraficaCondizioniSostegnoDescr anagraficaCondizioniSostegnoDescr) {
+        return new AnagraficaCondizioniSostegnoDescrCreateFluentHelper(servicePath, anagraficaCondizioniSostegnoDescr);
+    }
+
+    @Override
+    @Nonnull
+    public AnagraficaCondizioniSostegnoDescrUpdateFluentHelper updateAnagraficaCondizioniSostegnoDescr(
+        @Nonnull
+        final AnagraficaCondizioniSostegnoDescr anagraficaCondizioniSostegnoDescr) {
+        return new AnagraficaCondizioniSostegnoDescrUpdateFluentHelper(servicePath, anagraficaCondizioniSostegnoDescr);
+    }
+
+    @Override
+    @Nonnull
+    public AnagraficaCondizioniSostegnoDescrDeleteFluentHelper deleteAnagraficaCondizioniSostegnoDescr(
+        @Nonnull
+        final AnagraficaCondizioniSostegnoDescr anagraficaCondizioniSostegnoDescr) {
+        return new AnagraficaCondizioniSostegnoDescrDeleteFluentHelper(servicePath, anagraficaCondizioniSostegnoDescr);
+    }
+
+    @Override
+    @Nonnull
     public AnagraficaProfiliFluentHelper getAllAnagraficaProfili() {
         return new AnagraficaProfiliFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public AnagraficaProfiliByKeyFluentHelper getAnagraficaProfiliByKey(final String id_profilo) {
-        return new AnagraficaProfiliByKeyFluentHelper(servicePath, id_profilo);
+    public AnagraficaProfiliByKeyFluentHelper getAnagraficaProfiliByKey(final String company_code, final String id_profilo) {
+        return new AnagraficaProfiliByKeyFluentHelper(servicePath, company_code, id_profilo);
     }
 
     @Override
@@ -576,38 +744,110 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public AreaFluentHelper getAllArea() {
-        return new AreaFluentHelper(servicePath);
+    public AnagraficaProfiliControlloreFluentHelper getAllAnagraficaProfiliControllore() {
+        return new AnagraficaProfiliControlloreFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public AreaByKeyFluentHelper getAreaByKey(final String werks) {
-        return new AreaByKeyFluentHelper(servicePath, werks);
+    public AnagraficaProfiliControlloreByKeyFluentHelper getAnagraficaProfiliControlloreByKey(final String company_code, final String codiceProfilo) {
+        return new AnagraficaProfiliControlloreByKeyFluentHelper(servicePath, company_code, codiceProfilo);
     }
 
     @Override
     @Nonnull
-    public AreaCreateFluentHelper createArea(
+    public AnagraficaProfiliControlloreCreateFluentHelper createAnagraficaProfiliControllore(
         @Nonnull
-        final Area area) {
-        return new AreaCreateFluentHelper(servicePath, area);
+        final AnagraficaProfiliControllore anagraficaProfiliControllore) {
+        return new AnagraficaProfiliControlloreCreateFluentHelper(servicePath, anagraficaProfiliControllore);
     }
 
     @Override
     @Nonnull
-    public AreaUpdateFluentHelper updateArea(
+    public AnagraficaProfiliControlloreUpdateFluentHelper updateAnagraficaProfiliControllore(
         @Nonnull
-        final Area area) {
-        return new AreaUpdateFluentHelper(servicePath, area);
+        final AnagraficaProfiliControllore anagraficaProfiliControllore) {
+        return new AnagraficaProfiliControlloreUpdateFluentHelper(servicePath, anagraficaProfiliControllore);
     }
 
     @Override
     @Nonnull
-    public AreaDeleteFluentHelper deleteArea(
+    public AnagraficaProfiliControlloreDeleteFluentHelper deleteAnagraficaProfiliControllore(
         @Nonnull
-        final Area area) {
-        return new AreaDeleteFluentHelper(servicePath, area);
+        final AnagraficaProfiliControllore anagraficaProfiliControllore) {
+        return new AnagraficaProfiliControlloreDeleteFluentHelper(servicePath, anagraficaProfiliControllore);
+    }
+
+    @Override
+    @Nonnull
+    public AnagraficaProfiliControllore_DescrFluentHelper getAllAnagraficaProfiliControllore_Descr() {
+        return new AnagraficaProfiliControllore_DescrFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public AnagraficaProfiliControllore_DescrByKeyFluentHelper getAnagraficaProfiliControllore_DescrByKey(final String language_key, final String codiceProfilo) {
+        return new AnagraficaProfiliControllore_DescrByKeyFluentHelper(servicePath, language_key, codiceProfilo);
+    }
+
+    @Override
+    @Nonnull
+    public AnagraficaProfiliControllore_DescrCreateFluentHelper createAnagraficaProfiliControllore_Descr(
+        @Nonnull
+        final AnagraficaProfiliControllore_Descr anagraficaProfiliControllore_Descr) {
+        return new AnagraficaProfiliControllore_DescrCreateFluentHelper(servicePath, anagraficaProfiliControllore_Descr);
+    }
+
+    @Override
+    @Nonnull
+    public AnagraficaProfiliControllore_DescrUpdateFluentHelper updateAnagraficaProfiliControllore_Descr(
+        @Nonnull
+        final AnagraficaProfiliControllore_Descr anagraficaProfiliControllore_Descr) {
+        return new AnagraficaProfiliControllore_DescrUpdateFluentHelper(servicePath, anagraficaProfiliControllore_Descr);
+    }
+
+    @Override
+    @Nonnull
+    public AnagraficaProfiliControllore_DescrDeleteFluentHelper deleteAnagraficaProfiliControllore_Descr(
+        @Nonnull
+        final AnagraficaProfiliControllore_Descr anagraficaProfiliControllore_Descr) {
+        return new AnagraficaProfiliControllore_DescrDeleteFluentHelper(servicePath, anagraficaProfiliControllore_Descr);
+    }
+
+    @Override
+    @Nonnull
+    public AnagraficaProfiliDescrFluentHelper getAllAnagraficaProfiliDescr() {
+        return new AnagraficaProfiliDescrFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public AnagraficaProfiliDescrByKeyFluentHelper getAnagraficaProfiliDescrByKey(final String language_key, final String id_profilo) {
+        return new AnagraficaProfiliDescrByKeyFluentHelper(servicePath, language_key, id_profilo);
+    }
+
+    @Override
+    @Nonnull
+    public AnagraficaProfiliDescrCreateFluentHelper createAnagraficaProfiliDescr(
+        @Nonnull
+        final AnagraficaProfiliDescr anagraficaProfiliDescr) {
+        return new AnagraficaProfiliDescrCreateFluentHelper(servicePath, anagraficaProfiliDescr);
+    }
+
+    @Override
+    @Nonnull
+    public AnagraficaProfiliDescrUpdateFluentHelper updateAnagraficaProfiliDescr(
+        @Nonnull
+        final AnagraficaProfiliDescr anagraficaProfiliDescr) {
+        return new AnagraficaProfiliDescrUpdateFluentHelper(servicePath, anagraficaProfiliDescr);
+    }
+
+    @Override
+    @Nonnull
+    public AnagraficaProfiliDescrDeleteFluentHelper deleteAnagraficaProfiliDescr(
+        @Nonnull
+        final AnagraficaProfiliDescr anagraficaProfiliDescr) {
+        return new AnagraficaProfiliDescrDeleteFluentHelper(servicePath, anagraficaProfiliDescr);
     }
 
     @Override
@@ -618,8 +858,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public AttivitaByKeyFluentHelper getAttivitaByKey(final String item_attivita) {
-        return new AttivitaByKeyFluentHelper(servicePath, item_attivita);
+    public AttivitaByKeyFluentHelper getAttivitaByKey(final String company_code, final String item_attivita) {
+        return new AttivitaByKeyFluentHelper(servicePath, company_code, item_attivita);
     }
 
     @Override
@@ -648,50 +888,14 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public AttivitaCantiereFluentHelper getAllAttivitaCantiere() {
-        return new AttivitaCantiereFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public AttivitaCantiereByKeyFluentHelper getAttivitaCantiereByKey(final String id_cantiere, final String item_attivita) {
-        return new AttivitaCantiereByKeyFluentHelper(servicePath, id_cantiere, item_attivita);
-    }
-
-    @Override
-    @Nonnull
-    public AttivitaCantiereCreateFluentHelper createAttivitaCantiere(
-        @Nonnull
-        final AttivitaCantiere attivitaCantiere) {
-        return new AttivitaCantiereCreateFluentHelper(servicePath, attivitaCantiere);
-    }
-
-    @Override
-    @Nonnull
-    public AttivitaCantiereUpdateFluentHelper updateAttivitaCantiere(
-        @Nonnull
-        final AttivitaCantiere attivitaCantiere) {
-        return new AttivitaCantiereUpdateFluentHelper(servicePath, attivitaCantiere);
-    }
-
-    @Override
-    @Nonnull
-    public AttivitaCantiereDeleteFluentHelper deleteAttivitaCantiere(
-        @Nonnull
-        final AttivitaCantiere attivitaCantiere) {
-        return new AttivitaCantiereDeleteFluentHelper(servicePath, attivitaCantiere);
-    }
-
-    @Override
-    @Nonnull
     public AttivitaRilevataFluentHelper getAllAttivitaRilevata() {
         return new AttivitaRilevataFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public AttivitaRilevataByKeyFluentHelper getAttivitaRilevataByKey(final String id_AttivitaRilevata) {
-        return new AttivitaRilevataByKeyFluentHelper(servicePath, id_AttivitaRilevata);
+    public AttivitaRilevataByKeyFluentHelper getAttivitaRilevataByKey(final String company_code, final String id_AttivitaRilevata) {
+        return new AttivitaRilevataByKeyFluentHelper(servicePath, company_code, id_AttivitaRilevata);
     }
 
     @Override
@@ -720,14 +924,86 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
+    public AttivitaRilevataDescrFluentHelper getAllAttivitaRilevataDescr() {
+        return new AttivitaRilevataDescrFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public AttivitaRilevataDescrByKeyFluentHelper getAttivitaRilevataDescrByKey(final String language_key, final String id_AttivitaRilevata) {
+        return new AttivitaRilevataDescrByKeyFluentHelper(servicePath, language_key, id_AttivitaRilevata);
+    }
+
+    @Override
+    @Nonnull
+    public AttivitaRilevataDescrCreateFluentHelper createAttivitaRilevataDescr(
+        @Nonnull
+        final AttivitaRilevataDescr attivitaRilevataDescr) {
+        return new AttivitaRilevataDescrCreateFluentHelper(servicePath, attivitaRilevataDescr);
+    }
+
+    @Override
+    @Nonnull
+    public AttivitaRilevataDescrUpdateFluentHelper updateAttivitaRilevataDescr(
+        @Nonnull
+        final AttivitaRilevataDescr attivitaRilevataDescr) {
+        return new AttivitaRilevataDescrUpdateFluentHelper(servicePath, attivitaRilevataDescr);
+    }
+
+    @Override
+    @Nonnull
+    public AttivitaRilevataDescrDeleteFluentHelper deleteAttivitaRilevataDescr(
+        @Nonnull
+        final AttivitaRilevataDescr attivitaRilevataDescr) {
+        return new AttivitaRilevataDescrDeleteFluentHelper(servicePath, attivitaRilevataDescr);
+    }
+
+    @Override
+    @Nonnull
+    public Attivita_CantiereFluentHelper getAllAttivita_Cantiere() {
+        return new Attivita_CantiereFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public Attivita_CantiereByKeyFluentHelper getAttivita_CantiereByKey(final String company_code, final String id_cantiere, final String item_attivita, final String num_doc_sap_origine) {
+        return new Attivita_CantiereByKeyFluentHelper(servicePath, company_code, id_cantiere, item_attivita, num_doc_sap_origine);
+    }
+
+    @Override
+    @Nonnull
+    public Attivita_CantiereCreateFluentHelper createAttivita_Cantiere(
+        @Nonnull
+        final Attivita_Cantiere attivita_Cantiere) {
+        return new Attivita_CantiereCreateFluentHelper(servicePath, attivita_Cantiere);
+    }
+
+    @Override
+    @Nonnull
+    public Attivita_CantiereUpdateFluentHelper updateAttivita_Cantiere(
+        @Nonnull
+        final Attivita_Cantiere attivita_Cantiere) {
+        return new Attivita_CantiereUpdateFluentHelper(servicePath, attivita_Cantiere);
+    }
+
+    @Override
+    @Nonnull
+    public Attivita_CantiereDeleteFluentHelper deleteAttivita_Cantiere(
+        @Nonnull
+        final Attivita_Cantiere attivita_Cantiere) {
+        return new Attivita_CantiereDeleteFluentHelper(servicePath, attivita_Cantiere);
+    }
+
+    @Override
+    @Nonnull
     public Attivita_CantiereControlliFluentHelper getAllAttivita_CantiereControlli() {
         return new Attivita_CantiereControlliFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public Attivita_CantiereControlliByKeyFluentHelper getAttivita_CantiereControlliByKey(final String id_cantiere, final String item_attivita, final String id_controllo) {
-        return new Attivita_CantiereControlliByKeyFluentHelper(servicePath, id_cantiere, item_attivita, id_controllo);
+    public Attivita_CantiereControlliByKeyFluentHelper getAttivita_CantiereControlliByKey(final String company_code, final String id_cantiere, final String item_attivita, final String id_controllo, final String num_doc_sap_origine) {
+        return new Attivita_CantiereControlliByKeyFluentHelper(servicePath, company_code, id_cantiere, item_attivita, id_controllo, num_doc_sap_origine);
     }
 
     @Override
@@ -756,38 +1032,38 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public CFTFluentHelper getAllCFT() {
-        return new CFTFluentHelper(servicePath);
+    public Attivita_Cantiere_DescrFluentHelper getAllAttivita_Cantiere_Descr() {
+        return new Attivita_Cantiere_DescrFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public CFTByKeyFluentHelper getCFTByKey(final String werks) {
-        return new CFTByKeyFluentHelper(servicePath, werks);
+    public Attivita_Cantiere_DescrByKeyFluentHelper getAttivita_Cantiere_DescrByKey(final String language_key, final String item_attivita) {
+        return new Attivita_Cantiere_DescrByKeyFluentHelper(servicePath, language_key, item_attivita);
     }
 
     @Override
     @Nonnull
-    public CFTCreateFluentHelper createCFT(
+    public Attivita_Cantiere_DescrCreateFluentHelper createAttivita_Cantiere_Descr(
         @Nonnull
-        final CFT cFT) {
-        return new CFTCreateFluentHelper(servicePath, cFT);
+        final Attivita_Cantiere_Descr attivita_Cantiere_Descr) {
+        return new Attivita_Cantiere_DescrCreateFluentHelper(servicePath, attivita_Cantiere_Descr);
     }
 
     @Override
     @Nonnull
-    public CFTUpdateFluentHelper updateCFT(
+    public Attivita_Cantiere_DescrUpdateFluentHelper updateAttivita_Cantiere_Descr(
         @Nonnull
-        final CFT cFT) {
-        return new CFTUpdateFluentHelper(servicePath, cFT);
+        final Attivita_Cantiere_Descr attivita_Cantiere_Descr) {
+        return new Attivita_Cantiere_DescrUpdateFluentHelper(servicePath, attivita_Cantiere_Descr);
     }
 
     @Override
     @Nonnull
-    public CFTDeleteFluentHelper deleteCFT(
+    public Attivita_Cantiere_DescrDeleteFluentHelper deleteAttivita_Cantiere_Descr(
         @Nonnull
-        final CFT cFT) {
-        return new CFTDeleteFluentHelper(servicePath, cFT);
+        final Attivita_Cantiere_Descr attivita_Cantiere_Descr) {
+        return new Attivita_Cantiere_DescrDeleteFluentHelper(servicePath, attivita_Cantiere_Descr);
     }
 
     @Override
@@ -798,8 +1074,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public CantiereByKeyFluentHelper getCantiereByKey(final String id_cantiere) {
-        return new CantiereByKeyFluentHelper(servicePath, id_cantiere);
+    public CantiereByKeyFluentHelper getCantiereByKey(final String company_code, final String id_cantiere) {
+        return new CantiereByKeyFluentHelper(servicePath, company_code, id_cantiere);
     }
 
     @Override
@@ -834,8 +1110,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public CondizioniSostegnoByKeyFluentHelper getCondizioniSostegnoByKey(final UUID idSostegno, final String idCodice) {
-        return new CondizioniSostegnoByKeyFluentHelper(servicePath, idSostegno, idCodice);
+    public CondizioniSostegnoByKeyFluentHelper getCondizioniSostegnoByKey(final String company_code, final UUID idSostegno, final String idCodice) {
+        return new CondizioniSostegnoByKeyFluentHelper(servicePath, company_code, idSostegno, idCodice);
     }
 
     @Override
@@ -864,50 +1140,14 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public ContrattiFluentHelper getAllContratti() {
-        return new ContrattiFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public ContrattiByKeyFluentHelper getContrattiByKey(final String konnr) {
-        return new ContrattiByKeyFluentHelper(servicePath, konnr);
-    }
-
-    @Override
-    @Nonnull
-    public ContrattiCreateFluentHelper createContratti(
-        @Nonnull
-        final Contratti contratti) {
-        return new ContrattiCreateFluentHelper(servicePath, contratti);
-    }
-
-    @Override
-    @Nonnull
-    public ContrattiUpdateFluentHelper updateContratti(
-        @Nonnull
-        final Contratti contratti) {
-        return new ContrattiUpdateFluentHelper(servicePath, contratti);
-    }
-
-    @Override
-    @Nonnull
-    public ContrattiDeleteFluentHelper deleteContratti(
-        @Nonnull
-        final Contratti contratti) {
-        return new ContrattiDeleteFluentHelper(servicePath, contratti);
-    }
-
-    @Override
-    @Nonnull
     public ControlloreRischioSpecificoFluentHelper getAllControlloreRischioSpecifico() {
         return new ControlloreRischioSpecificoFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public ControlloreRischioSpecificoByKeyFluentHelper getControlloreRischioSpecificoByKey(final String user, final String codRischio, final String anno) {
-        return new ControlloreRischioSpecificoByKeyFluentHelper(servicePath, user, codRischio, anno);
+    public ControlloreRischioSpecificoByKeyFluentHelper getControlloreRischioSpecificoByKey(final String company_code, final String user, final String codRischio, final String anno) {
+        return new ControlloreRischioSpecificoByKeyFluentHelper(servicePath, company_code, user, codRischio, anno);
     }
 
     @Override
@@ -942,8 +1182,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public ControlloriByKeyFluentHelper getControlloriByKey(final String user) {
-        return new ControlloriByKeyFluentHelper(servicePath, user);
+    public ControlloriByKeyFluentHelper getControlloriByKey(final String company_code, final String user) {
+        return new ControlloriByKeyFluentHelper(servicePath, company_code, user);
     }
 
     @Override
@@ -978,8 +1218,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public DocumentiByKeyFluentHelper getDocumentiByKey(final String id_cantiere, final String id_file, final String tipo_documento) {
-        return new DocumentiByKeyFluentHelper(servicePath, id_cantiere, id_file, tipo_documento);
+    public DocumentiByKeyFluentHelper getDocumentiByKey(final String company_code, final String id_cantiere, final String id_file, final String tipo_documento) {
+        return new DocumentiByKeyFluentHelper(servicePath, company_code, id_cantiere, id_file, tipo_documento);
     }
 
     @Override
@@ -1008,50 +1248,14 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public FornitoreFluentHelper getAllFornitore() {
-        return new FornitoreFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public FornitoreByKeyFluentHelper getFornitoreByKey(final String lifnr) {
-        return new FornitoreByKeyFluentHelper(servicePath, lifnr);
-    }
-
-    @Override
-    @Nonnull
-    public FornitoreCreateFluentHelper createFornitore(
-        @Nonnull
-        final Fornitore fornitore) {
-        return new FornitoreCreateFluentHelper(servicePath, fornitore);
-    }
-
-    @Override
-    @Nonnull
-    public FornitoreUpdateFluentHelper updateFornitore(
-        @Nonnull
-        final Fornitore fornitore) {
-        return new FornitoreUpdateFluentHelper(servicePath, fornitore);
-    }
-
-    @Override
-    @Nonnull
-    public FornitoreDeleteFluentHelper deleteFornitore(
-        @Nonnull
-        final Fornitore fornitore) {
-        return new FornitoreDeleteFluentHelper(servicePath, fornitore);
-    }
-
-    @Override
-    @Nonnull
     public InfortuniFluentHelper getAllInfortuni() {
         return new InfortuniFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public InfortuniByKeyFluentHelper getInfortuniByKey(final String idInfortunio, final String impresa) {
-        return new InfortuniByKeyFluentHelper(servicePath, idInfortunio, impresa);
+    public InfortuniByKeyFluentHelper getInfortuniByKey(final String company_code, final String idInfortunio, final String impresa) {
+        return new InfortuniByKeyFluentHelper(servicePath, company_code, idInfortunio, impresa);
     }
 
     @Override
@@ -1080,14 +1284,50 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
+    public InfortuniDescrFluentHelper getAllInfortuniDescr() {
+        return new InfortuniDescrFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public InfortuniDescrByKeyFluentHelper getInfortuniDescrByKey(final String language_key, final String idInfortunio) {
+        return new InfortuniDescrByKeyFluentHelper(servicePath, language_key, idInfortunio);
+    }
+
+    @Override
+    @Nonnull
+    public InfortuniDescrCreateFluentHelper createInfortuniDescr(
+        @Nonnull
+        final InfortuniDescr infortuniDescr) {
+        return new InfortuniDescrCreateFluentHelper(servicePath, infortuniDescr);
+    }
+
+    @Override
+    @Nonnull
+    public InfortuniDescrUpdateFluentHelper updateInfortuniDescr(
+        @Nonnull
+        final InfortuniDescr infortuniDescr) {
+        return new InfortuniDescrUpdateFluentHelper(servicePath, infortuniDescr);
+    }
+
+    @Override
+    @Nonnull
+    public InfortuniDescrDeleteFluentHelper deleteInfortuniDescr(
+        @Nonnull
+        final InfortuniDescr infortuniDescr) {
+        return new InfortuniDescrDeleteFluentHelper(servicePath, infortuniDescr);
+    }
+
+    @Override
+    @Nonnull
     public LuogoInfissioneFluentHelper getAllLuogoInfissione() {
         return new LuogoInfissioneFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public LuogoInfissioneByKeyFluentHelper getLuogoInfissioneByKey(final UUID idSostegno) {
-        return new LuogoInfissioneByKeyFluentHelper(servicePath, idSostegno);
+    public LuogoInfissioneByKeyFluentHelper getLuogoInfissioneByKey(final String company_code, final UUID idSostegno) {
+        return new LuogoInfissioneByKeyFluentHelper(servicePath, company_code, idSostegno);
     }
 
     @Override
@@ -1158,8 +1398,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public MezziByKeyFluentHelper getMezziByKey(final String id_cantiere, final String targa) {
-        return new MezziByKeyFluentHelper(servicePath, id_cantiere, targa);
+    public MezziByKeyFluentHelper getMezziByKey(final String company_code, final String id_cantiere, final String targa) {
+        return new MezziByKeyFluentHelper(servicePath, company_code, id_cantiere, targa);
     }
 
     @Override
@@ -1194,8 +1434,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public MezziControllerByKeyFluentHelper getMezziControllerByKey(final String id_cantiere, final String targa) {
-        return new MezziControllerByKeyFluentHelper(servicePath, id_cantiere, targa);
+    public MezziControllerByKeyFluentHelper getMezziControllerByKey(final String company_code, final String id_cantiere, final String targa) {
+        return new MezziControllerByKeyFluentHelper(servicePath, company_code, id_cantiere, targa);
     }
 
     @Override
@@ -1230,8 +1470,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public MezziControlliByKeyFluentHelper getMezziControlliByKey(final String id_cantiere, final String targa, final String id_controllo) {
-        return new MezziControlliByKeyFluentHelper(servicePath, id_cantiere, targa, id_controllo);
+    public MezziControlliByKeyFluentHelper getMezziControlliByKey(final String company_code, final String id_cantiere, final String targa, final String id_controllo) {
+        return new MezziControlliByKeyFluentHelper(servicePath, company_code, id_cantiere, targa, id_controllo);
     }
 
     @Override
@@ -1266,8 +1506,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public Modello_SostegniByKeyFluentHelper getModello_SostegniByKey(final UUID idModello, final UUID idSostegno) {
-        return new Modello_SostegniByKeyFluentHelper(servicePath, idModello, idSostegno);
+    public Modello_SostegniByKeyFluentHelper getModello_SostegniByKey(final String company_code, final UUID idModello, final UUID idSostegno) {
+        return new Modello_SostegniByKeyFluentHelper(servicePath, company_code, idModello, idSostegno);
     }
 
     @Override
@@ -1302,8 +1542,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public Modello_TestataByKeyFluentHelper getModello_TestataByKey(final UUID idModello) {
-        return new Modello_TestataByKeyFluentHelper(servicePath, idModello);
+    public Modello_TestataByKeyFluentHelper getModello_TestataByKey(final String company_code, final UUID idModello) {
+        return new Modello_TestataByKeyFluentHelper(servicePath, company_code, idModello);
     }
 
     @Override
@@ -1332,86 +1572,14 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public MonitoringFluentHelper getAllMonitoring() {
-        return new MonitoringFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public MonitoringByKeyFluentHelper getMonitoringByKey(final String ebeln) {
-        return new MonitoringByKeyFluentHelper(servicePath, ebeln);
-    }
-
-    @Override
-    @Nonnull
-    public MonitoringCreateFluentHelper createMonitoring(
-        @Nonnull
-        final Monitoring monitoring) {
-        return new MonitoringCreateFluentHelper(servicePath, monitoring);
-    }
-
-    @Override
-    @Nonnull
-    public MonitoringUpdateFluentHelper updateMonitoring(
-        @Nonnull
-        final Monitoring monitoring) {
-        return new MonitoringUpdateFluentHelper(servicePath, monitoring);
-    }
-
-    @Override
-    @Nonnull
-    public MonitoringDeleteFluentHelper deleteMonitoring(
-        @Nonnull
-        final Monitoring monitoring) {
-        return new MonitoringDeleteFluentHelper(servicePath, monitoring);
-    }
-
-    @Override
-    @Nonnull
-    public OdmFluentHelper getAllOdm() {
-        return new OdmFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public OdmByKeyFluentHelper getOdmByKey(final String inOrder) {
-        return new OdmByKeyFluentHelper(servicePath, inOrder);
-    }
-
-    @Override
-    @Nonnull
-    public OdmCreateFluentHelper createOdm(
-        @Nonnull
-        final Odm odm) {
-        return new OdmCreateFluentHelper(servicePath, odm);
-    }
-
-    @Override
-    @Nonnull
-    public OdmUpdateFluentHelper updateOdm(
-        @Nonnull
-        final Odm odm) {
-        return new OdmUpdateFluentHelper(servicePath, odm);
-    }
-
-    @Override
-    @Nonnull
-    public OdmDeleteFluentHelper deleteOdm(
-        @Nonnull
-        final Odm odm) {
-        return new OdmDeleteFluentHelper(servicePath, odm);
-    }
-
-    @Override
-    @Nonnull
     public PJC_listaFluentHelper getAllPJC_lista() {
         return new PJC_listaFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public PJC_listaByKeyFluentHelper getPJC_listaByKey(final Integer id_codice) {
-        return new PJC_listaByKeyFluentHelper(servicePath, id_codice);
+    public PJC_listaByKeyFluentHelper getPJC_listaByKey(final String language_key, final Integer id_codice) {
+        return new PJC_listaByKeyFluentHelper(servicePath, language_key, id_codice);
     }
 
     @Override
@@ -1446,8 +1614,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public PJC_lista_CantiereByKeyFluentHelper getPJC_lista_CantiereByKey(final String id_cantiere, final String id_codice, final String data, final String ora) {
-        return new PJC_lista_CantiereByKeyFluentHelper(servicePath, id_cantiere, id_codice, data, ora);
+    public PJC_lista_CantiereByKeyFluentHelper getPJC_lista_CantiereByKey(final String company_code, final String id_cantiere, final String id_codice, final String data, final String ora) {
+        return new PJC_lista_CantiereByKeyFluentHelper(servicePath, company_code, id_cantiere, id_codice, data, ora);
     }
 
     @Override
@@ -1482,8 +1650,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public PJC_testataByKeyFluentHelper getPJC_testataByKey(final String id_cantiere, final String data, final String ora) {
-        return new PJC_testataByKeyFluentHelper(servicePath, id_cantiere, data, ora);
+    public PJC_testataByKeyFluentHelper getPJC_testataByKey(final String company_code, final String id_cantiere, final String data, final String ora) {
+        return new PJC_testataByKeyFluentHelper(servicePath, company_code, id_cantiere, data, ora);
     }
 
     @Override
@@ -1512,14 +1680,230 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
+    public PJE_AnagraficheFluentHelper getAllPJE_Anagrafiche() {
+        return new PJE_AnagraficheFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_AnagraficheByKeyFluentHelper getPJE_AnagraficheByKey(final String company_code, final String codSezione, final String codVoce) {
+        return new PJE_AnagraficheByKeyFluentHelper(servicePath, company_code, codSezione, codVoce);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_AnagraficheCreateFluentHelper createPJE_Anagrafiche(
+        @Nonnull
+        final PJE_Anagrafiche pJE_Anagrafiche) {
+        return new PJE_AnagraficheCreateFluentHelper(servicePath, pJE_Anagrafiche);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_AnagraficheUpdateFluentHelper updatePJE_Anagrafiche(
+        @Nonnull
+        final PJE_Anagrafiche pJE_Anagrafiche) {
+        return new PJE_AnagraficheUpdateFluentHelper(servicePath, pJE_Anagrafiche);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_AnagraficheDeleteFluentHelper deletePJE_Anagrafiche(
+        @Nonnull
+        final PJE_Anagrafiche pJE_Anagrafiche) {
+        return new PJE_AnagraficheDeleteFluentHelper(servicePath, pJE_Anagrafiche);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_Anagrafiche_DescrFluentHelper getAllPJE_Anagrafiche_Descr() {
+        return new PJE_Anagrafiche_DescrFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_Anagrafiche_DescrByKeyFluentHelper getPJE_Anagrafiche_DescrByKey(final String language_key, final String codSezione, final String codVoce) {
+        return new PJE_Anagrafiche_DescrByKeyFluentHelper(servicePath, language_key, codSezione, codVoce);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_Anagrafiche_DescrCreateFluentHelper createPJE_Anagrafiche_Descr(
+        @Nonnull
+        final PJE_Anagrafiche_Descr pJE_Anagrafiche_Descr) {
+        return new PJE_Anagrafiche_DescrCreateFluentHelper(servicePath, pJE_Anagrafiche_Descr);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_Anagrafiche_DescrUpdateFluentHelper updatePJE_Anagrafiche_Descr(
+        @Nonnull
+        final PJE_Anagrafiche_Descr pJE_Anagrafiche_Descr) {
+        return new PJE_Anagrafiche_DescrUpdateFluentHelper(servicePath, pJE_Anagrafiche_Descr);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_Anagrafiche_DescrDeleteFluentHelper deletePJE_Anagrafiche_Descr(
+        @Nonnull
+        final PJE_Anagrafiche_Descr pJE_Anagrafiche_Descr) {
+        return new PJE_Anagrafiche_DescrDeleteFluentHelper(servicePath, pJE_Anagrafiche_Descr);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_ODMFluentHelper getAllPJE_ODM() {
+        return new PJE_ODMFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_ODMByKeyFluentHelper getPJE_ODMByKey(final String company_code, final String idPJE, final String odm) {
+        return new PJE_ODMByKeyFluentHelper(servicePath, company_code, idPJE, odm);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_ODMCreateFluentHelper createPJE_ODM(
+        @Nonnull
+        final PJE_ODM pJE_ODM) {
+        return new PJE_ODMCreateFluentHelper(servicePath, pJE_ODM);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_ODMUpdateFluentHelper updatePJE_ODM(
+        @Nonnull
+        final PJE_ODM pJE_ODM) {
+        return new PJE_ODMUpdateFluentHelper(servicePath, pJE_ODM);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_ODMDeleteFluentHelper deletePJE_ODM(
+        @Nonnull
+        final PJE_ODM pJE_ODM) {
+        return new PJE_ODMDeleteFluentHelper(servicePath, pJE_ODM);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_RispFluentHelper getAllPJE_Risp() {
+        return new PJE_RispFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_RispByKeyFluentHelper getPJE_RispByKey(final String company_code, final String idPJE, final String codSezione, final String codVoce) {
+        return new PJE_RispByKeyFluentHelper(servicePath, company_code, idPJE, codSezione, codVoce);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_RispCreateFluentHelper createPJE_Risp(
+        @Nonnull
+        final PJE_Risp pJE_Risp) {
+        return new PJE_RispCreateFluentHelper(servicePath, pJE_Risp);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_RispUpdateFluentHelper updatePJE_Risp(
+        @Nonnull
+        final PJE_Risp pJE_Risp) {
+        return new PJE_RispUpdateFluentHelper(servicePath, pJE_Risp);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_RispDeleteFluentHelper deletePJE_Risp(
+        @Nonnull
+        final PJE_Risp pJE_Risp) {
+        return new PJE_RispDeleteFluentHelper(servicePath, pJE_Risp);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_TestataFluentHelper getAllPJE_Testata() {
+        return new PJE_TestataFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_TestataByKeyFluentHelper getPJE_TestataByKey(final String company_code, final UUID idPJE) {
+        return new PJE_TestataByKeyFluentHelper(servicePath, company_code, idPJE);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_TestataCreateFluentHelper createPJE_Testata(
+        @Nonnull
+        final PJE_Testata pJE_Testata) {
+        return new PJE_TestataCreateFluentHelper(servicePath, pJE_Testata);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_TestataUpdateFluentHelper updatePJE_Testata(
+        @Nonnull
+        final PJE_Testata pJE_Testata) {
+        return new PJE_TestataUpdateFluentHelper(servicePath, pJE_Testata);
+    }
+
+    @Override
+    @Nonnull
+    public PJE_TestataDeleteFluentHelper deletePJE_Testata(
+        @Nonnull
+        final PJE_Testata pJE_Testata) {
+        return new PJE_TestataDeleteFluentHelper(servicePath, pJE_Testata);
+    }
+
+    @Override
+    @Nonnull
+    public PeriodiIndisponibilitaFluentHelper getAllPeriodiIndisponibilita() {
+        return new PeriodiIndisponibilitaFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public PeriodiIndisponibilitaByKeyFluentHelper getPeriodiIndisponibilitaByKey(final String company_code, final String idPeriodo) {
+        return new PeriodiIndisponibilitaByKeyFluentHelper(servicePath, company_code, idPeriodo);
+    }
+
+    @Override
+    @Nonnull
+    public PeriodiIndisponibilitaCreateFluentHelper createPeriodiIndisponibilita(
+        @Nonnull
+        final PeriodiIndisponibilita periodiIndisponibilita) {
+        return new PeriodiIndisponibilitaCreateFluentHelper(servicePath, periodiIndisponibilita);
+    }
+
+    @Override
+    @Nonnull
+    public PeriodiIndisponibilitaUpdateFluentHelper updatePeriodiIndisponibilita(
+        @Nonnull
+        final PeriodiIndisponibilita periodiIndisponibilita) {
+        return new PeriodiIndisponibilitaUpdateFluentHelper(servicePath, periodiIndisponibilita);
+    }
+
+    @Override
+    @Nonnull
+    public PeriodiIndisponibilitaDeleteFluentHelper deletePeriodiIndisponibilita(
+        @Nonnull
+        final PeriodiIndisponibilita periodiIndisponibilita) {
+        return new PeriodiIndisponibilitaDeleteFluentHelper(servicePath, periodiIndisponibilita);
+    }
+
+    @Override
+    @Nonnull
     public PersoneFluentHelper getAllPersone() {
         return new PersoneFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public PersoneByKeyFluentHelper getPersoneByKey(final String id_persona, final String id_cantiere) {
-        return new PersoneByKeyFluentHelper(servicePath, id_persona, id_cantiere);
+    public PersoneByKeyFluentHelper getPersoneByKey(final String company_code, final String id_persona, final String id_cantiere) {
+        return new PersoneByKeyFluentHelper(servicePath, company_code, id_persona, id_cantiere);
     }
 
     @Override
@@ -1554,8 +1938,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public PersoneControllerByKeyFluentHelper getPersoneControllerByKey(final String id_persona, final String id_cantiere) {
-        return new PersoneControllerByKeyFluentHelper(servicePath, id_persona, id_cantiere);
+    public PersoneControllerByKeyFluentHelper getPersoneControllerByKey(final String company_code, final String id_persona, final String id_cantiere) {
+        return new PersoneControllerByKeyFluentHelper(servicePath, company_code, id_persona, id_cantiere);
     }
 
     @Override
@@ -1590,8 +1974,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public PersoneControlliByKeyFluentHelper getPersoneControlliByKey(final String id_persona, final String id_cantiere, final String id_controllo) {
-        return new PersoneControlliByKeyFluentHelper(servicePath, id_persona, id_cantiere, id_controllo);
+    public PersoneControlliByKeyFluentHelper getPersoneControlliByKey(final String company_code, final String id_persona, final String id_cantiere, final String id_controllo) {
+        return new PersoneControlliByKeyFluentHelper(servicePath, company_code, id_persona, id_cantiere, id_controllo);
     }
 
     @Override
@@ -1620,14 +2004,86 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
+    public PersoneControlliDPIFluentHelper getAllPersoneControlliDPI() {
+        return new PersoneControlliDPIFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public PersoneControlliDPIByKeyFluentHelper getPersoneControlliDPIByKey(final String company_code, final String id_persona, final String id_cantiere, final String id_controllo, final String dotazioniId) {
+        return new PersoneControlliDPIByKeyFluentHelper(servicePath, company_code, id_persona, id_cantiere, id_controllo, dotazioniId);
+    }
+
+    @Override
+    @Nonnull
+    public PersoneControlliDPICreateFluentHelper createPersoneControlliDPI(
+        @Nonnull
+        final PersoneControlliDPI personeControlliDPI) {
+        return new PersoneControlliDPICreateFluentHelper(servicePath, personeControlliDPI);
+    }
+
+    @Override
+    @Nonnull
+    public PersoneControlliDPIUpdateFluentHelper updatePersoneControlliDPI(
+        @Nonnull
+        final PersoneControlliDPI personeControlliDPI) {
+        return new PersoneControlliDPIUpdateFluentHelper(servicePath, personeControlliDPI);
+    }
+
+    @Override
+    @Nonnull
+    public PersoneControlliDPIDeleteFluentHelper deletePersoneControlliDPI(
+        @Nonnull
+        final PersoneControlliDPI personeControlliDPI) {
+        return new PersoneControlliDPIDeleteFluentHelper(servicePath, personeControlliDPI);
+    }
+
+    @Override
+    @Nonnull
+    public PersoneDPIFluentHelper getAllPersoneDPI() {
+        return new PersoneDPIFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public PersoneDPIByKeyFluentHelper getPersoneDPIByKey(final String company_code, final String id_persona, final String id_cantiere, final String dotazioniId) {
+        return new PersoneDPIByKeyFluentHelper(servicePath, company_code, id_persona, id_cantiere, dotazioniId);
+    }
+
+    @Override
+    @Nonnull
+    public PersoneDPICreateFluentHelper createPersoneDPI(
+        @Nonnull
+        final PersoneDPI personeDPI) {
+        return new PersoneDPICreateFluentHelper(servicePath, personeDPI);
+    }
+
+    @Override
+    @Nonnull
+    public PersoneDPIUpdateFluentHelper updatePersoneDPI(
+        @Nonnull
+        final PersoneDPI personeDPI) {
+        return new PersoneDPIUpdateFluentHelper(servicePath, personeDPI);
+    }
+
+    @Override
+    @Nonnull
+    public PersoneDPIDeleteFluentHelper deletePersoneDPI(
+        @Nonnull
+        final PersoneDPI personeDPI) {
+        return new PersoneDPIDeleteFluentHelper(servicePath, personeDPI);
+    }
+
+    @Override
+    @Nonnull
     public ProfiliFluentHelper getAllProfili() {
         return new ProfiliFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public ProfiliByKeyFluentHelper getProfiliByKey(final String id_persona, final String id_profilo, final String data_Inizio, final String ora_Inizio) {
-        return new ProfiliByKeyFluentHelper(servicePath, id_persona, id_profilo, data_Inizio, ora_Inizio);
+    public ProfiliByKeyFluentHelper getProfiliByKey(final String company_code, final String id_persona, final String id_profilo, final String data_Inizio, final String ora_Inizio) {
+        return new ProfiliByKeyFluentHelper(servicePath, company_code, id_persona, id_profilo, data_Inizio, ora_Inizio);
     }
 
     @Override
@@ -1698,8 +2154,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public RegoleCantiereByKeyFluentHelper getRegoleCantiereByKey(final String id_cantiere, final String id_regola) {
-        return new RegoleCantiereByKeyFluentHelper(servicePath, id_cantiere, id_regola);
+    public RegoleCantiereByKeyFluentHelper getRegoleCantiereByKey(final String company_code, final String id_cantiere, final UUID id) {
+        return new RegoleCantiereByKeyFluentHelper(servicePath, company_code, id_cantiere, id);
     }
 
     @Override
@@ -1728,38 +2184,146 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public RegoleOroFluentHelper getAllRegoleOro() {
-        return new RegoleOroFluentHelper(servicePath);
+    public Regole_OroFluentHelper getAllRegole_Oro() {
+        return new Regole_OroFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public RegoleOroByKeyFluentHelper getRegoleOroByKey(final String id_regola) {
-        return new RegoleOroByKeyFluentHelper(servicePath, id_regola);
+    public Regole_OroByKeyFluentHelper getRegole_OroByKey(final String company_code, final String id_regola) {
+        return new Regole_OroByKeyFluentHelper(servicePath, company_code, id_regola);
     }
 
     @Override
     @Nonnull
-    public RegoleOroCreateFluentHelper createRegoleOro(
+    public Regole_OroCreateFluentHelper createRegole_Oro(
         @Nonnull
-        final RegoleOro regoleOro) {
-        return new RegoleOroCreateFluentHelper(servicePath, regoleOro);
+        final Regole_Oro regole_Oro) {
+        return new Regole_OroCreateFluentHelper(servicePath, regole_Oro);
     }
 
     @Override
     @Nonnull
-    public RegoleOroUpdateFluentHelper updateRegoleOro(
+    public Regole_OroUpdateFluentHelper updateRegole_Oro(
         @Nonnull
-        final RegoleOro regoleOro) {
-        return new RegoleOroUpdateFluentHelper(servicePath, regoleOro);
+        final Regole_Oro regole_Oro) {
+        return new Regole_OroUpdateFluentHelper(servicePath, regole_Oro);
     }
 
     @Override
     @Nonnull
-    public RegoleOroDeleteFluentHelper deleteRegoleOro(
+    public Regole_OroDeleteFluentHelper deleteRegole_Oro(
         @Nonnull
-        final RegoleOro regoleOro) {
-        return new RegoleOroDeleteFluentHelper(servicePath, regoleOro);
+        final Regole_Oro regole_Oro) {
+        return new Regole_OroDeleteFluentHelper(servicePath, regole_Oro);
+    }
+
+    @Override
+    @Nonnull
+    public Regole_Oro_DescrFluentHelper getAllRegole_Oro_Descr() {
+        return new Regole_Oro_DescrFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public Regole_Oro_DescrByKeyFluentHelper getRegole_Oro_DescrByKey(final String language_key, final String id_regola) {
+        return new Regole_Oro_DescrByKeyFluentHelper(servicePath, language_key, id_regola);
+    }
+
+    @Override
+    @Nonnull
+    public Regole_Oro_DescrCreateFluentHelper createRegole_Oro_Descr(
+        @Nonnull
+        final Regole_Oro_Descr regole_Oro_Descr) {
+        return new Regole_Oro_DescrCreateFluentHelper(servicePath, regole_Oro_Descr);
+    }
+
+    @Override
+    @Nonnull
+    public Regole_Oro_DescrUpdateFluentHelper updateRegole_Oro_Descr(
+        @Nonnull
+        final Regole_Oro_Descr regole_Oro_Descr) {
+        return new Regole_Oro_DescrUpdateFluentHelper(servicePath, regole_Oro_Descr);
+    }
+
+    @Override
+    @Nonnull
+    public Regole_Oro_DescrDeleteFluentHelper deleteRegole_Oro_Descr(
+        @Nonnull
+        final Regole_Oro_Descr regole_Oro_Descr) {
+        return new Regole_Oro_DescrDeleteFluentHelper(servicePath, regole_Oro_Descr);
+    }
+
+    @Override
+    @Nonnull
+    public SezionamentoFluentHelper getAllSezionamento() {
+        return new SezionamentoFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public SezionamentoByKeyFluentHelper getSezionamentoByKey(final String company_code, final UUID idSezionamento, final String idCantiere) {
+        return new SezionamentoByKeyFluentHelper(servicePath, company_code, idSezionamento, idCantiere);
+    }
+
+    @Override
+    @Nonnull
+    public SezionamentoCreateFluentHelper createSezionamento(
+        @Nonnull
+        final Sezionamento sezionamento) {
+        return new SezionamentoCreateFluentHelper(servicePath, sezionamento);
+    }
+
+    @Override
+    @Nonnull
+    public SezionamentoUpdateFluentHelper updateSezionamento(
+        @Nonnull
+        final Sezionamento sezionamento) {
+        return new SezionamentoUpdateFluentHelper(servicePath, sezionamento);
+    }
+
+    @Override
+    @Nonnull
+    public SezionamentoDeleteFluentHelper deleteSezionamento(
+        @Nonnull
+        final Sezionamento sezionamento) {
+        return new SezionamentoDeleteFluentHelper(servicePath, sezionamento);
+    }
+
+    @Override
+    @Nonnull
+    public SezionamentoRegoleFluentHelper getAllSezionamentoRegole() {
+        return new SezionamentoRegoleFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public SezionamentoRegoleByKeyFluentHelper getSezionamentoRegoleByKey(final String company_code, final UUID idSezionamento, final String idRegola) {
+        return new SezionamentoRegoleByKeyFluentHelper(servicePath, company_code, idSezionamento, idRegola);
+    }
+
+    @Override
+    @Nonnull
+    public SezionamentoRegoleCreateFluentHelper createSezionamentoRegole(
+        @Nonnull
+        final SezionamentoRegole sezionamentoRegole) {
+        return new SezionamentoRegoleCreateFluentHelper(servicePath, sezionamentoRegole);
+    }
+
+    @Override
+    @Nonnull
+    public SezionamentoRegoleUpdateFluentHelper updateSezionamentoRegole(
+        @Nonnull
+        final SezionamentoRegole sezionamentoRegole) {
+        return new SezionamentoRegoleUpdateFluentHelper(servicePath, sezionamentoRegole);
+    }
+
+    @Override
+    @Nonnull
+    public SezionamentoRegoleDeleteFluentHelper deleteSezionamentoRegole(
+        @Nonnull
+        final SezionamentoRegole sezionamentoRegole) {
+        return new SezionamentoRegoleDeleteFluentHelper(servicePath, sezionamentoRegole);
     }
 
     @Override
@@ -1770,8 +2334,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public StatoCantiereByKeyFluentHelper getStatoCantiereByKey(final String lingua, final String id_stato_cantiere) {
-        return new StatoCantiereByKeyFluentHelper(servicePath, lingua, id_stato_cantiere);
+    public StatoCantiereByKeyFluentHelper getStatoCantiereByKey(final String language_key, final String id_stato_cantiere) {
+        return new StatoCantiereByKeyFluentHelper(servicePath, language_key, id_stato_cantiere);
     }
 
     @Override
@@ -1806,8 +2370,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public StatoControlloByKeyFluentHelper getStatoControlloByKey(final String lingua, final String id_stato_controllo) {
-        return new StatoControlloByKeyFluentHelper(servicePath, lingua, id_stato_controllo);
+    public StatoControlloByKeyFluentHelper getStatoControlloByKey(final String language_key, final String id_stato_controllo) {
+        return new StatoControlloByKeyFluentHelper(servicePath, language_key, id_stato_controllo);
     }
 
     @Override
@@ -1842,8 +2406,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public StatoControlloriByKeyFluentHelper getStatoControlloriByKey(final String lingua, final String stato_controllore) {
-        return new StatoControlloriByKeyFluentHelper(servicePath, lingua, stato_controllore);
+    public StatoControlloriByKeyFluentHelper getStatoControlloriByKey(final String language_key, final String stato_controllore) {
+        return new StatoControlloriByKeyFluentHelper(servicePath, language_key, stato_controllore);
     }
 
     @Override
@@ -1878,8 +2442,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public StoricoMezziByKeyFluentHelper getStoricoMezziByKey(final String targa, final String id_cantiere, final String id_controllo, final String dataInserimento, final String oraInserimento) {
-        return new StoricoMezziByKeyFluentHelper(servicePath, targa, id_cantiere, id_controllo, dataInserimento, oraInserimento);
+    public StoricoMezziByKeyFluentHelper getStoricoMezziByKey(final String company_code, final String targa, final String id_cantiere, final String id_controllo, final String dataInserimento, final String oraInserimento) {
+        return new StoricoMezziByKeyFluentHelper(servicePath, company_code, targa, id_cantiere, id_controllo, dataInserimento, oraInserimento);
     }
 
     @Override
@@ -1914,8 +2478,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public StoricoPersoneByKeyFluentHelper getStoricoPersoneByKey(final String id_persona, final String id_cantiere, final String id_controllo, final String dataInserimento, final String oraInserimento) {
-        return new StoricoPersoneByKeyFluentHelper(servicePath, id_persona, id_cantiere, id_controllo, dataInserimento, oraInserimento);
+    public StoricoPersoneByKeyFluentHelper getStoricoPersoneByKey(final String company_code, final String id_persona, final String id_cantiere, final String id_controllo, final String dataInserimento, final String oraInserimento) {
+        return new StoricoPersoneByKeyFluentHelper(servicePath, company_code, id_persona, id_cantiere, id_controllo, dataInserimento, oraInserimento);
     }
 
     @Override
@@ -1950,8 +2514,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public StoricoStatiCantiereByKeyFluentHelper getStoricoStatiCantiereByKey(final String id_cantiere, final String data, final String ora) {
-        return new StoricoStatiCantiereByKeyFluentHelper(servicePath, id_cantiere, data, ora);
+    public StoricoStatiCantiereByKeyFluentHelper getStoricoStatiCantiereByKey(final String company_code, final String id_cantiere, final String data, final String ora) {
+        return new StoricoStatiCantiereByKeyFluentHelper(servicePath, company_code, id_cantiere, data, ora);
     }
 
     @Override
@@ -1976,42 +2540,6 @@ public class DefaultInSCANCantieriService
         @Nonnull
         final StoricoStatiCantiere storicoStatiCantiere) {
         return new StoricoStatiCantiereDeleteFluentHelper(servicePath, storicoStatiCantiere);
-    }
-
-    @Override
-    @Nonnull
-    public UOperFluentHelper getAllUOper() {
-        return new UOperFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public UOperByKeyFluentHelper getUOperByKey(final String spras, final String zzgaRe, final String zzcLav, final String zzeknam) {
-        return new UOperByKeyFluentHelper(servicePath, spras, zzgaRe, zzcLav, zzeknam);
-    }
-
-    @Override
-    @Nonnull
-    public UOperCreateFluentHelper createUOper(
-        @Nonnull
-        final UOper uOper) {
-        return new UOperCreateFluentHelper(servicePath, uOper);
-    }
-
-    @Override
-    @Nonnull
-    public UOperUpdateFluentHelper updateUOper(
-        @Nonnull
-        final UOper uOper) {
-        return new UOperUpdateFluentHelper(servicePath, uOper);
-    }
-
-    @Override
-    @Nonnull
-    public UOperDeleteFluentHelper deleteUOper(
-        @Nonnull
-        final UOper uOper) {
-        return new UOperDeleteFluentHelper(servicePath, uOper);
     }
 
     @Override
@@ -2048,42 +2576,6 @@ public class DefaultInSCANCantieriService
         @Nonnull
         final ViewIndiceRischio viewIndiceRischio) {
         return new ViewIndiceRischioDeleteFluentHelper(servicePath, viewIndiceRischio);
-    }
-
-    @Override
-    @Nonnull
-    public ZonaFluentHelper getAllZona() {
-        return new ZonaFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public ZonaByKeyFluentHelper getZonaByKey(final String iwerk, final String ingrp) {
-        return new ZonaByKeyFluentHelper(servicePath, iwerk, ingrp);
-    }
-
-    @Override
-    @Nonnull
-    public ZonaCreateFluentHelper createZona(
-        @Nonnull
-        final Zona zona) {
-        return new ZonaCreateFluentHelper(servicePath, zona);
-    }
-
-    @Override
-    @Nonnull
-    public ZonaUpdateFluentHelper updateZona(
-        @Nonnull
-        final Zona zona) {
-        return new ZonaUpdateFluentHelper(servicePath, zona);
-    }
-
-    @Override
-    @Nonnull
-    public ZonaDeleteFluentHelper deleteZona(
-        @Nonnull
-        final Zona zona) {
-        return new ZonaDeleteFluentHelper(servicePath, zona);
     }
 
     @Override
@@ -2130,8 +2622,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public FrequenzaIspezioniMGByKeyFluentHelper getFrequenzaIspezioniMGByKey(final String gruppoAttivita, final String cQIinf, final String cQIsup) {
-        return new FrequenzaIspezioniMGByKeyFluentHelper(servicePath, gruppoAttivita, cQIinf, cQIsup);
+    public FrequenzaIspezioniMGByKeyFluentHelper getFrequenzaIspezioniMGByKey(final String company_code, final String gruppoAttivita, final String cQIinf, final String cQIsup) {
+        return new FrequenzaIspezioniMGByKeyFluentHelper(servicePath, company_code, gruppoAttivita, cQIinf, cQIsup);
     }
 
     @Override
@@ -2156,6 +2648,330 @@ public class DefaultInSCANCantieriService
         @Nonnull
         final FrequenzaIspezioniMG frequenzaIspezioniMG) {
         return new FrequenzaIspezioniMGDeleteFluentHelper(servicePath, frequenzaIspezioniMG);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAnagraficaCondizioniSostegnoFluentHelper getAllJoinAnagraficaCondizioniSostegno() {
+        return new JoinAnagraficaCondizioniSostegnoFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAnagraficaCondizioniSostegnoByKeyFluentHelper getJoinAnagraficaCondizioniSostegnoByKey(final String idCodice, final String company_code, final String language_key) {
+        return new JoinAnagraficaCondizioniSostegnoByKeyFluentHelper(servicePath, idCodice, company_code, language_key);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAnagraficaCondizioniSostegnoCreateFluentHelper createJoinAnagraficaCondizioniSostegno(
+        @Nonnull
+        final JoinAnagraficaCondizioniSostegno joinAnagraficaCondizioniSostegno) {
+        return new JoinAnagraficaCondizioniSostegnoCreateFluentHelper(servicePath, joinAnagraficaCondizioniSostegno);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAnagraficaCondizioniSostegnoUpdateFluentHelper updateJoinAnagraficaCondizioniSostegno(
+        @Nonnull
+        final JoinAnagraficaCondizioniSostegno joinAnagraficaCondizioniSostegno) {
+        return new JoinAnagraficaCondizioniSostegnoUpdateFluentHelper(servicePath, joinAnagraficaCondizioniSostegno);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAnagraficaCondizioniSostegnoDeleteFluentHelper deleteJoinAnagraficaCondizioniSostegno(
+        @Nonnull
+        final JoinAnagraficaCondizioniSostegno joinAnagraficaCondizioniSostegno) {
+        return new JoinAnagraficaCondizioniSostegnoDeleteFluentHelper(servicePath, joinAnagraficaCondizioniSostegno);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAnagraficaProfiliFluentHelper getAllJoinAnagraficaProfili() {
+        return new JoinAnagraficaProfiliFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAnagraficaProfiliByKeyFluentHelper getJoinAnagraficaProfiliByKey(final String id_profilo, final String company_code, final String language_key) {
+        return new JoinAnagraficaProfiliByKeyFluentHelper(servicePath, id_profilo, company_code, language_key);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAnagraficaProfiliCreateFluentHelper createJoinAnagraficaProfili(
+        @Nonnull
+        final JoinAnagraficaProfili joinAnagraficaProfili) {
+        return new JoinAnagraficaProfiliCreateFluentHelper(servicePath, joinAnagraficaProfili);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAnagraficaProfiliUpdateFluentHelper updateJoinAnagraficaProfili(
+        @Nonnull
+        final JoinAnagraficaProfili joinAnagraficaProfili) {
+        return new JoinAnagraficaProfiliUpdateFluentHelper(servicePath, joinAnagraficaProfili);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAnagraficaProfiliDeleteFluentHelper deleteJoinAnagraficaProfili(
+        @Nonnull
+        final JoinAnagraficaProfili joinAnagraficaProfili) {
+        return new JoinAnagraficaProfiliDeleteFluentHelper(servicePath, joinAnagraficaProfili);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAnagraficaProfiliControlloreFluentHelper getAllJoinAnagraficaProfiliControllore() {
+        return new JoinAnagraficaProfiliControlloreFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAnagraficaProfiliControlloreByKeyFluentHelper getJoinAnagraficaProfiliControlloreByKey(final String codiceProfilo, final String company_code, final String language_key) {
+        return new JoinAnagraficaProfiliControlloreByKeyFluentHelper(servicePath, codiceProfilo, company_code, language_key);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAnagraficaProfiliControlloreCreateFluentHelper createJoinAnagraficaProfiliControllore(
+        @Nonnull
+        final JoinAnagraficaProfiliControllore joinAnagraficaProfiliControllore) {
+        return new JoinAnagraficaProfiliControlloreCreateFluentHelper(servicePath, joinAnagraficaProfiliControllore);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAnagraficaProfiliControlloreUpdateFluentHelper updateJoinAnagraficaProfiliControllore(
+        @Nonnull
+        final JoinAnagraficaProfiliControllore joinAnagraficaProfiliControllore) {
+        return new JoinAnagraficaProfiliControlloreUpdateFluentHelper(servicePath, joinAnagraficaProfiliControllore);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAnagraficaProfiliControlloreDeleteFluentHelper deleteJoinAnagraficaProfiliControllore(
+        @Nonnull
+        final JoinAnagraficaProfiliControllore joinAnagraficaProfiliControllore) {
+        return new JoinAnagraficaProfiliControlloreDeleteFluentHelper(servicePath, joinAnagraficaProfiliControllore);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAttivitaRilevataFluentHelper getAllJoinAttivitaRilevata() {
+        return new JoinAttivitaRilevataFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAttivitaRilevataByKeyFluentHelper getJoinAttivitaRilevataByKey(final String id_AttivitaRilevata, final String company_code, final String language_key) {
+        return new JoinAttivitaRilevataByKeyFluentHelper(servicePath, id_AttivitaRilevata, company_code, language_key);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAttivitaRilevataCreateFluentHelper createJoinAttivitaRilevata(
+        @Nonnull
+        final JoinAttivitaRilevata joinAttivitaRilevata) {
+        return new JoinAttivitaRilevataCreateFluentHelper(servicePath, joinAttivitaRilevata);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAttivitaRilevataUpdateFluentHelper updateJoinAttivitaRilevata(
+        @Nonnull
+        final JoinAttivitaRilevata joinAttivitaRilevata) {
+        return new JoinAttivitaRilevataUpdateFluentHelper(servicePath, joinAttivitaRilevata);
+    }
+
+    @Override
+    @Nonnull
+    public JoinAttivitaRilevataDeleteFluentHelper deleteJoinAttivitaRilevata(
+        @Nonnull
+        final JoinAttivitaRilevata joinAttivitaRilevata) {
+        return new JoinAttivitaRilevataDeleteFluentHelper(servicePath, joinAttivitaRilevata);
+    }
+
+    @Override
+    @Nonnull
+    public JoinInfortuniFluentHelper getAllJoinInfortuni() {
+        return new JoinInfortuniFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public JoinInfortuniByKeyFluentHelper getJoinInfortuniByKey(final String idInfortunio, final String company_code, final String impresa, final String language_key) {
+        return new JoinInfortuniByKeyFluentHelper(servicePath, idInfortunio, company_code, impresa, language_key);
+    }
+
+    @Override
+    @Nonnull
+    public JoinInfortuniCreateFluentHelper createJoinInfortuni(
+        @Nonnull
+        final JoinInfortuni joinInfortuni) {
+        return new JoinInfortuniCreateFluentHelper(servicePath, joinInfortuni);
+    }
+
+    @Override
+    @Nonnull
+    public JoinInfortuniUpdateFluentHelper updateJoinInfortuni(
+        @Nonnull
+        final JoinInfortuni joinInfortuni) {
+        return new JoinInfortuniUpdateFluentHelper(servicePath, joinInfortuni);
+    }
+
+    @Override
+    @Nonnull
+    public JoinInfortuniDeleteFluentHelper deleteJoinInfortuni(
+        @Nonnull
+        final JoinInfortuni joinInfortuni) {
+        return new JoinInfortuniDeleteFluentHelper(servicePath, joinInfortuni);
+    }
+
+    @Override
+    @Nonnull
+    public Join_Attivita_CantiereFluentHelper getAllJoin_Attivita_Cantiere() {
+        return new Join_Attivita_CantiereFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public Join_Attivita_CantiereByKeyFluentHelper getJoin_Attivita_CantiereByKey(final String item_attivita, final String company_code, final String id_cantiere, final String num_doc_sap_origine, final String language_key) {
+        return new Join_Attivita_CantiereByKeyFluentHelper(servicePath, item_attivita, company_code, id_cantiere, num_doc_sap_origine, language_key);
+    }
+
+    @Override
+    @Nonnull
+    public Join_Attivita_CantiereCreateFluentHelper createJoin_Attivita_Cantiere(
+        @Nonnull
+        final Join_Attivita_Cantiere join_Attivita_Cantiere) {
+        return new Join_Attivita_CantiereCreateFluentHelper(servicePath, join_Attivita_Cantiere);
+    }
+
+    @Override
+    @Nonnull
+    public Join_Attivita_CantiereUpdateFluentHelper updateJoin_Attivita_Cantiere(
+        @Nonnull
+        final Join_Attivita_Cantiere join_Attivita_Cantiere) {
+        return new Join_Attivita_CantiereUpdateFluentHelper(servicePath, join_Attivita_Cantiere);
+    }
+
+    @Override
+    @Nonnull
+    public Join_Attivita_CantiereDeleteFluentHelper deleteJoin_Attivita_Cantiere(
+        @Nonnull
+        final Join_Attivita_Cantiere join_Attivita_Cantiere) {
+        return new Join_Attivita_CantiereDeleteFluentHelper(servicePath, join_Attivita_Cantiere);
+    }
+
+    @Override
+    @Nonnull
+    public Join_PJE_AnagraficheFluentHelper getAllJoin_PJE_Anagrafiche() {
+        return new Join_PJE_AnagraficheFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public Join_PJE_AnagraficheByKeyFluentHelper getJoin_PJE_AnagraficheByKey(final String codVoce, final String company_code, final String codSezione, final String language_key) {
+        return new Join_PJE_AnagraficheByKeyFluentHelper(servicePath, codVoce, company_code, codSezione, language_key);
+    }
+
+    @Override
+    @Nonnull
+    public Join_PJE_AnagraficheCreateFluentHelper createJoin_PJE_Anagrafiche(
+        @Nonnull
+        final Join_PJE_Anagrafiche join_PJE_Anagrafiche) {
+        return new Join_PJE_AnagraficheCreateFluentHelper(servicePath, join_PJE_Anagrafiche);
+    }
+
+    @Override
+    @Nonnull
+    public Join_PJE_AnagraficheUpdateFluentHelper updateJoin_PJE_Anagrafiche(
+        @Nonnull
+        final Join_PJE_Anagrafiche join_PJE_Anagrafiche) {
+        return new Join_PJE_AnagraficheUpdateFluentHelper(servicePath, join_PJE_Anagrafiche);
+    }
+
+    @Override
+    @Nonnull
+    public Join_PJE_AnagraficheDeleteFluentHelper deleteJoin_PJE_Anagrafiche(
+        @Nonnull
+        final Join_PJE_Anagrafiche join_PJE_Anagrafiche) {
+        return new Join_PJE_AnagraficheDeleteFluentHelper(servicePath, join_PJE_Anagrafiche);
+    }
+
+    @Override
+    @Nonnull
+    public Join_Regole_OroFluentHelper getAllJoin_Regole_Oro() {
+        return new Join_Regole_OroFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public Join_Regole_OroByKeyFluentHelper getJoin_Regole_OroByKey(final String id_regola, final String company_code, final String language_key) {
+        return new Join_Regole_OroByKeyFluentHelper(servicePath, id_regola, company_code, language_key);
+    }
+
+    @Override
+    @Nonnull
+    public Join_Regole_OroCreateFluentHelper createJoin_Regole_Oro(
+        @Nonnull
+        final Join_Regole_Oro join_Regole_Oro) {
+        return new Join_Regole_OroCreateFluentHelper(servicePath, join_Regole_Oro);
+    }
+
+    @Override
+    @Nonnull
+    public Join_Regole_OroUpdateFluentHelper updateJoin_Regole_Oro(
+        @Nonnull
+        final Join_Regole_Oro join_Regole_Oro) {
+        return new Join_Regole_OroUpdateFluentHelper(servicePath, join_Regole_Oro);
+    }
+
+    @Override
+    @Nonnull
+    public Join_Regole_OroDeleteFluentHelper deleteJoin_Regole_Oro(
+        @Nonnull
+        final Join_Regole_Oro join_Regole_Oro) {
+        return new Join_Regole_OroDeleteFluentHelper(servicePath, join_Regole_Oro);
+    }
+
+    @Override
+    @Nonnull
+    public ListaControlloriNonHSEFluentHelper getAllListaControlloriNonHSE() {
+        return new ListaControlloriNonHSEFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public ListaControlloriNonHSEByKeyFluentHelper getListaControlloriNonHSEByKey(final String profilo) {
+        return new ListaControlloriNonHSEByKeyFluentHelper(servicePath, profilo);
+    }
+
+    @Override
+    @Nonnull
+    public ListaControlloriNonHSECreateFluentHelper createListaControlloriNonHSE(
+        @Nonnull
+        final ListaControlloriNonHSE listaControlloriNonHSE) {
+        return new ListaControlloriNonHSECreateFluentHelper(servicePath, listaControlloriNonHSE);
+    }
+
+    @Override
+    @Nonnull
+    public ListaControlloriNonHSEUpdateFluentHelper updateListaControlloriNonHSE(
+        @Nonnull
+        final ListaControlloriNonHSE listaControlloriNonHSE) {
+        return new ListaControlloriNonHSEUpdateFluentHelper(servicePath, listaControlloriNonHSE);
+    }
+
+    @Override
+    @Nonnull
+    public ListaControlloriNonHSEDeleteFluentHelper deleteListaControlloriNonHSE(
+        @Nonnull
+        final ListaControlloriNonHSE listaControlloriNonHSE) {
+        return new ListaControlloriNonHSEDeleteFluentHelper(servicePath, listaControlloriNonHSE);
     }
 
     @Override
@@ -2192,6 +3008,114 @@ public class DefaultInSCANCantieriService
         @Nonnull
         final ListaPreposti listaPreposti) {
         return new ListaPrepostiDeleteFluentHelper(servicePath, listaPreposti);
+    }
+
+    @Override
+    @Nonnull
+    public ListaResponsabiliFluentHelper getAllListaResponsabili() {
+        return new ListaResponsabiliFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public ListaResponsabiliByKeyFluentHelper getListaResponsabiliByKey(final String matricolaResponsabile) {
+        return new ListaResponsabiliByKeyFluentHelper(servicePath, matricolaResponsabile);
+    }
+
+    @Override
+    @Nonnull
+    public ListaResponsabiliCreateFluentHelper createListaResponsabili(
+        @Nonnull
+        final ListaResponsabili listaResponsabili) {
+        return new ListaResponsabiliCreateFluentHelper(servicePath, listaResponsabili);
+    }
+
+    @Override
+    @Nonnull
+    public ListaResponsabiliUpdateFluentHelper updateListaResponsabili(
+        @Nonnull
+        final ListaResponsabili listaResponsabili) {
+        return new ListaResponsabiliUpdateFluentHelper(servicePath, listaResponsabili);
+    }
+
+    @Override
+    @Nonnull
+    public ListaResponsabiliDeleteFluentHelper deleteListaResponsabili(
+        @Nonnull
+        final ListaResponsabili listaResponsabili) {
+        return new ListaResponsabiliDeleteFluentHelper(servicePath, listaResponsabili);
+    }
+
+    @Override
+    @Nonnull
+    public ListaResponsabiliHSEFluentHelper getAllListaResponsabiliHSE() {
+        return new ListaResponsabiliHSEFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public ListaResponsabiliHSEByKeyFluentHelper getListaResponsabiliHSEByKey(final String matricolaResponsabileHSE) {
+        return new ListaResponsabiliHSEByKeyFluentHelper(servicePath, matricolaResponsabileHSE);
+    }
+
+    @Override
+    @Nonnull
+    public ListaResponsabiliHSECreateFluentHelper createListaResponsabiliHSE(
+        @Nonnull
+        final ListaResponsabiliHSE listaResponsabiliHSE) {
+        return new ListaResponsabiliHSECreateFluentHelper(servicePath, listaResponsabiliHSE);
+    }
+
+    @Override
+    @Nonnull
+    public ListaResponsabiliHSEUpdateFluentHelper updateListaResponsabiliHSE(
+        @Nonnull
+        final ListaResponsabiliHSE listaResponsabiliHSE) {
+        return new ListaResponsabiliHSEUpdateFluentHelper(servicePath, listaResponsabiliHSE);
+    }
+
+    @Override
+    @Nonnull
+    public ListaResponsabiliHSEDeleteFluentHelper deleteListaResponsabiliHSE(
+        @Nonnull
+        final ListaResponsabiliHSE listaResponsabiliHSE) {
+        return new ListaResponsabiliHSEDeleteFluentHelper(servicePath, listaResponsabiliHSE);
+    }
+
+    @Override
+    @Nonnull
+    public ViewAttivitaControllataFluentHelper getAllViewAttivitaControllata() {
+        return new ViewAttivitaControllataFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public ViewAttivitaControllataByKeyFluentHelper getViewAttivitaControllataByKey(final String id_controllo) {
+        return new ViewAttivitaControllataByKeyFluentHelper(servicePath, id_controllo);
+    }
+
+    @Override
+    @Nonnull
+    public ViewAttivitaControllataCreateFluentHelper createViewAttivitaControllata(
+        @Nonnull
+        final ViewAttivitaControllata viewAttivitaControllata) {
+        return new ViewAttivitaControllataCreateFluentHelper(servicePath, viewAttivitaControllata);
+    }
+
+    @Override
+    @Nonnull
+    public ViewAttivitaControllataUpdateFluentHelper updateViewAttivitaControllata(
+        @Nonnull
+        final ViewAttivitaControllata viewAttivitaControllata) {
+        return new ViewAttivitaControllataUpdateFluentHelper(servicePath, viewAttivitaControllata);
+    }
+
+    @Override
+    @Nonnull
+    public ViewAttivitaControllataDeleteFluentHelper deleteViewAttivitaControllata(
+        @Nonnull
+        final ViewAttivitaControllata viewAttivitaControllata) {
+        return new ViewAttivitaControllataDeleteFluentHelper(servicePath, viewAttivitaControllata);
     }
 
     @Override

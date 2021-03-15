@@ -28,6 +28,8 @@ public class FrequenzaCalcoloCSIByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI FrequenzaCalcoloCSI} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param idFrequenza
      *     
      * @param servicePath
@@ -35,8 +37,9 @@ public class FrequenzaCalcoloCSIByKeyFluentHelper
      */
     public FrequenzaCalcoloCSIByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idFrequenza) {
+        final String servicePath, final String companyCode, final String idFrequenza) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("idFrequenza", idFrequenza);
     }
 

@@ -22,6 +22,7 @@ import org.apache.http.client.methods.HttpGet;
 import org.apache.http.HttpEntity;
 import org.apache.http.util.EntityUtils;
 
+import com.enel.ipscan.connection.DestSingleton;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext; 
 import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.Order;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
@@ -33,7 +34,7 @@ import com.google.gson.JsonParser;
 
 // MICROSERVIZIO CANTIERI
 import vdm.namespaces.inscancantieri.Cantiere;
-import vdm.namespaces.inscancantieri.AttivitaCantiere;
+import vdm.namespaces.inscancantieri.Attivita_Cantiere;
 import vdm.services.DefaultInSCANCantieriService;
 
 // MICROSERVIZIO MOTORE CALCOLO
@@ -123,7 +124,8 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 		DefaultInSCANMotoreCalcoloService	servizioMotore					= new DefaultInSCANMotoreCalcoloService();
 		DefaultInSCANIndiceRischioService	servizioCoefficientiCorrettivi	= new DefaultInSCANIndiceRischioService();
 		
-		HttpClient oHttpClientSiteID = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneSiteID"));
+		HttpClient oHttpClientSiteID = DestSingleton.getInstance().getHttpClient("destinazioneSiteID");
+		// HttpClient oHttpClientSiteID = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneSiteID"));
 		
 		// Calcolo la data odierna
 		String anno		= String.valueOf( LocalDate.now().getYear() );
@@ -145,7 +147,8 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 				.filter(Cantiere.ID_CANTIERE.eq(sCantiere))
 				.filter(Cantiere.STATO.ne("CH"))
 				.filter(Cantiere.TIPO.eq("E"))
-				.execute(new ErpConfigContext("destinazioneCantieri"));
+				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+				// .execute(new ErpConfigContext("destinazioneCantieri"));
 				
 			// Estraggo tutti i coefficienti dell'indice di rischio dal DB
 			List<Coefficienti> listaCoefficienti = this.leggiTabellaCoefficientiDB();
@@ -218,7 +221,8 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 			
 					List<NonConformitaUnitaOperativa> listaNCIEnel = servizioMotore.getAllNonConformitaUnitaOperativa().select()
 						.filter(NonConformitaUnitaOperativa.UNITA_OPERATIVA.eq( listaCantieri.get(indexCantiere).getUnita_operativa() ))
-						.execute(new ErpConfigContext("destinazioneMotore"));
+						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						// .execute(new ErpConfigContext("destinazioneMotore"));
 					
 					listaNCIEnel.forEach( nciEnel -> {
 						switch( nciEnel.getRischioSpecifico() ) {
@@ -244,7 +248,8 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 					List<NonConformitaUnitaOperativa> listaNCIMaggiore = servizioMotore.getAllNonConformitaUnitaOperativa().top(1)
 						.orderBy(NonConformitaUnitaOperativa.INDICE_NCI, Order.DESC)
 						.filter(NonConformitaUnitaOperativa.RISCHIO_SPECIFICO.eq( "TOTAL" ))
-						.execute(new ErpConfigContext("destinazioneMotore"));
+						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						// .execute(new ErpConfigContext("destinazioneMotore"));
 					
 					listaNCIMaggiore.forEach( NCIMaggiore -> { nciMax  = Float.valueOf(NCIMaggiore.getIndiceNCI()); } );
 					
@@ -291,15 +296,17 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 					
 					// Leggo le attività dichiarate attive sul cantiere
 					// Tutte se il cantiere e proposto, solo quelle selezionate dal preposto se è da aperto in poi
-					List<AttivitaCantiere> listaAttiviaCantiere = new ArrayList<>();
+					List<Attivita_Cantiere> listaAttiviaCantiere = new ArrayList<>();
 					if ( listaCantieri.get(indexCantiere).getStato().equals("SC") ) {
-						listaAttiviaCantiere = servizioCantieri.getAllAttivitaCantiere().select().filter(AttivitaCantiere.ID_CANTIERE.eq( listaCantieri.get(indexCantiere).getId_cantiere()) )
-						.execute(new ErpConfigContext("destinazioneCantieri"));
+						listaAttiviaCantiere = servizioCantieri.getAllAttivita_Cantiere().select().filter(Attivita_Cantiere.ID_CANTIERE.eq( listaCantieri.get(indexCantiere).getId_cantiere()) )
+						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+						// .execute(new ErpConfigContext("destinazioneCantieri"));
 					}
 					else {
-						listaAttiviaCantiere = servizioCantieri.getAllAttivitaCantiere().select().filter(AttivitaCantiere.ID_CANTIERE.eq( listaCantieri.get(indexCantiere).getId_cantiere()) )
-						.filter(AttivitaCantiere.SELEZIONATO_PREPOSTO.eq("X"))
-						.execute(new ErpConfigContext("destinazioneCantieri"));
+						listaAttiviaCantiere = servizioCantieri.getAllAttivita_Cantiere().select().filter(Attivita_Cantiere.ID_CANTIERE.eq( listaCantieri.get(indexCantiere).getId_cantiere()) )
+						.filter(Attivita_Cantiere.SELEZIONATO_PREPOSTO.eq("X"))
+						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+						// .execute(new ErpConfigContext("destinazioneCantieri"));
 					}
 					
 					// Per ogni attività leggo i rischi specifici per determinare se presenti o meno sul cantiere
@@ -310,7 +317,8 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 							List<AttivitaRischio> listaAttivitaRischio = 
 								servizioCoefficientiCorrettivi.getAllAttivitaRischio().select()
 								.filter(AttivitaRischio.ID_ATTIVITA.eq(attivitaCantiere.getCodice_attivita()))
-								.execute(new ErpConfigContext("destinazioneCoefficienti"));
+								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+								// .execute(new ErpConfigContext("destinazioneCoefficienti"));
 								
 							listaAttivitaRischio.forEach( attivitaRischio -> {
 								if ( Float.valueOf(attivitaRischio.getPesoRischio()) > 0 ) {
@@ -381,7 +389,8 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 									.filter(Impianto.TIPOLOGIA_IMPIANTO.eq(attivitaCantiere.getTipologiaImpianto()))
 									.filter(Impianto.SEZIONE.eq(attivitaCantiere.getSezione()))
 									.filter(Impianto.PARTE.eq(attivitaCantiere.getParte()))
-									.execute(new ErpConfigContext("destinazioneCoefficienti"));
+									.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+									// .execute(new ErpConfigContext("destinazioneCoefficienti"));
 									
 								listaImpianti.forEach( impianto -> {
 									if ( Float.valueOf(impianto.getRischio()) > fMaxImpianto ) { 
@@ -403,6 +412,16 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 					});
 					
 					// Calcolo il secondo coefficiente
+					System.out.println("Coefficiente Correttivo(addendo 2): " + coeffCorrettivo2);
+					System.out.println("Presenza Rischio Elettrico(addendo 2): " + presenzaEL);
+					System.out.println("Coefficiente Correttivo Elettrico(addendo 2): " + coeffCorrettivoEL);
+					System.out.println("Indice Non Conformità Indice Elettrico(addendo 2): " + valoreNCIEL);
+					System.out.println("Presenza Rischio Altezza(addendo 2): " + presenzaHT);
+					System.out.println("Coefficiente Correttivo Altezza(addendo 2): " + coeffCorrettivoHT);
+					System.out.println("Indice Non Conformità Indice Altezza(addendo 2): " + valoreNCIHT);
+					System.out.println("Presenza Rischio Meccanico(addendo 2): " + presenzaMR);
+					System.out.println("Coefficiente Correttivo Meccanico(addendo 2): " + coeffCorrettivoMR);
+					System.out.println("Indice Non Conformità Indice Meccanico(addendo 2): " + valoreNCIMR);
 		
 					addendo2 = coeffCorrettivo * ( 
 						(presenzaEL  * coeffCorrettivoEL  * valoreNCIEL) + 
@@ -439,7 +458,8 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 			
 					List<NonConformitaPreposti> listaNCIPreposti = servizioMotore.getAllNonConformitaPreposti().select()
 					.filter(NonConformitaPreposti.PREPOSTO.eq( listaCantieri.get(indexCantiere).getMatricola_preposto() ))
-					.execute(new ErpConfigContext("destinazioneMotore"));
+					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+					// .execute(new ErpConfigContext("destinazioneMotore"));
 					
 					listaNCIPreposti.forEach( nciPreposto -> { 
 						valoreNCIPreposto  = Float.valueOf(nciPreposto.getNciPreposto()); 
@@ -455,7 +475,8 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 						.orderBy(NonConformitaPreposti.NCI_PREPOSTO, Order.DESC)
 						.filter(NonConformitaPreposti.TIPO.eq("E"))
 						.filter(NonConformitaPreposti.DATA.eq(oggi))
-						.execute(new ErpConfigContext("destinazioneMotore"));
+						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						// .execute(new ErpConfigContext("destinazioneMotore"));
 						
 					listaNCIMaggioreCoeff3.forEach( NCIMaggiore -> { nciMax  = Float.valueOf(NCIMaggiore.getNciPreposto()); } );
 						
@@ -489,6 +510,16 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 						//(presenzaUTS * coeffCorrettivoUTS * valoreNCIUTS)
 						(presenzaMR * coeffCorrettivoMR * valoreNCIMR) 
 					);
+					System.out.println("Coefficiente Correttivo(addendo 4): " + coeffCorrettivo4);
+					System.out.println("Presenza Rischio Elettrico(addendo 4): " + presenzaEL);
+					System.out.println("Coefficiente Correttivo Elettrico(addendo 4): " + coeffCorrettivoEL);
+					System.out.println("Indice Non Conformità Indice Elettrico(addendo 4): " + valoreNCIEL);
+					System.out.println("Presenza Rischio Altezza(addendo 4): " + presenzaHT);
+					System.out.println("Coefficiente Correttivo Altezza(addendo 4): " + coeffCorrettivoHT);
+					System.out.println("Indice Non Conformità Indice Altezza(addendo 4): " + valoreNCIHT);
+					System.out.println("Presenza Rischio Meccanico(addendo 4): " + presenzaMR);
+					System.out.println("Coefficiente Correttivo Meccanico(addendo 4): " + coeffCorrettivoMR);
+					System.out.println("Indice Non Conformità Indice Meccanico(addendo 4): " + valoreNCIMR);
 					
 					if ( String.valueOf(addendo4).length() > 10 ) {
 						cantiereDaModificare.setCoefficiente4(String.valueOf(addendo4).substring(0,10));
@@ -513,7 +544,8 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 					List<FrequenzaInfortuniUnitaOperativa> listaFRI = servizioMotore.getAllFrequenzaInfortuniUnitaOperativa().select().top(1)
 						.filter(FrequenzaInfortuniUnitaOperativa.UNITA_OPERATIVA.eq( listaCantieri.get(indexCantiere).getUnita_operativa() ))
 						.orderBy(FrequenzaInfortuniUnitaOperativa.DATA, Order.DESC)
-						.execute(new ErpConfigContext("destinazioneMotore"));
+						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						// .execute(new ErpConfigContext("destinazioneMotore"));
 					
 					listaFRI.forEach( record -> { friEnel  = Float.valueOf(record.getValoreFRi()); });
 					
@@ -521,7 +553,8 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 			
 					listaFRI = servizioMotore.getAllFrequenzaInfortuniUnitaOperativa()
 						.filter(FrequenzaInfortuniUnitaOperativa.DATA.eq(oggi))
-						.execute(new ErpConfigContext("destinazioneMotore"));
+						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						// .execute(new ErpConfigContext("destinazioneMotore"));
 						
 					for (int i = 0; i < listaFRI.size(); i++){
 						if ( Float.valueOf( listaFRI.get(i).getValoreFRi() ) > friMAX ) {
@@ -594,15 +627,17 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 					// Leggo l'indice di rischio infortuni del preposto
 			
 					List<IndiceRischioInfortuni> listaIndiceRischioInfortuni = servizioMotore.getAllIndiceRischioInfortuni().select()
-					.filter(IndiceRischioInfortuni.SOGGETTO_CONTROLLO.eq( listaCantieri.get(indexCantiere).getMatricola_preposto() ))
-					.execute(new ErpConfigContext("destinazioneMotore"));
+					.filter(IndiceRischioInfortuni.SOGGETTO_CONTROLLO.eq( listaCantieri.get(indexCantiere).getMatricola_preposto().toUpperCase() ))
+					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+					// .execute(new ErpConfigContext("destinazioneMotore"));
 					listaIndiceRischioInfortuni.forEach( item -> { indicePreposto  = Float.valueOf(item.getIndiceDiRischio()); });
 					
 					// Leggo il preposto col massimo indice di rischio infortuni
 			
 					List<IndiceRischioInfortuni> massimoIndiceRischioInfortuni = servizioMotore.getAllIndiceRischioInfortuni().select()
 					.filter(IndiceRischioInfortuni.DATA.eq(oggi))
-					.execute(new ErpConfigContext("destinazioneMotore"));
+					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+					// .execute(new ErpConfigContext("destinazioneMotore"));
 					
 					massimoIndiceRischioInfortuni.forEach( item -> {
 						if ( Float.valueOf(item.getIndiceDiRischio()) > indiceMax ) {
@@ -610,11 +645,15 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 						}
 					});
 					
+					
 					if ( Float.valueOf(indiceMax) > 0 ) {
 						addendo7 = 	indicePreposto / indiceMax ;
 					}
 					
 					addendo7 = coeffCorrettivo * addendo7;
+					System.out.println("Indice Preposto(addendo 7): " + indicePreposto);
+					System.out.println("Indice Preposto con Max indice di rischio(addendo 7): " + indiceMax);
+					System.out.println("Coefficiente correttivo(addendo 7): " + coeffCorrettivo);
 					
 					if ( String.valueOf(addendo7).length() > 10 ) {
 						cantiereDaModificare.setCoefficiente7(String.valueOf(addendo7).substring(0,10));
@@ -631,6 +670,10 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 					addendo8		= 0.00f;
 					
 					coeffCorrettivo = coeffCorrettivo8;
+					System.out.println("Indice Max Rischio Elettrico(addendo 8): " + iMaxEL);
+					System.out.println("Indice Max Rischio Altezza(addendo 8): " + iMaxHT);
+					System.out.println("Indice Max Rischio MR(addendo 8): " + iMaxMR);
+					System.out.println("Coefficiente Correttivo(addendo 8): " + coeffCorrettivo8);
 					
 					//addendo8 = coeffCorrettivo * ( ( iMaxEL + iMaxHT + iMaxUTS ) / (300 + 0f) );
 					addendo8 = coeffCorrettivo * ( ( iMaxEL + iMaxHT + iMaxMR ) / (300 + 0f) );
@@ -711,7 +754,8 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 					}
 					
 					// MODIFICA CANTIERE
-					new DefaultInSCANCantieriService().updateCantiere(cantiereDaModificare).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
+					new DefaultInSCANCantieriService().updateCantiere(cantiereDaModificare).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+					// new DefaultInSCANCantieriService().updateCantiere(cantiereDaModificare).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 					
 					sJobOutput += "IR: " + String.valueOf(indiceDiRischioFinale) + "\n";
  	
@@ -733,7 +777,8 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 			
 			// Preparo l'header della chimata di aggiornamento dello stato del JOB
-			HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+			HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");
 			putRequest.setEntity(requestBodyToString);
@@ -776,7 +821,8 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 				.filter(FrequenzaInfortuniUORischioSpec.UNITA_OPERATIVA.eq(unitOperativa))
 				.filter(FrequenzaInfortuniUORischioSpec.RISCHIO_SPECIFICO.eq(rischioSpecifico))
 				.filter(FrequenzaInfortuniUORischioSpec.DATA.eq(oggi))
-				.select().execute(new ErpConfigContext("destinazioneMotore"));
+				.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+				// .select().execute(new ErpConfigContext("destinazioneMotore"));
 				
 			for (i = 0; i < listaFRiRischioSpecifico.size(); i++  ) {
 				fFrh  = Float.valueOf(listaFRiRischioSpecifico.get(i).getValoreFRi());	
@@ -786,7 +832,8 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 			List<FrequenzaInfortuniUORischioSpec> listaFRiRischioSpecifico2 = servizioMotoreCalcolo.getAllFrequenzaInfortuniUORischioSpec()
 				.filter(FrequenzaInfortuniUORischioSpec.RISCHIO_SPECIFICO.eq(rischioSpecifico))
 				.filter(FrequenzaInfortuniUORischioSpec.DATA.eq(oggi))
-				.select().execute(new ErpConfigContext("destinazioneMotore"));
+				.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+				// .select().execute(new ErpConfigContext("destinazioneMotore"));
 			
 			for (i = 0; i < listaFRiRischioSpecifico2.size(); i++  ) {
 				if ( Float.valueOf(listaFRiRischioSpecifico2.get(i).getValoreFRi()) > fFriMAX ) {
@@ -848,7 +895,8 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 				.or(Coefficienti.ID_COEFF.eq("coeffDurataMin"))
 				.or(Coefficienti.ID_COEFF.eq("coeffDurataMax"))
 			)
-			.select().execute(new ErpConfigContext("destinazioneCoefficienti"));
+			.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+			// .select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 
 		}	
 		catch (ODataException erroreLetturaServizio) {

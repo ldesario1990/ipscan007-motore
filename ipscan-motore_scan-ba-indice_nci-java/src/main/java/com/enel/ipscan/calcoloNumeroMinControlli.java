@@ -17,6 +17,7 @@ import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
 
+import com.enel.ipscan.connection.DestSingleton;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
@@ -106,8 +107,8 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 		StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 
 		// Preparo l'header della chimata di aggiornamento dello stato del JOB
-		HttpClient httpClient = HttpClientAccessor
-				.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+		HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 		HttpPut putRequest = new HttpPut(jobToUpdate);
 		putRequest.addHeader("content-type", "application/json");
 		putRequest.setEntity(requestBodyToString);
@@ -147,7 +148,8 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 				
 				final List<ViewPuntiConsuntivatiPerContratto> listaContratti = servizioContratti.getAllViewPuntiConsuntivatiPerContratto()
 					.filter(ViewPuntiConsuntivatiPerContratto.IMPRESA_ESECUTRICE_LAVORI.eq(datiCalcControlli.getImpresa_esecutrice_lavori()))
-					.select().execute(new ErpConfigContext("destinazioneContratti")); 
+					.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneContratti")); 
+					// .select().execute(new ErpConfigContext("destinazioneContratti")); 
 		
 				
 					
@@ -187,7 +189,8 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 						// Per ogni contratto recupero tutti i gruppi merci associati
 						final List<ViewGruppoMerciPerContratto> listaGM = servizioContratti.getAllViewGruppoMerciPerContratto()
 							.filter(ViewGruppoMerciPerContratto.CONTRATTO.eq(contratto.getContratto()))
-							.select().execute(new ErpConfigContext("destinazioneContratti")); 
+							.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneContratti")); 
+							// .select().execute(new ErpConfigContext("destinazioneContratti")); 
 		
 						
 							
@@ -230,7 +233,8 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 							.filter(Controllo.STATO_CONTROLLO.eq("AU"))
 							.filter(Controllo.SOGGETTO_CONTROLLO.eq(datiCalcControlli.getImpresa_esecutrice_lavori()))
 							.filter(Controllo.CONTRATTO.eq(contratto.getContratto()))
-							.select().execute(new ErpConfigContext("destinazioneControlli")); 
+							.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli")); 
+							// .select().execute(new ErpConfigContext("destinazioneControlli")); 
 		
 						
 							
@@ -253,7 +257,8 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 						// Leggo il safety index del contractor (impresa)
 						final List<SafetyIndex> listaSafetyIndex = servizioMotoreCalcolo.getAllSafetyIndex()
 							.filter(SafetyIndex.IMPRESA.eq(datiCalcControlli.getImpresa_esecutrice_lavori()))
-							.select().execute(new ErpConfigContext("destinazioneMotore")); 
+							.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore")); 
+							// .select().execute(new ErpConfigContext("destinazioneMotore")); 
 		
 						
 						
@@ -268,13 +273,15 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 						
 						try {
 							
-							new DefaultInSCANMotoreCalcoloService().createNumeroMinimoControlliDaEseguire(numeroMinimoControlli).execute(new ErpConfigContext("destinazioneMotore"));
+							new DefaultInSCANMotoreCalcoloService().createNumeroMinimoControlliDaEseguire(numeroMinimoControlli).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							// new DefaultInSCANMotoreCalcoloService().createNumeroMinimoControlliDaEseguire(numeroMinimoControlli).execute(new ErpConfigContext("destinazioneMotore"));
 							
 						} 
 						catch (ODataException erroreCreazione) {
 							try {
 							
-								new DefaultInSCANMotoreCalcoloService().updateNumeroMinimoControlliDaEseguire(numeroMinimoControlli).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+								new DefaultInSCANMotoreCalcoloService().updateNumeroMinimoControlliDaEseguire(numeroMinimoControlli).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+								// new DefaultInSCANMotoreCalcoloService().updateNumeroMinimoControlliDaEseguire(numeroMinimoControlli).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 							
 							}
 							catch (ODataException erroreUpdate) {
@@ -312,7 +319,8 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 		try {
 			listaImpreseEsecutriceLavori = datiCalcControlli.getAllDatiCalcControlli()
 					.filter(DatiCalcControlli.IMPRESA_ESECUTRICE_LAVORI.ne(""))
-					.select().execute(new ErpConfigContext("destinazioneContratti"));
+					.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneContratti"));
+					// .select().execute(new ErpConfigContext("destinazioneContratti"));
 		} catch (ODataException erroreLetturaServizio) {
 			// ----
 		}
@@ -346,7 +354,8 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 			listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
 					.filter(Coefficienti.ID_TAB.eq("tab08")
 
-					).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
+					).select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+					// ).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 
 		} catch (ODataException erroreLetturaServizio) {
 			// ---

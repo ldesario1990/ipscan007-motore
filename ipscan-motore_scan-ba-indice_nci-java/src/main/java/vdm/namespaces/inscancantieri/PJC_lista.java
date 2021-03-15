@@ -143,6 +143,23 @@ public class PJC_lista
      */
     public final static PJC_listaField<String> MODIFIED_BY = new PJC_listaField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * 
+     * @return
+     *     The language_key contained in this entity.
+     */
+    @Key
+    @SerializedName("language_key")
+    @JsonProperty("language_key")
+    @Nullable
+    @ODataField(odataName = "language_key")
+    private String language_key;
+    /**
+     * Use with available fluent helpers to apply the <b>language_key</b> field to query operations.
+     * 
+     */
+    public final static PJC_listaField<String> LANGUAGE_KEY = new PJC_listaField<String>("language_key");
+    /**
      * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>id_codice</b></p>
      * 
      * @return
@@ -239,6 +256,19 @@ public class PJC_lista
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * 
+     * @param language_key
+     *     The language_key to set.
+     */
+    public void setLanguage_key(
+        @Nullable
+        final String language_key) {
+        rememberChangedField("language_key", this.language_key);
+        this.language_key = language_key;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>id_codice</b></p>
      * 
      * @param id_codice
@@ -273,6 +303,7 @@ public class PJC_lista
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("language_key", getLanguage_key());
         result.put("id_codice", getId_codice());
         return result;
     }
@@ -285,6 +316,7 @@ public class PJC_lista
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("language_key", getLanguage_key());
         values.put("id_codice", getId_codice());
         values.put("descrizione", getDescrizione());
         return values;
@@ -317,6 +349,12 @@ public class PJC_lista
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("language_key")) {
+                final Object value = values.remove("language_key");
+                if ((value == null)||(!value.equals(getLanguage_key()))) {
+                    setLanguage_key(((String) value));
                 }
             }
             if (values.containsKey("id_codice")) {

@@ -26,6 +26,7 @@ import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
 
+import com.enel.ipscan.connection.DestSingleton;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
@@ -45,6 +46,10 @@ import vdm.services.DefaultInSCANInfortuniService;
 // MICROSERVIZIO DI AIDA
 import vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENT;
 import vdm.services.DefaultInIPDAIDANearmissInfortuniService;
+
+// MICROSERVIZIO CANTIERI
+import vdm.services.DefaultInSCANCantieriService;
+import vdm.namespaces.inscancantieri.Persone;
 
 // MICROSERVIZIO CONTRATTI
 import vdm.namespaces.inscancontratti.Contratti;
@@ -85,27 +90,42 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 
 		final List<Contratti> listaImpreseAttive = this.leggiTabellaContrattiDB();
 
+		// sJobOutput += "Lista Contratti : " + listaImpreseAttive + "; ";
+
 		try {
 
 			// Elenco dei proposti Enel --> to do mettere quelli non null
 			List<HS_ACCIDENT> listaprepostiEnel = servizioAida.getAllHS_ACCIDENT().select()
-					.execute(new ErpConfigContext("destinazioneAida"));
+					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneAida"));
+					// .execute(new ErpConfigContext("destinazioneAida"));
 			// Elenco dei preposti Impresa --> to do mettere quelli non null
 			List<HS_ACCIDENT> listaprepostiImpresa = servizioAida.getAllHS_ACCIDENT().select()
-					.execute(new ErpConfigContext("destinazioneAida"));
-					
-					
-			//faccio il match tra l'Id dei contratti restituiti da Contratti in smart controllo
-			//e gli id presenti su HS_ACCIDENT di Aida
+					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneAida"));
+					// .execute(new ErpConfigContext("destinazioneAida"));
+			
+			System.out.println("$$ Lista preposti AIDA : E(" + listaprepostiEnel + ") I(" + listaprepostiImpresa + ")");
+
+			// faccio il match tra l'Id dei contratti restituiti da Contratti in smart
+			// controllo
+			// e gli id presenti su HS_ACCIDENT di Aida
 
 			Set<String> ContrattiId = listaImpreseAttive.stream().map(Contratti::getIdContratto)
 					.collect(Collectors.toSet());
 
+			System.out.println("$$ Contratti: " + ContrattiId + ";");
+
+			// List<HS_ACCIDENT> listOutputprepostiEnel = listaprepostiEnel.stream()
+			// 		.filter(e -> ContrattiId.contains(e.getIdContract())).collect(Collectors.toList());
+			// List<HS_ACCIDENT> listOutputprepostiEnel = listaprepostiEnel.stream()
+			// 		.filter(e -> e.getIdContract().eq("")).collect(Collectors.toList());
 			List<HS_ACCIDENT> listOutputprepostiEnel = listaprepostiEnel.stream()
-					.filter(e -> ContrattiId.contains(e.getIdContract())).collect(Collectors.toList());
+					.filter(e -> e.getIdContract().length() == 0 || e.getIdContract() == null).collect(Collectors.toList());
 
 			List<HS_ACCIDENT> listOutputprepostiImpresa = listaprepostiImpresa.stream()
 					.filter(e -> ContrattiId.contains(e.getIdContract())).collect(Collectors.toList());
+
+			System.out.println("$$ Lista preposti AIDA Dopo Matching: E(" + listOutputprepostiEnel + ") I("
+					+ listOutputprepostiImpresa + ")");
 
 			// Dinstinct dei preposti Enel
 			Set<String> nameSet = new HashSet<>();
@@ -117,6 +137,9 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 			List<HS_ACCIDENT> PrepostiImpresaGrouped = listOutputprepostiImpresa.stream()
 					.filter(e -> nameSet1.add(e.getIdContractorWork_preposto())).collect(Collectors.toList());
 
+			System.out.println("$$ Lista preposti AIDA Dopo Distinct: E(" + PrepostiEnelGrouped + ") I("
+					+ PrepostiImpresaGrouped + ")");
+
 			// Scritture a db per i preposti enel
 
 			for (HS_ACCIDENT PrEnelDinstinc : PrepostiEnelGrouped) {
@@ -124,14 +147,13 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 					try {
 						List<HS_ACCIDENT> listaInfortuniPreposto = servizioAida.getAllHS_ACCIDENT()
 								.filter(HS_ACCIDENT.ID_ENEL_WORK_PREPOSTO.eq(PrEnelDinstinc.getIdEnelWork_Preposto()))
-								.select().execute(new ErpConfigContext("destinazioneAida"));
-
+								.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneAida"));
+								// .select().execute(new ErpConfigContext("destinazioneAida"));
 						this.writeToDb(listaInfortuniPreposto, oggi, "E");
 					} catch (ODataException erroreLettura) {
 						erroreLettura.printStackTrace();
 					}
 				}
-
 			}
 
 			// Scrittore a db per i preposti impresa
@@ -141,8 +163,13 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 						List<HS_ACCIDENT> listaInfortuniPreposto = servizioAida.getAllHS_ACCIDENT()
 								.filter(HS_ACCIDENT.ID_CONTRACTOR_WORK_PREPOSTO
 										.eq(PrImprDinstinc.getIdContractorWork_preposto()))
-								.select().execute(new ErpConfigContext("destinazioneAida"));
-
+								.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneAida"));
+								// .select().execute(new ErpConfigContext("destinazioneAida"));
+						// sJobOutput += "Incidenti per preposto " +
+						// PrImprDinstinc.getIdContractorWork_preposto() + ": " + listaInfortuniPreposto
+						// + "; ";
+						System.out.println("%$% Infortuni recuperati per preposto "
+								+ PrImprDinstinc.getIdContractorWork_preposto() + ": " + listaInfortuniPreposto + ";");
 						this.writeToDb(listaInfortuniPreposto, oggi, "I");
 					} catch (ODataException erroreLettura) {
 						erroreLettura.printStackTrace();
@@ -167,8 +194,8 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 		StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 
 		// Preparo l'header della chimata di aggiornamento dello stato del JOB
-		HttpClient httpClient = HttpClientAccessor
-				.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+		HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 		HttpPut putRequest = new HttpPut(jobToUpdate);
 		putRequest.addHeader("content-type", "application/json");
 		putRequest.setEntity(requestBodyToString);
@@ -195,7 +222,11 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 		if (Tipo.equals("E")) {
 			nomePrep = listaInfortuniPreposto.get(0).getIdEnelWork_Preposto();
 		} else {
-			nomePrep = listaInfortuniPreposto.get(0).getIdContractorWork_preposto();
+			// nomePrep = listaInfortuniPreposto.get(0).getIdContractorWork_preposto();
+			String cfPrep = listaInfortuniPreposto.get(0).getIdContractorWork_preposto();
+			nomePrep = this.associaMatricolaPreposto(cfPrep);
+			// todo intervenire qui per recuperare la matricola del preposto, in caso di
+			// preposto impresa e salvare quella al posto di nomePrep (che è il CF)
 		}
 
 		if (!nomePrep.contains(" ") && nomePrep != null) {
@@ -218,17 +249,14 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 					case "SEV":
 						countSEV++;
 						break;
-
 					// SIGNIFICANTI
 					case "SIG":
 						countSIG++;
 						break;
-
 					// ORDINARI
 					case "MIN":
 						countMIN++;
 						break;
-
 					}
 				}
 			}
@@ -240,18 +268,19 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 
 			try {
 				new DefaultInSCANMotoreCalcoloService().createIndiceRischioInfortuni(frequenzaInfortuni)
-						.execute(new ErpConfigContext("destinazioneMotore"));
+						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						// .execute(new ErpConfigContext("destinazioneMotore"));
 			} catch (ODataException erroreCreazione) {
 				try {
 					new DefaultInSCANMotoreCalcoloService().updateIndiceRischioInfortuni(frequenzaInfortuni)
-							.modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+							.modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							// .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 				} catch (ODataException erroreUpdate) {
 					// ---
 					sJobOutput += "ODataException First read with message :" + erroreUpdate.getMessage();
 				}
 			}
-
-			sJobOutput += "Preposto: " + nomePrep + " - Tipo " + Tipo + "- IR: " + String.valueOf(fIndiceRischio)
+		sJobOutput += "Preposto: " + nomePrep + " - Tipo " + Tipo + " - IR: " + String.valueOf(fIndiceRischio)
 					+ "\n";
 
 		}
@@ -267,12 +296,50 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 		try {
 
 			listaContratti = servizioContratti.getAllContratti().filter(Contratti.FLAG_ATTIVO.eq("X")).select()
-					.execute(new ErpConfigContext("destinazioneContratti"));
+					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneContratti"));
+					// .execute(new ErpConfigContext("destinazioneContratti"));
 
 		} catch (ODataException erroreLetturaServizio) {
 			// ---
 		}
 		return listaContratti;
+	}
+
+	// interrogo il db di Cantieri per associare al CF del preposto impresa la
+	// matricola
+	private String associaMatricolaPreposto(String cfPrep) {
+
+		// dichiarazione del servizio CANTIERI
+		DefaultInSCANCantieriService servizioCantieri = new DefaultInSCANCantieriService();
+
+		List<Persone> listaPersone = new ArrayList<>();
+
+		sJobOutput += "CF: " + cfPrep + "; ";
+		try {
+			listaPersone = servizioCantieri.getAllPersone().top(1).filter(Persone.CF_DIPENDENTE.eq(cfPrep)).select()
+					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+					// .execute(new ErpConfigContext("destinazioneCantieri"));
+		} catch (ODataException erroreLetturaServizio) {
+			// ---
+			sJobOutput += "Errore recupero persone Cantiere :" + erroreLetturaServizio.getMessage();
+		}
+
+		// sJobOutput += "Preposto trovato: " + listaPersone + "; ";
+
+		String matricolaPrep;
+		if (listaPersone.size() > 0) {
+			if (listaPersone.get(0).getMatricola() != null && listaPersone.get(0).getMatricola().length() != 0) {
+				matricolaPrep = listaPersone.get(0).getMatricola();
+			} else {
+				matricolaPrep = listaPersone.get(0).getTesserino_aziendale();
+			}
+		} else {
+			matricolaPrep = "NN";
+		}
+
+		sJobOutput += "matricola: " + matricolaPrep + "; ";
+
+		return matricolaPrep.toUpperCase();
 	}
 
 	// -------------------------------------------------------------------------------------

@@ -144,6 +144,23 @@ public class Coefficienti
      */
     public final static CoefficientiField<String> MODIFIED_BY = new CoefficientiField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @return
+     *     The companyCode contained in this entity.
+     */
+    @Key
+    @SerializedName("companyCode")
+    @JsonProperty("companyCode")
+    @Nullable
+    @ODataField(odataName = "companyCode")
+    private String companyCode;
+    /**
+     * Use with available fluent helpers to apply the <b>companyCode</b> field to query operations.
+     * 
+     */
+    public final static CoefficientiField<String> COMPANY_CODE = new CoefficientiField<String>("companyCode");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>id_Tab</b></p>
      * 
      * @return
@@ -177,22 +194,6 @@ public class Coefficienti
      * 
      */
     public final static CoefficientiField<String> ID_COEFF = new CoefficientiField<String>("id_Coeff");
-    /**
-     * Constraints: Not nullable, Maximum length: 100 <p>Original property name from the Odata EDM: <b>descrizione</b></p>
-     * 
-     * @return
-     *     The descrizione contained in this entity.
-     */
-    @SerializedName("descrizione")
-    @JsonProperty("descrizione")
-    @Nullable
-    @ODataField(odataName = "descrizione")
-    private String descrizione;
-    /**
-     * Use with available fluent helpers to apply the <b>descrizione</b> field to query operations.
-     * 
-     */
-    public final static CoefficientiField<String> DESCRIZIONE = new CoefficientiField<String>("descrizione");
     /**
      * Constraints: Not nullable, Precision: 10, Scale: 2 <p>Original property name from the Odata EDM: <b>valore</b></p>
      * 
@@ -289,6 +290,19 @@ public class Coefficienti
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @param companyCode
+     *     The companyCode to set.
+     */
+    public void setCompanyCode(
+        @Nullable
+        final String companyCode) {
+        rememberChangedField("companyCode", this.companyCode);
+        this.companyCode = companyCode;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>id_Tab</b></p>
      * 
      * @param id_Tab
@@ -312,19 +326,6 @@ public class Coefficienti
         final String id_Coeff) {
         rememberChangedField("id_Coeff", this.id_Coeff);
         this.id_Coeff = id_Coeff;
-    }
-
-    /**
-     * Constraints: Not nullable, Maximum length: 100 <p>Original property name from the Odata EDM: <b>descrizione</b></p>
-     * 
-     * @param descrizione
-     *     The descrizione to set.
-     */
-    public void setDescrizione(
-        @Nullable
-        final String descrizione) {
-        rememberChangedField("descrizione", this.descrizione);
-        this.descrizione = descrizione;
     }
 
     /**
@@ -362,6 +363,7 @@ public class Coefficienti
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("companyCode", getCompanyCode());
         result.put("id_Tab", getId_Tab());
         result.put("id_Coeff", getId_Coeff());
         return result;
@@ -375,9 +377,9 @@ public class Coefficienti
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("companyCode", getCompanyCode());
         values.put("id_Tab", getId_Tab());
         values.put("id_Coeff", getId_Coeff());
-        values.put("descrizione", getDescrizione());
         values.put("valore", getValore());
         values.put("ordinamentoCampo", getOrdinamentoCampo());
         return values;
@@ -412,6 +414,12 @@ public class Coefficienti
                     setModifiedBy(((String) value));
                 }
             }
+            if (values.containsKey("companyCode")) {
+                final Object value = values.remove("companyCode");
+                if ((value == null)||(!value.equals(getCompanyCode()))) {
+                    setCompanyCode(((String) value));
+                }
+            }
             if (values.containsKey("id_Tab")) {
                 final Object value = values.remove("id_Tab");
                 if ((value == null)||(!value.equals(getId_Tab()))) {
@@ -422,12 +430,6 @@ public class Coefficienti
                 final Object value = values.remove("id_Coeff");
                 if ((value == null)||(!value.equals(getId_Coeff()))) {
                     setId_Coeff(((String) value));
-                }
-            }
-            if (values.containsKey("descrizione")) {
-                final Object value = values.remove("descrizione");
-                if ((value == null)||(!value.equals(getDescrizione()))) {
-                    setDescrizione(((String) value));
                 }
             }
             if (values.containsKey("valore")) {

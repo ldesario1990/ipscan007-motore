@@ -30,6 +30,8 @@ public class MezziControllerByKeyFluentHelper
      * 
      * @param servicePath
      *     Service path to be used to fetch a single {@code MezziController}
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
      * @param targa
@@ -37,8 +39,9 @@ public class MezziControllerByKeyFluentHelper
      */
     public MezziControllerByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_cantiere, final String targa) {
+        final String servicePath, final String company_code, final String id_cantiere, final String targa) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("id_cantiere", id_cantiere);
         this.key.put("targa", targa);
     }

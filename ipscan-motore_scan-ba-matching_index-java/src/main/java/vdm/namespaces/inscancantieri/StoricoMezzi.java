@@ -143,6 +143,23 @@ public class StoricoMezzi
      */
     public final static StoricoMezziField<String> MODIFIED_BY = new StoricoMezziField<String>("modifiedBy");
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @return
+     *     The company_code contained in this entity.
+     */
+    @Key
+    @SerializedName("company_code")
+    @JsonProperty("company_code")
+    @Nullable
+    @ODataField(odataName = "company_code")
+    private String company_code;
+    /**
+     * Use with available fluent helpers to apply the <b>company_code</b> field to query operations.
+     * 
+     */
+    public final static StoricoMezziField<String> COMPANY_CODE = new StoricoMezziField<String>("company_code");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>targa</b></p>
      * 
      * @return
@@ -243,6 +260,22 @@ public class StoricoMezzi
      * 
      */
     public final static StoricoMezziField<String> AZIONE = new StoricoMezziField<String>("Azione");
+    /**
+     * Constraints: Not nullable, Maximum length: 8 <p>Original property name from the Odata EDM: <b>data_validitaASL</b></p>
+     * 
+     * @return
+     *     The data_validitaASL contained in this entity.
+     */
+    @SerializedName("data_validitaASL")
+    @JsonProperty("data_validitaASL")
+    @Nullable
+    @ODataField(odataName = "data_validitaASL")
+    private String data_validitaASL;
+    /**
+     * Use with available fluent helpers to apply the <b>data_validitaASL</b> field to query operations.
+     * 
+     */
+    public final static StoricoMezziField<String> DATA_VALIDITA_ASL = new StoricoMezziField<String>("data_validitaASL");
 
     /**
      * {@inheritDoc}
@@ -304,6 +337,19 @@ public class StoricoMezzi
         final String modifiedBy) {
         rememberChangedField("modifiedBy", this.modifiedBy);
         this.modifiedBy = modifiedBy;
+    }
+
+    /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>company_code</b></p>
+     * 
+     * @param company_code
+     *     The company_code to set.
+     */
+    public void setCompany_code(
+        @Nullable
+        final String company_code) {
+        rememberChangedField("company_code", this.company_code);
+        this.company_code = company_code;
     }
 
     /**
@@ -384,6 +430,19 @@ public class StoricoMezzi
         this.azione = azione;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 8 <p>Original property name from the Odata EDM: <b>data_validitaASL</b></p>
+     * 
+     * @param data_validitaASL
+     *     The data_validitaASL to set.
+     */
+    public void setData_validitaASL(
+        @Nullable
+        final String data_validitaASL) {
+        rememberChangedField("data_validitaASL", this.data_validitaASL);
+        this.data_validitaASL = data_validitaASL;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "StoricoMezzi";
@@ -393,6 +452,7 @@ public class StoricoMezzi
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("company_code", getCompany_code());
         result.put("targa", getTarga());
         result.put("id_cantiere", getId_cantiere());
         result.put("id_controllo", getId_controllo());
@@ -409,12 +469,14 @@ public class StoricoMezzi
         values.put("createdBy", getCreatedBy());
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
+        values.put("company_code", getCompany_code());
         values.put("targa", getTarga());
         values.put("id_cantiere", getId_cantiere());
         values.put("id_controllo", getId_controllo());
         values.put("dataInserimento", getDataInserimento());
         values.put("oraInserimento", getOraInserimento());
         values.put("Azione", getAzione());
+        values.put("data_validitaASL", getData_validitaASL());
         return values;
     }
 
@@ -445,6 +507,12 @@ public class StoricoMezzi
                 final Object value = values.remove("modifiedBy");
                 if ((value == null)||(!value.equals(getModifiedBy()))) {
                     setModifiedBy(((String) value));
+                }
+            }
+            if (values.containsKey("company_code")) {
+                final Object value = values.remove("company_code");
+                if ((value == null)||(!value.equals(getCompany_code()))) {
+                    setCompany_code(((String) value));
                 }
             }
             if (values.containsKey("targa")) {
@@ -481,6 +549,12 @@ public class StoricoMezzi
                 final Object value = values.remove("Azione");
                 if ((value == null)||(!value.equals(getAzione()))) {
                     setAzione(((String) value));
+                }
+            }
+            if (values.containsKey("data_validitaASL")) {
+                final Object value = values.remove("data_validitaASL");
+                if ((value == null)||(!value.equals(getData_validitaASL()))) {
+                    setData_validitaASL(((String) value));
                 }
             }
         }

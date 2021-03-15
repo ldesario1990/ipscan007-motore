@@ -10,6 +10,12 @@ package vdm.services;
 
 import javax.annotation.Nonnull;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.batch.BatchService;
+import vdm.namespaces.inscancontratti.AssociazioneSchede;
+import vdm.namespaces.inscancontratti.AssociazioneSchedeByKeyFluentHelper;
+import vdm.namespaces.inscancontratti.AssociazioneSchedeCreateFluentHelper;
+import vdm.namespaces.inscancontratti.AssociazioneSchedeDeleteFluentHelper;
+import vdm.namespaces.inscancontratti.AssociazioneSchedeFluentHelper;
+import vdm.namespaces.inscancontratti.AssociazioneSchedeUpdateFluentHelper;
 import vdm.namespaces.inscancontratti.CondizioniParticolari;
 import vdm.namespaces.inscancontratti.CondizioniParticolariByKeyFluentHelper;
 import vdm.namespaces.inscancontratti.CondizioniParticolariCreateFluentHelper;
@@ -40,6 +46,36 @@ import vdm.namespaces.inscancontratti.DatiCalcControlliCreateFluentHelper;
 import vdm.namespaces.inscancontratti.DatiCalcControlliDeleteFluentHelper;
 import vdm.namespaces.inscancontratti.DatiCalcControlliFluentHelper;
 import vdm.namespaces.inscancontratti.DatiCalcControlliUpdateFluentHelper;
+import vdm.namespaces.inscancontratti.Descr_AssociazioneSchede;
+import vdm.namespaces.inscancontratti.Descr_AssociazioneSchedeByKeyFluentHelper;
+import vdm.namespaces.inscancontratti.Descr_AssociazioneSchedeCreateFluentHelper;
+import vdm.namespaces.inscancontratti.Descr_AssociazioneSchedeDeleteFluentHelper;
+import vdm.namespaces.inscancontratti.Descr_AssociazioneSchedeFluentHelper;
+import vdm.namespaces.inscancontratti.Descr_AssociazioneSchedeUpdateFluentHelper;
+import vdm.namespaces.inscancontratti.StoricoContrattiTemplate;
+import vdm.namespaces.inscancontratti.StoricoContrattiTemplateByKeyFluentHelper;
+import vdm.namespaces.inscancontratti.StoricoContrattiTemplateCreateFluentHelper;
+import vdm.namespaces.inscancontratti.StoricoContrattiTemplateDeleteFluentHelper;
+import vdm.namespaces.inscancontratti.StoricoContrattiTemplateFluentHelper;
+import vdm.namespaces.inscancontratti.StoricoContrattiTemplateUpdateFluentHelper;
+import vdm.namespaces.inscancontratti.ViewAssociazioneSchede;
+import vdm.namespaces.inscancontratti.ViewAssociazioneSchedeByKeyFluentHelper;
+import vdm.namespaces.inscancontratti.ViewAssociazioneSchedeCreateFluentHelper;
+import vdm.namespaces.inscancontratti.ViewAssociazioneSchedeDeleteFluentHelper;
+import vdm.namespaces.inscancontratti.ViewAssociazioneSchedeFluentHelper;
+import vdm.namespaces.inscancontratti.ViewAssociazioneSchedeUpdateFluentHelper;
+import vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto;
+import vdm.namespaces.inscancontratti.ViewGruppoMerciPerContrattoByKeyFluentHelper;
+import vdm.namespaces.inscancontratti.ViewGruppoMerciPerContrattoCreateFluentHelper;
+import vdm.namespaces.inscancontratti.ViewGruppoMerciPerContrattoDeleteFluentHelper;
+import vdm.namespaces.inscancontratti.ViewGruppoMerciPerContrattoFluentHelper;
+import vdm.namespaces.inscancontratti.ViewGruppoMerciPerContrattoUpdateFluentHelper;
+import vdm.namespaces.inscancontratti.ViewImpreseAttive;
+import vdm.namespaces.inscancontratti.ViewImpreseAttiveByKeyFluentHelper;
+import vdm.namespaces.inscancontratti.ViewImpreseAttiveCreateFluentHelper;
+import vdm.namespaces.inscancontratti.ViewImpreseAttiveDeleteFluentHelper;
+import vdm.namespaces.inscancontratti.ViewImpreseAttiveFluentHelper;
+import vdm.namespaces.inscancontratti.ViewImpreseAttiveUpdateFluentHelper;
 import vdm.namespaces.inscancontratti.ViewPuntiConsuntivati;
 import vdm.namespaces.inscancontratti.ViewPuntiConsuntivatiByKeyFluentHelper;
 import vdm.namespaces.inscancontratti.ViewPuntiConsuntivatiCreateFluentHelper;
@@ -97,7 +133,7 @@ public interface InSCANContrattiService
      * If no other path was provided via the {@link #withServicePath(String)} method, this is the default service path used to access the endpoint.
      * 
      */
-    String DEFAULT_SERVICE_PATH = "/v1/in_SCAN_Contratti";
+    String DEFAULT_SERVICE_PATH = "/in_SCAN_Contratti";
 
     /**
      * Overrides the default service path and returns a new service instance with the specified service path. Also adjusts the respective entity URLs.
@@ -113,6 +149,65 @@ public interface InSCANContrattiService
         final String servicePath);
 
     /**
+     * Fetch multiple {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontratti.AssociazioneSchedeFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AssociazioneSchedeFluentHelper getAllAssociazioneSchede();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity using key fields.
+     * 
+     * @param idTipologia
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontratti.AssociazioneSchedeByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AssociazioneSchedeByKeyFluentHelper getAssociazioneSchedeByKey(final String idTipologia);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity and save it to the S/4HANA system.
+     * 
+     * @param associazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.AssociazioneSchedeCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AssociazioneSchedeCreateFluentHelper createAssociazioneSchede(
+        @Nonnull
+        final AssociazioneSchede associazioneSchede);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity and save it to the S/4HANA system.
+     * 
+     * @param associazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.AssociazioneSchedeUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AssociazioneSchedeUpdateFluentHelper updateAssociazioneSchede(
+        @Nonnull
+        final AssociazioneSchede associazioneSchede);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity in the S/4HANA system.
+     * 
+     * @param associazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancontratti.AssociazioneSchede AssociazioneSchede} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.AssociazioneSchedeDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AssociazioneSchedeDeleteFluentHelper deleteAssociazioneSchede(
+        @Nonnull
+        final AssociazioneSchede associazioneSchede);
+
+    /**
      * Fetch multiple {@link vdm.namespaces.inscancontratti.CondizioniParticolari CondizioniParticolari} entities.
      * 
      * @return
@@ -126,13 +221,15 @@ public interface InSCANContrattiService
      * 
      * @param idCondizione
      *     
+     * @param language_key
+     *     
      * @param idContratto
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontratti.CondizioniParticolari CondizioniParticolari} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontratti.CondizioniParticolariByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CondizioniParticolariByKeyFluentHelper getCondizioniParticolariByKey(final String idContratto, final String idCondizione);
+    CondizioniParticolariByKeyFluentHelper getCondizioniParticolariByKey(final String idContratto, final String idCondizione, final String language_key);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontratti.CondizioniParticolari CondizioniParticolari} entity and save it to the S/4HANA system.
@@ -244,6 +341,8 @@ public interface InSCANContrattiService
     /**
      * Fetch a single {@link vdm.namespaces.inscancontratti.ContrattiGruppoMerci ContrattiGruppoMerci} entity using key fields.
      * 
+     * @param language_key
+     *     
      * @param idContratto
      *     
      * @param idGruppoMerci
@@ -252,7 +351,7 @@ public interface InSCANContrattiService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontratti.ContrattiGruppoMerci ContrattiGruppoMerci} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontratti.ContrattiGruppoMerciByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    ContrattiGruppoMerciByKeyFluentHelper getContrattiGruppoMerciByKey(final String idContratto, final String idGruppoMerci);
+    ContrattiGruppoMerciByKeyFluentHelper getContrattiGruppoMerciByKey(final String idContratto, final String idGruppoMerci, final String language_key);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontratti.ContrattiGruppoMerci ContrattiGruppoMerci} entity and save it to the S/4HANA system.
@@ -432,6 +531,321 @@ public interface InSCANContrattiService
     DatiCalcControlliDeleteFluentHelper deleteDatiCalcControlli(
         @Nonnull
         final DatiCalcControlli datiCalcControlli);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchedeFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Descr_AssociazioneSchedeFluentHelper getAllDescr_AssociazioneSchede();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entity using key fields.
+     * 
+     * @param idTipologia
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchedeByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Descr_AssociazioneSchedeByKeyFluentHelper getDescr_AssociazioneSchedeByKey(final String idTipologia, final String language_key);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entity and save it to the S/4HANA system.
+     * 
+     * @param descr_AssociazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchedeCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Descr_AssociazioneSchedeCreateFluentHelper createDescr_AssociazioneSchede(
+        @Nonnull
+        final Descr_AssociazioneSchede descr_AssociazioneSchede);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entity and save it to the S/4HANA system.
+     * 
+     * @param descr_AssociazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchedeUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Descr_AssociazioneSchedeUpdateFluentHelper updateDescr_AssociazioneSchede(
+        @Nonnull
+        final Descr_AssociazioneSchede descr_AssociazioneSchede);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entity in the S/4HANA system.
+     * 
+     * @param descr_AssociazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchede Descr_AssociazioneSchede} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.Descr_AssociazioneSchedeDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Descr_AssociazioneSchedeDeleteFluentHelper deleteDescr_AssociazioneSchede(
+        @Nonnull
+        final Descr_AssociazioneSchede descr_AssociazioneSchede);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    StoricoContrattiTemplateFluentHelper getAllStoricoContrattiTemplate();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entity using key fields.
+     * 
+     * @param data
+     *     
+     * @param idTemplate
+     *     
+     * @param idContratto
+     *     
+     * @param ora
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplateByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    StoricoContrattiTemplateByKeyFluentHelper getStoricoContrattiTemplateByKey(final String idContratto, final String idTemplate, final String data, final String ora);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entity and save it to the S/4HANA system.
+     * 
+     * @param storicoContrattiTemplate
+     *     {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplateCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    StoricoContrattiTemplateCreateFluentHelper createStoricoContrattiTemplate(
+        @Nonnull
+        final StoricoContrattiTemplate storicoContrattiTemplate);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entity and save it to the S/4HANA system.
+     * 
+     * @param storicoContrattiTemplate
+     *     {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplateUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    StoricoContrattiTemplateUpdateFluentHelper updateStoricoContrattiTemplate(
+        @Nonnull
+        final StoricoContrattiTemplate storicoContrattiTemplate);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entity in the S/4HANA system.
+     * 
+     * @param storicoContrattiTemplate
+     *     {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplate StoricoContrattiTemplate} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.StoricoContrattiTemplateDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    StoricoContrattiTemplateDeleteFluentHelper deleteStoricoContrattiTemplate(
+        @Nonnull
+        final StoricoContrattiTemplate storicoContrattiTemplate);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchedeFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ViewAssociazioneSchedeFluentHelper getAllViewAssociazioneSchede();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entity using key fields.
+     * 
+     * @param ipscan
+     *     
+     * @param idTipologia
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchedeByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ViewAssociazioneSchedeByKeyFluentHelper getViewAssociazioneSchedeByKey(final String idTipologia, final String ipscan, final String language_key);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entity and save it to the S/4HANA system.
+     * 
+     * @param viewAssociazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchedeCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ViewAssociazioneSchedeCreateFluentHelper createViewAssociazioneSchede(
+        @Nonnull
+        final ViewAssociazioneSchede viewAssociazioneSchede);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entity and save it to the S/4HANA system.
+     * 
+     * @param viewAssociazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchedeUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ViewAssociazioneSchedeUpdateFluentHelper updateViewAssociazioneSchede(
+        @Nonnull
+        final ViewAssociazioneSchede viewAssociazioneSchede);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entity in the S/4HANA system.
+     * 
+     * @param viewAssociazioneSchede
+     *     {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchede ViewAssociazioneSchede} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.ViewAssociazioneSchedeDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ViewAssociazioneSchedeDeleteFluentHelper deleteViewAssociazioneSchede(
+        @Nonnull
+        final ViewAssociazioneSchede viewAssociazioneSchede);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContrattoFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ViewGruppoMerciPerContrattoFluentHelper getAllViewGruppoMerciPerContratto();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entity using key fields.
+     * 
+     * @param prestazione
+     *     
+     * @param contratto
+     *     
+     * @param anno
+     *     
+     * @param gruppoMerci
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContrattoByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ViewGruppoMerciPerContrattoByKeyFluentHelper getViewGruppoMerciPerContrattoByKey(final String contratto, final String anno, final String prestazione, final String gruppoMerci);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entity and save it to the S/4HANA system.
+     * 
+     * @param viewGruppoMerciPerContratto
+     *     {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContrattoCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ViewGruppoMerciPerContrattoCreateFluentHelper createViewGruppoMerciPerContratto(
+        @Nonnull
+        final ViewGruppoMerciPerContratto viewGruppoMerciPerContratto);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entity and save it to the S/4HANA system.
+     * 
+     * @param viewGruppoMerciPerContratto
+     *     {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContrattoUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ViewGruppoMerciPerContrattoUpdateFluentHelper updateViewGruppoMerciPerContratto(
+        @Nonnull
+        final ViewGruppoMerciPerContratto viewGruppoMerciPerContratto);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entity in the S/4HANA system.
+     * 
+     * @param viewGruppoMerciPerContratto
+     *     {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto ViewGruppoMerciPerContratto} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.ViewGruppoMerciPerContrattoDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ViewGruppoMerciPerContrattoDeleteFluentHelper deleteViewGruppoMerciPerContratto(
+        @Nonnull
+        final ViewGruppoMerciPerContratto viewGruppoMerciPerContratto);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontratti.ViewImpreseAttiveFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ViewImpreseAttiveFluentHelper getAllViewImpreseAttive();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entity using key fields.
+     * 
+     * @param contratto
+     *     
+     * @param impresa_esecutrice_lavori
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontratti.ViewImpreseAttiveByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ViewImpreseAttiveByKeyFluentHelper getViewImpreseAttiveByKey(final String contratto, final String impresa_esecutrice_lavori);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entity and save it to the S/4HANA system.
+     * 
+     * @param viewImpreseAttive
+     *     {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.ViewImpreseAttiveCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ViewImpreseAttiveCreateFluentHelper createViewImpreseAttive(
+        @Nonnull
+        final ViewImpreseAttive viewImpreseAttive);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entity and save it to the S/4HANA system.
+     * 
+     * @param viewImpreseAttive
+     *     {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.ViewImpreseAttiveUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ViewImpreseAttiveUpdateFluentHelper updateViewImpreseAttive(
+        @Nonnull
+        final ViewImpreseAttive viewImpreseAttive);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entity in the S/4HANA system.
+     * 
+     * @param viewImpreseAttive
+     *     {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancontratti.ViewImpreseAttive ViewImpreseAttive} entity. To perform execution, call the {@link vdm.namespaces.inscancontratti.ViewImpreseAttiveDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ViewImpreseAttiveDeleteFluentHelper deleteViewImpreseAttive(
+        @Nonnull
+        final ViewImpreseAttive viewImpreseAttive);
 
     /**
      * Fetch multiple {@link vdm.namespaces.inscancontratti.ViewPuntiConsuntivati ViewPuntiConsuntivati} entities.

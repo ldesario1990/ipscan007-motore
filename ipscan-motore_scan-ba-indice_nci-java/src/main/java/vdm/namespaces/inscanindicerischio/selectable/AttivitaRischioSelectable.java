@@ -21,11 +21,12 @@ import vdm.namespaces.inscanindicerischio.AttivitaRischio;
  * <li>{@link vdm.namespaces.inscanindicerischio.AttivitaRischio#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.AttivitaRischio#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.AttivitaRischio#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.AttivitaRischio#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.AttivitaRischio#ID_ATTIVITA ID_ATTIVITA}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.AttivitaRischio#ID_RISCHIO ID_RISCHIO}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.AttivitaRischio#PESO_RISCHIO PESO_RISCHIO}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.AttivitaRischio#TO_ATTIVITA TO_ATTIVITA}</li>
- * <li>{@link vdm.namespaces.inscanindicerischio.AttivitaRischio#TO_RISCHIO TO_RISCHIO}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.AttivitaRischio#TO_JOIN_RISCHIO TO_JOIN_RISCHIO}</li>
  * </ul>
  * 
  */

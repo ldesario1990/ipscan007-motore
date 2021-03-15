@@ -160,23 +160,6 @@ public class AssociazioneSchede
      */
     public final static AssociazioneSchedeField<String> ID_TIPOLOGIA = new AssociazioneSchedeField<String>("idTipologia");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>descrizione</b></p>
-     * 
-     * @return
-     *     The descrizione contained in this entity.
-     */
-    @Key
-    @SerializedName("descrizione")
-    @JsonProperty("descrizione")
-    @Nullable
-    @ODataField(odataName = "descrizione")
-    private String descrizione;
-    /**
-     * Use with available fluent helpers to apply the <b>descrizione</b> field to query operations.
-     * 
-     */
-    public final static AssociazioneSchedeField<String> DESCRIZIONE = new AssociazioneSchedeField<String>("descrizione");
-    /**
      * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>ipscan</b></p>
      * 
      * @return
@@ -285,19 +268,6 @@ public class AssociazioneSchede
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>descrizione</b></p>
-     * 
-     * @param descrizione
-     *     The descrizione to set.
-     */
-    public void setDescrizione(
-        @Nullable
-        final String descrizione) {
-        rememberChangedField("descrizione", this.descrizione);
-        this.descrizione = descrizione;
-    }
-
-    /**
      * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>ipscan</b></p>
      * 
      * @param ipscan
@@ -333,7 +303,6 @@ public class AssociazioneSchede
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
         result.put("idTipologia", getIdTipologia());
-        result.put("descrizione", getDescrizione());
         return result;
     }
 
@@ -346,7 +315,6 @@ public class AssociazioneSchede
         values.put("modifiedAt", getModifiedAt());
         values.put("modifiedBy", getModifiedBy());
         values.put("idTipologia", getIdTipologia());
-        values.put("descrizione", getDescrizione());
         values.put("ipscan", getIpscan());
         values.put("ipqcan", getIpqcan());
         return values;
@@ -385,12 +353,6 @@ public class AssociazioneSchede
                 final Object value = values.remove("idTipologia");
                 if ((value == null)||(!value.equals(getIdTipologia()))) {
                     setIdTipologia(((String) value));
-                }
-            }
-            if (values.containsKey("descrizione")) {
-                final Object value = values.remove("descrizione");
-                if ((value == null)||(!value.equals(getDescrizione()))) {
-                    setDescrizione(((String) value));
                 }
             }
             if (values.containsKey("ipscan")) {

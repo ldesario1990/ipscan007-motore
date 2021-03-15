@@ -40,23 +40,47 @@ import vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativaDeleteFluent
 import vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativaFluentHelper;
 import vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativaUpdateFluentHelper;
 import vdm.namespaces.inscanindicerischio.CoefficientiUpdateFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_Coefficienti;
+import vdm.namespaces.inscanindicerischio.Descr_CoefficientiByKeyFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_CoefficientiCreateFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_CoefficientiDeleteFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_CoefficientiFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_CoefficientiUpdateFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_Rischio;
+import vdm.namespaces.inscanindicerischio.Descr_RischioByKeyFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_RischioCreateFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_RischioDeleteFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_RischioFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_RischioUpdateFluentHelper;
+import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI;
+import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSIByKeyFluentHelper;
+import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSICreateFluentHelper;
+import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSIDeleteFluentHelper;
+import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSIFluentHelper;
+import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSIUpdateFluentHelper;
 import vdm.namespaces.inscanindicerischio.Impianto;
 import vdm.namespaces.inscanindicerischio.ImpiantoByKeyFluentHelper;
 import vdm.namespaces.inscanindicerischio.ImpiantoCreateFluentHelper;
 import vdm.namespaces.inscanindicerischio.ImpiantoDeleteFluentHelper;
 import vdm.namespaces.inscanindicerischio.ImpiantoFluentHelper;
 import vdm.namespaces.inscanindicerischio.ImpiantoUpdateFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinCoefficienti;
+import vdm.namespaces.inscanindicerischio.JoinCoefficientiByKeyFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinCoefficientiCreateFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinCoefficientiDeleteFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinCoefficientiFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinCoefficientiUpdateFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinRischio;
+import vdm.namespaces.inscanindicerischio.JoinRischioByKeyFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinRischioCreateFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinRischioDeleteFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinRischioFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinRischioUpdateFluentHelper;
 import vdm.namespaces.inscanindicerischio.Rischio;
 import vdm.namespaces.inscanindicerischio.RischioByKeyFluentHelper;
 import vdm.namespaces.inscanindicerischio.RischioCreateFluentHelper;
 import vdm.namespaces.inscanindicerischio.RischioDeleteFluentHelper;
 import vdm.namespaces.inscanindicerischio.RischioFluentHelper;
-import vdm.namespaces.inscanindicerischio.RischioSpecifico;
-import vdm.namespaces.inscanindicerischio.RischioSpecificoByKeyFluentHelper;
-import vdm.namespaces.inscanindicerischio.RischioSpecificoCreateFluentHelper;
-import vdm.namespaces.inscanindicerischio.RischioSpecificoDeleteFluentHelper;
-import vdm.namespaces.inscanindicerischio.RischioSpecificoFluentHelper;
-import vdm.namespaces.inscanindicerischio.RischioSpecificoUpdateFluentHelper;
 import vdm.namespaces.inscanindicerischio.RischioUpdateFluentHelper;
 import vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio;
 import vdm.namespaces.inscanindicerischio.StoricoAttivitaRischioByKeyFluentHelper;
@@ -115,7 +139,7 @@ public interface InSCANIndiceRischioService
      * If no other path was provided via the {@link #withServicePath(String)} method, this is the default service path used to access the endpoint.
      * 
      */
-    String DEFAULT_SERVICE_PATH = "/v1/in_SCAN_IndiceRischio";
+    String DEFAULT_SERVICE_PATH = "/in_SCAN_IndiceRischio";
 
     /**
      * Overrides the default service path and returns a new service instance with the specified service path. Also adjusts the respective entity URLs.
@@ -201,6 +225,8 @@ public interface InSCANIndiceRischioService
     /**
      * Fetch a single {@link vdm.namespaces.inscanindicerischio.AttivitaRischio AttivitaRischio} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param idAttivita
      *     
      * @param idRischio
@@ -209,7 +235,7 @@ public interface InSCANIndiceRischioService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanindicerischio.AttivitaRischio AttivitaRischio} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.AttivitaRischioByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    AttivitaRischioByKeyFluentHelper getAttivitaRischioByKey(final String idAttivita, final String idRischio);
+    AttivitaRischioByKeyFluentHelper getAttivitaRischioByKey(final String companyCode, final String idAttivita, final String idRischio);
 
     /**
      * Create a new {@link vdm.namespaces.inscanindicerischio.AttivitaRischio AttivitaRischio} entity and save it to the S/4HANA system.
@@ -262,6 +288,8 @@ public interface InSCANIndiceRischioService
     /**
      * Fetch a single {@link vdm.namespaces.inscanindicerischio.Coefficienti Coefficienti} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param id_Tab
      *     
      * @param id_Coeff
@@ -270,7 +298,7 @@ public interface InSCANIndiceRischioService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanindicerischio.Coefficienti Coefficienti} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.CoefficientiByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CoefficientiByKeyFluentHelper getCoefficientiByKey(final String id_Tab, final String id_Coeff);
+    CoefficientiByKeyFluentHelper getCoefficientiByKey(final String companyCode, final String id_Tab, final String id_Coeff);
 
     /**
      * Create a new {@link vdm.namespaces.inscanindicerischio.Coefficienti Coefficienti} entity and save it to the S/4HANA system.
@@ -323,13 +351,15 @@ public interface InSCANIndiceRischioService
     /**
      * Fetch a single {@link vdm.namespaces.inscanindicerischio.CoefficientiCorrettivi CoefficientiCorrettivi} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param idInserimento
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanindicerischio.CoefficientiCorrettivi CoefficientiCorrettivi} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.CoefficientiCorrettiviByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CoefficientiCorrettiviByKeyFluentHelper getCoefficientiCorrettiviByKey(final Integer idInserimento);
+    CoefficientiCorrettiviByKeyFluentHelper getCoefficientiCorrettiviByKey(final String companyCode, final Integer idInserimento);
 
     /**
      * Create a new {@link vdm.namespaces.inscanindicerischio.CoefficientiCorrettivi CoefficientiCorrettivi} entity and save it to the S/4HANA system.
@@ -382,6 +412,8 @@ public interface InSCANIndiceRischioService
     /**
      * Fetch a single {@link vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativa CoefficientiUnitaOperativa} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param id_Tab
      *     
      * @param id_Coeff
@@ -390,7 +422,7 @@ public interface InSCANIndiceRischioService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativa CoefficientiUnitaOperativa} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativaByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CoefficientiUnitaOperativaByKeyFluentHelper getCoefficientiUnitaOperativaByKey(final String id_Tab, final String id_Coeff);
+    CoefficientiUnitaOperativaByKeyFluentHelper getCoefficientiUnitaOperativaByKey(final String companyCode, final String id_Tab, final String id_Coeff);
 
     /**
      * Create a new {@link vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativa CoefficientiUnitaOperativa} entity and save it to the S/4HANA system.
@@ -432,6 +464,189 @@ public interface InSCANIndiceRischioService
         final CoefficientiUnitaOperativa coefficientiUnitaOperativa);
 
     /**
+     * Fetch multiple {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.Descr_CoefficientiFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Descr_CoefficientiFluentHelper getAllDescr_Coefficienti();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entity using key fields.
+     * 
+     * @param id_Tab
+     *     
+     * @param id_Coeff
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.Descr_CoefficientiByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Descr_CoefficientiByKeyFluentHelper getDescr_CoefficientiByKey(final String id_Tab, final String id_Coeff);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entity and save it to the S/4HANA system.
+     * 
+     * @param descr_Coefficienti
+     *     {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.Descr_CoefficientiCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Descr_CoefficientiCreateFluentHelper createDescr_Coefficienti(
+        @Nonnull
+        final Descr_Coefficienti descr_Coefficienti);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entity and save it to the S/4HANA system.
+     * 
+     * @param descr_Coefficienti
+     *     {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.Descr_CoefficientiUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Descr_CoefficientiUpdateFluentHelper updateDescr_Coefficienti(
+        @Nonnull
+        final Descr_Coefficienti descr_Coefficienti);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entity in the S/4HANA system.
+     * 
+     * @param descr_Coefficienti
+     *     {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.Descr_CoefficientiDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Descr_CoefficientiDeleteFluentHelper deleteDescr_Coefficienti(
+        @Nonnull
+        final Descr_Coefficienti descr_Coefficienti);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.Descr_RischioFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Descr_RischioFluentHelper getAllDescr_Rischio();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entity using key fields.
+     * 
+     * @param idRischio
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.Descr_RischioByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Descr_RischioByKeyFluentHelper getDescr_RischioByKey(final String language_key, final String idRischio);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entity and save it to the S/4HANA system.
+     * 
+     * @param descr_Rischio
+     *     {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.Descr_RischioCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Descr_RischioCreateFluentHelper createDescr_Rischio(
+        @Nonnull
+        final Descr_Rischio descr_Rischio);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entity and save it to the S/4HANA system.
+     * 
+     * @param descr_Rischio
+     *     {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.Descr_RischioUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Descr_RischioUpdateFluentHelper updateDescr_Rischio(
+        @Nonnull
+        final Descr_Rischio descr_Rischio);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entity in the S/4HANA system.
+     * 
+     * @param descr_Rischio
+     *     {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.Descr_RischioDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Descr_RischioDeleteFluentHelper deleteDescr_Rischio(
+        @Nonnull
+        final Descr_Rischio descr_Rischio);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI FrequenzaCalcoloCSI} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI FrequenzaCalcoloCSI} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSIFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    FrequenzaCalcoloCSIFluentHelper getAllFrequenzaCalcoloCSI();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI FrequenzaCalcoloCSI} entity using key fields.
+     * 
+     * @param companyCode
+     *     
+     * @param idFrequenza
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI FrequenzaCalcoloCSI} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSIByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    FrequenzaCalcoloCSIByKeyFluentHelper getFrequenzaCalcoloCSIByKey(final String companyCode, final String idFrequenza);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI FrequenzaCalcoloCSI} entity and save it to the S/4HANA system.
+     * 
+     * @param frequenzaCalcoloCSI
+     *     {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI FrequenzaCalcoloCSI} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI FrequenzaCalcoloCSI} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSICreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    FrequenzaCalcoloCSICreateFluentHelper createFrequenzaCalcoloCSI(
+        @Nonnull
+        final FrequenzaCalcoloCSI frequenzaCalcoloCSI);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI FrequenzaCalcoloCSI} entity and save it to the S/4HANA system.
+     * 
+     * @param frequenzaCalcoloCSI
+     *     {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI FrequenzaCalcoloCSI} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI FrequenzaCalcoloCSI} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSIUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    FrequenzaCalcoloCSIUpdateFluentHelper updateFrequenzaCalcoloCSI(
+        @Nonnull
+        final FrequenzaCalcoloCSI frequenzaCalcoloCSI);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI FrequenzaCalcoloCSI} entity in the S/4HANA system.
+     * 
+     * @param frequenzaCalcoloCSI
+     *     {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI FrequenzaCalcoloCSI} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI FrequenzaCalcoloCSI} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSIDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    FrequenzaCalcoloCSIDeleteFluentHelper deleteFrequenzaCalcoloCSI(
+        @Nonnull
+        final FrequenzaCalcoloCSI frequenzaCalcoloCSI);
+
+    /**
      * Fetch multiple {@link vdm.namespaces.inscanindicerischio.Impianto Impianto} entities.
      * 
      * @return
@@ -443,13 +658,15 @@ public interface InSCANIndiceRischioService
     /**
      * Fetch a single {@link vdm.namespaces.inscanindicerischio.Impianto Impianto} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param idImpianto
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanindicerischio.Impianto Impianto} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.ImpiantoByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    ImpiantoByKeyFluentHelper getImpiantoByKey(final String idImpianto);
+    ImpiantoByKeyFluentHelper getImpiantoByKey(final String companyCode, final String idImpianto);
 
     /**
      * Create a new {@link vdm.namespaces.inscanindicerischio.Impianto Impianto} entity and save it to the S/4HANA system.
@@ -502,13 +719,15 @@ public interface InSCANIndiceRischioService
     /**
      * Fetch a single {@link vdm.namespaces.inscanindicerischio.Rischio Rischio} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param idRischio
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanindicerischio.Rischio Rischio} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.RischioByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    RischioByKeyFluentHelper getRischioByKey(final String idRischio);
+    RischioByKeyFluentHelper getRischioByKey(final String companyCode, final String idRischio);
 
     /**
      * Create a new {@link vdm.namespaces.inscanindicerischio.Rischio Rischio} entity and save it to the S/4HANA system.
@@ -550,67 +769,6 @@ public interface InSCANIndiceRischioService
         final Rischio rischio);
 
     /**
-     * Fetch multiple {@link vdm.namespaces.inscanindicerischio.RischioSpecifico RischioSpecifico} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscanindicerischio.RischioSpecifico RischioSpecifico} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.RischioSpecificoFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    RischioSpecificoFluentHelper getAllRischioSpecifico();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inscanindicerischio.RischioSpecifico RischioSpecifico} entity using key fields.
-     * 
-     * @param idRischioSpecifico
-     *     
-     * @param idRischio
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inscanindicerischio.RischioSpecifico RischioSpecifico} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.RischioSpecificoByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    RischioSpecificoByKeyFluentHelper getRischioSpecificoByKey(final String idRischioSpecifico, final String idRischio);
-
-    /**
-     * Create a new {@link vdm.namespaces.inscanindicerischio.RischioSpecifico RischioSpecifico} entity and save it to the S/4HANA system.
-     * 
-     * @param rischioSpecifico
-     *     {@link vdm.namespaces.inscanindicerischio.RischioSpecifico RischioSpecifico} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inscanindicerischio.RischioSpecifico RischioSpecifico} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.RischioSpecificoCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    RischioSpecificoCreateFluentHelper createRischioSpecifico(
-        @Nonnull
-        final RischioSpecifico rischioSpecifico);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inscanindicerischio.RischioSpecifico RischioSpecifico} entity and save it to the S/4HANA system.
-     * 
-     * @param rischioSpecifico
-     *     {@link vdm.namespaces.inscanindicerischio.RischioSpecifico RischioSpecifico} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inscanindicerischio.RischioSpecifico RischioSpecifico} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.RischioSpecificoUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    RischioSpecificoUpdateFluentHelper updateRischioSpecifico(
-        @Nonnull
-        final RischioSpecifico rischioSpecifico);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inscanindicerischio.RischioSpecifico RischioSpecifico} entity in the S/4HANA system.
-     * 
-     * @param rischioSpecifico
-     *     {@link vdm.namespaces.inscanindicerischio.RischioSpecifico RischioSpecifico} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inscanindicerischio.RischioSpecifico RischioSpecifico} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.RischioSpecificoDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    RischioSpecificoDeleteFluentHelper deleteRischioSpecifico(
-        @Nonnull
-        final RischioSpecifico rischioSpecifico);
-
-    /**
      * Fetch multiple {@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio StoricoAttivitaRischio} entities.
      * 
      * @return
@@ -622,6 +780,8 @@ public interface InSCANIndiceRischioService
     /**
      * Fetch a single {@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio StoricoAttivitaRischio} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param data
      *     
      * @param idAttivita
@@ -634,7 +794,7 @@ public interface InSCANIndiceRischioService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio StoricoAttivitaRischio} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischioByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    StoricoAttivitaRischioByKeyFluentHelper getStoricoAttivitaRischioByKey(final String idAttivita, final String idRischio, final String data, final String ora);
+    StoricoAttivitaRischioByKeyFluentHelper getStoricoAttivitaRischioByKey(final String companyCode, final String idAttivita, final String idRischio, final String data, final String ora);
 
     /**
      * Create a new {@link vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio StoricoAttivitaRischio} entity and save it to the S/4HANA system.
@@ -687,6 +847,8 @@ public interface InSCANIndiceRischioService
     /**
      * Fetch a single {@link vdm.namespaces.inscanindicerischio.StoricoCoefficientiCorrettivi StoricoCoefficientiCorrettivi} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param data
      *     
      * @param idInserimento
@@ -697,7 +859,7 @@ public interface InSCANIndiceRischioService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanindicerischio.StoricoCoefficientiCorrettivi StoricoCoefficientiCorrettivi} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.StoricoCoefficientiCorrettiviByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    StoricoCoefficientiCorrettiviByKeyFluentHelper getStoricoCoefficientiCorrettiviByKey(final Integer idInserimento, final String data, final String ora);
+    StoricoCoefficientiCorrettiviByKeyFluentHelper getStoricoCoefficientiCorrettiviByKey(final String companyCode, final Integer idInserimento, final String data, final String ora);
 
     /**
      * Create a new {@link vdm.namespaces.inscanindicerischio.StoricoCoefficientiCorrettivi StoricoCoefficientiCorrettivi} entity and save it to the S/4HANA system.
@@ -750,6 +912,8 @@ public interface InSCANIndiceRischioService
     /**
      * Fetch a single {@link vdm.namespaces.inscanindicerischio.StoricoImpianto StoricoImpianto} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param data
      *     
      * @param idImpianto
@@ -760,7 +924,7 @@ public interface InSCANIndiceRischioService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanindicerischio.StoricoImpianto StoricoImpianto} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.StoricoImpiantoByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    StoricoImpiantoByKeyFluentHelper getStoricoImpiantoByKey(final String idImpianto, final String data, final String ora);
+    StoricoImpiantoByKeyFluentHelper getStoricoImpiantoByKey(final String companyCode, final String idImpianto, final String data, final String ora);
 
     /**
      * Create a new {@link vdm.namespaces.inscanindicerischio.StoricoImpianto StoricoImpianto} entity and save it to the S/4HANA system.
@@ -813,6 +977,8 @@ public interface InSCANIndiceRischioService
     /**
      * Fetch a single {@link vdm.namespaces.inscanindicerischio.StoricoRischio StoricoRischio} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param oraAttivazione
      *     
      * @param statoRischio
@@ -825,7 +991,7 @@ public interface InSCANIndiceRischioService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanindicerischio.StoricoRischio StoricoRischio} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.StoricoRischioByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    StoricoRischioByKeyFluentHelper getStoricoRischioByKey(final String idRischio, final String dataAttivazione, final String oraAttivazione, final String statoRischio);
+    StoricoRischioByKeyFluentHelper getStoricoRischioByKey(final String companyCode, final String idRischio, final String dataAttivazione, final String oraAttivazione, final String statoRischio);
 
     /**
      * Create a new {@link vdm.namespaces.inscanindicerischio.StoricoRischio StoricoRischio} entity and save it to the S/4HANA system.
@@ -865,6 +1031,132 @@ public interface InSCANIndiceRischioService
     StoricoRischioDeleteFluentHelper deleteStoricoRischio(
         @Nonnull
         final StoricoRischio storicoRischio);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.JoinCoefficientiFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinCoefficientiFluentHelper getAllJoinCoefficienti();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entity using key fields.
+     * 
+     * @param companyCode
+     *     
+     * @param id_Tab
+     *     
+     * @param id_Coeff
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.JoinCoefficientiByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinCoefficientiByKeyFluentHelper getJoinCoefficientiByKey(final String companyCode, final String id_Tab, final String id_Coeff);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entity and save it to the S/4HANA system.
+     * 
+     * @param joinCoefficienti
+     *     {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.JoinCoefficientiCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinCoefficientiCreateFluentHelper createJoinCoefficienti(
+        @Nonnull
+        final JoinCoefficienti joinCoefficienti);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entity and save it to the S/4HANA system.
+     * 
+     * @param joinCoefficienti
+     *     {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.JoinCoefficientiUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinCoefficientiUpdateFluentHelper updateJoinCoefficienti(
+        @Nonnull
+        final JoinCoefficienti joinCoefficienti);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entity in the S/4HANA system.
+     * 
+     * @param joinCoefficienti
+     *     {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.JoinCoefficientiDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinCoefficientiDeleteFluentHelper deleteJoinCoefficienti(
+        @Nonnull
+        final JoinCoefficienti joinCoefficienti);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.JoinRischioFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinRischioFluentHelper getAllJoinRischio();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entity using key fields.
+     * 
+     * @param companyCode
+     *     
+     * @param idRischio
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.JoinRischioByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinRischioByKeyFluentHelper getJoinRischioByKey(final String idRischio, final String companyCode, final String language_key);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entity and save it to the S/4HANA system.
+     * 
+     * @param joinRischio
+     *     {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.JoinRischioCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinRischioCreateFluentHelper createJoinRischio(
+        @Nonnull
+        final JoinRischio joinRischio);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entity and save it to the S/4HANA system.
+     * 
+     * @param joinRischio
+     *     {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.JoinRischioUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinRischioUpdateFluentHelper updateJoinRischio(
+        @Nonnull
+        final JoinRischio joinRischio);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entity in the S/4HANA system.
+     * 
+     * @param joinRischio
+     *     {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entity. To perform execution, call the {@link vdm.namespaces.inscanindicerischio.JoinRischioDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinRischioDeleteFluentHelper deleteJoinRischio(
+        @Nonnull
+        final JoinRischio joinRischio);
 
     /**
      * Fetch multiple {@link vdm.namespaces.inscanindicerischio.ViewParte ViewParte} entities.

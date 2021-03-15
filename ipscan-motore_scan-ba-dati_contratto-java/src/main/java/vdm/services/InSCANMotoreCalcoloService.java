@@ -28,6 +28,12 @@ import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresaRischioSpecDe
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresaRischioSpecFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresaRischioSpecUpdateFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresaUpdateFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpecByKeyFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpecCreateFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpecDeleteFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpecFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpecUpdateFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa;
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativaByKeyFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativaCreateFluentHelper;
@@ -46,6 +52,12 @@ import vdm.namespaces.inscanmotorecalcolo.IndiciNonConformitaCreateFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.IndiciNonConformitaDeleteFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.IndiciNonConformitaFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.IndiciNonConformitaUpdateFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.MatchingIndex;
+import vdm.namespaces.inscanmotorecalcolo.MatchingIndexByKeyFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.MatchingIndexCreateFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.MatchingIndexDeleteFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.MatchingIndexFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.MatchingIndexUpdateFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaPrepostiByKeyFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaPrepostiCreateFluentHelper;
@@ -58,6 +70,12 @@ import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativaCreateFluen
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativaDeleteFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativaFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativaUpdateFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.NonConformityIndex;
+import vdm.namespaces.inscanmotorecalcolo.NonConformityIndexByKeyFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.NonConformityIndexCreateFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.NonConformityIndexDeleteFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.NonConformityIndexFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.NonConformityIndexUpdateFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli;
 import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliByKeyFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliCreateFluentHelper;
@@ -76,6 +94,12 @@ import vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUOCreateFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUODeleteFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUOFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUOUpdateFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.OreLavorateUO;
+import vdm.namespaces.inscanmotorecalcolo.OreLavorateUOByKeyFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.OreLavorateUOCreateFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.OreLavorateUODeleteFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.OreLavorateUOFluentHelper;
+import vdm.namespaces.inscanmotorecalcolo.OreLavorateUOUpdateFluentHelper;
 import vdm.namespaces.inscanmotorecalcolo.SafetyIndex;
 import vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE;
 import vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUEByKeyFluentHelper;
@@ -109,7 +133,7 @@ public interface InSCANMotoreCalcoloService
      * If no other path was provided via the {@link #withServicePath(String)} method, this is the default service path used to access the endpoint.
      * 
      */
-    String DEFAULT_SERVICE_PATH = "/v1/in_SCAN_Motore_Calcolo";
+    String DEFAULT_SERVICE_PATH = "/in_SCAN_Motore_Calcolo";
 
     /**
      * Overrides the default service path and returns a new service instance with the specified service path. Also adjusts the respective entity URLs.
@@ -125,6 +149,69 @@ public interface InSCANMotoreCalcoloService
         final String servicePath);
 
     /**
+     * Fetch multiple {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndexFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    NonConformityIndexFluentHelper getAllNonConformityIndex();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity using key fields.
+     * 
+     * @param companyCode
+     *     
+     * @param codTipoIndice
+     *     
+     * @param soggetto_controllo
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndexByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    NonConformityIndexByKeyFluentHelper getNonConformityIndexByKey(final String companyCode, final String soggetto_controllo, final String codTipoIndice);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity and save it to the S/4HANA system.
+     * 
+     * @param nonConformityIndex
+     *     {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndexCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    NonConformityIndexCreateFluentHelper createNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity and save it to the S/4HANA system.
+     * 
+     * @param nonConformityIndex
+     *     {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndexUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    NonConformityIndexUpdateFluentHelper updateNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity in the S/4HANA system.
+     * 
+     * @param nonConformityIndex
+     *     {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndex NonConformityIndex} entity. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.NonConformityIndexDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    NonConformityIndexDeleteFluentHelper deleteNonConformityIndex(
+        @Nonnull
+        final NonConformityIndex nonConformityIndex);
+
+    /**
      * Fetch multiple {@link vdm.namespaces.inscanmotorecalcolo.CqiImpresa CqiImpresa} entities.
      * 
      * @return
@@ -136,6 +223,8 @@ public interface InSCANMotoreCalcoloService
     /**
      * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.CqiImpresa CqiImpresa} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param impresa
      *     
      * @param contratto
@@ -144,7 +233,7 @@ public interface InSCANMotoreCalcoloService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.CqiImpresa CqiImpresa} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.CqiImpresaByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CqiImpresaByKeyFluentHelper getCqiImpresaByKey(final String impresa, final String contratto);
+    CqiImpresaByKeyFluentHelper getCqiImpresaByKey(final String companyCode, final String impresa, final String contratto);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.CqiImpresa CqiImpresa} entity and save it to the S/4HANA system.
@@ -197,6 +286,8 @@ public interface InSCANMotoreCalcoloService
     /**
      * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresa FrequenzaInfortuniImpresa} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param soggetto_controllo
      *     
      * @param data
@@ -205,7 +296,7 @@ public interface InSCANMotoreCalcoloService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresa FrequenzaInfortuniImpresa} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresaByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    FrequenzaInfortuniImpresaByKeyFluentHelper getFrequenzaInfortuniImpresaByKey(final String soggetto_controllo, final String data);
+    FrequenzaInfortuniImpresaByKeyFluentHelper getFrequenzaInfortuniImpresaByKey(final String companyCode, final String soggetto_controllo, final String data);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresa FrequenzaInfortuniImpresa} entity and save it to the S/4HANA system.
@@ -258,6 +349,8 @@ public interface InSCANMotoreCalcoloService
     /**
      * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresaRischioSpec FrequenzaInfortuniImpresaRischioSpec} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param soggetto_controllo
      *     
      * @param data
@@ -268,7 +361,7 @@ public interface InSCANMotoreCalcoloService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresaRischioSpec FrequenzaInfortuniImpresaRischioSpec} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresaRischioSpecByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    FrequenzaInfortuniImpresaRischioSpecByKeyFluentHelper getFrequenzaInfortuniImpresaRischioSpecByKey(final String soggetto_controllo, final String rischioSpecifico, final String data);
+    FrequenzaInfortuniImpresaRischioSpecByKeyFluentHelper getFrequenzaInfortuniImpresaRischioSpecByKey(final String companyCode, final String soggetto_controllo, final String rischioSpecifico, final String data);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniImpresaRischioSpec FrequenzaInfortuniImpresaRischioSpec} entity and save it to the S/4HANA system.
@@ -310,6 +403,71 @@ public interface InSCANMotoreCalcoloService
         final FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniImpresaRischioSpec);
 
     /**
+     * Fetch multiple {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpecFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    FrequenzaInfortuniUORischioSpecFluentHelper getAllFrequenzaInfortuniUORischioSpec();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity using key fields.
+     * 
+     * @param companyCode
+     *     
+     * @param data
+     *     
+     * @param rischioSpecifico
+     *     
+     * @param unitaOperativa
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpecByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    FrequenzaInfortuniUORischioSpecByKeyFluentHelper getFrequenzaInfortuniUORischioSpecByKey(final String companyCode, final String unitaOperativa, final String rischioSpecifico, final String data);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity and save it to the S/4HANA system.
+     * 
+     * @param frequenzaInfortuniUORischioSpec
+     *     {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpecCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    FrequenzaInfortuniUORischioSpecCreateFluentHelper createFrequenzaInfortuniUORischioSpec(
+        @Nonnull
+        final FrequenzaInfortuniUORischioSpec frequenzaInfortuniUORischioSpec);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity and save it to the S/4HANA system.
+     * 
+     * @param frequenzaInfortuniUORischioSpec
+     *     {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpecUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    FrequenzaInfortuniUORischioSpecUpdateFluentHelper updateFrequenzaInfortuniUORischioSpec(
+        @Nonnull
+        final FrequenzaInfortuniUORischioSpec frequenzaInfortuniUORischioSpec);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity in the S/4HANA system.
+     * 
+     * @param frequenzaInfortuniUORischioSpec
+     *     {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec FrequenzaInfortuniUORischioSpec} entity. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpecDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    FrequenzaInfortuniUORischioSpecDeleteFluentHelper deleteFrequenzaInfortuniUORischioSpec(
+        @Nonnull
+        final FrequenzaInfortuniUORischioSpec frequenzaInfortuniUORischioSpec);
+
+    /**
      * Fetch multiple {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa FrequenzaInfortuniUnitaOperativa} entities.
      * 
      * @return
@@ -321,6 +479,8 @@ public interface InSCANMotoreCalcoloService
     /**
      * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa FrequenzaInfortuniUnitaOperativa} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param data
      *     
      * @param unitaOperativa
@@ -329,7 +489,7 @@ public interface InSCANMotoreCalcoloService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa FrequenzaInfortuniUnitaOperativa} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativaByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    FrequenzaInfortuniUnitaOperativaByKeyFluentHelper getFrequenzaInfortuniUnitaOperativaByKey(final String unitaOperativa, final String data);
+    FrequenzaInfortuniUnitaOperativaByKeyFluentHelper getFrequenzaInfortuniUnitaOperativaByKey(final String companyCode, final String unitaOperativa, final String data);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa FrequenzaInfortuniUnitaOperativa} entity and save it to the S/4HANA system.
@@ -382,6 +542,8 @@ public interface InSCANMotoreCalcoloService
     /**
      * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni IndiceRischioInfortuni} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param soggetto_controllo
      *     
      * @param data
@@ -390,7 +552,7 @@ public interface InSCANMotoreCalcoloService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni IndiceRischioInfortuni} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuniByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    IndiceRischioInfortuniByKeyFluentHelper getIndiceRischioInfortuniByKey(final String soggetto_controllo, final String data);
+    IndiceRischioInfortuniByKeyFluentHelper getIndiceRischioInfortuniByKey(final String companyCode, final String soggetto_controllo, final String data);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni IndiceRischioInfortuni} entity and save it to the S/4HANA system.
@@ -443,13 +605,15 @@ public interface InSCANMotoreCalcoloService
     /**
      * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita IndiciNonConformita} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param soggetto_controllo
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita IndiciNonConformita} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformitaByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    IndiciNonConformitaByKeyFluentHelper getIndiciNonConformitaByKey(final String soggetto_controllo);
+    IndiciNonConformitaByKeyFluentHelper getIndiciNonConformitaByKey(final String companyCode, final String soggetto_controllo);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.IndiciNonConformita IndiciNonConformita} entity and save it to the S/4HANA system.
@@ -491,6 +655,69 @@ public interface InSCANMotoreCalcoloService
         final IndiciNonConformita indiciNonConformita);
 
     /**
+     * Fetch multiple {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndexFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    MatchingIndexFluentHelper getAllMatchingIndex();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity using key fields.
+     * 
+     * @param companyCode
+     *     
+     * @param idCantiere
+     *     
+     * @param idControllore
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndexByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    MatchingIndexByKeyFluentHelper getMatchingIndexByKey(final String companyCode, final String idCantiere, final String idControllore);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity and save it to the S/4HANA system.
+     * 
+     * @param matchingIndex
+     *     {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndexCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    MatchingIndexCreateFluentHelper createMatchingIndex(
+        @Nonnull
+        final MatchingIndex matchingIndex);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity and save it to the S/4HANA system.
+     * 
+     * @param matchingIndex
+     *     {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndexUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    MatchingIndexUpdateFluentHelper updateMatchingIndex(
+        @Nonnull
+        final MatchingIndex matchingIndex);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity in the S/4HANA system.
+     * 
+     * @param matchingIndex
+     *     {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndex MatchingIndex} entity. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.MatchingIndexDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    MatchingIndexDeleteFluentHelper deleteMatchingIndex(
+        @Nonnull
+        final MatchingIndex matchingIndex);
+
+    /**
      * Fetch multiple {@link vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti NonConformitaPreposti} entities.
      * 
      * @return
@@ -502,13 +729,15 @@ public interface InSCANMotoreCalcoloService
     /**
      * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti NonConformitaPreposti} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param preposto
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti NonConformitaPreposti} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.NonConformitaPrepostiByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    NonConformitaPrepostiByKeyFluentHelper getNonConformitaPrepostiByKey(final String preposto);
+    NonConformitaPrepostiByKeyFluentHelper getNonConformitaPrepostiByKey(final String companyCode, final String preposto);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti NonConformitaPreposti} entity and save it to the S/4HANA system.
@@ -561,6 +790,8 @@ public interface InSCANMotoreCalcoloService
     /**
      * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa NonConformitaUnitaOperativa} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param rischioSpecifico
      *     
      * @param unitaOperativa
@@ -569,7 +800,7 @@ public interface InSCANMotoreCalcoloService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa NonConformitaUnitaOperativa} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativaByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    NonConformitaUnitaOperativaByKeyFluentHelper getNonConformitaUnitaOperativaByKey(final String unitaOperativa, final String rischioSpecifico);
+    NonConformitaUnitaOperativaByKeyFluentHelper getNonConformitaUnitaOperativaByKey(final String companyCode, final String unitaOperativa, final String rischioSpecifico);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa NonConformitaUnitaOperativa} entity and save it to the S/4HANA system.
@@ -622,6 +853,8 @@ public interface InSCANMotoreCalcoloService
     /**
      * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli NumeroMinimoControlli} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param soggetto_controllo
      *     
      * @param contratto
@@ -632,7 +865,7 @@ public interface InSCANMotoreCalcoloService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli NumeroMinimoControlli} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    NumeroMinimoControlliByKeyFluentHelper getNumeroMinimoControlliByKey(final String soggetto_controllo, final String contratto, final String gruppoMerceologico);
+    NumeroMinimoControlliByKeyFluentHelper getNumeroMinimoControlliByKey(final String companyCode, final String soggetto_controllo, final String contratto, final String gruppoMerceologico);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli NumeroMinimoControlli} entity and save it to the S/4HANA system.
@@ -685,6 +918,8 @@ public interface InSCANMotoreCalcoloService
     /**
      * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire NumeroMinimoControlliDaEseguire} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param soggetto_controllo
      *     
      * @param contratto
@@ -693,7 +928,7 @@ public interface InSCANMotoreCalcoloService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire NumeroMinimoControlliDaEseguire} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguireByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    NumeroMinimoControlliDaEseguireByKeyFluentHelper getNumeroMinimoControlliDaEseguireByKey(final String soggetto_controllo, final String contratto);
+    NumeroMinimoControlliDaEseguireByKeyFluentHelper getNumeroMinimoControlliDaEseguireByKey(final String companyCode, final String soggetto_controllo, final String contratto);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire NumeroMinimoControlliDaEseguire} entity and save it to the S/4HANA system.
@@ -746,13 +981,15 @@ public interface InSCANMotoreCalcoloService
     /**
      * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUO NumeroOperativiUO} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param unitaOperativa
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUO NumeroOperativiUO} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUOByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    NumeroOperativiUOByKeyFluentHelper getNumeroOperativiUOByKey(final String unitaOperativa);
+    NumeroOperativiUOByKeyFluentHelper getNumeroOperativiUOByKey(final String companyCode, final String unitaOperativa);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUO NumeroOperativiUO} entity and save it to the S/4HANA system.
@@ -794,6 +1031,69 @@ public interface InSCANMotoreCalcoloService
         final NumeroOperativiUO numeroOperativiUO);
 
     /**
+     * Fetch multiple {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUOFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    OreLavorateUOFluentHelper getAllOreLavorateUO();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity using key fields.
+     * 
+     * @param companyCode
+     *     
+     * @param annoMeseCaricamento
+     *     
+     * @param unitaOperativa
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUOByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    OreLavorateUOByKeyFluentHelper getOreLavorateUOByKey(final String companyCode, final String unitaOperativa, final String annoMeseCaricamento);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity and save it to the S/4HANA system.
+     * 
+     * @param oreLavorateUO
+     *     {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUOCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    OreLavorateUOCreateFluentHelper createOreLavorateUO(
+        @Nonnull
+        final OreLavorateUO oreLavorateUO);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity and save it to the S/4HANA system.
+     * 
+     * @param oreLavorateUO
+     *     {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUOUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    OreLavorateUOUpdateFluentHelper updateOreLavorateUO(
+        @Nonnull
+        final OreLavorateUO oreLavorateUO);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity in the S/4HANA system.
+     * 
+     * @param oreLavorateUO
+     *     {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUO OreLavorateUO} entity. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.OreLavorateUODeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    OreLavorateUODeleteFluentHelper deleteOreLavorateUO(
+        @Nonnull
+        final OreLavorateUO oreLavorateUO);
+
+    /**
      * Fetch multiple {@link vdm.namespaces.inscanmotorecalcolo.SafetyIndex SafetyIndex} entities.
      * 
      * @return
@@ -805,13 +1105,15 @@ public interface InSCANMotoreCalcoloService
     /**
      * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.SafetyIndex SafetyIndex} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param impresa
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.SafetyIndex SafetyIndex} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    SafetyIndexByKeyFluentHelper getSafetyIndexByKey(final String impresa);
+    SafetyIndexByKeyFluentHelper getSafetyIndexByKey(final String companyCode, final String impresa);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.SafetyIndex SafetyIndex} entity and save it to the S/4HANA system.
@@ -864,6 +1166,8 @@ public interface InSCANMotoreCalcoloService
     /**
      * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE SafetyIndexAnnuiUE} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param dataEstrazionea
      *     
      * @param unitaOperativa
@@ -872,7 +1176,7 @@ public interface InSCANMotoreCalcoloService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE SafetyIndexAnnuiUE} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUEByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    SafetyIndexAnnuiUEByKeyFluentHelper getSafetyIndexAnnuiUEByKey(final String unitaOperativa, final String dataEstrazionea);
+    SafetyIndexAnnuiUEByKeyFluentHelper getSafetyIndexAnnuiUEByKey(final String companyCode, final String unitaOperativa, final String dataEstrazionea);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexAnnuiUE SafetyIndexAnnuiUE} entity and save it to the S/4HANA system.
@@ -925,13 +1229,15 @@ public interface InSCANMotoreCalcoloService
     /**
      * Fetch a single {@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexEnel SafetyIndexEnel} entity using key fields.
      * 
+     * @param companyCode
+     *     
      * @param unitaOperativa
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexEnel SafetyIndexEnel} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexEnelByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    SafetyIndexEnelByKeyFluentHelper getSafetyIndexEnelByKey(final String unitaOperativa);
+    SafetyIndexEnelByKeyFluentHelper getSafetyIndexEnelByKey(final String companyCode, final String unitaOperativa);
 
     /**
      * Create a new {@link vdm.namespaces.inscanmotorecalcolo.SafetyIndexEnel SafetyIndexEnel} entity and save it to the S/4HANA system.

@@ -21,7 +21,7 @@ import vdm.namespaces.inscancontrolli.OpzioniChiusuraControllo;
  * <li>{@link vdm.namespaces.inscancontrolli.OpzioniChiusuraControllo#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.OpzioniChiusuraControllo#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.OpzioniChiusuraControllo#MODIFIED_BY MODIFIED_BY}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.OpzioniChiusuraControllo#LINGUA LINGUA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.OpzioniChiusuraControllo#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.OpzioniChiusuraControllo#CODICE CODICE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.OpzioniChiusuraControllo#DEFINIZIONE DEFINIZIONE}</li>
  * </ul>

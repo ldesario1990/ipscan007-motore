@@ -28,6 +28,8 @@ public class CqiImpresaByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscanmotorecalcolo.CqiImpresa CqiImpresa} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param impresa
      *     
      * @param contratto
@@ -37,8 +39,9 @@ public class CqiImpresaByKeyFluentHelper
      */
     public CqiImpresaByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String impresa, final String contratto) {
+        final String servicePath, final String companyCode, final String impresa, final String contratto) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("impresa", impresa);
         this.key.put("contratto", contratto);
     }

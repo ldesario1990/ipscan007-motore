@@ -30,16 +30,16 @@ public class StatoCantiereByKeyFluentHelper
      * 
      * @param id_stato_cantiere
      *     
-     * @param lingua
-     *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code StatoCantiere}
+     * @param language_key
+     *     
      */
     public StatoCantiereByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String lingua, final String id_stato_cantiere) {
+        final String servicePath, final String language_key, final String id_stato_cantiere) {
         super(servicePath);
-        this.key.put("lingua", lingua);
+        this.key.put("language_key", language_key);
         this.key.put("id_stato_cantiere", id_stato_cantiere);
     }
 

@@ -70,6 +70,23 @@ public class RipresaDatiStorico
     }
     ;
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @return
+     *     The companyCode contained in this entity.
+     */
+    @Key
+    @SerializedName("companyCode")
+    @JsonProperty("companyCode")
+    @Nullable
+    @ODataField(odataName = "companyCode")
+    private String companyCode;
+    /**
+     * Use with available fluent helpers to apply the <b>companyCode</b> field to query operations.
+     * 
+     */
+    public final static RipresaDatiStoricoField<String> COMPANY_CODE = new RipresaDatiStoricoField<String>("companyCode");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 12 <p>Original property name from the Odata EDM: <b>codiceSap</b></p>
      * 
      * @return
@@ -437,6 +454,19 @@ public class RipresaDatiStorico
     }
 
     /**
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>companyCode</b></p>
+     * 
+     * @param companyCode
+     *     The companyCode to set.
+     */
+    public void setCompanyCode(
+        @Nullable
+        final String companyCode) {
+        rememberChangedField("companyCode", this.companyCode);
+        this.companyCode = companyCode;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 12 <p>Original property name from the Odata EDM: <b>codiceSap</b></p>
      * 
      * @param codiceSap
@@ -731,6 +761,7 @@ public class RipresaDatiStorico
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
+        result.put("companyCode", getCompanyCode());
         result.put("codiceSap", getCodiceSap());
         result.put("contratto", getContratto());
         result.put("partitaIva", getPartitaIva());
@@ -742,6 +773,7 @@ public class RipresaDatiStorico
     @Override
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
+        values.put("companyCode", getCompanyCode());
         values.put("codiceSap", getCodiceSap());
         values.put("contratto", getContratto());
         values.put("partitaIva", getPartitaIva());
@@ -772,6 +804,12 @@ public class RipresaDatiStorico
         final Map<String, Object> values = Maps.newHashMap(inputValues);
         // simple properties
         {
+            if (values.containsKey("companyCode")) {
+                final Object value = values.remove("companyCode");
+                if ((value == null)||(!value.equals(getCompanyCode()))) {
+                    setCompanyCode(((String) value));
+                }
+            }
             if (values.containsKey("codiceSap")) {
                 final Object value = values.remove("codiceSap");
                 if ((value == null)||(!value.equals(getCodiceSap()))) {

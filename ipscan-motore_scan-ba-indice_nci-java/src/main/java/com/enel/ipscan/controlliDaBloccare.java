@@ -20,6 +20,7 @@ import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
 
+import com.enel.ipscan.connection.DestSingleton;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext; 
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
@@ -132,7 +133,8 @@ public class controlliDaBloccare extends HttpServlet {
 		            
 		            try{
 		            	// Modifico lo stato del controllo a DB	
-						new DefaultInSCANControlliService().updateControllo(oControllo).modifyingEntity().execute(new ErpConfigContext("destinazioneControlli"));
+						new DefaultInSCANControlliService().updateControllo(oControllo).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+						// new DefaultInSCANControlliService().updateControllo(oControllo).modifyingEntity().execute(new ErpConfigContext("destinazioneControlli"));
 					    sJobOutput += "Stato del controllo " + listaControlli.get(i).getId_controllo() + " modificato in BO. \n";
 							
 					    // Se sono riuscito a modificare lo stato del controllo allora faccio insert in storico
@@ -146,7 +148,8 @@ public class controlliDaBloccare extends HttpServlet {
 						    nuovoStoricoControllo.setControllore(listaControlli.get(i).getControllore());
 						    nuovoStoricoControllo.setTipoControllo(listaControlli.get(i).getTipo());
 						
-						    new DefaultInSCANControlliService().createStoricoStatiControllo(nuovoStoricoControllo).execute(new ErpConfigContext("destinazioneControlli"));
+						    new DefaultInSCANControlliService().createStoricoStatiControllo(nuovoStoricoControllo).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+						    // new DefaultInSCANControlliService().createStoricoStatiControllo(nuovoStoricoControllo).execute(new ErpConfigContext("destinazioneControlli"));
 						    sJobOutput += "Storico del controllo " + listaControlli.get(i).getId_controllo() + "inert correttaemnte. \n";
 					    }
 					    catch(ODataException erroreUpdate){
@@ -157,7 +160,8 @@ public class controlliDaBloccare extends HttpServlet {
           
 					    final List<Cantiere> listaCantieri = servizioCantieri.getAllCantiere().select()
 					         .filter(Cantiere.ID_CANTIERE.eq( listaControlli.get(i).getId_cantiere() ))
-						     .execute(new ErpConfigContext("destinazioneCantieri"));
+						     .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+						     //.execute(new ErpConfigContext("destinazioneCantieri"));
 						
 					   // Se ho estratto il cantiere corrispondente (al massimo 1 cantiere visto che ID è chiave, posizione 0)
 					   
@@ -171,7 +175,8 @@ public class controlliDaBloccare extends HttpServlet {
 						   
 						   // Modifico il cantiere a DB
 						   try {
-						   	new DefaultInSCANCantieriService().updateCantiere(listaCantieri.get(0)).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
+						   	new DefaultInSCANCantieriService().updateCantiere(listaCantieri.get(0)).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+						   	// new DefaultInSCANCantieriService().updateCantiere(listaCantieri.get(0)).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 						   	sJobOutput += "Cantiere " + listaCantieri.get(0).getId_cantiere() + " allineato. \n";
 						   }
 						   catch (ODataException erroreUpdate) {
@@ -205,7 +210,8 @@ public class controlliDaBloccare extends HttpServlet {
 		StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 		
 		// Preparo l'header della chimata di aggiornamento dello stato del JOB
-		HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+		HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 		HttpPut putRequest = new HttpPut(jobToUpdate);
 		putRequest.addHeader("content-type", "application/json");
 		putRequest.setEntity(requestBodyToString);
@@ -239,7 +245,8 @@ public class controlliDaBloccare extends HttpServlet {
 						Coefficienti.ID_COEFF.eq("timerContApp")
 				.or(	Coefficienti.ID_COEFF.eq("timerContVal")	)
 			)
-			.select().execute(new ErpConfigContext("destinazioneCoefficienti"));
+			.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+			// .select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 
 		}	
 		catch (ODataException erroreLetturaServizio) {
@@ -276,7 +283,8 @@ public class controlliDaBloccare extends HttpServlet {
 			listaControlli = servizioControlli.getAllUltimoStatoControllo().select()
 			.filter(UltimoStatoControllo.STATO_CONTROLLO.eq("RI").or(UltimoStatoControllo.STATO_CONTROLLO.eq("CO"))
 			.or(UltimoStatoControllo.STATO_CONTROLLO.eq("IA")))
-			.execute(new ErpConfigContext("destinazioneControlli"));
+			.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+			// .execute(new ErpConfigContext("destinazioneControlli"));
 		}	
 		catch (ODataException erroreLetturaServizio) {
 			// --- 

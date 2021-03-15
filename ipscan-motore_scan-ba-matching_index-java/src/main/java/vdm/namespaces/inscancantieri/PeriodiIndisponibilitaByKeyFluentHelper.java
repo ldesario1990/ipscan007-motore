@@ -32,11 +32,14 @@ public class PeriodiIndisponibilitaByKeyFluentHelper
      *     Service path to be used to fetch a single {@code PeriodiIndisponibilita}
      * @param idPeriodo
      *     
+     * @param company_code
+     *     
      */
     public PeriodiIndisponibilitaByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idPeriodo) {
+        final String servicePath, final String company_code, final String idPeriodo) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("idPeriodo", idPeriodo);
     }
 

@@ -15,8 +15,12 @@ import vdm.namespaces.inscanindicerischio.AttivitaRischio;
 import vdm.namespaces.inscanindicerischio.Coefficienti;
 import vdm.namespaces.inscanindicerischio.CoefficientiCorrettivi;
 import vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativa;
+import vdm.namespaces.inscanindicerischio.Descr_Coefficienti;
+import vdm.namespaces.inscanindicerischio.Descr_Rischio;
 import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI;
 import vdm.namespaces.inscanindicerischio.Impianto;
+import vdm.namespaces.inscanindicerischio.JoinCoefficienti;
+import vdm.namespaces.inscanindicerischio.JoinRischio;
 import vdm.namespaces.inscanindicerischio.Rischio;
 import vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio;
 import vdm.namespaces.inscanindicerischio.StoricoCoefficientiCorrettivi;
@@ -230,6 +234,84 @@ public interface InSCANIndiceRischioServiceBatchChangeSet
     InSCANIndiceRischioServiceBatchChangeSet deleteCoefficientiUnitaOperativa(
         @Nonnull
         final CoefficientiUnitaOperativa coefficientiUnitaOperativa);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entity and save it to the S/4HANA system.
+     * 
+     * @param descr_Coefficienti
+     *     {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANIndiceRischioServiceBatchChangeSet createDescr_Coefficienti(
+        @Nonnull
+        final Descr_Coefficienti descr_Coefficienti);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entity and save it to the S/4HANA system.
+     * 
+     * @param descr_Coefficienti
+     *     {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANIndiceRischioServiceBatchChangeSet updateDescr_Coefficienti(
+        @Nonnull
+        final Descr_Coefficienti descr_Coefficienti);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entity in the S/4HANA system.
+     * 
+     * @param descr_Coefficienti
+     *     {@link vdm.namespaces.inscanindicerischio.Descr_Coefficienti Descr_Coefficienti} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANIndiceRischioServiceBatchChangeSet deleteDescr_Coefficienti(
+        @Nonnull
+        final Descr_Coefficienti descr_Coefficienti);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entity and save it to the S/4HANA system.
+     * 
+     * @param descr_Rischio
+     *     {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANIndiceRischioServiceBatchChangeSet createDescr_Rischio(
+        @Nonnull
+        final Descr_Rischio descr_Rischio);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entity and save it to the S/4HANA system.
+     * 
+     * @param descr_Rischio
+     *     {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANIndiceRischioServiceBatchChangeSet updateDescr_Rischio(
+        @Nonnull
+        final Descr_Rischio descr_Rischio);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entity in the S/4HANA system.
+     * 
+     * @param descr_Rischio
+     *     {@link vdm.namespaces.inscanindicerischio.Descr_Rischio Descr_Rischio} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANIndiceRischioServiceBatchChangeSet deleteDescr_Rischio(
+        @Nonnull
+        final Descr_Rischio descr_Rischio);
 
     /**
      * Create a new {@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI FrequenzaCalcoloCSI} entity and save it to the S/4HANA system.
@@ -503,6 +585,84 @@ public interface InSCANIndiceRischioServiceBatchChangeSet
     InSCANIndiceRischioServiceBatchChangeSet deleteStoricoRischio(
         @Nonnull
         final StoricoRischio storicoRischio);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entity and save it to the S/4HANA system.
+     * 
+     * @param joinCoefficienti
+     *     {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANIndiceRischioServiceBatchChangeSet createJoinCoefficienti(
+        @Nonnull
+        final JoinCoefficienti joinCoefficienti);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entity and save it to the S/4HANA system.
+     * 
+     * @param joinCoefficienti
+     *     {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANIndiceRischioServiceBatchChangeSet updateJoinCoefficienti(
+        @Nonnull
+        final JoinCoefficienti joinCoefficienti);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entity in the S/4HANA system.
+     * 
+     * @param joinCoefficienti
+     *     {@link vdm.namespaces.inscanindicerischio.JoinCoefficienti JoinCoefficienti} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANIndiceRischioServiceBatchChangeSet deleteJoinCoefficienti(
+        @Nonnull
+        final JoinCoefficienti joinCoefficienti);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entity and save it to the S/4HANA system.
+     * 
+     * @param joinRischio
+     *     {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANIndiceRischioServiceBatchChangeSet createJoinRischio(
+        @Nonnull
+        final JoinRischio joinRischio);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entity and save it to the S/4HANA system.
+     * 
+     * @param joinRischio
+     *     {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANIndiceRischioServiceBatchChangeSet updateJoinRischio(
+        @Nonnull
+        final JoinRischio joinRischio);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entity in the S/4HANA system.
+     * 
+     * @param joinRischio
+     *     {@link vdm.namespaces.inscanindicerischio.JoinRischio JoinRischio} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANIndiceRischioServiceBatchChangeSet deleteJoinRischio(
+        @Nonnull
+        final JoinRischio joinRischio);
 
     /**
      * Create a new {@link vdm.namespaces.inscanindicerischio.ViewParte ViewParte} entity and save it to the S/4HANA system.

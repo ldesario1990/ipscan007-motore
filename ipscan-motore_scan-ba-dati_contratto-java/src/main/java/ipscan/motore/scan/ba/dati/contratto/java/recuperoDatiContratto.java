@@ -17,6 +17,7 @@ import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
 
+import ipscan.motore.scan.ba.dati.contratto.java.connection.DestSingleton;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext; 
 import com.sap.cloud.sdk.odatav2.connectivity.ODataQueryBuilder;
@@ -63,7 +64,8 @@ public class recuperoDatiContratto extends HttpServlet {
 		
 			final List<PuntiConsuntivatiPreventivati> contrattiECC = 
 				ODataQueryBuilder.withEntity("/sap/opu/odata/sap/ZSCAN_PUNTI_CONSUNTIVATI_SRV", "puntiConsuntivatiPreventivatiSet")
-				.build().execute(new ErpConfigContext("IPSCAN_HTTP_sap_contabile_ita_SCM")).asList(PuntiConsuntivatiPreventivati.class);
+				.build().execute(DestSingleton.getInstance().getErpHttpDestination("IPSCAN_HTTP_sap_contabile_ita_SCM")).asList(PuntiConsuntivatiPreventivati.class);
+				// execute(new ErpConfigContext("IPSCAN_HTTP_sap_contabile_ita_SCM")).asList(PuntiConsuntivatiPreventivati.class);
 				
 			// final List<PuntiConsuntivatiPreventivati> contrattiECC = new DefaultZSCANPUNTICONSUNTIVATISRVService()
 			// 	.getAllDatiCalcControlli().select()
@@ -93,12 +95,14 @@ public class recuperoDatiContratto extends HttpServlet {
 				
 				// Provo l'inserimento, in caso di errore faccio update del record
 				try {
-					new DefaultInSCANContrattiService().createDatiCalcControlli(contrattoDaInserire).execute(new ErpConfigContext("destinazioneContratti"));
+					new DefaultInSCANContrattiService().createDatiCalcControlli(contrattoDaInserire).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneContratti"));
+					// new DefaultInSCANContrattiService().createDatiCalcControlli(contrattoDaInserire).execute(new ErpConfigContext("destinazioneContratti"));
 					sJobOutput += "Contratto " + contrattoECC.getContratto() + "inserito correttamente \n";
 				} 
 				catch (ODataException erroreCreazione) {
 					try {
-						new DefaultInSCANContrattiService().updateDatiCalcControlli(contrattoDaInserire).modifyingEntity().execute(new ErpConfigContext("destinazioneContratti"));
+						new DefaultInSCANContrattiService().updateDatiCalcControlli(contrattoDaInserire).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneContratti"));
+						// new DefaultInSCANContrattiService().updateDatiCalcControlli(contrattoDaInserire).modifyingEntity().execute(new ErpConfigContext("destinazioneContratti"));
 						sJobOutput += "Contratto " + contrattoECC.getContratto() + "modificato correttamente \n";
 					}
 					catch (ODataException erroreUpdate) {
@@ -125,7 +129,8 @@ public class recuperoDatiContratto extends HttpServlet {
 		StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 		
 		// Preparo l'header della chimata di aggiornamento dello stato del JOB
-		HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+		HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 		HttpPut putRequest = new HttpPut(jobToUpdate);
 		putRequest.addHeader("content-type", "application/json");
 		putRequest.setEntity(requestBodyToString);

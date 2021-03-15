@@ -21,6 +21,7 @@ import vdm.namespaces.inscancontrolli.StoricoStatiControllo;
  * <li>{@link vdm.namespaces.inscancontrolli.StoricoStatiControllo#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.StoricoStatiControllo#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.StoricoStatiControllo#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.StoricoStatiControllo#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.StoricoStatiControllo#ID_CONTROLLO ID_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.StoricoStatiControllo#STATO STATO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.StoricoStatiControllo#DATA DATA}</li>

@@ -21,6 +21,7 @@ import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire;
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire#SOGGETTO_CONTROLLO SOGGETTO_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire#CONTRATTO CONTRATTO}</li>
  * <li>{@link vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire#NUMERO_MINIMO_CONTROLLI NUMERO_MINIMO_CONTROLLI}</li>

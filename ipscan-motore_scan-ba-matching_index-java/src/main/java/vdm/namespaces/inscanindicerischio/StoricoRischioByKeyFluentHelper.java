@@ -28,6 +28,8 @@ public class StoricoRischioByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscanindicerischio.StoricoRischio StoricoRischio} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param oraAttivazione
      *     
      * @param servicePath
@@ -41,8 +43,9 @@ public class StoricoRischioByKeyFluentHelper
      */
     public StoricoRischioByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idRischio, final String dataAttivazione, final String oraAttivazione, final String statoRischio) {
+        final String servicePath, final String companyCode, final String idRischio, final String dataAttivazione, final String oraAttivazione, final String statoRischio) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("idRischio", idRischio);
         this.key.put("dataAttivazione", dataAttivazione);
         this.key.put("oraAttivazione", oraAttivazione);

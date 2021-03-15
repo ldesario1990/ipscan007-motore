@@ -17,9 +17,14 @@ import vdm.namespaces.inscancontratti.ContrattiTemplate;
  * 
  * <p>Available instances:
  * <ul>
+ * <li>{@link vdm.namespaces.inscancontratti.ContrattiTemplate#CREATED_AT CREATED_AT}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.ContrattiTemplate#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.ContrattiTemplate#MODIFIED_AT MODIFIED_AT}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.ContrattiTemplate#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontratti.ContrattiTemplate#ID_CONTRATTO ID_CONTRATTO}</li>
  * <li>{@link vdm.namespaces.inscancontratti.ContrattiTemplate#ID_TEMPLATE ID_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscancontratti.ContrattiTemplate#FLAG_ATTIVAZIONE FLAG_ATTIVAZIONE}</li>
+ * <li>{@link vdm.namespaces.inscancontratti.ContrattiTemplate#ID_TIPOLOGIA ID_TIPOLOGIA}</li>
  * </ul>
  * 
  */

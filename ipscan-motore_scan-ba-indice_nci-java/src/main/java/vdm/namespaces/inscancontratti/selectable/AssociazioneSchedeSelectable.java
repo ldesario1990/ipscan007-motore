@@ -22,7 +22,6 @@ import vdm.namespaces.inscancontratti.AssociazioneSchede;
  * <li>{@link vdm.namespaces.inscancontratti.AssociazioneSchede#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontratti.AssociazioneSchede#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontratti.AssociazioneSchede#ID_TIPOLOGIA ID_TIPOLOGIA}</li>
- * <li>{@link vdm.namespaces.inscancontratti.AssociazioneSchede#DESCRIZIONE DESCRIZIONE}</li>
  * <li>{@link vdm.namespaces.inscancontratti.AssociazioneSchede#IPSCAN IPSCAN}</li>
  * <li>{@link vdm.namespaces.inscancontratti.AssociazioneSchede#IPQCAN IPQCAN}</li>
  * </ul>

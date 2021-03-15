@@ -14,6 +14,7 @@ import vdm.namespaces.inscanchecklist.ConfigurazioneTemplate;
 import vdm.namespaces.inscanchecklist.DettaglioDomanda;
 import vdm.namespaces.inscanchecklist.Domanda;
 import vdm.namespaces.inscanchecklist.Profilo;
+import vdm.namespaces.inscanchecklist.Raggruppamento;
 import vdm.namespaces.inscanchecklist.Stato;
 import vdm.namespaces.inscanchecklist.Template;
 import vdm.namespaces.inscanchecklist.TemplateDomanda;
@@ -187,6 +188,45 @@ public interface InSCANCheckListServiceBatchChangeSet
     InSCANCheckListServiceBatchChangeSet deleteProfilo(
         @Nonnull
         final Profilo profilo);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entity and save it to the S/4HANA system.
+     * 
+     * @param raggruppamento
+     *     {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCheckListServiceBatchChangeSet createRaggruppamento(
+        @Nonnull
+        final Raggruppamento raggruppamento);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entity and save it to the S/4HANA system.
+     * 
+     * @param raggruppamento
+     *     {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCheckListServiceBatchChangeSet updateRaggruppamento(
+        @Nonnull
+        final Raggruppamento raggruppamento);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entity in the S/4HANA system.
+     * 
+     * @param raggruppamento
+     *     {@link vdm.namespaces.inscanchecklist.Raggruppamento Raggruppamento} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANCheckListServiceBatchChangeSet deleteRaggruppamento(
+        @Nonnull
+        final Raggruppamento raggruppamento);
 
     /**
      * Create a new {@link vdm.namespaces.inscanchecklist.Stato Stato} entity and save it to the S/4HANA system.

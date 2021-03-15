@@ -21,7 +21,7 @@ import vdm.namespaces.inscancontrolli.Opzioni_TemplateNonEseguibile;
  * <li>{@link vdm.namespaces.inscancontrolli.Opzioni_TemplateNonEseguibile#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Opzioni_TemplateNonEseguibile#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Opzioni_TemplateNonEseguibile#MODIFIED_BY MODIFIED_BY}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.Opzioni_TemplateNonEseguibile#LINGUA LINGUA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Opzioni_TemplateNonEseguibile#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Opzioni_TemplateNonEseguibile#CODICE CODICE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Opzioni_TemplateNonEseguibile#DEFINIZIONE DEFINIZIONE}</li>
  * </ul>

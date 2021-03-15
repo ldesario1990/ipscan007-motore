@@ -21,6 +21,7 @@ import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI;
  * <li>{@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI#ID_FREQUENZA ID_FREQUENZA}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI#VALIDO_PER VALIDO_PER}</li>
  * <li>{@link vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI#SELEZIONATO SELEZIONATO}</li>

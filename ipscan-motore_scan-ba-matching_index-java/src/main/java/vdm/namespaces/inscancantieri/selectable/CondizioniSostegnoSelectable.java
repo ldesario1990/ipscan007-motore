@@ -21,12 +21,13 @@ import vdm.namespaces.inscancantieri.CondizioniSostegno;
  * <li>{@link vdm.namespaces.inscancantieri.CondizioniSostegno#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inscancantieri.CondizioniSostegno#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscancantieri.CondizioniSostegno#MODIFIED_BY MODIFIED_BY}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.CondizioniSostegno#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.CondizioniSostegno#ID_SOSTEGNO ID_SOSTEGNO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.CondizioniSostegno#ID_CODICE ID_CODICE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.CondizioniSostegno#TIPO_SOSTEGNO TIPO_SOSTEGNO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.CondizioniSostegno#RISPOSTA RISPOSTA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.CondizioniSostegno#NOTA NOTA}</li>
- * <li>{@link vdm.namespaces.inscancantieri.CondizioniSostegno#TO_ANAGRAFICA_CONDIZIONI_SOSTEGNO TO_ANAGRAFICA_CONDIZIONI_SOSTEGNO}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.CondizioniSostegno#TO_JOIN_ANAGRAFICA_CONDIZIONI_SOSTEGNO TO_JOIN_ANAGRAFICA_CONDIZIONI_SOSTEGNO}</li>
  * </ul>
  * 
  */

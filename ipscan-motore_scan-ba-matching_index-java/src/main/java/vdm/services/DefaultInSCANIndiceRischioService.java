@@ -40,23 +40,47 @@ import vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativaDeleteFluent
 import vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativaFluentHelper;
 import vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativaUpdateFluentHelper;
 import vdm.namespaces.inscanindicerischio.CoefficientiUpdateFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_Coefficienti;
+import vdm.namespaces.inscanindicerischio.Descr_CoefficientiByKeyFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_CoefficientiCreateFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_CoefficientiDeleteFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_CoefficientiFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_CoefficientiUpdateFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_Rischio;
+import vdm.namespaces.inscanindicerischio.Descr_RischioByKeyFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_RischioCreateFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_RischioDeleteFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_RischioFluentHelper;
+import vdm.namespaces.inscanindicerischio.Descr_RischioUpdateFluentHelper;
+import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI;
+import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSIByKeyFluentHelper;
+import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSICreateFluentHelper;
+import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSIDeleteFluentHelper;
+import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSIFluentHelper;
+import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSIUpdateFluentHelper;
 import vdm.namespaces.inscanindicerischio.Impianto;
 import vdm.namespaces.inscanindicerischio.ImpiantoByKeyFluentHelper;
 import vdm.namespaces.inscanindicerischio.ImpiantoCreateFluentHelper;
 import vdm.namespaces.inscanindicerischio.ImpiantoDeleteFluentHelper;
 import vdm.namespaces.inscanindicerischio.ImpiantoFluentHelper;
 import vdm.namespaces.inscanindicerischio.ImpiantoUpdateFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinCoefficienti;
+import vdm.namespaces.inscanindicerischio.JoinCoefficientiByKeyFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinCoefficientiCreateFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinCoefficientiDeleteFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinCoefficientiFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinCoefficientiUpdateFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinRischio;
+import vdm.namespaces.inscanindicerischio.JoinRischioByKeyFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinRischioCreateFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinRischioDeleteFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinRischioFluentHelper;
+import vdm.namespaces.inscanindicerischio.JoinRischioUpdateFluentHelper;
 import vdm.namespaces.inscanindicerischio.Rischio;
 import vdm.namespaces.inscanindicerischio.RischioByKeyFluentHelper;
 import vdm.namespaces.inscanindicerischio.RischioCreateFluentHelper;
 import vdm.namespaces.inscanindicerischio.RischioDeleteFluentHelper;
 import vdm.namespaces.inscanindicerischio.RischioFluentHelper;
-import vdm.namespaces.inscanindicerischio.RischioSpecifico;
-import vdm.namespaces.inscanindicerischio.RischioSpecificoByKeyFluentHelper;
-import vdm.namespaces.inscanindicerischio.RischioSpecificoCreateFluentHelper;
-import vdm.namespaces.inscanindicerischio.RischioSpecificoDeleteFluentHelper;
-import vdm.namespaces.inscanindicerischio.RischioSpecificoFluentHelper;
-import vdm.namespaces.inscanindicerischio.RischioSpecificoUpdateFluentHelper;
 import vdm.namespaces.inscanindicerischio.RischioUpdateFluentHelper;
 import vdm.namespaces.inscanindicerischio.StoricoAttivitaRischio;
 import vdm.namespaces.inscanindicerischio.StoricoAttivitaRischioByKeyFluentHelper;
@@ -197,8 +221,8 @@ public class DefaultInSCANIndiceRischioService
 
     @Override
     @Nonnull
-    public AttivitaRischioByKeyFluentHelper getAttivitaRischioByKey(final String idAttivita, final String idRischio) {
-        return new AttivitaRischioByKeyFluentHelper(servicePath, idAttivita, idRischio);
+    public AttivitaRischioByKeyFluentHelper getAttivitaRischioByKey(final String companyCode, final String idAttivita, final String idRischio) {
+        return new AttivitaRischioByKeyFluentHelper(servicePath, companyCode, idAttivita, idRischio);
     }
 
     @Override
@@ -233,8 +257,8 @@ public class DefaultInSCANIndiceRischioService
 
     @Override
     @Nonnull
-    public CoefficientiByKeyFluentHelper getCoefficientiByKey(final String id_Tab, final String id_Coeff) {
-        return new CoefficientiByKeyFluentHelper(servicePath, id_Tab, id_Coeff);
+    public CoefficientiByKeyFluentHelper getCoefficientiByKey(final String companyCode, final String id_Tab, final String id_Coeff) {
+        return new CoefficientiByKeyFluentHelper(servicePath, companyCode, id_Tab, id_Coeff);
     }
 
     @Override
@@ -269,8 +293,8 @@ public class DefaultInSCANIndiceRischioService
 
     @Override
     @Nonnull
-    public CoefficientiCorrettiviByKeyFluentHelper getCoefficientiCorrettiviByKey(final Integer idInserimento) {
-        return new CoefficientiCorrettiviByKeyFluentHelper(servicePath, idInserimento);
+    public CoefficientiCorrettiviByKeyFluentHelper getCoefficientiCorrettiviByKey(final String companyCode, final Integer idInserimento) {
+        return new CoefficientiCorrettiviByKeyFluentHelper(servicePath, companyCode, idInserimento);
     }
 
     @Override
@@ -305,8 +329,8 @@ public class DefaultInSCANIndiceRischioService
 
     @Override
     @Nonnull
-    public CoefficientiUnitaOperativaByKeyFluentHelper getCoefficientiUnitaOperativaByKey(final String id_Tab, final String id_Coeff) {
-        return new CoefficientiUnitaOperativaByKeyFluentHelper(servicePath, id_Tab, id_Coeff);
+    public CoefficientiUnitaOperativaByKeyFluentHelper getCoefficientiUnitaOperativaByKey(final String companyCode, final String id_Tab, final String id_Coeff) {
+        return new CoefficientiUnitaOperativaByKeyFluentHelper(servicePath, companyCode, id_Tab, id_Coeff);
     }
 
     @Override
@@ -335,14 +359,122 @@ public class DefaultInSCANIndiceRischioService
 
     @Override
     @Nonnull
+    public Descr_CoefficientiFluentHelper getAllDescr_Coefficienti() {
+        return new Descr_CoefficientiFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public Descr_CoefficientiByKeyFluentHelper getDescr_CoefficientiByKey(final String id_Tab, final String id_Coeff) {
+        return new Descr_CoefficientiByKeyFluentHelper(servicePath, id_Tab, id_Coeff);
+    }
+
+    @Override
+    @Nonnull
+    public Descr_CoefficientiCreateFluentHelper createDescr_Coefficienti(
+        @Nonnull
+        final Descr_Coefficienti descr_Coefficienti) {
+        return new Descr_CoefficientiCreateFluentHelper(servicePath, descr_Coefficienti);
+    }
+
+    @Override
+    @Nonnull
+    public Descr_CoefficientiUpdateFluentHelper updateDescr_Coefficienti(
+        @Nonnull
+        final Descr_Coefficienti descr_Coefficienti) {
+        return new Descr_CoefficientiUpdateFluentHelper(servicePath, descr_Coefficienti);
+    }
+
+    @Override
+    @Nonnull
+    public Descr_CoefficientiDeleteFluentHelper deleteDescr_Coefficienti(
+        @Nonnull
+        final Descr_Coefficienti descr_Coefficienti) {
+        return new Descr_CoefficientiDeleteFluentHelper(servicePath, descr_Coefficienti);
+    }
+
+    @Override
+    @Nonnull
+    public Descr_RischioFluentHelper getAllDescr_Rischio() {
+        return new Descr_RischioFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public Descr_RischioByKeyFluentHelper getDescr_RischioByKey(final String language_key, final String idRischio) {
+        return new Descr_RischioByKeyFluentHelper(servicePath, language_key, idRischio);
+    }
+
+    @Override
+    @Nonnull
+    public Descr_RischioCreateFluentHelper createDescr_Rischio(
+        @Nonnull
+        final Descr_Rischio descr_Rischio) {
+        return new Descr_RischioCreateFluentHelper(servicePath, descr_Rischio);
+    }
+
+    @Override
+    @Nonnull
+    public Descr_RischioUpdateFluentHelper updateDescr_Rischio(
+        @Nonnull
+        final Descr_Rischio descr_Rischio) {
+        return new Descr_RischioUpdateFluentHelper(servicePath, descr_Rischio);
+    }
+
+    @Override
+    @Nonnull
+    public Descr_RischioDeleteFluentHelper deleteDescr_Rischio(
+        @Nonnull
+        final Descr_Rischio descr_Rischio) {
+        return new Descr_RischioDeleteFluentHelper(servicePath, descr_Rischio);
+    }
+
+    @Override
+    @Nonnull
+    public FrequenzaCalcoloCSIFluentHelper getAllFrequenzaCalcoloCSI() {
+        return new FrequenzaCalcoloCSIFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public FrequenzaCalcoloCSIByKeyFluentHelper getFrequenzaCalcoloCSIByKey(final String companyCode, final String idFrequenza) {
+        return new FrequenzaCalcoloCSIByKeyFluentHelper(servicePath, companyCode, idFrequenza);
+    }
+
+    @Override
+    @Nonnull
+    public FrequenzaCalcoloCSICreateFluentHelper createFrequenzaCalcoloCSI(
+        @Nonnull
+        final FrequenzaCalcoloCSI frequenzaCalcoloCSI) {
+        return new FrequenzaCalcoloCSICreateFluentHelper(servicePath, frequenzaCalcoloCSI);
+    }
+
+    @Override
+    @Nonnull
+    public FrequenzaCalcoloCSIUpdateFluentHelper updateFrequenzaCalcoloCSI(
+        @Nonnull
+        final FrequenzaCalcoloCSI frequenzaCalcoloCSI) {
+        return new FrequenzaCalcoloCSIUpdateFluentHelper(servicePath, frequenzaCalcoloCSI);
+    }
+
+    @Override
+    @Nonnull
+    public FrequenzaCalcoloCSIDeleteFluentHelper deleteFrequenzaCalcoloCSI(
+        @Nonnull
+        final FrequenzaCalcoloCSI frequenzaCalcoloCSI) {
+        return new FrequenzaCalcoloCSIDeleteFluentHelper(servicePath, frequenzaCalcoloCSI);
+    }
+
+    @Override
+    @Nonnull
     public ImpiantoFluentHelper getAllImpianto() {
         return new ImpiantoFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public ImpiantoByKeyFluentHelper getImpiantoByKey(final String idImpianto) {
-        return new ImpiantoByKeyFluentHelper(servicePath, idImpianto);
+    public ImpiantoByKeyFluentHelper getImpiantoByKey(final String companyCode, final String idImpianto) {
+        return new ImpiantoByKeyFluentHelper(servicePath, companyCode, idImpianto);
     }
 
     @Override
@@ -377,8 +509,8 @@ public class DefaultInSCANIndiceRischioService
 
     @Override
     @Nonnull
-    public RischioByKeyFluentHelper getRischioByKey(final String idRischio) {
-        return new RischioByKeyFluentHelper(servicePath, idRischio);
+    public RischioByKeyFluentHelper getRischioByKey(final String companyCode, final String idRischio) {
+        return new RischioByKeyFluentHelper(servicePath, companyCode, idRischio);
     }
 
     @Override
@@ -407,50 +539,14 @@ public class DefaultInSCANIndiceRischioService
 
     @Override
     @Nonnull
-    public RischioSpecificoFluentHelper getAllRischioSpecifico() {
-        return new RischioSpecificoFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public RischioSpecificoByKeyFluentHelper getRischioSpecificoByKey(final String idRischioSpecifico, final String idRischio) {
-        return new RischioSpecificoByKeyFluentHelper(servicePath, idRischioSpecifico, idRischio);
-    }
-
-    @Override
-    @Nonnull
-    public RischioSpecificoCreateFluentHelper createRischioSpecifico(
-        @Nonnull
-        final RischioSpecifico rischioSpecifico) {
-        return new RischioSpecificoCreateFluentHelper(servicePath, rischioSpecifico);
-    }
-
-    @Override
-    @Nonnull
-    public RischioSpecificoUpdateFluentHelper updateRischioSpecifico(
-        @Nonnull
-        final RischioSpecifico rischioSpecifico) {
-        return new RischioSpecificoUpdateFluentHelper(servicePath, rischioSpecifico);
-    }
-
-    @Override
-    @Nonnull
-    public RischioSpecificoDeleteFluentHelper deleteRischioSpecifico(
-        @Nonnull
-        final RischioSpecifico rischioSpecifico) {
-        return new RischioSpecificoDeleteFluentHelper(servicePath, rischioSpecifico);
-    }
-
-    @Override
-    @Nonnull
     public StoricoAttivitaRischioFluentHelper getAllStoricoAttivitaRischio() {
         return new StoricoAttivitaRischioFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public StoricoAttivitaRischioByKeyFluentHelper getStoricoAttivitaRischioByKey(final String idAttivita, final String idRischio, final String data, final String ora) {
-        return new StoricoAttivitaRischioByKeyFluentHelper(servicePath, idAttivita, idRischio, data, ora);
+    public StoricoAttivitaRischioByKeyFluentHelper getStoricoAttivitaRischioByKey(final String companyCode, final String idAttivita, final String idRischio, final String data, final String ora) {
+        return new StoricoAttivitaRischioByKeyFluentHelper(servicePath, companyCode, idAttivita, idRischio, data, ora);
     }
 
     @Override
@@ -485,8 +581,8 @@ public class DefaultInSCANIndiceRischioService
 
     @Override
     @Nonnull
-    public StoricoCoefficientiCorrettiviByKeyFluentHelper getStoricoCoefficientiCorrettiviByKey(final Integer idInserimento, final String data, final String ora) {
-        return new StoricoCoefficientiCorrettiviByKeyFluentHelper(servicePath, idInserimento, data, ora);
+    public StoricoCoefficientiCorrettiviByKeyFluentHelper getStoricoCoefficientiCorrettiviByKey(final String companyCode, final Integer idInserimento, final String data, final String ora) {
+        return new StoricoCoefficientiCorrettiviByKeyFluentHelper(servicePath, companyCode, idInserimento, data, ora);
     }
 
     @Override
@@ -521,8 +617,8 @@ public class DefaultInSCANIndiceRischioService
 
     @Override
     @Nonnull
-    public StoricoImpiantoByKeyFluentHelper getStoricoImpiantoByKey(final String idImpianto, final String data, final String ora) {
-        return new StoricoImpiantoByKeyFluentHelper(servicePath, idImpianto, data, ora);
+    public StoricoImpiantoByKeyFluentHelper getStoricoImpiantoByKey(final String companyCode, final String idImpianto, final String data, final String ora) {
+        return new StoricoImpiantoByKeyFluentHelper(servicePath, companyCode, idImpianto, data, ora);
     }
 
     @Override
@@ -557,8 +653,8 @@ public class DefaultInSCANIndiceRischioService
 
     @Override
     @Nonnull
-    public StoricoRischioByKeyFluentHelper getStoricoRischioByKey(final String idRischio, final String dataAttivazione, final String oraAttivazione, final String statoRischio) {
-        return new StoricoRischioByKeyFluentHelper(servicePath, idRischio, dataAttivazione, oraAttivazione, statoRischio);
+    public StoricoRischioByKeyFluentHelper getStoricoRischioByKey(final String companyCode, final String idRischio, final String dataAttivazione, final String oraAttivazione, final String statoRischio) {
+        return new StoricoRischioByKeyFluentHelper(servicePath, companyCode, idRischio, dataAttivazione, oraAttivazione, statoRischio);
     }
 
     @Override
@@ -583,6 +679,78 @@ public class DefaultInSCANIndiceRischioService
         @Nonnull
         final StoricoRischio storicoRischio) {
         return new StoricoRischioDeleteFluentHelper(servicePath, storicoRischio);
+    }
+
+    @Override
+    @Nonnull
+    public JoinCoefficientiFluentHelper getAllJoinCoefficienti() {
+        return new JoinCoefficientiFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public JoinCoefficientiByKeyFluentHelper getJoinCoefficientiByKey(final String companyCode, final String id_Tab, final String id_Coeff) {
+        return new JoinCoefficientiByKeyFluentHelper(servicePath, companyCode, id_Tab, id_Coeff);
+    }
+
+    @Override
+    @Nonnull
+    public JoinCoefficientiCreateFluentHelper createJoinCoefficienti(
+        @Nonnull
+        final JoinCoefficienti joinCoefficienti) {
+        return new JoinCoefficientiCreateFluentHelper(servicePath, joinCoefficienti);
+    }
+
+    @Override
+    @Nonnull
+    public JoinCoefficientiUpdateFluentHelper updateJoinCoefficienti(
+        @Nonnull
+        final JoinCoefficienti joinCoefficienti) {
+        return new JoinCoefficientiUpdateFluentHelper(servicePath, joinCoefficienti);
+    }
+
+    @Override
+    @Nonnull
+    public JoinCoefficientiDeleteFluentHelper deleteJoinCoefficienti(
+        @Nonnull
+        final JoinCoefficienti joinCoefficienti) {
+        return new JoinCoefficientiDeleteFluentHelper(servicePath, joinCoefficienti);
+    }
+
+    @Override
+    @Nonnull
+    public JoinRischioFluentHelper getAllJoinRischio() {
+        return new JoinRischioFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public JoinRischioByKeyFluentHelper getJoinRischioByKey(final String idRischio, final String companyCode, final String language_key) {
+        return new JoinRischioByKeyFluentHelper(servicePath, idRischio, companyCode, language_key);
+    }
+
+    @Override
+    @Nonnull
+    public JoinRischioCreateFluentHelper createJoinRischio(
+        @Nonnull
+        final JoinRischio joinRischio) {
+        return new JoinRischioCreateFluentHelper(servicePath, joinRischio);
+    }
+
+    @Override
+    @Nonnull
+    public JoinRischioUpdateFluentHelper updateJoinRischio(
+        @Nonnull
+        final JoinRischio joinRischio) {
+        return new JoinRischioUpdateFluentHelper(servicePath, joinRischio);
+    }
+
+    @Override
+    @Nonnull
+    public JoinRischioDeleteFluentHelper deleteJoinRischio(
+        @Nonnull
+        final JoinRischio joinRischio) {
+        return new JoinRischioDeleteFluentHelper(servicePath, joinRischio);
     }
 
     @Override

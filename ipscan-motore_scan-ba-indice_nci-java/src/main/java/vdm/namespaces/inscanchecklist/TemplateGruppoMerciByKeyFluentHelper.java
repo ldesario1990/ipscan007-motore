@@ -32,15 +32,18 @@ public class TemplateGruppoMerciByKeyFluentHelper
      *     Service path to be used to fetch a single {@code TemplateGruppoMerci}
      * @param idTemplate
      *     
+     * @param language_key
+     *     
      * @param idGruppoMerci
      *     
      */
     public TemplateGruppoMerciByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idTemplate, final String idGruppoMerci) {
+        final String servicePath, final String idTemplate, final String idGruppoMerci, final String language_key) {
         super(servicePath);
         this.key.put("idTemplate", idTemplate);
         this.key.put("idGruppoMerci", idGruppoMerci);
+        this.key.put("language_key", language_key);
     }
 
     @Override

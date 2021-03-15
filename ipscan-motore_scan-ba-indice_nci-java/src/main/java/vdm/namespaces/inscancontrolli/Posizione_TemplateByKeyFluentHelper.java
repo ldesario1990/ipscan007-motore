@@ -28,6 +28,8 @@ public class Posizione_TemplateByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inscancontrolli.Posizione_Template Posizione_Template} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
+     * @param companyCode
+     *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code Posizione_Template}
      * @param idDomanda
@@ -39,8 +41,9 @@ public class Posizione_TemplateByKeyFluentHelper
      */
     public Posizione_TemplateByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_controllo, final String idTemplate, final String idDomanda) {
+        final String servicePath, final String companyCode, final String id_controllo, final String idTemplate, final String idDomanda) {
         super(servicePath);
+        this.key.put("companyCode", companyCode);
         this.key.put("id_controllo", id_controllo);
         this.key.put("idTemplate", idTemplate);
         this.key.put("idDomanda", idDomanda);

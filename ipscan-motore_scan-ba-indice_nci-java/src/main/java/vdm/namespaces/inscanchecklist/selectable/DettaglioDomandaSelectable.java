@@ -17,11 +17,12 @@ import vdm.namespaces.inscanchecklist.DettaglioDomanda;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inscanchecklist.DettaglioDomanda#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.DettaglioDomanda#CREATED_AT CREATED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.DettaglioDomanda#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.DettaglioDomanda#MODIFIED_AT MODIFIED_AT}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.DettaglioDomanda#MODIFIED_BY MODIFIED_BY}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.DettaglioDomanda#ID_DOMANDA ID_DOMANDA}</li>
+ * <li>{@link vdm.namespaces.inscanchecklist.DettaglioDomanda#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscanchecklist.DettaglioDomanda#DESCRIZIONE_DOMANDA DESCRIZIONE_DOMANDA}</li>
  * </ul>
  * 

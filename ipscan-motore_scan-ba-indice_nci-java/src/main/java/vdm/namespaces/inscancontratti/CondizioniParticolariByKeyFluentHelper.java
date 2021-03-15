@@ -32,15 +32,18 @@ public class CondizioniParticolariByKeyFluentHelper
      *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code CondizioniParticolari}
+     * @param language_key
+     *     
      * @param idContratto
      *     
      */
     public CondizioniParticolariByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idContratto, final String idCondizione) {
+        final String servicePath, final String idContratto, final String idCondizione, final String language_key) {
         super(servicePath);
         this.key.put("idContratto", idContratto);
         this.key.put("idCondizione", idCondizione);
+        this.key.put("language_key", language_key);
     }
 
     @Override

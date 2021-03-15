@@ -32,6 +32,8 @@ public class DocumentiByKeyFluentHelper
      *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code Documenti}
+     * @param company_code
+     *     
      * @param id_cantiere
      *     
      * @param id_file
@@ -39,8 +41,9 @@ public class DocumentiByKeyFluentHelper
      */
     public DocumentiByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_cantiere, final String id_file, final String tipo_documento) {
+        final String servicePath, final String company_code, final String id_cantiere, final String id_file, final String tipo_documento) {
         super(servicePath);
+        this.key.put("company_code", company_code);
         this.key.put("id_cantiere", id_cantiere);
         this.key.put("id_file", id_file);
         this.key.put("Tipo_documento", tipo_documento);

@@ -40,11 +40,8 @@ import vdm.namespaces.inscancontrolli.ViewEsitoControllo;
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#TIPO TIPO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#INDIRIZZO INDIRIZZO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#AREA_OPERATIVA AREA_OPERATIVA}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#DESCRIZIONE_AREA DESCRIZIONE_AREA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#ZONA ZONA}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#DESCRIZIONE_ZONA DESCRIZIONE_ZONA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#UNITA_OPERATIVA UNITA_OPERATIVA}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#DESCRIZIONE_UNITA_OPERATIVA DESCRIZIONE_UNITA_OPERATIVA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#TIPO_CONTROLLO TIPO_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#ESITO_CONTROLLO ESITO_CONTROLLO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#NUM_CONFORMITA NUM_CONFORMITA}</li>
@@ -61,10 +58,10 @@ import vdm.namespaces.inscancontrolli.ViewEsitoControllo;
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#NUM_GG NUM_GG}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#NUM_GR NUM_GR}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#TIPO_RISCHIO TIPO_RISCHIO}</li>
- * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#DESCRIZIONE_TEMPLATE DESCRIZIONE_TEMPLATE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#STOP_WORK_POLICY STOP_WORK_POLICY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#RAGIONE_SOCIALE RAGIONE_SOCIALE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#TIPO_CREAZIONE TIPO_CREAZIONE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControllo#CREATORE CREATORE}</li>
  * </ul>
  * 
  */

@@ -14,6 +14,7 @@ import vdm.namespaces.inscanchecklist.ConfigurazioneTemplate;
 import vdm.namespaces.inscanchecklist.DettaglioDomanda;
 import vdm.namespaces.inscanchecklist.Domanda;
 import vdm.namespaces.inscanchecklist.Profilo;
+import vdm.namespaces.inscanchecklist.Raggruppamento;
 import vdm.namespaces.inscanchecklist.Stato;
 import vdm.namespaces.inscanchecklist.Template;
 import vdm.namespaces.inscanchecklist.TemplateDomanda;
@@ -197,6 +198,42 @@ public class DefaultInSCANCheckListServiceBatchChangeSet
         @Nonnull
         final Profilo profilo) {
         return addRequestDelete(service::deleteProfilo, profilo);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCheckListServiceBatchChangeSet createRaggruppamento(
+        @Nonnull
+        final Raggruppamento raggruppamento) {
+        return addRequestCreate(service::createRaggruppamento, raggruppamento);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCheckListServiceBatchChangeSet updateRaggruppamento(
+        @Nonnull
+        final Raggruppamento raggruppamento) {
+        return addRequestUpdate(service::updateRaggruppamento, raggruppamento);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANCheckListServiceBatchChangeSet deleteRaggruppamento(
+        @Nonnull
+        final Raggruppamento raggruppamento) {
+        return addRequestDelete(service::deleteRaggruppamento, raggruppamento);
     }
 
     /**
