@@ -14,9 +14,12 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.annotation.HttpConstraint;
 import javax.servlet.annotation.ServletSecurity;
 
-import org.apache.http.client.HttpClient;
+import org.apache.http.HttpEntity;
+import org.apache.http.util.EntityUtils;
 import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPut;
 
 import com.enel.ipscan.connection.DestSingleton;
@@ -26,6 +29,7 @@ import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 // MICROSERVIZIO CONTROLLI
 import vdm.namespaces.inscancontrolli.SoggettiControllati; 
@@ -83,6 +87,17 @@ public class calcoloNCI extends HttpServlet {
 		sJobOutput = "";
 		
 		try {
+
+            //Funzione per recuperare Country e Language------
+            HttpGet httpget = new HttpGet();
+            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpResponse httpresponse = httpClient.execute(httpget);
+            HttpEntity entity = httpresponse.getEntity();
+            String sStringaEntity = EntityUtils.toString(entity);
+            JsonParser parser = new JsonParser();
+            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+            String country = oInfoResult.get("country").getAsString();
+            //------------------------------------------------
 			
 	// ----- DICHIARAZIONE DEI SERVIZI
 			
@@ -96,7 +111,9 @@ public class calcoloNCI extends HttpServlet {
 
 			// Coefficiente irregolarità GRAVI
 			List<Coefficienti> listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
-			.filter(Coefficienti.ID_COEFF.eq("coeffG")).select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+            .filter(Coefficienti.ID_COEFF.eq("coeffG")).select()
+            .filter(Coefficienti.COMPANY_CODE.eq(country))
+            .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
 			// .filter(Coefficienti.ID_COEFF.eq("coeffG")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 			listaCoefficienti.forEach( coefficiente -> {
 					coeffG  = Float.valueOf(coefficiente.getValore().toString());
@@ -104,7 +121,9 @@ public class calcoloNCI extends HttpServlet {
 			);
 			// Coefficiente irregolarità GRAVISSIME
 			listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
-			.filter(Coefficienti.ID_COEFF.eq("coeffGG")).select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+            .filter(Coefficienti.ID_COEFF.eq("coeffGG")).select()
+            .filter(Coefficienti.COMPANY_CODE.eq(country))
+            .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
 			// .filter(Coefficienti.ID_COEFF.eq("coeffGG")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 			listaCoefficienti.forEach( coefficiente -> {
 					coeffGG  = Float.valueOf(coefficiente.getValore().toString());
@@ -112,7 +131,9 @@ public class calcoloNCI extends HttpServlet {
 			);
 			// Coefficiente irregolarità RILEVANTI
 			listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
-			.filter(Coefficienti.ID_COEFF.eq("coeffGR")).select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+            .filter(Coefficienti.ID_COEFF.eq("coeffGR")).select()
+            .filter(Coefficienti.COMPANY_CODE.eq(country))
+            .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
 			// .filter(Coefficienti.ID_COEFF.eq("coeffGR")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 			listaCoefficienti.forEach( coefficiente -> {
 					coeffGR  = Float.valueOf(coefficiente.getValore().toString());
@@ -156,7 +177,8 @@ public class calcoloNCI extends HttpServlet {
 					
 					final List<Controllo> listaControlli = servizioControlli.getAllControllo().select()
 						.filter(Controllo.STATO_CONTROLLO.eq("AU"))
-						.filter(Controllo.SOGGETTO_CONTROLLO.eq(soggettoControllato.getSoggetto_controllo()))
+                        .filter(Controllo.SOGGETTO_CONTROLLO.eq(soggettoControllato.getSoggetto_controllo()))
+                        .filter(Controllo.COMPANY_CODE.eq(country))
 						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
 						// .execute(new ErpConfigContext("destinazioneControlli"));
 					
@@ -167,7 +189,8 @@ public class calcoloNCI extends HttpServlet {
 							
 								final List<Testata_Template> listaTestataTemplate = servizioControlli.getAllTestata_Template().select()
 									.filter(Testata_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
-									.filter(Testata_Template.CALCOLO_NC.eq("Y"))
+                                    .filter(Testata_Template.CALCOLO_NC.eq("Y"))
+                                    .filter(Testata_Template.COMPANY_CODE.eq(country))
 									.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
 									// .execute(new ErpConfigContext("destinazioneControlli"));
 									
@@ -185,7 +208,8 @@ public class calcoloNCI extends HttpServlet {
 											final List<Posizione_Template> listaRisposte = servizioControlli.getAllPosizione_Template().select()
 												.filter(Posizione_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
 												.filter(Posizione_Template.ID_TEMPLATE.eq(testataTemplateRilevante.getIdTemplate()))
-												.filter(Posizione_Template.RISPOSTA.ne("na"))
+                                                .filter(Posizione_Template.RISPOSTA.ne("na"))
+                                                .filter(Posizione_Template.COMPANY_CODE.eq(country))
 												.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
 												// .execute(new ErpConfigContext("destinazioneControlli"));
 												
@@ -380,7 +404,7 @@ public class calcoloNCI extends HttpServlet {
 						 
 						indiciNCI.setSoggetto_controllo( soggettoControllato.getSoggetto_controllo() );
 						indiciNCI.setRagioneSociale( soggettoControllato.getRagione_sociale() );
-						
+						indiciNCI.setCompanyCode(country);
 						indiciNCI.setTipo( soggettoControllato.getTipo() );
 
 						indiciNCI.setIndiceNCI( Utility.roundToDecimalPosix(nciSoggettoControllato, "8") );
@@ -440,7 +464,7 @@ public class calcoloNCI extends HttpServlet {
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 			
 			// Preparo l'header della chimata di aggiornamento dello stato del JOB
-			HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+			httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
 			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");

@@ -11,6 +11,9 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.annotation.HttpConstraint;
 import javax.servlet.annotation.ServletSecurity;
 
+import org.apache.http.util.EntityUtils;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.HttpEntity;
 import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
@@ -22,6 +25,7 @@ import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 
+import com.google.gson.JsonParser;
 import com.google.gson.JsonObject;
 
 // MICROSERVIZIO CONTROLLI
@@ -113,7 +117,21 @@ public class calcoloCQI extends HttpServlet {
 		
 			// ------ SALVATAGGIO A DB DEL CQI PER CONTRATTO
 			
-							CqiImpresa cqiImpresaContratto = new CqiImpresa(); 
+                            CqiImpresa cqiImpresaContratto = new CqiImpresa();
+                             
+                            try { 
+                            HttpGet httpget = new HttpGet();
+                            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+                            HttpResponse httpresponse = httpClient.execute(httpget);
+                            HttpEntity entity = httpresponse.getEntity();
+                            String sStringaEntity = EntityUtils.toString(entity);
+                            // Converto in un JSON
+                            JsonParser parser = new JsonParser();
+                            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+                            String country = oInfoResult.get("country").getAsString();
+                            
+
+                            cqiImpresaContratto.setCompanyCode(country);
 							cqiImpresaContratto.setImpresa(soggettoControllato.getSoggetto_controllo());
 							cqiImpresaContratto.setContratto(item.getContratto());
 							if ( regolaritaCQIParziale > 0 ) {
@@ -135,13 +153,29 @@ public class calcoloCQI extends HttpServlet {
 									// new DefaultInSCANMotoreCalcoloService().updateCqiImpresa(cqiImpresaContratto).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 								}
 								catch (ODataException erroreOdata) { }
-							}
+                            }
+                          }
+                          catch (IOException e) {}
 						}
 					);
 					
 		// ------ SALVATAGGIO A DB DEL CQI TOTALE PER IMPRESA
 					
-					CqiImpresa cqiImpresaTotale = new CqiImpresa(); 
+                    CqiImpresa cqiImpresaTotale = new CqiImpresa();
+                    
+                    try {
+                    HttpGet httpget = new HttpGet();
+                    HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+                    HttpResponse httpresponse = httpClient.execute(httpget);
+                    HttpEntity entity = httpresponse.getEntity();
+                    String sStringaEntity = EntityUtils.toString(entity);
+                    // Converto in un JSON
+                    JsonParser parser = new JsonParser();
+                    JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+                    String country = oInfoResult.get("country").getAsString();
+
+
+                    cqiImpresaTotale.setCompanyCode(country);
 					cqiImpresaTotale.setImpresa(soggettoControllato.getSoggetto_controllo());
 					cqiImpresaTotale.setContratto("TOTALE");
 					if ( regolaritaCQITotale> 0 ) {
@@ -163,7 +197,9 @@ public class calcoloCQI extends HttpServlet {
 					}
 					
 					sJobOutput += "Impresa: " + soggettoControllato.getSoggetto_controllo() + " OK \n";
-					
+					}
+
+                catch (IOException e) {}
 				} 
 				catch (ODataException erroreOdata) { }
 				

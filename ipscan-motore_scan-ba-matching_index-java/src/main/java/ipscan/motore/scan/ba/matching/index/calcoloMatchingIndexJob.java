@@ -30,9 +30,13 @@ import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.Order;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 
+import org.apache.http.entity.StringEntity;
+import org.apache.http.client.methods.HttpPut;
+import org.apache.http.util.EntityUtils;
 import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
-import org.apache.http.entity.StringEntity;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.HttpEntity;
 
 import ipscan.motore.scan.ba.matching.index.utils.Utility;
 
@@ -41,6 +45,7 @@ import org.apache.http.client.methods.HttpPut;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonArray;
 import com.google.gson.Gson;
+import com.google.gson.JsonParser;
 
 // MICROSERVIZIO CANTIERI
 import vdm.namespaces.inscancantieri.Cantiere;
@@ -58,7 +63,11 @@ import vdm.services.DefaultInSCANIndiceRischioService;
 import vdm.services.DefaultInSCANMotoreCalcoloService;
 import vdm.namespaces.inscanmotorecalcolo.MatchingIndex;
 
+
+
 // UTILITY
+
+
 
 
 @WebServlet("/calcoloMatchingIndexJob")
@@ -91,14 +100,25 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 
 		try {
 
+            //Funzione per recuperare Country e Language------
+            HttpGet httpget = new HttpGet();
+            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpResponse httpresponse = httpClient.execute(httpget);
+            HttpEntity entity = httpresponse.getEntity();
+            String sStringaEntity = EntityUtils.toString(entity);
+            JsonParser parser = new JsonParser();
+            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+            String country = oInfoResult.get("country").getAsString();
+            //------------------------------------------------
+
 			DefaultInSCANCantieriService servizioCantieri = new DefaultInSCANCantieriService();
 			DefaultInSCANIndiceRischioService servizioCoefficientiCorrettivi = new DefaultInSCANIndiceRischioService();
 
 			// Recupero i coefficienti parametrici del Detection Rate
 
-			List<Coefficienti> listaCoefficienti = this._leggiTabellaCoefficientiDB();
-			float fDetectionRateRS = this._leggiCoefficiente(listaCoefficienti, "detectionRateRS");
-			float fDetectionRateContr = this._leggiCoefficiente(listaCoefficienti, "detectionRateContr");
+			List<Coefficienti> listaCoefficienti = this._leggiTabellaCoefficientiDB(country);
+			float fDetectionRateRS = this._leggiCoefficiente(listaCoefficienti, "detectionRateRS", country);
+			float fDetectionRateContr = this._leggiCoefficiente(listaCoefficienti, "detectionRateContr", country);
 
 			// Recupero tutti i controllori da esaminare
 
@@ -110,7 +130,8 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 
 			// Leggo tutte le indisponibilità
 			List<PeriodiIndisponibilita> tPeriodiIndisponibilita = servizioCantieri.getAllPeriodiIndisponibilita()
-					.filter(PeriodiIndisponibilita.DELETED.ne("X"))
+                    .filter(PeriodiIndisponibilita.DELETED.ne("X"))
+                    .filter(PeriodiIndisponibilita.COMPANY_CODE.eq(country))
 					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 					// .execute(new ErpConfigContext("destinazioneCantieri"));
 
@@ -126,7 +147,8 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 			List<Cantiere> listaCantieri = servizioCantieri.getAllCantiere().select().filter(Cantiere.STATO.ne("CH"))
 					.filter(Cantiere.NUM_CONTROLLI_PROPOSTI.eq(0)).filter(Cantiere.NUM_CONTROLLI_ACCETTATI.eq(0))
 					.filter(Cantiere.NUM_CONTROLLI_IN_CORSO.eq(0)).filter(Cantiere.NUM_CONTROLLI_CONCLUSI.eq(0))
-					.filter(Cantiere.ATTRIBUTO_CANTIERE.eq("00")).filter(Cantiere.DATA_PIANIFICATA.eq(sOggi))
+                    .filter(Cantiere.ATTRIBUTO_CANTIERE.eq("00")).filter(Cantiere.DATA_PIANIFICATA.eq(sOggi))
+                    .filter(Cantiere.COMPANY_CODE.eq(country))
 					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 					// .execute(new ErpConfigContext("destinazioneCantieri"));
 
@@ -145,13 +167,15 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 
 				if (oCantiere.getStato().equals("SC")) {
 					listaAttiviaCantiere = servizioCantieri.getAllAttivita_Cantiere().select()
-							.filter(Attivita_Cantiere.ID_CANTIERE.eq(oCantiere.getId_cantiere()))
+                            .filter(Attivita_Cantiere.ID_CANTIERE.eq(oCantiere.getId_cantiere()))
+                            .filter(Attivita_Cantiere.COMPANY_CODE.eq(country))
 							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 							// .execute(new ErpConfigContext("destinazioneCantieri"));
 				} else {
 					listaAttiviaCantiere = servizioCantieri.getAllAttivita_Cantiere().select()
 							.filter(Attivita_Cantiere.ID_CANTIERE.eq(oCantiere.getId_cantiere()))
-							.filter(Attivita_Cantiere.SELEZIONATO_PREPOSTO.eq("X"))
+                            .filter(Attivita_Cantiere.SELEZIONATO_PREPOSTO.eq("X"))
+                            .filter(Attivita_Cantiere.COMPANY_CODE.eq(country))
 							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 							// .execute(new ErpConfigContext("destinazioneCantieri"));
 				}
@@ -245,7 +269,7 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 		return request.getHeader(valore);
 	}
 
-	private List<Coefficienti> _leggiTabellaCoefficientiDB() {
+	private List<Coefficienti> _leggiTabellaCoefficientiDB(String country) {
 
 		// Dichiarazione dei servizi
 		DefaultInSCANIndiceRischioService servizioCoefficientiCorrettivi = new DefaultInSCANIndiceRischioService();
@@ -256,7 +280,8 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 
 			listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
 					.filter(Coefficienti.ID_COEFF.eq("detectionRateRS")
-							.or(Coefficienti.ID_COEFF.eq("detectionRateContr")))
+                            .or(Coefficienti.ID_COEFF.eq("detectionRateContr")))
+                    .filter(Coefficienti.COMPANY_CODE.eq(country))        
 					.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
 					// .select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 
@@ -267,14 +292,14 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 		return listaCoefficienti;
 	}
 
-	private float _leggiCoefficiente(List<Coefficienti> tabellaCoefficienti, String chiaveRicerca) {
+	private float _leggiCoefficiente(List<Coefficienti> tabellaCoefficienti, String chiaveRicerca, String country) {
 
 		float fValoreCoefficiente = 0.00f;
 
 		// Loop sulle righe lette da DB
 		for (int i = 0; i < tabellaCoefficienti.size(); i++) {
 			// Se trovo la chiave desiderata
-			if (tabellaCoefficienti.get(i).getId_Coeff().equals(chiaveRicerca)) {
+			if (tabellaCoefficienti.get(i).getId_Coeff().equals(chiaveRicerca) && tabellaCoefficienti.get(i).getCompanyCode().equals(country))  {
 				// Restituisco il valore del campo
 				fValoreCoefficiente = Float.valueOf(tabellaCoefficienti.get(i).getValore().toString());
 			}
@@ -376,8 +401,21 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 
 				controlloreInLinea = listaControllori.get(i).getUser();
 
-				// Se il controllore è abilitato a fare controlli in quella UO
+                // Se il controllore è abilitato a fare controlli in quella UO
+                
+                    
+       try {
 
+                    //Funzione per recuperare Country e Language------
+                    HttpGet httpget = new HttpGet();                        
+                    HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+                    HttpResponse httpresponse = httpClient.execute(httpget);
+                    HttpEntity entity = httpresponse.getEntity();
+                    String sStringaEntity = EntityUtils.toString(entity);
+                    JsonParser parser = new JsonParser();
+                    JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+                    String country = oInfoResult.get("country").getAsString();
+                    //------------------------------------------------
 				if (bAbilitatoControllo) {
 					
 					objectOut.addProperty("Abilitato:", "Y");
@@ -471,7 +509,8 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 					nuovoMatchingIndex.setIdCantiere(oCantiere.getId_cantiere());
 					nuovoMatchingIndex.setIdControllore(listaControllori.get(i).getUser());
 					// nuovoMatchingIndex.setMatchingIndex(String.valueOf(fMatchingIndex));
-					nuovoMatchingIndex.setMatchingIndex(BigDecimal.valueOf(fMatchingIndex));
+                    nuovoMatchingIndex.setMatchingIndex(BigDecimal.valueOf(fMatchingIndex));
+                    nuovoMatchingIndex.setCompanyCode(country);
 					try {
 						new DefaultInSCANMotoreCalcoloService().createMatchingIndex(nuovoMatchingIndex)
 								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
@@ -489,7 +528,9 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 
 				} else { //stampo a log che l'ambito territoriale del controllore non corrisponde al cantiere E NON SALVO IL RECORD A DB
 					objectOut.addProperty("Abilitato:", "N");
-				}
+                }
+            }
+            catch (IOException e) { }
 
 				objectOut.addProperty("MatchingIndex", fMatchingIndex);
 				arrayOut.add(objectOut);

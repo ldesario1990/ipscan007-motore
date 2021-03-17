@@ -12,6 +12,9 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.ServletException;
 
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.HttpEntity;
+import org.apache.http.util.EntityUtils;
 import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
@@ -24,6 +27,7 @@ import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 // MICROSERVIZIO CANTIERI
 import vdm.namespaces.inscancantieri.Cantiere;
@@ -53,6 +57,17 @@ public class chiusuraCantieri extends HttpServlet {
 		DefaultInSCANCantieriService servizioCantieri = new DefaultInSCANCantieriService();
 		
 		try {
+
+            //Funzione per recuperare Country e Language------
+            HttpGet httpget = new HttpGet();
+            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpResponse httpresponse = httpClient.execute(httpget);
+            HttpEntity entity = httpresponse.getEntity();
+            String sStringaEntity = EntityUtils.toString(entity);
+            JsonParser parser = new JsonParser();
+            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+            String country = oInfoResult.get("country").getAsString();
+            //------------------------------------------------
 			
 			// Calcolo la data odierna
 			String anno		= String.valueOf( LocalDate.now().getYear() );
@@ -62,7 +77,8 @@ public class chiusuraCantieri extends HttpServlet {
 			
 			// Estraggo tutti i cantieri da chiudere
 			final List<Cantiere> listaCantieri = servizioCantieri.getAllCantiere().select()
-				.filter(Cantiere.STATO.ne("CH"))
+                .filter(Cantiere.STATO.ne("CH"))
+                .filter(Cantiere.COMPANY_CODE.eq(country))
 				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 				// .execute(new ErpConfigContext("destinazioneCantieri"));
 				
@@ -107,7 +123,7 @@ public class chiusuraCantieri extends HttpServlet {
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 			
 			// Preparo l'header della chimata di aggiornamento dello stato del JOB
-			HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+			httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
 			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");

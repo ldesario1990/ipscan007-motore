@@ -13,6 +13,9 @@ import javax.servlet.ServletException;
 import javax.servlet.annotation.HttpConstraint;
 import javax.servlet.annotation.ServletSecurity;
 
+import org.apache.http.util.EntityUtils;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.HttpEntity;
 import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
@@ -25,6 +28,7 @@ import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 // MICROSERVIZIO CONTROLLI 
 import vdm.namespaces.inscancontrolli.Controllo; 
@@ -78,6 +82,17 @@ public class calcoloNCIUOR extends HttpServlet {
 		sJobOutput = "";
 		
 		try {
+
+            //Funzione per recuperare Country e Language------
+            HttpGet httpget = new HttpGet();
+            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpResponse httpresponse = httpClient.execute(httpget);
+            HttpEntity entity = httpresponse.getEntity();
+            String sStringaEntity = EntityUtils.toString(entity);
+            JsonParser parser = new JsonParser();
+            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+            String country = oInfoResult.get("country").getAsString();
+            //------------------------------------------------
 			
 			// Dichiarazione del servizio CONTROLLI
 			
@@ -108,7 +123,8 @@ public class calcoloNCIUOR extends HttpServlet {
 					final List<Controllo> listaControlli = servizioControlli.getAllControllo().select()
 						.filter(Controllo.STATO_CONTROLLO.eq("AU"))
 						.filter(Controllo.TIPO.eq("E"))
-						.filter(Controllo.UNITA_OPERATIVA.eq(listaUnitaOperative.get(UOIndex).getUnita_operativa()))
+                        .filter(Controllo.UNITA_OPERATIVA.eq(listaUnitaOperative.get(UOIndex).getUnita_operativa()))
+                        .filter(Controllo.COMPANY_CODE.eq(country))
 						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
 						// .execute(new ErpConfigContext("destinazioneControlli"));
 				
@@ -121,7 +137,8 @@ public class calcoloNCIUOR extends HttpServlet {
 							
 							final List<Testata_Template> listaTestataTemplate = servizioControlli.getAllTestata_Template().select()
 							.filter(Testata_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
-							.filter(Testata_Template.CALCOLO_NC.eq("Y"))
+                            .filter(Testata_Template.CALCOLO_NC.eq("Y"))
+                            .filter(Testata_Template.COMPANY_CODE.eq(country))
 							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
 							// .execute(new ErpConfigContext("destinazioneControlli"));
 							
@@ -140,7 +157,8 @@ public class calcoloNCIUOR extends HttpServlet {
 										servizioControlli.getAllPosizione_Template().select()
 										.filter(Posizione_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
 										.filter(Posizione_Template.ID_TEMPLATE.eq(testataTemplate.getIdTemplate()))
-										.filter(Posizione_Template.RISPOSTA.ne("na"))
+                                        .filter(Posizione_Template.RISPOSTA.ne("na"))
+                                        .filter(Posizione_Template.COMPANY_CODE.eq(country))
 										.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
 										// .execute(new ErpConfigContext("destinazioneControlli"));
 										
@@ -163,7 +181,8 @@ public class calcoloNCIUOR extends HttpServlet {
 										.filter(Posizione_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
 										.filter(Posizione_Template.ID_TEMPLATE.eq(testataTemplate.getIdTemplate()))
 										.filter(Posizione_Template.RISPOSTA.ne("na"))
-										.filter(Posizione_Template.TIPO_RISCHIO.eq(rischioSpecifico))
+                                        .filter(Posizione_Template.TIPO_RISCHIO.eq(rischioSpecifico))
+                                        .filter(Posizione_Template.COMPANY_CODE.eq(country))
 										.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
 										// .execute(new ErpConfigContext("destinazioneControlli"));
 
@@ -245,7 +264,8 @@ public class calcoloNCIUOR extends HttpServlet {
 					NonConformitaUnitaOperativa nuovoNonConformitaUnitaOperativa = new NonConformitaUnitaOperativa();	
 					
 					nuovoNonConformitaUnitaOperativa.setUnitaOperativa(listaUnitaOperative.get(UOIndex).getUnita_operativa());
-					nuovoNonConformitaUnitaOperativa.setRischioSpecifico(String.valueOf(aRischiSpeicfici.get(rischioSpecificoIndex)));
+                    nuovoNonConformitaUnitaOperativa.setRischioSpecifico(String.valueOf(aRischiSpeicfici.get(rischioSpecificoIndex)));
+                    nuovoNonConformitaUnitaOperativa.setCompanyCode(country);
 					
 					if ( aRischiSpeicfici.get(rischioSpecificoIndex).equals("EL") ) 
 						{ if (String.valueOf(nciEL).length() > 10) {
@@ -314,7 +334,7 @@ public class calcoloNCIUOR extends HttpServlet {
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 				
 			// Preparo l'header della chimata di aggiornamento dello stato del JOB
-			HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+			httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
 			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");

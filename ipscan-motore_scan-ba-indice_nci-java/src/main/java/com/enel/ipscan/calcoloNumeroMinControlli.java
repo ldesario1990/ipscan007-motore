@@ -12,6 +12,9 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.ServletException;
 
+import org.apache.http.util.EntityUtils;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.HttpEntity;
 import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
@@ -24,6 +27,7 @@ import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 // MICROSERVIZIO CRUSCOTTO CANTIERI
 import vdm.namespaces.inscancantieri.FrequenzaIspezioniMG;
@@ -157,6 +161,17 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 			
 				listaContratti.forEach( contratto -> {
 					try {
+
+                        //Funzione per recuperare Country e Language------
+                        HttpGet httpget = new HttpGet();
+                        HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+                        HttpResponse httpresponse = httpClient.execute(httpget);
+                        HttpEntity entity = httpresponse.getEntity();
+                        String sStringaEntity = EntityUtils.toString(entity);
+                        JsonParser parser = new JsonParser();
+                        JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+                        String country = oInfoResult.get("country").getAsString();
+                        //------------------------------------------------
 						
 						// conterrà la frequenza minima di controlli per tutti i gruppi merceologici di quel contratto
 						LCiTotale = 0;
@@ -184,7 +199,7 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 		
 						*/
 						
-						final List<Coefficienti> listaCoefficienti = this.leggiTabellaCoefficientiDB();
+						final List<Coefficienti> listaCoefficienti = this.leggiTabellaCoefficientiDB(country);
 						
 						// Per ogni contratto recupero tutti i gruppi merci associati
 						final List<ViewGruppoMerciPerContratto> listaGM = servizioContratti.getAllViewGruppoMerciPerContratto()
@@ -232,7 +247,8 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 						final List<Controllo> listaControlli = servizioControlli.getAllControllo()
 							.filter(Controllo.STATO_CONTROLLO.eq("AU"))
 							.filter(Controllo.SOGGETTO_CONTROLLO.eq(datiCalcControlli.getImpresa_esecutrice_lavori()))
-							.filter(Controllo.CONTRATTO.eq(contratto.getContratto()))
+                            .filter(Controllo.CONTRATTO.eq(contratto.getContratto()))
+                            .filter(Controllo.COMPANY_CODE.eq(country))
 							.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli")); 
 							// .select().execute(new ErpConfigContext("destinazioneControlli")); 
 		
@@ -248,7 +264,8 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 						numeroMinimoControlli.setSoggetto_controllo(datiCalcControlli.getImpresa_esecutrice_lavori());
 						numeroMinimoControlli.setContratto(contratto.getContratto());
 						numeroMinimoControlli.setNumeroMinimoControlli(String.valueOf(Math.ceil(VLCi)));
-						numeroMinimoControlli.setControlliDaEseguire(String.valueOf(nControlliDaEseguire));
+                        numeroMinimoControlli.setControlliDaEseguire(String.valueOf(nControlliDaEseguire));
+                        numeroMinimoControlli.setCompanyCode(country);
 		
 						
 						
@@ -256,7 +273,8 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 						
 						// Leggo il safety index del contractor (impresa)
 						final List<SafetyIndex> listaSafetyIndex = servizioMotoreCalcolo.getAllSafetyIndex()
-							.filter(SafetyIndex.IMPRESA.eq(datiCalcControlli.getImpresa_esecutrice_lavori()))
+                            .filter(SafetyIndex.IMPRESA.eq(datiCalcControlli.getImpresa_esecutrice_lavori()))
+                            .filter(SafetyIndex.COMPANY_CODE.eq(country))
 							.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore")); 
 							// .select().execute(new ErpConfigContext("destinazioneMotore")); 
 		
@@ -290,7 +308,7 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 						}
 					  
 					}
-					catch (ODataException erroreCQI) {
+					catch (ODataException | IOException erroreCQI) {
 						// "Errore estrazione CQI"
 					} 
 				});
@@ -342,7 +360,7 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 	}
 
 	// --------------------------------------------------------------------------------------
-	private List<Coefficienti> leggiTabellaCoefficientiDB() {
+	private List<Coefficienti> leggiTabellaCoefficientiDB(String country) {
 
 		// Dichiarazione dei servizi
 		DefaultInSCANIndiceRischioService servizioCoefficientiCorrettivi = new DefaultInSCANIndiceRischioService();
@@ -352,9 +370,9 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 		try {
 
 			listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
-					.filter(Coefficienti.ID_TAB.eq("tab08")
-
-					).select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+                    .filter(Coefficienti.ID_TAB.eq("tab08"))
+                    .filter(Coefficienti.COMPANY_CODE.eq(country))
+					.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
 					// ).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 
 		} catch (ODataException erroreLetturaServizio) {

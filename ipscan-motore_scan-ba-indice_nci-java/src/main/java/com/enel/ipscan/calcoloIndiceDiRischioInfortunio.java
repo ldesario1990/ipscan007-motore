@@ -21,6 +21,9 @@ import javax.servlet.ServletException;
 import javax.servlet.annotation.HttpConstraint;
 import javax.servlet.annotation.ServletSecurity;
 
+import org.apache.http.util.EntityUtils;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.HttpEntity;
 import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
@@ -33,6 +36,7 @@ import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 // MICROSERVIZIO MOTORE CALCOLO
 import vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni;
@@ -93,6 +97,17 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 		// sJobOutput += "Lista Contratti : " + listaImpreseAttive + "; ";
 
 		try {
+
+            //Funzione per recuperare Country e Language------
+            HttpGet httpget = new HttpGet();
+            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpResponse httpresponse = httpClient.execute(httpget);
+            HttpEntity entity = httpresponse.getEntity();
+            String sStringaEntity = EntityUtils.toString(entity);
+            JsonParser parser = new JsonParser();
+            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+            String country = oInfoResult.get("country").getAsString();
+            //------------------------------------------------
 
 			// Elenco dei proposti Enel --> to do mettere quelli non null
 			List<HS_ACCIDENT> listaprepostiEnel = servizioAida.getAllHS_ACCIDENT().select()
@@ -212,7 +227,17 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 	// metodo per la scrittura sul motore
 
 	private void writeToDb(List<HS_ACCIDENT> listaInfortuniPreposto, String oggi, String Tipo) {
-
+         try {
+        //Funzione per recuperare Country e Language------
+            HttpGet httpget = new HttpGet();
+            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpResponse httpresponse = httpClient.execute(httpget);
+            HttpEntity entity = httpresponse.getEntity();
+            String sStringaEntity = EntityUtils.toString(entity);
+            JsonParser parser = new JsonParser();
+            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+            String country = oInfoResult.get("country").getAsString();
+            //------------------------------------------------
 		// Salvo a DB (Motore Calcolo) la riga con la sommatoria degli infortuni di
 		// tutte le tipologie moltiplicata per i coefficienti correttivi
 
@@ -231,7 +256,8 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 
 		if (!nomePrep.contains(" ") && nomePrep != null) {
 			frequenzaInfortuni.setSoggetto_controllo(nomePrep);
-			frequenzaInfortuni.setData(oggi);
+            frequenzaInfortuni.setData(oggi);
+            frequenzaInfortuni.setCompanyCode(country);
 
 			// per ogni record del preposto vedo quanti ne ha fatali, severi ...
 			int countFAT = 0;
@@ -283,7 +309,8 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 		sJobOutput += "Preposto: " + nomePrep + " - Tipo " + Tipo + " - IR: " + String.valueOf(fIndiceRischio)
 					+ "\n";
 
-		}
+        }
+    } catch (IOException e) {}
 	}
 
 	private List<Contratti> leggiTabellaContrattiDB() {
@@ -308,6 +335,10 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 	// interrogo il db di Cantieri per associare al CF del preposto impresa la
 	// matricola
 	private String associaMatricolaPreposto(String cfPrep) {
+    
+        
+        
+            
 
 		// dichiarazione del servizio CANTIERI
 		DefaultInSCANCantieriService servizioCantieri = new DefaultInSCANCantieriService();
@@ -316,13 +347,27 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 
 		sJobOutput += "CF: " + cfPrep + "; ";
 		try {
-			listaPersone = servizioCantieri.getAllPersone().top(1).filter(Persone.CF_DIPENDENTE.eq(cfPrep)).select()
+            //Funzione per recuperare Country e Language------
+            HttpGet httpget = new HttpGet();
+            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpResponse httpresponse = httpClient.execute(httpget);
+            HttpEntity entity = httpresponse.getEntity();
+            String sStringaEntity = EntityUtils.toString(entity);
+            JsonParser parser = new JsonParser();
+            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+            String country = oInfoResult.get("country").getAsString();
+            //------------------------------------------------
+            listaPersone = servizioCantieri.getAllPersone().top(1)
+            .filter(Persone.CF_DIPENDENTE.eq(cfPrep)).select()
+            .filter(Persone.COMPANY_CODE.eq(country)).select()
 					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 					// .execute(new ErpConfigContext("destinazioneCantieri"));
-		} catch (ODataException erroreLetturaServizio) {
+		} catch (ODataException | IOException erroreLetturaServizio) {
 			// ---
 			sJobOutput += "Errore recupero persone Cantiere :" + erroreLetturaServizio.getMessage();
-		}
+        }
+        
+        
 
 		// sJobOutput += "Preposto trovato: " + listaPersone + "; ";
 
@@ -337,9 +382,10 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 			matricolaPrep = "NN";
 		}
 
-		sJobOutput += "matricola: " + matricolaPrep + "; ";
+        sJobOutput += "matricola: " + matricolaPrep + "; ";
 
-		return matricolaPrep.toUpperCase();
+        return matricolaPrep.toUpperCase();
+    
 	}
 
 	// -------------------------------------------------------------------------------------

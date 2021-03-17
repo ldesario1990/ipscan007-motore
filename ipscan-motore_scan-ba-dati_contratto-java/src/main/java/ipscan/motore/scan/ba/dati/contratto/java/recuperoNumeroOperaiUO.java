@@ -5,6 +5,7 @@ import java.util.List;
 import java.io.IOException;
 
 import javax.servlet.annotation.WebServlet;
+
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -12,6 +13,9 @@ import javax.servlet.ServletException;
 import javax.servlet.annotation.HttpConstraint;
 import javax.servlet.annotation.ServletSecurity;
 
+import org.apache.http.util.EntityUtils;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.HttpEntity;
 import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
@@ -25,6 +29,7 @@ import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 // MICROSERVIZIO  MOTORE DI CALCOLO 
 import vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUO;
@@ -70,7 +75,21 @@ public class recuperoNumeroOperaiUO extends HttpServlet {
 			UnitaOperativa.forEach( listUO -> {
 				
 				NumeroOperativiUO numeroOperatiDaInserire = new NumeroOperativiUO(); 
-				
+                
+                try {
+                HttpGet httpget = new HttpGet();
+                HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+                HttpResponse httpresponse = httpClient.execute(httpget);
+                HttpEntity entity = httpresponse.getEntity();
+
+                String sStringaEntity = EntityUtils.toString(entity);
+                // Converto in un JSON
+                JsonParser parser = new JsonParser();
+                JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+                String country = oInfoResult.get("country").getAsString();
+                
+
+                numeroOperatiDaInserire.setCompanyCode(country);
 				numeroOperatiDaInserire.setUnitaOperativa(listUO.getZzclav());
 				numeroOperatiDaInserire.setNumeroOperai(listUO.getCountOperai());
 
@@ -90,7 +109,11 @@ public class recuperoNumeroOperaiUO extends HttpServlet {
 					catch (ODataException erroreUpdate) {
 						sJobOutput += "Errore creazione modifica";
 					}
-				}
+                }
+                
+                }
+
+                catch (IOException e) {}
 				
 			});
 			

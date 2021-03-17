@@ -14,8 +14,17 @@ import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import java.time.LocalDate;
 
+import org.apache.http.util.EntityUtils;
+import org.apache.http.client.HttpClient;
+import org.apache.http.HttpResponse;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.HttpEntity;
+
 import javax.servlet.annotation.HttpConstraint;
 import javax.servlet.annotation.ServletSecurity;
+
+import com.google.gson.JsonParser;
+import com.google.gson.JsonObject;
 
 // MICROSERVIZIO CONTROLLI 
 import vdm.namespaces.inscancontrolli.Controllo;
@@ -93,6 +102,16 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 		//****************** Insert del tasso Nck Nck-E Nck-I ( senza rischio specifico)
 		
 		try{
+            //Funzione per recuperare Country e Language------
+            HttpGet httpget = new HttpGet();
+            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpResponse httpresponse = httpClient.execute(httpget);
+            HttpEntity entity = httpresponse.getEntity();
+            String sStringaEntity = EntityUtils.toString(entity);
+            JsonParser parser = new JsonParser();
+            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+            String country = oInfoResult.get("country").getAsString();
+            //------------------------------------------------
 
 			// Recupero Nck_Globale ( no rischio specifico)
 			final List<ViewCalcolo_Globale_Nck> listaCalcolo_Globale_Nck = servizioControlli.getAllViewCalcolo_Globale_Nck().select()
@@ -144,7 +163,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			indiciNC.setUser(controllore);
 			indiciNC.setNCITotale(String.valueOf(Utility.roundToDecimalPosix(Nck, "8")));
 			indiciNC.setNCIEnel(String.valueOf(Utility.roundToDecimalPosix(NckE, "8")));
-			indiciNC.setNCIContractor(String.valueOf(Utility.roundToDecimalPosix(NckI, "8")));			
+            indiciNC.setNCIContractor(String.valueOf(Utility.roundToDecimalPosix(NckI, "8")));
+            indiciNC.setCompany_code(country);			
 			
 			try {
 				new DefaultInSCANCantieriService().updateControllori(indiciNC).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
@@ -181,6 +201,17 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 		//****************** Insert del tasso Nck Nck-E Nck-I ( senza rischio specifico)
 		
 		try{
+
+            //Funzione per recuperare Country e Language------
+            HttpGet httpget = new HttpGet();
+            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpResponse httpresponse = httpClient.execute(httpget);
+            HttpEntity entity = httpresponse.getEntity();
+            String sStringaEntity = EntityUtils.toString(entity);
+            JsonParser parser = new JsonParser();
+            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+            String country = oInfoResult.get("country").getAsString();
+            //------------------------------------------------
 
 	      // Recupero Nckh_Globale ( con rischio specifico)
 			final List<ViewCalcolo_Globale_Nckh> listaCalcolo_Globale_Nckh = servizioControlli.getAllViewCalcolo_Globale_Nckh().select()
@@ -232,6 +263,7 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
             indiciNCh_EL.setNCIRischioSpecifico(String.valueOf(Utility.roundToDecimalPosix(Nckh, "8")));	
             indiciNCh_EL.setNCIRischioSpecificoE(String.valueOf(Utility.roundToDecimalPosix(NckhE, "8")));
             indiciNCh_EL.setNCIRischioSpecificoC(String.valueOf(Utility.roundToDecimalPosix(NckhI, "8")));
+            indiciNCh_EL.setCompany_code(country);
             
 			try {
 				new DefaultInSCANCantieriService().createControlloreRischioSpecifico(indiciNCh_EL).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
@@ -280,6 +312,17 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 		//****************** Insert del tasso Nck Nck-E Nck-I ( senza rischio specifico)
 		
 		try{
+
+            //Funzione per recuperare Country e Language------
+            HttpGet httpget = new HttpGet();
+            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpResponse httpresponse = httpClient.execute(httpget);
+            HttpEntity entity = httpresponse.getEntity();
+            String sStringaEntity = EntityUtils.toString(entity);
+            JsonParser parser = new JsonParser();
+            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+            String country = oInfoResult.get("country").getAsString();
+            //------------------------------------------------
 			
 	      // Recupero Nckh_Globale ( con rischio specifico)
 			final List<ViewCalcolo_Globale_Nckh> listaCalcolo_Globale_Nckh = servizioControlli.getAllViewCalcolo_Globale_Nckh().select()
@@ -352,7 +395,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 	        //indiciNCh_UTS.setNCIRischioSpecificoE(String.valueOf(NckhE_UTS));
 	        indiciNCh_MR.setNCIRischioSpecificoE(String.valueOf(Utility.roundToDecimalPosix(NckhE_MR, "8")));
 	        //indiciNCh_UTS.setNCIRischioSpecificoC(String.valueOf(NckhI_UTS));
-	        indiciNCh_MR.setNCIRischioSpecificoC(String.valueOf(Utility.roundToDecimalPosix(NckhI_MR, "8")));
+            indiciNCh_MR.setNCIRischioSpecificoC(String.valueOf(Utility.roundToDecimalPosix(NckhI_MR, "8")));
+            indiciNCh_MR.setCompany_code(country);
 				
 			try {
 				//new DefaultInSCANCantieriService().createControlloreRischioSpecifico(indiciNCh_UTS).execute(new ErpConfigContext("destinazioneCantieri"));
@@ -398,6 +442,17 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 		
 		//****************** Insert del tasso Nck Nck-E Nck-I ( senza rischio specifico)
 		try{
+
+            //Funzione per recuperare Country e Language------
+            HttpGet httpget = new HttpGet();
+            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpResponse httpresponse = httpClient.execute(httpget);
+            HttpEntity entity = httpresponse.getEntity();
+            String sStringaEntity = EntityUtils.toString(entity);
+            JsonParser parser = new JsonParser();
+            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+            String country = oInfoResult.get("country").getAsString();
+            //------------------------------------------------
 			
 	    	// Recupero Nckh_Globale ( con rischio specifico)
 	    	
@@ -452,7 +507,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 	        indiciNCh_HT.setAnno(String.valueOf(sAnno));             
 	        indiciNCh_HT.setNCIRischioSpecifico(String.valueOf(Utility.roundToDecimalPosix(Nckh_HT, "8")));	
 	        indiciNCh_HT.setNCIRischioSpecificoE(String.valueOf(Utility.roundToDecimalPosix(NckhE_HT, "8")));
-	        indiciNCh_HT.setNCIRischioSpecificoC(String.valueOf(Utility.roundToDecimalPosix(NckhI_HT, "8")));
+            indiciNCh_HT.setNCIRischioSpecificoC(String.valueOf(Utility.roundToDecimalPosix(NckhI_HT, "8")));
+            indiciNCh_HT.setCompany_code(country);
 				
 			try {
 				new DefaultInSCANCantieriService().createControlloreRischioSpecifico(indiciNCh_HT).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));

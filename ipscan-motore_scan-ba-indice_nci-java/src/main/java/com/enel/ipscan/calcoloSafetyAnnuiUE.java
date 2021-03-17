@@ -12,6 +12,9 @@ import javax.servlet.ServletException;
 import javax.servlet.annotation.HttpConstraint;
 import javax.servlet.annotation.ServletSecurity;
 
+import org.apache.http.util.EntityUtils;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.HttpEntity;
 import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
@@ -24,6 +27,7 @@ import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 // MICROSERVIZIO COEFFICIENTI CORRETTIVI
 import vdm.namespaces.inscanindicerischio.CoefficientiUnitaOperativa;
@@ -74,6 +78,17 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
 			          
 		try {
 
+                //Funzione per recuperare Country e Language------
+                HttpGet httpget = new HttpGet();
+                HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+                HttpResponse httpresponse = httpClient.execute(httpget);
+                HttpEntity entity = httpresponse.getEntity();
+                String sStringaEntity = EntityUtils.toString(entity);
+                JsonParser parser = new JsonParser();
+                JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+                String country = oInfoResult.get("country").getAsString();
+                //------------------------------------------------
+
 			  // Recupero tutte le unità operative che hanno controlli
 			  final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli.getAllListaUnitaOperative()
 			        .select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
@@ -92,7 +107,8 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
 					// Recupero valore Safety Index Enel (ISI) di quella UO
 					
 					final List<SafetyIndexEnel> safetyIndexEnel = servizioMotoreDiCalcolo.getAllSafetyIndexEnel().select()
-					      .filter(SafetyIndexEnel.UNITA_OPERATIVA.eq(unitaOperativa))
+                          .filter(SafetyIndexEnel.UNITA_OPERATIVA.eq(unitaOperativa))
+                          .filter(SafetyIndexEnel.COMPANY_CODE.eq(country))
 						  .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
 						  //.execute(new ErpConfigContext("destinazioneMotore"));
 					
@@ -101,7 +117,8 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
 					// Recupero valore Numero degli operativi della UO	
 					
 					final List<NumeroOperativiUO> listNumeroOperai = servizioMotoreDiCalcolo.getAllNumeroOperativiUO().select()
-					      .filter(NumeroOperativiUO.UNITA_OPERATIVA.eq(unitaOperativa))
+                          .filter(NumeroOperativiUO.UNITA_OPERATIVA.eq(unitaOperativa))
+                          .filter(NumeroOperativiUO.COMPANY_CODE.eq(country))
 						  .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
 						  //.execute(new ErpConfigContext("destinazioneMotore"));
 					
@@ -123,7 +140,8 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
 					
 					nuovoValoreVFEi.setUnitaOperativa(String.valueOf(unitaOperativa));				
 					nuovoValoreVFEi.setDataEstrazionea(String.valueOf(data));		
-					nuovoValoreVFEi.setSafetyIndexUO(String.valueOf(valore_VFEi));             
+                    nuovoValoreVFEi.setSafetyIndexUO(String.valueOf(valore_VFEi));
+                    nuovoValoreVFEi.setCompanyCode(country);             
 	
 					try {
 						//Nuovo inserimento
@@ -162,7 +180,7 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 			
 			// Preparo l'header della chimata di aggiornamento dello stato del JOB
-			HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+			httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
 			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");

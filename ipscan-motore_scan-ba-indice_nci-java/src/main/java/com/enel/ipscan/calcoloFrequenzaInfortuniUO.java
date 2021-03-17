@@ -23,11 +23,15 @@ import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 
+import org.apache.http.util.EntityUtils;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.HttpEntity;
 import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
 
+import com.google.gson.JsonParser;
 import com.google.gson.JsonObject;
 
 // MICROSERVIZIO CONTROLLI
@@ -106,6 +110,17 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 		String oggi = anno + mese + giorno;
 
 		try {
+
+            //Funzione per recuperare Country e Language------
+            HttpGet httpget = new HttpGet();
+            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpResponse httpresponse = httpClient.execute(httpget);
+            HttpEntity entity = httpresponse.getEntity();
+            String sStringaEntity = EntityUtils.toString(entity);
+            JsonParser parser = new JsonParser();
+            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+            String country = oInfoResult.get("country").getAsString();
+            //------------------------------------------------
 
 			// Recupero le UNITA' OPERATIVE
 			final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli.getAllListaUnitaOperative().select()
@@ -216,7 +231,8 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 					// Recupero il numero di operativi di quella UO
 					List<NumeroOperativiUO> listaNumeroOperativiUO = new DefaultInSCANMotoreCalcoloService()
 							.getAllNumeroOperativiUO()
-							.filter(NumeroOperativiUO.UNITA_OPERATIVA.eq(unitaOperativa.getUnita_operativa())).select()
+                            .filter(NumeroOperativiUO.UNITA_OPERATIVA.eq(unitaOperativa.getUnita_operativa())).select()
+                            .filter(NumeroOperativiUO.COMPANY_CODE.eq(country)).select()
 							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
 							// .execute(new ErpConfigContext("destinazioneMotore"));
 
@@ -252,7 +268,8 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 				// SALVATAGGIO FRI PER UO
 				// **********************************************************************************************
 
-				FrequenzaInfortuniUnitaOperativa frequenzaInfortuni = new FrequenzaInfortuniUnitaOperativa();
+                FrequenzaInfortuniUnitaOperativa frequenzaInfortuni = new FrequenzaInfortuniUnitaOperativa();
+                frequenzaInfortuni.setCompanyCode(country);
 				frequenzaInfortuni.setUnitaOperativa(unitaOperativa.getUnita_operativa());
 				frequenzaInfortuni.setData(oggi);
 				frequenzaInfortuni.setValoreFRi(FRiOP.toString());
@@ -281,7 +298,8 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 				// SALVATAGGIO FRI PER UO E ELETTRICO
 				// *************************************************************************
 
-				FrequenzaInfortuniUORischioSpec frequenzaInfortuniEL = new FrequenzaInfortuniUORischioSpec();
+                FrequenzaInfortuniUORischioSpec frequenzaInfortuniEL = new FrequenzaInfortuniUORischioSpec();
+                frequenzaInfortuniEL.setCompanyCode(country);
 				frequenzaInfortuniEL.setUnitaOperativa(unitaOperativa.getUnita_operativa());
 				frequenzaInfortuniEL.setData(oggi);
 				frequenzaInfortuniEL.setRischioSpecifico("EL");
@@ -310,7 +328,8 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 
 				// SALVATAGGIO FRI PER UO E RISCHIO MECCANICO
 				// ******************************************
-				FrequenzaInfortuniUORischioSpec frequenzaInfortuniMR = new FrequenzaInfortuniUORischioSpec();
+                FrequenzaInfortuniUORischioSpec frequenzaInfortuniMR = new FrequenzaInfortuniUORischioSpec();
+                frequenzaInfortuniMR.setCompanyCode(country);
 				frequenzaInfortuniMR.setUnitaOperativa(unitaOperativa.getUnita_operativa());
 				frequenzaInfortuniMR.setData(oggi);
 				frequenzaInfortuniMR.setRischioSpecifico("MR");
@@ -339,7 +358,8 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 				// SALVATAGGIO FRI PER UO E CADUTA DALL'ALTO
 				// ******************************************
 
-				FrequenzaInfortuniUORischioSpec frequenzaInfortuniCA = new FrequenzaInfortuniUORischioSpec();
+                FrequenzaInfortuniUORischioSpec frequenzaInfortuniCA = new FrequenzaInfortuniUORischioSpec();
+                frequenzaInfortuniCA.setCompanyCode(country);
 				frequenzaInfortuniCA.setUnitaOperativa(unitaOperativa.getUnita_operativa());
 				frequenzaInfortuniCA.setData(oggi);
 				frequenzaInfortuniCA.setRischioSpecifico("HT");
@@ -598,13 +618,30 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 		List<FrequenzaCalcoloCSI> listaFrequenzaCalcoloCSI = new ArrayList<>();
 
 		try {
+
+            try {
+
+            //Funzione per recuperare Country e Language------
+            HttpGet httpget = new HttpGet();
+            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpResponse httpresponse = httpClient.execute(httpget);
+            HttpEntity entity = httpresponse.getEntity();
+            String sStringaEntity = EntityUtils.toString(entity);
+            JsonParser parser = new JsonParser();
+            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+            String country = oInfoResult.get("country").getAsString();
+            //------------------------------------------------
+                
 			listaFrequenzaCalcoloCSI = new DefaultInSCANIndiceRischioService().getAllFrequenzaCalcoloCSI()
-					.filter(FrequenzaCalcoloCSI.ID_FREQUENZA.eq("inRis")).select()
+                    .filter(FrequenzaCalcoloCSI.ID_FREQUENZA.eq("inRis")).select()
+                    .filter(FrequenzaCalcoloCSI.COMPANY_CODE.eq(country)).select()
 					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
-					// .execute(new ErpConfigContext("destinazioneCoefficienti"));
+                    // .execute(new ErpConfigContext("destinazioneCoefficienti"));
+                    
+        } catch (IOException e) {  }     
 		}
 
-		catch (ODataException erroreLetturaServizio) {
+        catch (ODataException erroreLetturaServizio) {
 			erroreLetturaServizio.printStackTrace();
 		}
 
@@ -616,7 +653,7 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 		for(FrequenzaCalcoloCSI frequenzaCalcoloCSI : listaFrequenzaCalcoloCSI) {
 
 			// E' stato selezionato come range un numero di N mesi
-			if (frequenzaCalcoloCSI.getSelezionato().equals("N")) {
+            if (frequenzaCalcoloCSI.getSelezionato().equals("N")) {
 
 				calcoloProfondita = frequenzaCalcoloCSI.getNumeroMesi();
 
@@ -646,7 +683,9 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 
 			}
 		}
-		return calcoloProfondita;
-	}
+        return calcoloProfondita;
+    
+    }
+    
 
 }

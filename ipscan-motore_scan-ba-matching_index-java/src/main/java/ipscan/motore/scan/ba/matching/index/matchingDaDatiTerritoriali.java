@@ -46,6 +46,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.google.gson.JsonParser;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -56,10 +57,13 @@ import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.Order;
 
-import org.apache.http.client.HttpClient;
-import org.apache.http.client.methods.HttpPut;
-// import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
+import org.apache.http.client.methods.HttpPut;
+import org.apache.http.util.EntityUtils;
+import org.apache.http.client.HttpClient;
+import org.apache.http.HttpResponse;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.HttpEntity;
 
 // MICROSERVIZIO CANTIERI
 import vdm.namespaces.inscancantieri.Cantiere;
@@ -111,16 +115,27 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		while(ore.length() < 2) ore = "0"+ ore;
 		while(minuti.length() < 2) minuti = "0"+ minuti;
 		while(secondi.length() < 2) secondi = "0"+ secondi;
-		String sOrario 	= ore + minuti + secondi;
+        String sOrario 	= ore + minuti + secondi;
+        
+        //Funzione per recuperare Country e Language------
+        HttpGet httpget = new HttpGet();                        
+        HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+        HttpResponse httpresponse = httpClient.execute(httpget);
+        HttpEntity entity = httpresponse.getEntity();
+        String sStringaEntity = EntityUtils.toString(entity);
+        JsonParser parser = new JsonParser();
+        JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+        String country = oInfoResult.get("country").getAsString();
+        //------------------------------------------------
 		
 		
 	// 2 - Recupero i cantieri appartenenti a quella territorialità
 	
-		List<Cantiere> listaCantieri = this._estraiCantieri(sArea, sZona);
+		List<Cantiere> listaCantieri = this._estraiCantieri(sArea, sZona, country);
 		
 	// 3 - recupero tutti i controllori disponibili al momento
 	
-		List<Controllori> listaControlloriDisponibili = this._estraiControllori();
+		List<Controllori> listaControlloriDisponibili = this._estraiControllori(country);
 		
 	/*// 4 - recupero la tabella matching index -> non più, non prendo tutti i matchingIndex, prendo solo quelli dei cantieri del giorno
 	
@@ -136,14 +151,14 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		
 		for (int i = 0; i < listaCantieri.size(); i++ ){
 			
-			List<MatchingIndex> tabellaMatchingIndex = this._estraiMatchingIndex(listaCantieri.get(i).getId_cantiere());
+			List<MatchingIndex> tabellaMatchingIndex = this._estraiMatchingIndex(listaCantieri.get(i).getId_cantiere(), country);
 		
 			Integer nMatch = tabellaMatchingIndex.size();
 			oSpoolJob.addProperty(i + ") " + nMatch.toString(), "MatchEstratti");
 			
 		// 5 - Recupero tutti i controllori associati al cantiere ordinati per matching index
 		
-			List<MatchingIndex> tabMatchingIndexCantiere = this._cercaControllori( listaCantieri.get(i), tabellaMatchingIndex );
+			List<MatchingIndex> tabMatchingIndexCantiere = this._cercaControllori( listaCantieri.get(i), tabellaMatchingIndex, country );
 			
 			// Provo ad assegnare un controllore
 			for ( int i2 = 0; i2 < tabMatchingIndexCantiere.size(); i2++ ) {
@@ -237,7 +252,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 							nuovoControllo.setTipoCreazione("04");
 							nuovoControllo.setProfilo(oDatiControllore.get("Profilo"));
 							nuovoControllo.setLcl(listaCantieri.get(i).getLcl());
-							nuovoControllo.setCreatore("Auto");
+                            nuovoControllo.setCreatore("Auto");
+                            nuovoControllo.setCompanyCode(country);
 							
 							try{
 								oSpoolJob.addProperty("AVVIO SALVATAGGIO", "startSave");
@@ -280,7 +296,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 			
 			// Preparo l'header della chimata di aggiornamento dello stato del JOB
-			HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+			httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
 			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");
@@ -301,7 +317,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 
 // --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- UTILITY
 
-	private List<Cantiere> _estraiCantieri ( String sArea, String sZona ) {
+	private List<Cantiere> _estraiCantieri ( String sArea, String sZona, String country ) {
 		
 		// Calcolo la data odierna
 		String anno		= String.valueOf( LocalDate.now().getYear() );
@@ -326,8 +342,9 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 					.filter( Cantiere.NUM_CONTROLLI_IN_CORSO.eq(0) )
 					.filter( Cantiere.NUM_CONTROLLI_CONCLUSI.eq(0) )
 					.filter( Cantiere.ATTRIBUTO_CANTIERE.eq("00") )
-					.filter( Cantiere.DATA_PIANIFICATA.eq(sOggi) )
-					.orderBy(Cantiere.INDICE_RISCHIO, Order.DESC)
+                    .filter( Cantiere.DATA_PIANIFICATA.eq(sOggi) )
+                    .filter( Cantiere.COMPANY_CODE.eq(country))
+                    .orderBy(Cantiere.INDICE_RISCHIO, Order.DESC)
 					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 					// .execute( new ErpConfigContext("destinazioneCantieri") );
 			}
@@ -342,7 +359,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 					.filter( Cantiere.NUM_CONTROLLI_IN_CORSO.eq(0) )
 					.filter( Cantiere.NUM_CONTROLLI_CONCLUSI.eq(0) )
 					.filter( Cantiere.ATTRIBUTO_CANTIERE.eq("00") )
-					.filter( Cantiere.DATA_PIANIFICATA.eq(sOggi) )
+                    .filter( Cantiere.DATA_PIANIFICATA.eq(sOggi) )
+                    .filter( Cantiere.COMPANY_CODE.eq(country))
 					.orderBy(Cantiere.INDICE_RISCHIO, Order.DESC)
 					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 					// .execute( new ErpConfigContext("destinazioneCantieri") );
@@ -358,7 +376,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 					.filter( Cantiere.NUM_CONTROLLI_IN_CORSO.eq(0) )
 					.filter( Cantiere.NUM_CONTROLLI_CONCLUSI.eq(0) )
 					.filter( Cantiere.ATTRIBUTO_CANTIERE.eq("00") )
-					.filter( Cantiere.DATA_PIANIFICATA.eq(sOggi) )
+                    .filter( Cantiere.DATA_PIANIFICATA.eq(sOggi) )
+                    .filter( Cantiere.COMPANY_CODE.eq(country))
 					.orderBy(Cantiere.INDICE_RISCHIO, Order.DESC)
 					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 					// .execute( new ErpConfigContext("destinazioneCantieri") );
@@ -373,7 +392,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 					.filter( Cantiere.NUM_CONTROLLI_IN_CORSO.eq(0) )
 					.filter( Cantiere.NUM_CONTROLLI_CONCLUSI.eq(0) )
 					.filter( Cantiere.ATTRIBUTO_CANTIERE.eq("00") )
-					.filter( Cantiere.DATA_PIANIFICATA.eq(sOggi) )
+                    .filter( Cantiere.DATA_PIANIFICATA.eq(sOggi) )
+                    .filter( Cantiere.COMPANY_CODE.eq(country))
 					.orderBy(Cantiere.INDICE_RISCHIO, Order.DESC)
 					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 					// .execute( new ErpConfigContext("destinazioneCantieri") );
@@ -387,7 +407,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		
 	}
 	
-	private List<Controllori> _estraiControllori () {
+	private List<Controllori> _estraiControllori (String country) {
 		
 		DefaultInSCANCantieriService servizioCantieri = new DefaultInSCANCantieriService();
 		
@@ -405,7 +425,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		try {
 			listaControlloriOut = servizioCantieri.getAllControllori().select()
 				.filter( Controllori.STATO_CONTROLLORE.eq("DI") )
-				.filter( Controllori.FLAG_DISPATCHING.eq("X") )
+                .filter( Controllori.FLAG_DISPATCHING.eq("X") )
+                .filter( Controllori.COMPANY_CODE.eq(country))
 				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 				// .execute( new ErpConfigContext("destinazioneCantieri") );
 		} catch ( ODataException e ) {}
@@ -413,7 +434,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		//Estraggo tutti i periodi di indisponibilità
 		try {
 			listaIndisponibilita = servizioCantieri.getAllPeriodiIndisponibilita().select()
-				.filter( PeriodiIndisponibilita.DELETED.ne("X") )
+                .filter( PeriodiIndisponibilita.DELETED.ne("X") )
+                .filter( PeriodiIndisponibilita.COMPANY_CODE.eq(country))
 				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 				// .execute( new ErpConfigContext("destinazioneCantieri") );
 		} catch ( ODataException e ) {
@@ -442,7 +464,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		
 	}
 
-	private List<MatchingIndex> _estraiMatchingIndex(String idCantiere) {
+	private List<MatchingIndex> _estraiMatchingIndex(String idCantiere, String country) {
 		
 		DefaultInSCANMotoreCalcoloService servizioMotore = new DefaultInSCANMotoreCalcoloService();
 		
@@ -450,7 +472,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		
 		try {
 			tabellaMatchingIndexOut = servizioMotore.getAllMatchingIndex().select()
-			.filter(MatchingIndex.ID_CANTIERE.eq(idCantiere))
+            .filter(MatchingIndex.ID_CANTIERE.eq(idCantiere))
+            .filter(MatchingIndex.COMPANY_CODE.eq(country))
 			.orderBy(MatchingIndex.MATCHING_INDEX, Order.DESC)
 			.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
 			// .execute( new ErpConfigContext("destinazioneMotore") );
@@ -462,12 +485,12 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		
 	}
 	
-	private List<MatchingIndex> _cercaControllori(Cantiere oCantiere, List<MatchingIndex> tabellaMatchingIndex) {
+	private List<MatchingIndex> _cercaControllori(Cantiere oCantiere, List<MatchingIndex> tabellaMatchingIndex, String country) {
 		
 		List<MatchingIndex> listaOut = new ArrayList<>();
 		
 		for ( int i = 0; i < tabellaMatchingIndex.size(); i++ ) {
-			if ( tabellaMatchingIndex.get(i).getIdCantiere().equals(oCantiere.getId_cantiere()) ) {
+			if ( tabellaMatchingIndex.get(i).getIdCantiere().equals(oCantiere.getId_cantiere()) && tabellaMatchingIndex.get(i).getCompanyCode().equals(country) )  {
 				listaOut.add(tabellaMatchingIndex.get(i));
 			}
 		}

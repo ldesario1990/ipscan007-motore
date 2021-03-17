@@ -14,6 +14,7 @@ import java.time.LocalDateTime;
 
 import java.text.SimpleDateFormat;
 
+
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -28,12 +29,16 @@ import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 
+import org.apache.http.util.EntityUtils;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.HttpEntity;
 import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
 
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 // MICROSERVIZIO COEFFICIENTI CORRETTIVI
 import vdm.namespaces.inscanindicerischio.Coefficienti; 
@@ -107,21 +112,33 @@ public class calcoloSafetyIndex extends HttpServlet {
 		sJobOutput = "";
 		
 		try {
+
+            //Funzione per recuperare Country e Language------
+            HttpGet httpget = new HttpGet();
+            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpResponse httpresponse = httpClient.execute(httpget);
+            HttpEntity entity = httpresponse.getEntity();
+            String sStringaEntity = EntityUtils.toString(entity);
+            JsonParser parser = new JsonParser();
+            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+            String country = oInfoResult.get("country").getAsString();
+            //------------------------------------------------
 			
 		// RECUPERO COEFFICIENTI
 			
-			List<Coefficienti> listaCoefficienti = this.leggiTabellaCoefficientiDB();
+			List<Coefficienti> listaCoefficienti = this.leggiTabellaCoefficientiDB(country);
 			
-			safetyIndexOrdinaro		= this.leggiCoefficienteInternal(listaCoefficienti, "safetyIndexOrdinaro");
-			safetyIndexSignif		= this.leggiCoefficienteInternal(listaCoefficienti, "safetyIndexSignif");
-			safetyIndexSevero		= this.leggiCoefficienteInternal(listaCoefficienti, "safetyIndexSevero");
+			safetyIndexOrdinaro		= this.leggiCoefficienteInternal(listaCoefficienti, "safetyIndexOrdinaro", country);
+			safetyIndexSignif		= this.leggiCoefficienteInternal(listaCoefficienti, "safetyIndexSignif", country);
+			safetyIndexSevero		= this.leggiCoefficienteInternal(listaCoefficienti, "safetyIndexSevero", country);
 			
 		// LEGGO LA PROFONDITÀ DI CALCOLO CHE DEVE AVERE IL MATCHING INDEX
 		
 			FrequenzaCalcoloCSI frequenzaCalcoloCSI = new FrequenzaCalcoloCSI();
 			
 			List<FrequenzaCalcoloCSI> listaFrequenzaCalcoloCSI = new DefaultInSCANIndiceRischioService().getAllFrequenzaCalcoloCSI()
-				.filter( FrequenzaCalcoloCSI.ID_FREQUENZA.eq("idSII") )
+                .filter( FrequenzaCalcoloCSI.ID_FREQUENZA.eq("idSII") )
+                .filter(FrequenzaCalcoloCSI.COMPANY_CODE.eq(country))
 				.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
 				// .select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 			if ( listaFrequenzaCalcoloCSI.size() > 0 ) { frequenzaCalcoloCSI = listaFrequenzaCalcoloCSI.get(0);	};
@@ -245,7 +262,8 @@ public class calcoloSafetyIndex extends HttpServlet {
 					nuovoSafetyIndex.setFatali(iFatale);
 					nuovoSafetyIndex.setSeveri(iSevero);
 					nuovoSafetyIndex.setSignificanti(iSignificativo);
-					nuovoSafetyIndex.setOrdinari(iOrdinari);
+                    nuovoSafetyIndex.setOrdinari(iOrdinari);
+                    nuovoSafetyIndex.setCompanyCode(country);
 					
 				// CALCOLO KINF
 					
@@ -261,7 +279,8 @@ public class calcoloSafetyIndex extends HttpServlet {
 					iNumGG	= 0;
 					
 					final List<IndiciNonConformita> listaNCI = servizioMotoreCalcolo.getAllIndiciNonConformita()
-						.filter(IndiciNonConformita.SOGGETTO_CONTROLLO.eq( listaSoggettiControllati.get(i).getSoggetto_controllo() ))
+                        .filter(IndiciNonConformita.SOGGETTO_CONTROLLO.eq( listaSoggettiControllati.get(i).getSoggetto_controllo() ))
+                        .filter(IndiciNonConformita.COMPANY_CODE.eq(country))
 						.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore")); 
 						// .select().execute(new ErpConfigContext("destinazioneMotore")); 
 						
@@ -367,7 +386,7 @@ public class calcoloSafetyIndex extends HttpServlet {
         return request.getHeader(valore);
     }
     
-	private List<Coefficienti> leggiTabellaCoefficientiDB () {
+	private List<Coefficienti> leggiTabellaCoefficientiDB (String country) {
 		
 		// Dichiarazione dei servizi
 		DefaultInSCANIndiceRischioService	servizioCoefficientiCorrettivi	= new DefaultInSCANIndiceRischioService();
@@ -381,7 +400,8 @@ public class calcoloSafetyIndex extends HttpServlet {
 				Coefficienti.ID_COEFF.eq("safetyIndexOrdinaro")
 				.or(Coefficienti.ID_COEFF.eq("safetyIndexSignif"))
 				.or(Coefficienti.ID_COEFF.eq("safetyIndexSevero"))
-			)
+            )
+            .filter(Coefficienti.COMPANY_CODE.eq(country))
 			.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
 			// .select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 
@@ -393,14 +413,14 @@ public class calcoloSafetyIndex extends HttpServlet {
 		return listaCoefficienti;
 	}
 	
-	private float leggiCoefficienteInternal (List<Coefficienti> tabellaCoefficienti, String chiaveRicerca ) {
+	private float leggiCoefficienteInternal (List<Coefficienti> tabellaCoefficienti, String chiaveRicerca, String country ) {
 		
 		float fValoreCoefficiente	= 0.00f;
 
 		// Loop sulle righe lette da DB
 		for (int i = 0; i < tabellaCoefficienti.size(); i++ ) {
 			// Se trovo la chiave desiderata
-			if ( tabellaCoefficienti.get(i).getId_Coeff().equals(chiaveRicerca) ) {
+			if ( tabellaCoefficienti.get(i).getId_Coeff().equals(chiaveRicerca) && tabellaCoefficienti.get(i).getCompanyCode().equals(country) ) {
 				// Restituisco il valore del campo
 				fValoreCoefficiente = Float.valueOf(tabellaCoefficienti.get(i).getValore().toString());
 			}

@@ -13,9 +13,14 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.ServletException;
 
-import org.apache.http.client.HttpClient;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
+import org.apache.http.util.EntityUtils;
+import org.apache.http.client.HttpClient;
+import org.apache.http.HttpResponse;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.HttpEntity;
+
 
 import com.enel.ipscan.connection.DestSingleton;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext; 
@@ -24,6 +29,7 @@ import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 // MICROSERVIZIO CANTIERI
 import vdm.namespaces.inscancantieri.Cantiere;
@@ -57,6 +63,8 @@ public class chiusuraControlli extends HttpServlet {
 		sJobOutput = "";
 		
 		try {
+
+            
 			
 			// GESTIONE DEI CONTROLLORI
 			sJobOutput += "-- CONTROLLORI --\n";
@@ -120,10 +128,22 @@ public class chiusuraControlli extends HttpServlet {
 		String sOggi 	= anno + mese + giorno;
 		    	
 		try {
+
+            //Funzione per recuperare Country e Language------
+            HttpGet httpget = new HttpGet();
+            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpResponse httpresponse = httpClient.execute(httpget);
+            HttpEntity entity = httpresponse.getEntity();
+            String sStringaEntity = EntityUtils.toString(entity);
+            JsonParser parser = new JsonParser();
+            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+            String country = oInfoResult.get("country").getAsString();
+            //------------------------------------------------
 			
 			// Estraggo tutti i controllori da rendere disponibili
 			final List<Controllori> listaControllori = servizioCantieri.getAllControllori().select()
-				.filter(Controllori.STATO_CONTROLLORE.ne("DI"))
+                .filter(Controllori.STATO_CONTROLLORE.ne("DI"))
+                .filter(Controllori.COMPANY_CODE.eq(country))
 				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 				// .execute(new ErpConfigContext("destinazioneCantieri"));
 			
@@ -169,7 +189,7 @@ public class chiusuraControlli extends HttpServlet {
 					
 			};
     	}
-    	catch ( ODataException e ){
+    	catch ( ODataException | IOException e ){
     		// ---
     	}
     	
@@ -206,6 +226,17 @@ public class chiusuraControlli extends HttpServlet {
 		DefaultInSCANCantieriService servizioCantieri = new DefaultInSCANCantieriService();
 		
 		try {
+
+            //Funzione per recuperare Country e Language------
+            HttpGet httpget = new HttpGet();
+            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpResponse httpresponse = httpClient.execute(httpget);
+            HttpEntity entity = httpresponse.getEntity();
+            String sStringaEntity = EntityUtils.toString(entity);
+            JsonParser parser = new JsonParser();
+            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+            String country = oInfoResult.get("country").getAsString();
+            //------------------------------------------------
 			
 			// Estraggo tutti i controlli nei seguenti stati:
 			// CP -> proposti
@@ -213,7 +244,8 @@ public class chiusuraControlli extends HttpServlet {
 			// IC -> in corso
 			
 			final List<Controllo> listaControlli = servizioControlli.getAllControllo().select()
-				.filter(Controllo.STATO_CONTROLLO.eq("CP").or( Controllo.STATO_CONTROLLO.eq("AC") ).or( Controllo.STATO_CONTROLLO.eq("IC") ))
+                .filter(Controllo.STATO_CONTROLLO.eq("CP").or( Controllo.STATO_CONTROLLO.eq("AC") ).or( Controllo.STATO_CONTROLLO.eq("IC") ))
+                .filter(Controllo.COMPANY_CODE.eq(country))
 				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 				// .execute(new ErpConfigContext("destinazioneCantieri"));
 			
@@ -246,7 +278,8 @@ public class chiusuraControlli extends HttpServlet {
 						nuovoStoricoControllo.setOra(sOrario);
 						nuovoStoricoControllo.setAssegnatario(listaControlli.get(i).getAssegnatario());
 						nuovoStoricoControllo.setControllore(listaControlli.get(i).getControllore());
-						nuovoStoricoControllo.setTipoControllo(listaControlli.get(i).getTipo());
+                        nuovoStoricoControllo.setTipoControllo(listaControlli.get(i).getTipo());
+                        nuovoStoricoControllo.setCompanyCode(country);
 						
 						new DefaultInSCANControlliService().createStoricoStatiControllo(nuovoStoricoControllo).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
 						// new DefaultInSCANControlliService().createStoricoStatiControllo(nuovoStoricoControllo).execute(new ErpConfigContext("destinazioneControlli"));
@@ -260,7 +293,8 @@ public class chiusuraControlli extends HttpServlet {
 					// Se sono riuscito a cambiare lo stato del controllo allineo i contatori del cantiere di conseguenza
 					
 					final List<Cantiere> listaCantieri = servizioCantieri.getAllCantiere().select()
-						.filter(Cantiere.ID_CANTIERE.eq( listaControlli.get(i).getId_cantiere() ))
+                        .filter(Cantiere.ID_CANTIERE.eq( listaControlli.get(i).getId_cantiere() ))
+                        .filter(Cantiere.COMPANY_CODE.eq(country))
 						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 						// .execute(new ErpConfigContext("destinazioneCantieri"));
 						
@@ -297,7 +331,7 @@ public class chiusuraControlli extends HttpServlet {
 			}
 				
     	}
-    	catch ( ODataException e ){ }
+    	catch ( ODataException | IOException e ){ }
     	
     	return sReturn;
     	

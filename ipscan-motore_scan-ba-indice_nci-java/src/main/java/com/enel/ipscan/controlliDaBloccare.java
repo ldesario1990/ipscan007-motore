@@ -15,10 +15,13 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.ServletException;
 
-import org.apache.http.client.HttpClient;
-import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
+import org.apache.http.util.EntityUtils;
+import org.apache.http.client.HttpClient;
+import org.apache.http.HttpResponse;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.HttpEntity;
 
 import com.enel.ipscan.connection.DestSingleton;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext; 
@@ -27,6 +30,7 @@ import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 // MICROSERVIZIO CONTROLLI
 import vdm.namespaces.inscancontrolli.UltimoStatoControllo;
@@ -79,15 +83,26 @@ public class controlliDaBloccare extends HttpServlet {
 		sJobOutput = "";
 		
 		try {
+
+            //Funzione per recuperare Country e Language------
+            HttpGet httpget = new HttpGet();
+            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpResponse httpresponse = httpClient.execute(httpget);
+            HttpEntity entity = httpresponse.getEntity();
+            String sStringaEntity = EntityUtils.toString(entity);
+            JsonParser parser = new JsonParser();
+            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+            String country = oInfoResult.get("country").getAsString();
+            //------------------------------------------------
 			
 			DefaultInSCANIndiceRischioService	servizioCoefficientiCorrettivi	= new DefaultInSCANIndiceRischioService();
 		    DefaultInSCANCantieriService        servizioCantieri                = new DefaultInSCANCantieriService();
 
             
             //1 - Recupero i coefficienti parametrici per Controlli da Apporvare o da Validare
-			List<Coefficienti> listaCoefficienti  = this._leggiTabellaCoefficientiDB();
-			float iControlloDaValidare            = this._leggiCoefficiente(listaCoefficienti, "timerContVal");
-			float iControlloDaApprovare	          = this._leggiCoefficiente(listaCoefficienti, "timerContApp");
+			List<Coefficienti> listaCoefficienti  = this._leggiTabellaCoefficientiDB(country);
+			float iControlloDaValidare            = this._leggiCoefficiente(listaCoefficienti, "timerContVal", country);
+			float iControlloDaApprovare	          = this._leggiCoefficiente(listaCoefficienti, "timerContApp", country);
  
            
             //2 - Recupera tutti i controlli che si trovano in Stato (IC-RI) e (IA) 
@@ -129,7 +144,8 @@ public class controlliDaBloccare extends HttpServlet {
 	                Controllo oControllo = new Controllo ();
 		            oControllo.setId_controllo(sIdControllo);
 		            // oControllo.setData_esecuzione_controllo(sOggi);
-		            oControllo.setStato_controllo("BO");
+                    oControllo.setStato_controllo("BO");
+                    oControllo.setCompanyCode(country);
 		            
 		            try{
 		            	// Modifico lo stato del controllo a DB	
@@ -146,7 +162,8 @@ public class controlliDaBloccare extends HttpServlet {
 						    nuovoStoricoControllo.setOra(sOrario);
 						    nuovoStoricoControllo.setAssegnatario(listaControlli.get(i).getAssegnatario());
 						    nuovoStoricoControllo.setControllore(listaControlli.get(i).getControllore());
-						    nuovoStoricoControllo.setTipoControllo(listaControlli.get(i).getTipo());
+                            nuovoStoricoControllo.setTipoControllo(listaControlli.get(i).getTipo());
+                            nuovoStoricoControllo.setCompanyCode(country);
 						
 						    new DefaultInSCANControlliService().createStoricoStatiControllo(nuovoStoricoControllo).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
 						    // new DefaultInSCANControlliService().createStoricoStatiControllo(nuovoStoricoControllo).execute(new ErpConfigContext("destinazioneControlli"));
@@ -231,7 +248,7 @@ public class controlliDaBloccare extends HttpServlet {
         return request.getHeader(valore);
     }
     
-    private List<Coefficienti> _leggiTabellaCoefficientiDB () {
+    private List<Coefficienti> _leggiTabellaCoefficientiDB (String country) {
 		
 		// Dichiarazione dei servizi
 		DefaultInSCANIndiceRischioService	servizioCoefficientiCorrettivi	= new DefaultInSCANIndiceRischioService();
@@ -244,7 +261,8 @@ public class controlliDaBloccare extends HttpServlet {
 			.filter(
 						Coefficienti.ID_COEFF.eq("timerContApp")
 				.or(	Coefficienti.ID_COEFF.eq("timerContVal")	)
-			)
+            )
+            .filter(Coefficienti.COMPANY_CODE.eq(country))
 			.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
 			// .select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 
@@ -256,14 +274,14 @@ public class controlliDaBloccare extends HttpServlet {
 		return listaCoefficienti;
 	}
 	
-	private float _leggiCoefficiente (List<Coefficienti> tabellaCoefficienti, String chiaveRicerca ) {
+	private float _leggiCoefficiente (List<Coefficienti> tabellaCoefficienti, String chiaveRicerca, String country ) {
 		
 		float fValoreCoefficiente	= 0.00f;
 
 		// Loop sulle righe lette da DB
 		for (int i = 0; i < tabellaCoefficienti.size(); i++ ) {
 			// Se trovo la chiave desiderata
-			if ( tabellaCoefficienti.get(i).getId_Coeff().equals(chiaveRicerca) ) {
+			if ( tabellaCoefficienti.get(i).getId_Coeff().equals(chiaveRicerca) && tabellaCoefficienti.get(i).getCompanyCode().equals(country)) {
 				// Restituisco il valore del campo
 				fValoreCoefficiente = Float.valueOf(tabellaCoefficienti.get(i).getValore().toString());
 			}

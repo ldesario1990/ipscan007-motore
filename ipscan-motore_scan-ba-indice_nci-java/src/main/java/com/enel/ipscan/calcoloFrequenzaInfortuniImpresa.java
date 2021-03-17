@@ -19,12 +19,17 @@ import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 
+
+import org.apache.http.util.EntityUtils;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.HttpEntity;
 import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
 
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 // MICROSERVIZIO CONTROLLI
 import vdm.namespaces.inscancontrolli.SoggettiControllati;
@@ -222,8 +227,21 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 				// SALVATAGGIO FRI PER IMPRESA
 				// ***************************************************
 
-				FrequenzaInfortuniImpresa frequenzaInfortuni = new FrequenzaInfortuniImpresa();
+                FrequenzaInfortuniImpresa frequenzaInfortuni = new FrequenzaInfortuniImpresa();
+                 
+                try {
+                HttpGet httpget = new HttpGet();
+                HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+                HttpResponse httpresponse = httpClient.execute(httpget);
+                HttpEntity entity = httpresponse.getEntity();
 
+                String sStringaEntity = EntityUtils.toString(entity);
+                // Converto in un JSON
+                JsonParser parser = new JsonParser();
+                JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+                String country = oInfoResult.get("country").getAsString();
+
+                frequenzaInfortuni.setCompanyCode(country);
 				frequenzaInfortuni.setSoggetto_controllo(impresa.getSoggetto_controllo());
 				frequenzaInfortuni.setData(oggi);
 				frequenzaInfortuni.setValoreFRi(FRiOP.toString());
@@ -251,7 +269,11 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 				// SALVATAGGIO FRI PER IMPRESA E ELETTRICO
 				// *************************************************************************
 
-				FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniEL = new FrequenzaInfortuniImpresaRischioSpec();
+                FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniEL = new FrequenzaInfortuniImpresaRischioSpec();
+                
+                
+                
+                frequenzaInfortuniEL.setCompanyCode(country);
 				frequenzaInfortuniEL.setSoggetto_controllo(impresa.getSoggetto_controllo());
 				frequenzaInfortuniEL.setData(oggi);
 				frequenzaInfortuniEL.setRischioSpecifico("EL");
@@ -283,7 +305,8 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 				// SALVATAGGIO FRI PER IMPRESA E RISCHIO MECCANICO
 				// ******************************************
 
-				FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniMR = new FrequenzaInfortuniImpresaRischioSpec();
+                FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniMR = new FrequenzaInfortuniImpresaRischioSpec();
+                frequenzaInfortuniMR.setCompanyCode(country);
 				frequenzaInfortuniMR.setSoggetto_controllo(impresa.getSoggetto_controllo());
 				frequenzaInfortuniMR.setData(oggi);
 				frequenzaInfortuniMR.setRischioSpecifico("MR");
@@ -315,7 +338,8 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 
 				// SALVATAGGIO FRI PER IMPRESA E CADUTA DALL'ALTO
 				// ******************************************
-				FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniCA = new FrequenzaInfortuniImpresaRischioSpec();
+                FrequenzaInfortuniImpresaRischioSpec frequenzaInfortuniCA = new FrequenzaInfortuniImpresaRischioSpec();
+                frequenzaInfortuniCA.setCompanyCode(country);
 				frequenzaInfortuniCA.setSoggetto_controllo(impresa.getSoggetto_controllo());
 				frequenzaInfortuniCA.setData(oggi);
 				frequenzaInfortuniCA.setRischioSpecifico("HT");
@@ -522,6 +546,9 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                     }
                 }
                 */
+                
+            }    catch (IOException e) {}
+
             });
 
 		} catch (ODataException erroreUpdate) {
