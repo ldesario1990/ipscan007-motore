@@ -137,12 +137,11 @@ public class JoinInfortuni
      */
     public final static JoinInfortuniField<Integer> NUMERO_OCCORRENZE = new JoinInfortuniField<Integer>("numeroOccorrenze");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
      * 
      * @return
      *     The language_key contained in this entity.
      */
-    @Key
     @SerializedName("language_key")
     @JsonProperty("language_key")
     @Nullable
@@ -233,7 +232,7 @@ public class JoinInfortuni
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
      * 
      * @param language_key
      *     The language_key to set.
@@ -270,7 +269,6 @@ public class JoinInfortuni
         result.put("idInfortunio", getIdInfortunio());
         result.put("company_code", getCompany_code());
         result.put("impresa", getImpresa());
-        result.put("language_key", getLanguage_key());
         return result;
     }
 

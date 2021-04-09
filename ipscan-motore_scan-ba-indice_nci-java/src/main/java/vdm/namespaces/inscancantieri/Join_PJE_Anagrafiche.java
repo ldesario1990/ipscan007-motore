@@ -169,12 +169,11 @@ public class Join_PJE_Anagrafiche
      */
     public final static Join_PJE_AnagraficheField<String> FLAG_NOTA = new Join_PJE_AnagraficheField<String>("flagNota");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
      * 
      * @return
      *     The language_key contained in this entity.
      */
-    @Key
     @SerializedName("language_key")
     @JsonProperty("language_key")
     @Nullable
@@ -291,7 +290,7 @@ public class Join_PJE_Anagrafiche
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
      * 
      * @param language_key
      *     The language_key to set.
@@ -328,7 +327,6 @@ public class Join_PJE_Anagrafiche
         result.put("codVoce", getCodVoce());
         result.put("company_code", getCompany_code());
         result.put("codSezione", getCodSezione());
-        result.put("language_key", getLanguage_key());
         return result;
     }
 

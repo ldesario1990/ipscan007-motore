@@ -27,6 +27,7 @@ import vdm.namespaces.inscancantieri.AttivitaRilevata;
  * <li>{@link vdm.namespaces.inscancantieri.AttivitaRilevata#PROFILO_IMPRESA PROFILO_IMPRESA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AttivitaRilevata#TO_MACRO_ATTIVITA TO_MACRO_ATTIVITA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AttivitaRilevata#TO_MACRO_ATTIVITA_2 TO_MACRO_ATTIVITA_2}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.AttivitaRilevata#TO_ATTIVITA_RILEVATA_DESCR TO_ATTIVITA_RILEVATA_DESCR}</li>
  * </ul>
  * 
  */

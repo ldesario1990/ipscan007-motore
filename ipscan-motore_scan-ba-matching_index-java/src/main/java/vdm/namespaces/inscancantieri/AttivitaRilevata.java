@@ -244,6 +244,16 @@ public class AttivitaRilevata
     @Setter(AccessLevel.NONE)
     private Macro_Attivita toMacro_Attivita;
     /**
+     * Navigation property <b>AttivitaRilevataDescr</b> for <b>AttivitaRilevata</b> to multiple <b>AttivitaRilevataDescr</b>.
+     * 
+     */
+    @SerializedName("AttivitaRilevataDescr")
+    @JsonProperty("AttivitaRilevataDescr")
+    @ODataField(odataName = "AttivitaRilevataDescr")
+    @Getter(AccessLevel.NONE)
+    @Setter(AccessLevel.NONE)
+    private List<AttivitaRilevataDescr> toAttivitaRilevataDescr;
+    /**
      * Use with available fluent helpers to apply the <b>toMacroAttivita</b> navigation property to query operations.
      * 
      */
@@ -253,6 +263,11 @@ public class AttivitaRilevata
      * 
      */
     public final static AttivitaRilevataOneToOneLink<Macro_Attivita> TO_MACRO_ATTIVITA_2 = new AttivitaRilevataOneToOneLink<Macro_Attivita>("Macro_Attivita");
+    /**
+     * Use with available fluent helpers to apply the <b>AttivitaRilevataDescr</b> navigation property to query operations.
+     * 
+     */
+    public final static AttivitaRilevataLink<AttivitaRilevataDescr> TO_ATTIVITA_RILEVATA_DESCR = new AttivitaRilevataLink<AttivitaRilevataDescr>("AttivitaRilevataDescr");
 
     /**
      * {@inheritDoc}
@@ -494,6 +509,33 @@ public class AttivitaRilevata
                     toMacro_Attivita.fromMap(inputMap);
                 }
             }
+            if ((values).containsKey("AttivitaRilevataDescr")) {
+                final Object value = (values).remove("AttivitaRilevataDescr");
+                if (value instanceof Iterable) {
+                    if (toAttivitaRilevataDescr == null) {
+                        toAttivitaRilevataDescr = Lists.newArrayList();
+                    } else {
+                        toAttivitaRilevataDescr = Lists.newArrayList(toAttivitaRilevataDescr);
+                    }
+                    int i = 0;
+                    for (Object item: ((Iterable<?> ) value)) {
+                        if (!(item instanceof Map)) {
+                            continue;
+                        }
+                        AttivitaRilevataDescr entity;
+                        if (toAttivitaRilevataDescr.size()>i) {
+                            entity = toAttivitaRilevataDescr.get(i);
+                        } else {
+                            entity = new AttivitaRilevataDescr();
+                            toAttivitaRilevataDescr.add(entity);
+                        }
+                        i = (i + 1);
+                        @SuppressWarnings("unchecked")
+                        final Map<String, Object> inputMap = ((Map<String, Object> ) item);
+                        entity.fromMap(inputMap);
+                    }
+                }
+            }
         }
         super.fromMap(values);
     }
@@ -591,6 +633,9 @@ public class AttivitaRilevata
         }
         if (toMacro_Attivita!= null) {
             (values).put("Macro_Attivita", toMacro_Attivita);
+        }
+        if (toAttivitaRilevataDescr!= null) {
+            (values).put("AttivitaRilevataDescr", toAttivitaRilevataDescr);
         }
         return values;
     }
@@ -782,6 +827,114 @@ public class AttivitaRilevata
         toMacro_Attivita = value;
     }
 
+    /**
+     * Fetches the <b>AttivitaRilevataDescr</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>AttivitaRilevataDescr</b>.
+     * <p>
+     * Please note: This method will not cache or persist the query results.
+     * 
+     * @return
+     *     List containing one or more associated <b>AttivitaRilevataDescr</b> entities. If no entities are associated then an empty list is returned. 
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<AttivitaRilevataDescr> fetchAttivitaRilevataDescr()
+        throws ODataException
+    {
+        final ErpConfigContext erpConfigContext = getErpConfigContext();
+        if (erpConfigContext == null) {
+            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type AttivitaRilevataDescr.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
+        }
+        final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
+        odataResourceUrl.append("(");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_AttivitaRilevata=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_AttivitaRilevata));
+        odataResourceUrl.append(")/");
+        odataResourceUrl.append("AttivitaRilevataDescr");
+        final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();
+        final ODataQuery query = builder.build();
+        final ODataQueryResult result = query.execute(erpConfigContext);
+        final List<AttivitaRilevataDescr> entityList = result.asList(AttivitaRilevataDescr.class);
+        for (AttivitaRilevataDescr entity: entityList) {
+            entity.attachToService(getServicePathForFetch(), erpConfigContext);
+        }
+        return entityList;
+    }
+
+    /**
+     * Retrieval of associated <b>AttivitaRilevataDescr</b> entities (one to many). This corresponds to the OData navigation property <b>AttivitaRilevataDescr</b>.
+     * <p>
+     * If the navigation property <b>AttivitaRilevataDescr</b> of a queried <b>AttivitaRilevata</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @return
+     *     List of associated <b>AttivitaRilevataDescr</b> entities.
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<AttivitaRilevataDescr> getAttivitaRilevataDescrOrFetch()
+        throws ODataException
+    {
+        if (toAttivitaRilevataDescr == null) {
+            toAttivitaRilevataDescr = fetchAttivitaRilevataDescr();
+        }
+        return toAttivitaRilevataDescr;
+    }
+
+    /**
+     * Retrieval of associated <b>AttivitaRilevataDescr</b> entities (one to many). This corresponds to the OData navigation property <b>AttivitaRilevataDescr</b>.
+     * <p>
+     * If the navigation property for an entity <b>AttivitaRilevata</b> has not been resolved yet, this method will <b>not query</b> further information. Instead its <code>Optional</code> result state will be <code>empty</code>.
+     * 
+     * @return
+     *     If the information for navigation property <b>AttivitaRilevataDescr</b> is already loaded, the result will contain the <b>AttivitaRilevataDescr</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
+     */
+    @Nonnull
+    public Optional<List<AttivitaRilevataDescr>> getAttivitaRilevataDescrIfPresent() {
+        return Optional.ofNullable(toAttivitaRilevataDescr);
+    }
+
+    /**
+     * Overwrites the list of associated <b>AttivitaRilevataDescr</b> entities for the loaded navigation property <b>AttivitaRilevataDescr</b>.
+     * <p>
+     * If the navigation property <b>AttivitaRilevataDescr</b> of a queried <b>AttivitaRilevata</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param value
+     *     List of <b>AttivitaRilevataDescr</b> entities.
+     */
+    public void setAttivitaRilevataDescr(
+        @Nonnull
+        final List<AttivitaRilevataDescr> value) {
+        if (toAttivitaRilevataDescr == null) {
+            toAttivitaRilevataDescr = Lists.newArrayList();
+        }
+        toAttivitaRilevataDescr.clear();
+        toAttivitaRilevataDescr.addAll(value);
+    }
+
+    /**
+     * Adds elements to the list of associated <b>AttivitaRilevataDescr</b> entities. This corresponds to the OData navigation property <b>AttivitaRilevataDescr</b>.
+     * <p>
+     * If the navigation property <b>AttivitaRilevataDescr</b> of a queried <b>AttivitaRilevata</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param entity
+     *     Array of <b>AttivitaRilevataDescr</b> entities.
+     */
+    public void addAttivitaRilevataDescr(AttivitaRilevataDescr... entity) {
+        if (toAttivitaRilevataDescr == null) {
+            toAttivitaRilevataDescr = Lists.newArrayList();
+        }
+        toAttivitaRilevataDescr.addAll(Lists.newArrayList(entity));
+    }
+
 
     /**
      * Helper class to allow for fluent creation of AttivitaRilevata instances.
@@ -791,6 +944,7 @@ public class AttivitaRilevata
 
         private List<Macro_Attivita> toMacroAttivita = Lists.newArrayList();
         private Macro_Attivita toMacro_Attivita;
+        private List<AttivitaRilevataDescr> toAttivitaRilevataDescr = Lists.newArrayList();
 
         private AttivitaRilevata.AttivitaRilevataBuilder toMacroAttivita(final List<Macro_Attivita> value) {
             toMacroAttivita.addAll(value);
@@ -826,6 +980,24 @@ public class AttivitaRilevata
         @Nonnull
         public AttivitaRilevata.AttivitaRilevataBuilder macro_Attivita(final Macro_Attivita value) {
             return toMacro_Attivita(value);
+        }
+
+        private AttivitaRilevata.AttivitaRilevataBuilder toAttivitaRilevataDescr(final List<AttivitaRilevataDescr> value) {
+            toAttivitaRilevataDescr.addAll(value);
+            return this;
+        }
+
+        /**
+         * Navigation property <b>AttivitaRilevataDescr</b> for <b>AttivitaRilevata</b> to multiple <b>AttivitaRilevataDescr</b>.
+         * 
+         * @param value
+         *     The AttivitaRilevataDescrs to build this AttivitaRilevata with.
+         * @return
+         *     This Builder to allow for a fluent interface.
+         */
+        @Nonnull
+        public AttivitaRilevata.AttivitaRilevataBuilder attivitaRilevataDescr(AttivitaRilevataDescr... value) {
+            return toAttivitaRilevataDescr(Lists.newArrayList(value));
         }
 
     }

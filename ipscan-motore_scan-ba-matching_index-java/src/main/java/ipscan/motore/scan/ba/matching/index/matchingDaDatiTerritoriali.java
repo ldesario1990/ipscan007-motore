@@ -70,10 +70,12 @@ import vdm.namespaces.inscancantieri.Cantiere;
 import vdm.namespaces.inscancantieri.Controllori;
 import vdm.namespaces.inscancantieri.PeriodiIndisponibilita;
 // MICROSERVIZIO CONTROLLI
-import vdm.namespaces.inscancontrolli.ControlloDaPianificazione;
+import vdm.namespaces.inscancontrolli.Controllo;
+import vdm.namespaces.inscansolutioncontrolli.ControlloDaPianificazione;
 import vdm.namespaces.inscanmotorecalcolo.MatchingIndex;
 import vdm.services.DefaultInSCANCantieriService;
 import vdm.services.DefaultInSCANControlliService;
+import vdm.services.DefaultInSCANSolutionControlliService;
 // MICROSERVIZIO MOTORE
 import vdm.services.DefaultInSCANMotoreCalcoloService; 
 
@@ -148,7 +150,51 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		List<String> listaControlloriAssengati = new ArrayList<>();
 		
 		// 4 - per ogni cantiere al punto 2 estraggo la tabella di matching index ordinata per matching index descrescente per il cantiere che serve
-		
+              System.out.println("prima del listaCantieri ");
+          ControlloDaPianificazione controlloSol = new ControlloDaPianificazione();
+    controlloSol.setId_controllo("abcdefghilmno");
+                       controlloSol.setCompanyCode(country);
+                        controlloSol.setId_cantiere("2d32ac6b-faf4-45c4-91ed-27941bbc2026");
+                       controlloSol.setStato_controllo("CP");
+                       controlloSol.setSoggetto_controllo("01660280221");
+                       controlloSol.setTipo("I");
+                       controlloSol.setArea_operativa("D400");
+                       controlloSol.setZona("44H");
+                       controlloSol.setUnita_operativa("D41C00");
+                       controlloSol.setIndirizzo("Viale Egeo 150");
+                       controlloSol.setCft_ubicazioni("b");
+                       controlloSol.setAssegnatario("af13537");
+                       controlloSol.setData_esecuzione_controllo("20201111");
+                       controlloSol.setOraCreazioneControllo("111111");
+                       controlloSol.setControllore("ae71961");
+                       controlloSol.setNome_controllore("michele");
+                       controlloSol.setCognome_controllore("michele");
+                       controlloSol.setPreposto("ae70213");
+                       controlloSol.setNumero_operatori("1");
+                       controlloSol.setTipoControllo("FL");
+                       controlloSol.setContratto("8111135344");
+                       controlloSol.setRagione_sociale("ARCIPELAGO SOC. CONSORTILE A R.L.");
+                       controlloSol.setMailAssegnatario("andrea.p.sabeone@accenture.com");
+                       controlloSol.setOrdineControllo(1000);
+                       controlloSol.setTipoCreazione("04");
+                       controlloSol.setProfilo("Capo Unità SIA");
+                       controlloSol.setLcl("6301209367");
+                       controlloSol.setCreatore("Auto");
+                       
+                       Controllo nuovoCont = new Controllo();    
+                       nuovoCont.setId_controllo("abcdefghilmno");
+                                          nuovoCont.setCompanyCode(country);
+                    try{              
+                        new DefaultInSCANSolutionControlliService().createControlloDaPianificazione(controlloSol).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore") );
+                        System.out.println("dopo create solution ");
+                        new DefaultInSCANControlliService().createControllo(nuovoCont).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli") );
+System.out.println("dopo create dominio ");
+        } catch (ODataException erroreCreazione){
+            System.out.println("catch create solution ");
+                        
+                    }
+
+
 		for (int i = 0; i < listaCantieri.size(); i++ ){
 			
 			List<MatchingIndex> tabellaMatchingIndex = this._estraiMatchingIndex(listaCantieri.get(i).getId_cantiere(), country);
@@ -159,16 +205,16 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		// 5 - Recupero tutti i controllori associati al cantiere ordinati per matching index
 		
 			List<MatchingIndex> tabMatchingIndexCantiere = this._cercaControllori( listaCantieri.get(i), tabellaMatchingIndex, country );
-			
+			  System.out.println("prima del tabMatchingindexCantiere ");
 			// Provo ad assegnare un controllore
 			for ( int i2 = 0; i2 < tabMatchingIndexCantiere.size(); i2++ ) {
 				
 			// 6 - Controllo se il controllore è disponibile	
-			
+				  System.out.println("prima del checkdisponibile ");
 				if ( this._checkDisponibile( tabMatchingIndexCantiere.get(i2).getIdControllore() , listaControlloriDisponibili ) ) {
 				
 				// 6 - Controllo se il controllore è già stato assegnato per cantieri con indice di rischio più alto
-				
+				System.out.println("prima del assegnazione ");
 					if ( !this._checkAssegnazione( tabMatchingIndexCantiere.get(i2).getIdControllore(), listaControlloriAssengati ) ) {
 						
 						// Se il controllore è disponibile e non è stato usato per cantieri con IR più alto 
@@ -207,9 +253,10 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 					// 8 - Lo aggiungo alla lista dei controllori già usati
 					
 						listaControlloriAssengati.add(tabMatchingIndexCantiere.get(i2).getIdControllore());
-						
-						// Se viene chiamato dal job creo il controllo
-						if(!sJobID.equals("")){
+						  System.out.println("prima del sJobID " + sJobID);
+                          // Se viene chiamato dal job creo il controllo
+                          if(!sJobID.equals("")){
+                            System.out.println("dopo del sJobID " + sJobID);
 							
 							// Tipo Controllo
 							String sTipoControllo = this._setTipoControllo(listaCantieri.get(i).getZona(),oDatiControllore.get("ZonaControllore"));
@@ -221,8 +268,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 							List<String> datiAssegnatario = this._definisciAssegnatario(sTipoControllo, oDatiControllore);
 							
 							
-							ControlloDaPianificazione nuovoControllo = new ControlloDaPianificazione();
-							
+							Controllo nuovoControllo = new Controllo();
+						
 							nuovoControllo.setId_controllo(sIDControllo);
 							nuovoControllo.setId_cantiere(listaCantieri.get(i).getId_cantiere());
 							nuovoControllo.setStato_controllo("CP");
@@ -253,13 +300,47 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 							nuovoControllo.setProfilo(oDatiControllore.get("Profilo"));
 							nuovoControllo.setLcl(listaCantieri.get(i).getLcl());
                             nuovoControllo.setCreatore("Auto");
-                            nuovoControllo.setCompanyCode(country);
-							
+                            nuovoControllo.setCompanyCode(country);					
+                      
+                       ControlloDaPianificazione controlloSolution = new ControlloDaPianificazione();
+                            
+                       controlloSolution.setId_controllo(sIDControllo);
+                       controlloSolution.setId_cantiere(listaCantieri.get(i).getId_cantiere());
+                       controlloSolution.setStato_controllo("CP");
+                       controlloSolution.setSoggetto_controllo(listaCantieri.get(i).getImpresa_esecutrice_lavori());
+                       controlloSolution.setTipo(listaCantieri.get(i).getTipo());
+                       controlloSolution.setArea_operativa(listaCantieri.get(i).getArea_operativa());
+                       controlloSolution.setZona(listaCantieri.get(i).getZona());
+                       controlloSolution.setUnita_operativa(listaCantieri.get(i).getUnita_operativa());
+                       controlloSolution.setIndirizzo(listaCantieri.get(i).getIndirizzo());
+                       controlloSolution.setCft_ubicazioni("");
+                       controlloSolution.setAssegnatario(datiAssegnatario.get(0));
+                       controlloSolution.setData_esecuzione_controllo(listaCantieri.get(i).getData_pianificata());
+                       controlloSolution.setOraCreazioneControllo(sOrario);
+                       controlloSolution.setControllore(tabMatchingIndexCantiere.get(i2).getIdControllore());
+                       controlloSolution.setNome_controllore(oDatiControllore.get("NomeControllore"));
+                       controlloSolution.setCognome_controllore(oDatiControllore.get("CognomeControllore"));
+                       controlloSolution.setPreposto(listaCantieri.get(i).getMatricola_preposto());
+                       controlloSolution.setNumero_operatori(String.valueOf(listaCantieri.get(i).getNumero_operatori()));
+                       controlloSolution.setTipoControllo(sTipoControllo);
+                       controlloSolution.setContratto(listaCantieri.get(i).getContratto());
+                       controlloSolution.setRagione_sociale(listaCantieri.get(i).getRagione_sociale());
+                       controlloSolution.setMailAssegnatario(datiAssegnatario.get(1));
+                       controlloSolution.setOrdineControllo(1000);
+                       controlloSolution.setTipoCreazione("04");
+                       controlloSolution.setProfilo(oDatiControllore.get("Profilo"));
+                       controlloSolution.setLcl(listaCantieri.get(i).getLcl());
+                       controlloSolution.setCreatore("Auto");
+                       controlloSolution.setCompanyCode(country);
+
 							try{
+                         System.out.println("prima della create controllo");     
 								oSpoolJob.addProperty("AVVIO SALVATAGGIO", "startSave");
-								new DefaultInSCANControlliService().createControlloDaPianificazione(nuovoControllo).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli") );
+								new DefaultInSCANControlliService().createControllo(nuovoControllo).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli") );
+								new DefaultInSCANSolutionControlliService().createControlloDaPianificazione(controlloSolution).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore") );
 								// new DefaultInSCANControlliService().createControlloDaPianificazione(nuovoControllo).execute( new ErpConfigContext("destinazioneControlli") );
-								oSpoolJob.addProperty(sIDControllo, "Creazione OK");
+                                System.out.println("dopo la create controllo");  
+                                oSpoolJob.addProperty(sIDControllo, "Creazione OK");
 								//oSpoolJob.addProperty(oDatiControllore.get("Profilo").toString(), "Profilo OK");
 								//nuovo try-catch per invio notifica push --> scrivere altro .java che gestisce l'invio della notifica, cui passare solo l'oggetto da sparare a SendNotificaServlet
 								//invoco funzione che costruisce l'oggetto Json per la request
@@ -422,20 +503,22 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		String sOggi 	= anno + mese + giorno;
 		
 		//Estraggo i controllori disponibili e assegnabili tramite dispatching automatico		
-		try {
+		try {            
 			listaControlloriOut = servizioCantieri.getAllControllori().select()
 				.filter( Controllori.STATO_CONTROLLORE.eq("DI") )
                 .filter( Controllori.FLAG_DISPATCHING.eq("X") )
                 .filter( Controllori.COMPANY_CODE.eq(country))
 				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
-				// .execute( new ErpConfigContext("destinazioneCantieri") );
+           
+          
 		} catch ( ODataException e ) {}
 
 		//Estraggo tutti i periodi di indisponibilità
 		try {
-			listaIndisponibilita = servizioCantieri.getAllPeriodiIndisponibilita().select()
+			listaIndisponibilita = servizioCantieri.getAllPeriodiIndisponibilita()
                 .filter( PeriodiIndisponibilita.DELETED.ne("X") )
                 .filter( PeriodiIndisponibilita.COMPANY_CODE.eq(country))
+                .select()
 				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 				// .execute( new ErpConfigContext("destinazioneCantieri") );
 		} catch ( ODataException e ) {
@@ -570,7 +653,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
         return request.getHeader(valore);
     }
     
-    private JsonObject creaOggettoPerNotifica(ControlloDaPianificazione nuovoControllo) {
+    private JsonObject creaOggettoPerNotifica(Controllo nuovoControllo) {
     	JsonObject oggNotifica = new JsonObject();
     	//creo l'oggetto per la notifica
     	oggNotifica.addProperty("fonte", "assegnazioneControllo");

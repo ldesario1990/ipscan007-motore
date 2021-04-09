@@ -12,26 +12,39 @@ import java.time.ZonedDateTime;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataExceptionType;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataQuery;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataQueryBuilder;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataQueryResult;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ODataField;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.annotation.Key;
+import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.ODataTypeValueSerializer;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.VdmEntity;
 import com.sap.cloud.sdk.typeconverter.TypeConverter;
+import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.ToString;
+import org.apache.olingo.odata2.api.edm.EdmSimpleTypeKind;
 import vdm.namespaces.inscancantieri.field.AnagraficaCondizioniSostegnoField;
+import vdm.namespaces.inscancantieri.link.AnagraficaCondizioniSostegnoLink;
 import vdm.namespaces.inscancantieri.selectable.AnagraficaCondizioniSostegnoSelectable;
 import vdm.services.InSCANCantieriService;
 
@@ -208,6 +221,21 @@ public class AnagraficaCondizioniSostegno
      * 
      */
     public final static AnagraficaCondizioniSostegnoField<Integer> ORDINE = new AnagraficaCondizioniSostegnoField<Integer>("ordine");
+    /**
+     * Navigation property <b>AnagraficaCondizioniSostegnoDescr</b> for <b>AnagraficaCondizioniSostegno</b> to multiple <b>AnagraficaCondizioniSostegnoDescr</b>.
+     * 
+     */
+    @SerializedName("AnagraficaCondizioniSostegnoDescr")
+    @JsonProperty("AnagraficaCondizioniSostegnoDescr")
+    @ODataField(odataName = "AnagraficaCondizioniSostegnoDescr")
+    @Getter(AccessLevel.NONE)
+    @Setter(AccessLevel.NONE)
+    private List<AnagraficaCondizioniSostegnoDescr> toAnagraficaCondizioniSostegnoDescr;
+    /**
+     * Use with available fluent helpers to apply the <b>AnagraficaCondizioniSostegnoDescr</b> navigation property to query operations.
+     * 
+     */
+    public final static AnagraficaCondizioniSostegnoLink<AnagraficaCondizioniSostegnoDescr> TO_ANAGRAFICA_CONDIZIONI_SOSTEGNO_DESCR = new AnagraficaCondizioniSostegnoLink<AnagraficaCondizioniSostegnoDescr>("AnagraficaCondizioniSostegnoDescr");
 
     /**
      * {@inheritDoc}
@@ -411,6 +439,33 @@ public class AnagraficaCondizioniSostegno
         }
         // navigation properties
         {
+            if ((values).containsKey("AnagraficaCondizioniSostegnoDescr")) {
+                final Object value = (values).remove("AnagraficaCondizioniSostegnoDescr");
+                if (value instanceof Iterable) {
+                    if (toAnagraficaCondizioniSostegnoDescr == null) {
+                        toAnagraficaCondizioniSostegnoDescr = Lists.newArrayList();
+                    } else {
+                        toAnagraficaCondizioniSostegnoDescr = Lists.newArrayList(toAnagraficaCondizioniSostegnoDescr);
+                    }
+                    int i = 0;
+                    for (Object item: ((Iterable<?> ) value)) {
+                        if (!(item instanceof Map)) {
+                            continue;
+                        }
+                        AnagraficaCondizioniSostegnoDescr entity;
+                        if (toAnagraficaCondizioniSostegnoDescr.size()>i) {
+                            entity = toAnagraficaCondizioniSostegnoDescr.get(i);
+                        } else {
+                            entity = new AnagraficaCondizioniSostegnoDescr();
+                            toAnagraficaCondizioniSostegnoDescr.add(entity);
+                        }
+                        i = (i + 1);
+                        @SuppressWarnings("unchecked")
+                        final Map<String, Object> inputMap = ((Map<String, Object> ) item);
+                        entity.fromMap(inputMap);
+                    }
+                }
+            }
         }
         super.fromMap(values);
     }
@@ -497,6 +552,153 @@ public class AnagraficaCondizioniSostegno
     @Override
     protected String getDefaultServicePath() {
         return InSCANCantieriService.DEFAULT_SERVICE_PATH;
+    }
+
+    @Nonnull
+    @Override
+    protected Map<String, Object> toMapOfNavigationProperties() {
+        final Map<String, Object> values = super.toMapOfNavigationProperties();
+        if (toAnagraficaCondizioniSostegnoDescr!= null) {
+            (values).put("AnagraficaCondizioniSostegnoDescr", toAnagraficaCondizioniSostegnoDescr);
+        }
+        return values;
+    }
+
+    /**
+     * Fetches the <b>AnagraficaCondizioniSostegnoDescr</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>AnagraficaCondizioniSostegnoDescr</b>.
+     * <p>
+     * Please note: This method will not cache or persist the query results.
+     * 
+     * @return
+     *     List containing one or more associated <b>AnagraficaCondizioniSostegnoDescr</b> entities. If no entities are associated then an empty list is returned. 
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<AnagraficaCondizioniSostegnoDescr> fetchAnagraficaCondizioniSostegnoDescr()
+        throws ODataException
+    {
+        final ErpConfigContext erpConfigContext = getErpConfigContext();
+        if (erpConfigContext == null) {
+            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type AnagraficaCondizioniSostegnoDescr.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
+        }
+        final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
+        odataResourceUrl.append("(");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",idCodice=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(idCodice));
+        odataResourceUrl.append(")/");
+        odataResourceUrl.append("AnagraficaCondizioniSostegnoDescr");
+        final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();
+        final ODataQuery query = builder.build();
+        final ODataQueryResult result = query.execute(erpConfigContext);
+        final List<AnagraficaCondizioniSostegnoDescr> entityList = result.asList(AnagraficaCondizioniSostegnoDescr.class);
+        for (AnagraficaCondizioniSostegnoDescr entity: entityList) {
+            entity.attachToService(getServicePathForFetch(), erpConfigContext);
+        }
+        return entityList;
+    }
+
+    /**
+     * Retrieval of associated <b>AnagraficaCondizioniSostegnoDescr</b> entities (one to many). This corresponds to the OData navigation property <b>AnagraficaCondizioniSostegnoDescr</b>.
+     * <p>
+     * If the navigation property <b>AnagraficaCondizioniSostegnoDescr</b> of a queried <b>AnagraficaCondizioniSostegno</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @return
+     *     List of associated <b>AnagraficaCondizioniSostegnoDescr</b> entities.
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<AnagraficaCondizioniSostegnoDescr> getAnagraficaCondizioniSostegnoDescrOrFetch()
+        throws ODataException
+    {
+        if (toAnagraficaCondizioniSostegnoDescr == null) {
+            toAnagraficaCondizioniSostegnoDescr = fetchAnagraficaCondizioniSostegnoDescr();
+        }
+        return toAnagraficaCondizioniSostegnoDescr;
+    }
+
+    /**
+     * Retrieval of associated <b>AnagraficaCondizioniSostegnoDescr</b> entities (one to many). This corresponds to the OData navigation property <b>AnagraficaCondizioniSostegnoDescr</b>.
+     * <p>
+     * If the navigation property for an entity <b>AnagraficaCondizioniSostegno</b> has not been resolved yet, this method will <b>not query</b> further information. Instead its <code>Optional</code> result state will be <code>empty</code>.
+     * 
+     * @return
+     *     If the information for navigation property <b>AnagraficaCondizioniSostegnoDescr</b> is already loaded, the result will contain the <b>AnagraficaCondizioniSostegnoDescr</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
+     */
+    @Nonnull
+    public Optional<List<AnagraficaCondizioniSostegnoDescr>> getAnagraficaCondizioniSostegnoDescrIfPresent() {
+        return Optional.ofNullable(toAnagraficaCondizioniSostegnoDescr);
+    }
+
+    /**
+     * Overwrites the list of associated <b>AnagraficaCondizioniSostegnoDescr</b> entities for the loaded navigation property <b>AnagraficaCondizioniSostegnoDescr</b>.
+     * <p>
+     * If the navigation property <b>AnagraficaCondizioniSostegnoDescr</b> of a queried <b>AnagraficaCondizioniSostegno</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param value
+     *     List of <b>AnagraficaCondizioniSostegnoDescr</b> entities.
+     */
+    public void setAnagraficaCondizioniSostegnoDescr(
+        @Nonnull
+        final List<AnagraficaCondizioniSostegnoDescr> value) {
+        if (toAnagraficaCondizioniSostegnoDescr == null) {
+            toAnagraficaCondizioniSostegnoDescr = Lists.newArrayList();
+        }
+        toAnagraficaCondizioniSostegnoDescr.clear();
+        toAnagraficaCondizioniSostegnoDescr.addAll(value);
+    }
+
+    /**
+     * Adds elements to the list of associated <b>AnagraficaCondizioniSostegnoDescr</b> entities. This corresponds to the OData navigation property <b>AnagraficaCondizioniSostegnoDescr</b>.
+     * <p>
+     * If the navigation property <b>AnagraficaCondizioniSostegnoDescr</b> of a queried <b>AnagraficaCondizioniSostegno</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param entity
+     *     Array of <b>AnagraficaCondizioniSostegnoDescr</b> entities.
+     */
+    public void addAnagraficaCondizioniSostegnoDescr(AnagraficaCondizioniSostegnoDescr... entity) {
+        if (toAnagraficaCondizioniSostegnoDescr == null) {
+            toAnagraficaCondizioniSostegnoDescr = Lists.newArrayList();
+        }
+        toAnagraficaCondizioniSostegnoDescr.addAll(Lists.newArrayList(entity));
+    }
+
+
+    /**
+     * Helper class to allow for fluent creation of AnagraficaCondizioniSostegno instances.
+     * 
+     */
+    public final static class AnagraficaCondizioniSostegnoBuilder {
+
+        private List<AnagraficaCondizioniSostegnoDescr> toAnagraficaCondizioniSostegnoDescr = Lists.newArrayList();
+
+        private AnagraficaCondizioniSostegno.AnagraficaCondizioniSostegnoBuilder toAnagraficaCondizioniSostegnoDescr(final List<AnagraficaCondizioniSostegnoDescr> value) {
+            toAnagraficaCondizioniSostegnoDescr.addAll(value);
+            return this;
+        }
+
+        /**
+         * Navigation property <b>AnagraficaCondizioniSostegnoDescr</b> for <b>AnagraficaCondizioniSostegno</b> to multiple <b>AnagraficaCondizioniSostegnoDescr</b>.
+         * 
+         * @param value
+         *     The AnagraficaCondizioniSostegnoDescrs to build this AnagraficaCondizioniSostegno with.
+         * @return
+         *     This Builder to allow for a fluent interface.
+         */
+        @Nonnull
+        public AnagraficaCondizioniSostegno.AnagraficaCondizioniSostegnoBuilder anagraficaCondizioniSostegnoDescr(AnagraficaCondizioniSostegnoDescr... value) {
+            return toAnagraficaCondizioniSostegnoDescr(Lists.newArrayList(value));
+        }
+
     }
 
 }

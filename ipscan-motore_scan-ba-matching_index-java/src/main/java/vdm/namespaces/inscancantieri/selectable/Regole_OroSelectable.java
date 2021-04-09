@@ -24,6 +24,7 @@ import vdm.namespaces.inscancantieri.Regole_Oro;
  * <li>{@link vdm.namespaces.inscancantieri.Regole_Oro#COMPANY_CODE COMPANY_CODE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Regole_Oro#ID_REGOLA ID_REGOLA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Regole_Oro#FOTO_OBBLIGATORIA FOTO_OBBLIGATORIA}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Regole_Oro#TO_REGOLE_ORO_DESCR TO_REGOLE_ORO_DESCR}</li>
  * </ul>
  * 
  */

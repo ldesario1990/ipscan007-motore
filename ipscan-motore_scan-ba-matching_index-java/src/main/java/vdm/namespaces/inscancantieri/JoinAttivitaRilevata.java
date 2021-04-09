@@ -149,12 +149,11 @@ public class JoinAttivitaRilevata
      */
     public final static JoinAttivitaRilevataField<String> PROFILO_IMPRESA = new JoinAttivitaRilevataField<String>("profilo_Impresa");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
      * 
      * @return
      *     The language_key contained in this entity.
      */
-    @Key
     @SerializedName("language_key")
     @JsonProperty("language_key")
     @Nullable
@@ -260,7 +259,7 @@ public class JoinAttivitaRilevata
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
      * 
      * @param language_key
      *     The language_key to set.
@@ -296,7 +295,6 @@ public class JoinAttivitaRilevata
         final Map<String, Object> result = Maps.newHashMap();
         result.put("id_AttivitaRilevata", getId_AttivitaRilevata());
         result.put("company_code", getCompany_code());
-        result.put("language_key", getLanguage_key());
         return result;
     }
 
@@ -509,8 +507,6 @@ public class JoinAttivitaRilevata
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_AttivitaRilevata));
         odataResourceUrl.append(",company_code=");
         odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
-        odataResourceUrl.append(",language_key=");
-        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(language_key));
         odataResourceUrl.append(")/");
         odataResourceUrl.append("toMacroAttivita");
         final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();

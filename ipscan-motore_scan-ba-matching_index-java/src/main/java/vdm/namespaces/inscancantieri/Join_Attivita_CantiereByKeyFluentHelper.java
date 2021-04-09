@@ -38,18 +38,15 @@ public class Join_Attivita_CantiereByKeyFluentHelper
      *     
      * @param id_cantiere
      *     
-     * @param language_key
-     *     
      */
     public Join_Attivita_CantiereByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String item_attivita, final String company_code, final String id_cantiere, final String num_doc_sap_origine, final String language_key) {
+        final String servicePath, final String item_attivita, final String company_code, final String id_cantiere, final String num_doc_sap_origine) {
         super(servicePath);
         this.key.put("item_attivita", item_attivita);
         this.key.put("company_code", company_code);
         this.key.put("id_cantiere", id_cantiere);
         this.key.put("num_doc_sap_origine", num_doc_sap_origine);
-        this.key.put("language_key", language_key);
     }
 
     @Override

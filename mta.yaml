@@ -4,6 +4,22 @@ parameters:
   enable-parallel-deployments: true
 version: 0.0.1
 modules:
+  - name: ipscan-motore_scan-ba-srv
+    type: java
+    path: srv
+    parameters:
+      memory: 1024M
+    provides:
+      - name: srv_api
+        properties:
+          url: '${default-url}'
+    requires:
+      - name: uaa-ipscan-motore_scan-ba
+      - name: dest-ipscan-motore_scan-ba
+      - name: job-ipscan-motorescan-ba
+      - name: log-ipscan-motorescan-ba
+    properties:
+      SAP_JWT_TRUST_ACL: '[{"clientid" : "*", "identityzone" : "*"}]'
   - name: ipscan-motore_scan-ba-indice_nci-java
     type: java
     path: ipscan-motore_scan-ba-indice_nci-java

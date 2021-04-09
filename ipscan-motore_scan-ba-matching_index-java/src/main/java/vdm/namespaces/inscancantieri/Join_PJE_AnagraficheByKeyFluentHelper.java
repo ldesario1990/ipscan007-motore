@@ -34,19 +34,16 @@ public class Join_PJE_AnagraficheByKeyFluentHelper
      *     Service path to be used to fetch a single {@code Join_PJE_Anagrafiche}
      * @param company_code
      *     
-     * @param language_key
-     *     
      * @param codVoce
      *     
      */
     public Join_PJE_AnagraficheByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String codVoce, final String company_code, final String codSezione, final String language_key) {
+        final String servicePath, final String codVoce, final String company_code, final String codSezione) {
         super(servicePath);
         this.key.put("codVoce", codVoce);
         this.key.put("company_code", company_code);
         this.key.put("codSezione", codSezione);
-        this.key.put("language_key", language_key);
     }
 
     @Override

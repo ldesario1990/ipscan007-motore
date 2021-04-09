@@ -36,6 +36,8 @@ public class Attivita_CantiereControlliByKeyFluentHelper
      *     Service path to be used to fetch a single {@code Attivita_CantiereControlli}
      * @param company_code
      *     
+     * @param posizione_lcl
+     *     
      * @param id_cantiere
      *     
      * @param id_controllo
@@ -43,12 +45,13 @@ public class Attivita_CantiereControlliByKeyFluentHelper
      */
     public Attivita_CantiereControlliByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String company_code, final String id_cantiere, final String item_attivita, final String id_controllo, final String num_doc_sap_origine) {
+        final String servicePath, final String company_code, final String id_cantiere, final String item_attivita, final String id_controllo, final String posizione_lcl, final String num_doc_sap_origine) {
         super(servicePath);
         this.key.put("company_code", company_code);
         this.key.put("id_cantiere", id_cantiere);
         this.key.put("item_attivita", item_attivita);
         this.key.put("id_controllo", id_controllo);
+        this.key.put("posizione_lcl", posizione_lcl);
         this.key.put("num_doc_sap_origine", num_doc_sap_origine);
     }
 

@@ -12,26 +12,39 @@ import java.time.ZonedDateTime;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataExceptionType;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataQuery;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataQueryBuilder;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataQueryResult;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ODataField;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.annotation.Key;
+import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.ODataTypeValueSerializer;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.VdmEntity;
 import com.sap.cloud.sdk.typeconverter.TypeConverter;
+import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.ToString;
+import org.apache.olingo.odata2.api.edm.EdmSimpleTypeKind;
 import vdm.namespaces.inscancantieri.field.Regole_OroField;
+import vdm.namespaces.inscancantieri.link.Regole_OroLink;
 import vdm.namespaces.inscancantieri.selectable.Regole_OroSelectable;
 import vdm.services.InSCANCantieriService;
 
@@ -192,6 +205,21 @@ public class Regole_Oro
      * 
      */
     public final static Regole_OroField<String> FOTO_OBBLIGATORIA = new Regole_OroField<String>("fotoObbligatoria");
+    /**
+     * Navigation property <b>Regole_Oro_Descr</b> for <b>Regole_Oro</b> to multiple <b>Regole_Oro_Descr</b>.
+     * 
+     */
+    @SerializedName("Regole_Oro_Descr")
+    @JsonProperty("Regole_Oro_Descr")
+    @ODataField(odataName = "Regole_Oro_Descr")
+    @Getter(AccessLevel.NONE)
+    @Setter(AccessLevel.NONE)
+    private List<Regole_Oro_Descr> toRegole_Oro_Descr;
+    /**
+     * Use with available fluent helpers to apply the <b>Regole_Oro_Descr</b> navigation property to query operations.
+     * 
+     */
+    public final static Regole_OroLink<Regole_Oro_Descr> TO_REGOLE_ORO_DESCR = new Regole_OroLink<Regole_Oro_Descr>("Regole_Oro_Descr");
 
     /**
      * {@inheritDoc}
@@ -375,6 +403,33 @@ public class Regole_Oro
         }
         // navigation properties
         {
+            if ((values).containsKey("Regole_Oro_Descr")) {
+                final Object value = (values).remove("Regole_Oro_Descr");
+                if (value instanceof Iterable) {
+                    if (toRegole_Oro_Descr == null) {
+                        toRegole_Oro_Descr = Lists.newArrayList();
+                    } else {
+                        toRegole_Oro_Descr = Lists.newArrayList(toRegole_Oro_Descr);
+                    }
+                    int i = 0;
+                    for (Object item: ((Iterable<?> ) value)) {
+                        if (!(item instanceof Map)) {
+                            continue;
+                        }
+                        Regole_Oro_Descr entity;
+                        if (toRegole_Oro_Descr.size()>i) {
+                            entity = toRegole_Oro_Descr.get(i);
+                        } else {
+                            entity = new Regole_Oro_Descr();
+                            toRegole_Oro_Descr.add(entity);
+                        }
+                        i = (i + 1);
+                        @SuppressWarnings("unchecked")
+                        final Map<String, Object> inputMap = ((Map<String, Object> ) item);
+                        entity.fromMap(inputMap);
+                    }
+                }
+            }
         }
         super.fromMap(values);
     }
@@ -461,6 +516,153 @@ public class Regole_Oro
     @Override
     protected String getDefaultServicePath() {
         return InSCANCantieriService.DEFAULT_SERVICE_PATH;
+    }
+
+    @Nonnull
+    @Override
+    protected Map<String, Object> toMapOfNavigationProperties() {
+        final Map<String, Object> values = super.toMapOfNavigationProperties();
+        if (toRegole_Oro_Descr!= null) {
+            (values).put("Regole_Oro_Descr", toRegole_Oro_Descr);
+        }
+        return values;
+    }
+
+    /**
+     * Fetches the <b>Regole_Oro_Descr</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>Regole_Oro_Descr</b>.
+     * <p>
+     * Please note: This method will not cache or persist the query results.
+     * 
+     * @return
+     *     List containing one or more associated <b>Regole_Oro_Descr</b> entities. If no entities are associated then an empty list is returned. 
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<Regole_Oro_Descr> fetchRegole_Oro_Descr()
+        throws ODataException
+    {
+        final ErpConfigContext erpConfigContext = getErpConfigContext();
+        if (erpConfigContext == null) {
+            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type Regole_Oro_Descr.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
+        }
+        final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
+        odataResourceUrl.append("(");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_regola=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_regola));
+        odataResourceUrl.append(")/");
+        odataResourceUrl.append("Regole_Oro_Descr");
+        final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();
+        final ODataQuery query = builder.build();
+        final ODataQueryResult result = query.execute(erpConfigContext);
+        final List<Regole_Oro_Descr> entityList = result.asList(Regole_Oro_Descr.class);
+        for (Regole_Oro_Descr entity: entityList) {
+            entity.attachToService(getServicePathForFetch(), erpConfigContext);
+        }
+        return entityList;
+    }
+
+    /**
+     * Retrieval of associated <b>Regole_Oro_Descr</b> entities (one to many). This corresponds to the OData navigation property <b>Regole_Oro_Descr</b>.
+     * <p>
+     * If the navigation property <b>Regole_Oro_Descr</b> of a queried <b>Regole_Oro</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @return
+     *     List of associated <b>Regole_Oro_Descr</b> entities.
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<Regole_Oro_Descr> getRegole_Oro_DescrOrFetch()
+        throws ODataException
+    {
+        if (toRegole_Oro_Descr == null) {
+            toRegole_Oro_Descr = fetchRegole_Oro_Descr();
+        }
+        return toRegole_Oro_Descr;
+    }
+
+    /**
+     * Retrieval of associated <b>Regole_Oro_Descr</b> entities (one to many). This corresponds to the OData navigation property <b>Regole_Oro_Descr</b>.
+     * <p>
+     * If the navigation property for an entity <b>Regole_Oro</b> has not been resolved yet, this method will <b>not query</b> further information. Instead its <code>Optional</code> result state will be <code>empty</code>.
+     * 
+     * @return
+     *     If the information for navigation property <b>Regole_Oro_Descr</b> is already loaded, the result will contain the <b>Regole_Oro_Descr</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
+     */
+    @Nonnull
+    public Optional<List<Regole_Oro_Descr>> getRegole_Oro_DescrIfPresent() {
+        return Optional.ofNullable(toRegole_Oro_Descr);
+    }
+
+    /**
+     * Overwrites the list of associated <b>Regole_Oro_Descr</b> entities for the loaded navigation property <b>Regole_Oro_Descr</b>.
+     * <p>
+     * If the navigation property <b>Regole_Oro_Descr</b> of a queried <b>Regole_Oro</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param value
+     *     List of <b>Regole_Oro_Descr</b> entities.
+     */
+    public void setRegole_Oro_Descr(
+        @Nonnull
+        final List<Regole_Oro_Descr> value) {
+        if (toRegole_Oro_Descr == null) {
+            toRegole_Oro_Descr = Lists.newArrayList();
+        }
+        toRegole_Oro_Descr.clear();
+        toRegole_Oro_Descr.addAll(value);
+    }
+
+    /**
+     * Adds elements to the list of associated <b>Regole_Oro_Descr</b> entities. This corresponds to the OData navigation property <b>Regole_Oro_Descr</b>.
+     * <p>
+     * If the navigation property <b>Regole_Oro_Descr</b> of a queried <b>Regole_Oro</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param entity
+     *     Array of <b>Regole_Oro_Descr</b> entities.
+     */
+    public void addRegole_Oro_Descr(Regole_Oro_Descr... entity) {
+        if (toRegole_Oro_Descr == null) {
+            toRegole_Oro_Descr = Lists.newArrayList();
+        }
+        toRegole_Oro_Descr.addAll(Lists.newArrayList(entity));
+    }
+
+
+    /**
+     * Helper class to allow for fluent creation of Regole_Oro instances.
+     * 
+     */
+    public final static class Regole_OroBuilder {
+
+        private List<Regole_Oro_Descr> toRegole_Oro_Descr = Lists.newArrayList();
+
+        private Regole_Oro.Regole_OroBuilder toRegole_Oro_Descr(final List<Regole_Oro_Descr> value) {
+            toRegole_Oro_Descr.addAll(value);
+            return this;
+        }
+
+        /**
+         * Navigation property <b>Regole_Oro_Descr</b> for <b>Regole_Oro</b> to multiple <b>Regole_Oro_Descr</b>.
+         * 
+         * @param value
+         *     The Regole_Oro_Descrs to build this Regole_Oro with.
+         * @return
+         *     This Builder to allow for a fluent interface.
+         */
+        @Nonnull
+        public Regole_Oro.Regole_OroBuilder regole_Oro_Descr(Regole_Oro_Descr... value) {
+            return toRegole_Oro_Descr(Lists.newArrayList(value));
+        }
+
     }
 
 }

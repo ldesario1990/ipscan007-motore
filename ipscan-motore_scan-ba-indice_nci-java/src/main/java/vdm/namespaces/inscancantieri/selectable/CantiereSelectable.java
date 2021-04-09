@@ -83,6 +83,7 @@ import vdm.namespaces.inscancantieri.Cantiere;
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#FLAG_RISORSA_SOSPESA FLAG_RISORSA_SOSPESA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#TO_JOIN_ATTIVITA_CANTIERE TO_JOIN_ATTIVITA_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#TO_ATTIVITA_CANTIERE_CONTROLLI TO_ATTIVITA_CANTIERE_CONTROLLI}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Cantiere#TO_ATTIVITA_CANTIERE TO_ATTIVITA_CANTIERE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#TO_PERSONE TO_PERSONE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#TO_PERSONE_CONTROLLER TO_PERSONE_CONTROLLER}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Cantiere#TO_PERSONE_CONTROLLI TO_PERSONE_CONTROLLI}</li>

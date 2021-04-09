@@ -524,7 +524,7 @@ public interface InSCANCantieriService
      * If no other path was provided via the {@link #withServicePath(String)} method, this is the default service path used to access the endpoint.
      * 
      */
-    String DEFAULT_SERVICE_PATH = "/v1/odata-v2/meworksites";
+    String DEFAULT_SERVICE_PATH = "/meworksitesV2";
 
     /**
      * Overrides the default service path and returns a new service instance with the specified service path. Also adjusts the respective entity URLs.
@@ -1240,13 +1240,15 @@ public interface InSCANCantieriService
      *     
      * @param company_code
      *     
+     * @param posizione_lcl
+     *     
      * @param id_cantiere
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Attivita_CantiereByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Attivita_CantiereByKeyFluentHelper getAttivita_CantiereByKey(final String company_code, final String id_cantiere, final String item_attivita, final String num_doc_sap_origine);
+    Attivita_CantiereByKeyFluentHelper getAttivita_CantiereByKey(final String company_code, final String id_cantiere, final String item_attivita, final String posizione_lcl, final String num_doc_sap_origine);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Attivita_Cantiere Attivita_Cantiere} entity and save it to the S/4HANA system.
@@ -1305,6 +1307,8 @@ public interface InSCANCantieriService
      *     
      * @param company_code
      *     
+     * @param posizione_lcl
+     *     
      * @param id_cantiere
      *     
      * @param id_controllo
@@ -1313,7 +1317,7 @@ public interface InSCANCantieriService
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli Attivita_CantiereControlli} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Attivita_CantiereControlliByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Attivita_CantiereControlliByKeyFluentHelper getAttivita_CantiereControlliByKey(final String company_code, final String id_cantiere, final String item_attivita, final String id_controllo, final String num_doc_sap_origine);
+    Attivita_CantiereControlliByKeyFluentHelper getAttivita_CantiereControlliByKey(final String company_code, final String id_cantiere, final String item_attivita, final String id_controllo, final String posizione_lcl, final String num_doc_sap_origine);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli Attivita_CantiereControlli} entity and save it to the S/4HANA system.
@@ -4203,13 +4207,11 @@ public interface InSCANCantieriService
      *     
      * @param company_code
      *     
-     * @param language_key
-     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegnoByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    JoinAnagraficaCondizioniSostegnoByKeyFluentHelper getJoinAnagraficaCondizioniSostegnoByKey(final String idCodice, final String company_code, final String language_key);
+    JoinAnagraficaCondizioniSostegnoByKeyFluentHelper getJoinAnagraficaCondizioniSostegnoByKey(final String idCodice, final String company_code);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.JoinAnagraficaCondizioniSostegno JoinAnagraficaCondizioniSostegno} entity and save it to the S/4HANA system.
@@ -4266,13 +4268,11 @@ public interface InSCANCantieriService
      *     
      * @param company_code
      *     
-     * @param language_key
-     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    JoinAnagraficaProfiliByKeyFluentHelper getJoinAnagraficaProfiliByKey(final String id_profilo, final String company_code, final String language_key);
+    JoinAnagraficaProfiliByKeyFluentHelper getJoinAnagraficaProfiliByKey(final String id_profilo, final String company_code);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfili JoinAnagraficaProfili} entity and save it to the S/4HANA system.
@@ -4329,13 +4329,11 @@ public interface InSCANCantieriService
      *     
      * @param codiceProfilo
      *     
-     * @param language_key
-     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControlloreByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    JoinAnagraficaProfiliControlloreByKeyFluentHelper getJoinAnagraficaProfiliControlloreByKey(final String codiceProfilo, final String company_code, final String language_key);
+    JoinAnagraficaProfiliControlloreByKeyFluentHelper getJoinAnagraficaProfiliControlloreByKey(final String codiceProfilo, final String company_code);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.JoinAnagraficaProfiliControllore JoinAnagraficaProfiliControllore} entity and save it to the S/4HANA system.
@@ -4392,13 +4390,11 @@ public interface InSCANCantieriService
      *     
      * @param id_AttivitaRilevata
      *     
-     * @param language_key
-     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevataByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    JoinAttivitaRilevataByKeyFluentHelper getJoinAttivitaRilevataByKey(final String id_AttivitaRilevata, final String company_code, final String language_key);
+    JoinAttivitaRilevataByKeyFluentHelper getJoinAttivitaRilevataByKey(final String id_AttivitaRilevata, final String company_code);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.JoinAttivitaRilevata JoinAttivitaRilevata} entity and save it to the S/4HANA system.
@@ -4457,13 +4453,11 @@ public interface InSCANCantieriService
      *     
      * @param company_code
      *     
-     * @param language_key
-     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.JoinInfortuniByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    JoinInfortuniByKeyFluentHelper getJoinInfortuniByKey(final String idInfortunio, final String company_code, final String impresa, final String language_key);
+    JoinInfortuniByKeyFluentHelper getJoinInfortuniByKey(final String idInfortunio, final String company_code, final String impresa);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.JoinInfortuni JoinInfortuni} entity and save it to the S/4HANA system.
@@ -4524,13 +4518,11 @@ public interface InSCANCantieriService
      *     
      * @param id_cantiere
      *     
-     * @param language_key
-     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_Attivita_CantiereByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Join_Attivita_CantiereByKeyFluentHelper getJoin_Attivita_CantiereByKey(final String item_attivita, final String company_code, final String id_cantiere, final String num_doc_sap_origine, final String language_key);
+    Join_Attivita_CantiereByKeyFluentHelper getJoin_Attivita_CantiereByKey(final String item_attivita, final String company_code, final String id_cantiere, final String num_doc_sap_origine);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Join_Attivita_Cantiere Join_Attivita_Cantiere} entity and save it to the S/4HANA system.
@@ -4587,15 +4579,13 @@ public interface InSCANCantieriService
      *     
      * @param company_code
      *     
-     * @param language_key
-     *     
      * @param codVoce
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_PJE_AnagraficheByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Join_PJE_AnagraficheByKeyFluentHelper getJoin_PJE_AnagraficheByKey(final String codVoce, final String company_code, final String codSezione, final String language_key);
+    Join_PJE_AnagraficheByKeyFluentHelper getJoin_PJE_AnagraficheByKey(final String codVoce, final String company_code, final String codSezione);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Join_PJE_Anagrafiche Join_PJE_Anagrafiche} entity and save it to the S/4HANA system.
@@ -4652,13 +4642,11 @@ public interface InSCANCantieriService
      *     
      * @param id_regola
      *     
-     * @param language_key
-     *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancantieri.Join_Regole_OroByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Join_Regole_OroByKeyFluentHelper getJoin_Regole_OroByKey(final String id_regola, final String company_code, final String language_key);
+    Join_Regole_OroByKeyFluentHelper getJoin_Regole_OroByKey(final String id_regola, final String company_code);
 
     /**
      * Create a new {@link vdm.namespaces.inscancantieri.Join_Regole_Oro Join_Regole_Oro} entity and save it to the S/4HANA system.

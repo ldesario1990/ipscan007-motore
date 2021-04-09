@@ -101,6 +101,18 @@
                     <End Role="AllegatiCantiere" EntitySet="AllegatiCantiere"/>
                     <End Role="Sezionamento" EntitySet="Sezionamento"/>
                 </AssociationSet>
+                <AssociationSet Name="AnagraficaCondizioniSostegno_AnagraficaCondizioniSostegnoDescr" Association="CatalogServiceCCA.AnagraficaCondizioniSostegno_AnagraficaCondizioniSostegnoDescr">
+                    <End Role="AnagraficaCondizioniSostegno" EntitySet="AnagraficaCondizioniSostegno"/>
+                    <End Role="AnagraficaCondizioniSostegnoDescr" EntitySet="AnagraficaCondizioniSostegnoDescr"/>
+                </AssociationSet>
+                <AssociationSet Name="AnagraficaProfili_AnagraficaProfiliDescr" Association="CatalogServiceCCA.AnagraficaProfili_AnagraficaProfiliDescr">
+                    <End Role="AnagraficaProfili" EntitySet="AnagraficaProfili"/>
+                    <End Role="AnagraficaProfiliDescr" EntitySet="AnagraficaProfiliDescr"/>
+                </AssociationSet>
+                <AssociationSet Name="AnagraficaProfiliControllore_AnagraficaProfiliControllore_Descr" Association="CatalogServiceCCA.AnagraficaProfiliControllore_AnagraficaProfiliControllore_Descr">
+                    <End Role="AnagraficaProfiliControllore" EntitySet="AnagraficaProfiliControllore"/>
+                    <End Role="AnagraficaProfiliControllore_Descr" EntitySet="AnagraficaProfiliControllore_Descr"/>
+                </AssociationSet>
                 <AssociationSet Name="AttivitaRilevata_toMacroAttivita" Association="CatalogServiceCCA.AttivitaRilevata_toMacroAttivita">
                     <End Role="AttivitaRilevata" EntitySet="AttivitaRilevata"/>
                     <End Role="Macro_Attivita" EntitySet="Macro_Attivita"/>
@@ -109,6 +121,18 @@
                     <End Role="AttivitaRilevata" EntitySet="AttivitaRilevata"/>
                     <End Role="Macro_Attivita" EntitySet="Macro_Attivita"/>
                 </AssociationSet>
+                <AssociationSet Name="AttivitaRilevata_AttivitaRilevataDescr" Association="CatalogServiceCCA.AttivitaRilevata_AttivitaRilevataDescr">
+                    <End Role="AttivitaRilevata" EntitySet="AttivitaRilevata"/>
+                    <End Role="AttivitaRilevataDescr" EntitySet="AttivitaRilevataDescr"/>
+                </AssociationSet>
+                <AssociationSet Name="Attivita_Cantiere_Attivita_Cantiere_Descr" Association="CatalogServiceCCA.Attivita_Cantiere_Attivita_Cantiere_Descr">
+                    <End Role="Attivita_Cantiere" EntitySet="Attivita_Cantiere"/>
+                    <End Role="Attivita_Cantiere_Descr" EntitySet="Attivita_Cantiere_Descr"/>
+                </AssociationSet>
+                <AssociationSet Name="Attivita_CantiereControlli_Attivita_Cantiere_Descr" Association="CatalogServiceCCA.Attivita_CantiereControlli_Attivita_Cantiere_Descr">
+                    <End Role="Attivita_CantiereControlli" EntitySet="Attivita_CantiereControlli"/>
+                    <End Role="Attivita_Cantiere_Descr" EntitySet="Attivita_Cantiere_Descr"/>
+                </AssociationSet>
                 <AssociationSet Name="Cantiere_join_Attivita_Cantiere" Association="CatalogServiceCCA.Cantiere_join_Attivita_Cantiere">
                     <End Role="Cantiere" EntitySet="Cantiere"/>
                     <End Role="join_Attivita_Cantiere" EntitySet="join_Attivita_Cantiere"/>
@@ -116,6 +140,10 @@
                 <AssociationSet Name="Cantiere_Attivita_CantiereControlli" Association="CatalogServiceCCA.Cantiere_Attivita_CantiereControlli">
                     <End Role="Cantiere" EntitySet="Cantiere"/>
                     <End Role="Attivita_CantiereControlli" EntitySet="Attivita_CantiereControlli"/>
+                </AssociationSet>
+                <AssociationSet Name="Cantiere_Attivita_Cantiere" Association="CatalogServiceCCA.Cantiere_Attivita_Cantiere">
+                    <End Role="Cantiere" EntitySet="Cantiere"/>
+                    <End Role="Attivita_Cantiere" EntitySet="Attivita_Cantiere"/>
                 </AssociationSet>
                 <AssociationSet Name="Cantiere_Persone" Association="CatalogServiceCCA.Cantiere_Persone">
                     <End Role="Cantiere" EntitySet="Cantiere"/>
@@ -169,6 +197,10 @@
                     <End Role="CondizioniSostegno" EntitySet="CondizioniSostegno"/>
                     <End Role="joinAnagraficaCondizioniSostegno" EntitySet="joinAnagraficaCondizioniSostegno"/>
                 </AssociationSet>
+                <AssociationSet Name="Infortuni_Infortuni" Association="CatalogServiceCCA.Infortuni_Infortuni">
+                    <End Role="Infortuni" EntitySet="Infortuni"/>
+                    <End Role="Infortuni1" EntitySet="Infortuni"/>
+                </AssociationSet>
                 <AssociationSet Name="Mezzi_StoricoMezzi" Association="CatalogServiceCCA.Mezzi_StoricoMezzi">
                     <End Role="Mezzi" EntitySet="Mezzi"/>
                     <End Role="StoricoMezzi" EntitySet="StoricoMezzi"/>
@@ -192,6 +224,10 @@
                 <AssociationSet Name="PJC_lista_Cantiere_PJC_lista" Association="CatalogServiceCCA.PJC_lista_Cantiere_PJC_lista">
                     <End Role="PJC_lista_Cantiere" EntitySet="PJC_lista_Cantiere"/>
                     <End Role="PJC_lista" EntitySet="PJC_lista"/>
+                </AssociationSet>
+                <AssociationSet Name="PJE_Anagrafiche_PJE_Anagrafiche_Descr" Association="CatalogServiceCCA.PJE_Anagrafiche_PJE_Anagrafiche_Descr">
+                    <End Role="PJE_Anagrafiche" EntitySet="PJE_Anagrafiche"/>
+                    <End Role="PJE_Anagrafiche_Descr" EntitySet="PJE_Anagrafiche_Descr"/>
                 </AssociationSet>
                 <AssociationSet Name="PJE_Risp_join_PJE_Anagrafiche" Association="CatalogServiceCCA.PJE_Risp_join_PJE_Anagrafiche">
                     <End Role="PJE_Risp" EntitySet="PJE_Risp"/>
@@ -240,6 +276,10 @@
                 <AssociationSet Name="RegoleCantiere_join_Regole_Oro" Association="CatalogServiceCCA.RegoleCantiere_join_Regole_Oro">
                     <End Role="RegoleCantiere" EntitySet="RegoleCantiere"/>
                     <End Role="join_Regole_Oro" EntitySet="join_Regole_Oro"/>
+                </AssociationSet>
+                <AssociationSet Name="Regole_Oro_Regole_Oro_Descr" Association="CatalogServiceCCA.Regole_Oro_Regole_Oro_Descr">
+                    <End Role="Regole_Oro" EntitySet="Regole_Oro"/>
+                    <End Role="Regole_Oro_Descr" EntitySet="Regole_Oro_Descr"/>
                 </AssociationSet>
                 <AssociationSet Name="Sezionamento_SezionamentoRegole" Association="CatalogServiceCCA.Sezionamento_SezionamentoRegole">
                     <End Role="Sezionamento" EntitySet="Sezionamento"/>
@@ -313,6 +353,7 @@
                 <Property Name="idCodice" Type="Edm.String" MaxLength="4" Nullable="false"/>
                 <Property Name="tipoSostegno" Type="Edm.String" MaxLength="2"/>
                 <Property Name="ordine" Type="Edm.Int32"/>
+                <NavigationProperty Name="AnagraficaCondizioniSostegnoDescr" Relationship="CatalogServiceCCA.AnagraficaCondizioniSostegno_AnagraficaCondizioniSostegnoDescr" FromRole="AnagraficaCondizioniSostegno" ToRole="AnagraficaCondizioniSostegnoDescr"/>
             </EntityType>
             <EntityType Name="AnagraficaCondizioniSostegnoDescr">
                 <Key>
@@ -343,6 +384,7 @@
                 <Property Name="flagLavoriMTBTATTP" Type="Edm.String" MaxLength="1"/>
                 <Property Name="flagPosaContatore" Type="Edm.String" MaxLength="1"/>
                 <Property Name="flagProfiloAttivo" Type="Edm.String" MaxLength="1"/>
+                <NavigationProperty Name="AnagraficaProfiliDescr" Relationship="CatalogServiceCCA.AnagraficaProfili_AnagraficaProfiliDescr" FromRole="AnagraficaProfili" ToRole="AnagraficaProfiliDescr"/>
             </EntityType>
             <EntityType Name="AnagraficaProfiliControllore">
                 <Key>
@@ -357,6 +399,7 @@
                 <Property Name="CodiceProfilo" Type="Edm.String" MaxLength="50" Nullable="false"/>
                 <Property Name="controlliILEnel" Type="Edm.String" MaxLength="1"/>
                 <Property Name="ordinamento" Type="Edm.Int32"/>
+                <NavigationProperty Name="AnagraficaProfiliControllore_Descr" Relationship="CatalogServiceCCA.AnagraficaProfiliControllore_AnagraficaProfiliControllore_Descr" FromRole="AnagraficaProfiliControllore" ToRole="AnagraficaProfiliControllore_Descr"/>
             </EntityType>
             <EntityType Name="AnagraficaProfiliControllore_Descr">
                 <Key>
@@ -430,6 +473,7 @@
                 <Property Name="profilo_Impresa" Type="Edm.String" MaxLength="5"/>
                 <NavigationProperty Name="toMacroAttivita" Relationship="CatalogServiceCCA.AttivitaRilevata_toMacroAttivita" FromRole="AttivitaRilevata" ToRole="Macro_Attivita"/>
                 <NavigationProperty Name="Macro_Attivita" Relationship="CatalogServiceCCA.AttivitaRilevata_Macro_Attivita" FromRole="AttivitaRilevata" ToRole="Macro_Attivita"/>
+                <NavigationProperty Name="AttivitaRilevataDescr" Relationship="CatalogServiceCCA.AttivitaRilevata_AttivitaRilevataDescr" FromRole="AttivitaRilevata" ToRole="AttivitaRilevataDescr"/>
             </EntityType>
             <EntityType Name="AttivitaRilevataDescr">
                 <Key>
@@ -449,6 +493,7 @@
                     <PropertyRef Name="company_code"/>
                     <PropertyRef Name="id_cantiere"/>
                     <PropertyRef Name="item_attivita"/>
+                    <PropertyRef Name="posizione_lcl"/>
                     <PropertyRef Name="num_doc_sap_origine"/>
                 </Key>
                 <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
@@ -460,7 +505,7 @@
                 <Property Name="item_attivita" Type="Edm.String" MaxLength="50" Nullable="false"/>
                 <Property Name="codice_attivita" Type="Edm.String" MaxLength="9"/>
                 <Property Name="stato_attivita" Type="Edm.String" MaxLength="1"/>
-                <Property Name="posizione_lcl" Type="Edm.String" MaxLength="20"/>
+                <Property Name="posizione_lcl" Type="Edm.String" MaxLength="20" Nullable="false"/>
                 <Property Name="nota" Type="Edm.String" MaxLength="200"/>
                 <Property Name="contratto" Type="Edm.String" MaxLength="50"/>
                 <Property Name="data_stato" Type="Edm.String" MaxLength="8"/>
@@ -479,6 +524,7 @@
                 <Property Name="site1" Type="Edm.String" MaxLength="5"/>
                 <Property Name="site2_nm" Type="Edm.String" MaxLength="5"/>
                 <Property Name="site2_inf" Type="Edm.String" MaxLength="5"/>
+                <NavigationProperty Name="Attivita_Cantiere_Descr" Relationship="CatalogServiceCCA.Attivita_Cantiere_Attivita_Cantiere_Descr" FromRole="Attivita_Cantiere" ToRole="Attivita_Cantiere_Descr"/>
             </EntityType>
             <EntityType Name="Attivita_CantiereControlli">
                 <Key>
@@ -486,6 +532,7 @@
                     <PropertyRef Name="id_cantiere"/>
                     <PropertyRef Name="item_attivita"/>
                     <PropertyRef Name="id_controllo"/>
+                    <PropertyRef Name="posizione_lcl"/>
                     <PropertyRef Name="num_doc_sap_origine"/>
                 </Key>
                 <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
@@ -498,7 +545,7 @@
                 <Property Name="id_controllo" Type="Edm.String" MaxLength="25" Nullable="false"/>
                 <Property Name="codice_attivita" Type="Edm.String" MaxLength="9"/>
                 <Property Name="stato_attivita" Type="Edm.String" MaxLength="1"/>
-                <Property Name="posizione_lcl" Type="Edm.String" MaxLength="20"/>
+                <Property Name="posizione_lcl" Type="Edm.String" MaxLength="20" Nullable="false"/>
                 <Property Name="nota" Type="Edm.String" MaxLength="200"/>
                 <Property Name="contratto" Type="Edm.String" MaxLength="50"/>
                 <Property Name="data_stato" Type="Edm.String" MaxLength="8"/>
@@ -513,6 +560,7 @@
                 <Property Name="tipologiaImpianto" Type="Edm.String" MaxLength="5"/>
                 <Property Name="sezione" Type="Edm.String" MaxLength="5"/>
                 <Property Name="parte" Type="Edm.String" MaxLength="5"/>
+                <NavigationProperty Name="Attivita_Cantiere_Descr" Relationship="CatalogServiceCCA.Attivita_CantiereControlli_Attivita_Cantiere_Descr" FromRole="Attivita_CantiereControlli" ToRole="Attivita_Cantiere_Descr"/>
             </EntityType>
             <EntityType Name="Attivita_Cantiere_Descr">
                 <Key>
@@ -598,6 +646,7 @@
                 <Property Name="flagRisorsaSospesa" Type="Edm.String" MaxLength="1"/>
                 <NavigationProperty Name="join_Attivita_Cantiere" Relationship="CatalogServiceCCA.Cantiere_join_Attivita_Cantiere" FromRole="Cantiere" ToRole="join_Attivita_Cantiere"/>
                 <NavigationProperty Name="Attivita_CantiereControlli" Relationship="CatalogServiceCCA.Cantiere_Attivita_CantiereControlli" FromRole="Cantiere" ToRole="Attivita_CantiereControlli"/>
+                <NavigationProperty Name="Attivita_Cantiere" Relationship="CatalogServiceCCA.Cantiere_Attivita_Cantiere" FromRole="Cantiere" ToRole="Attivita_Cantiere"/>
                 <NavigationProperty Name="Persone" Relationship="CatalogServiceCCA.Cantiere_Persone" FromRole="Cantiere" ToRole="Persone"/>
                 <NavigationProperty Name="PersoneController" Relationship="CatalogServiceCCA.Cantiere_PersoneController" FromRole="Cantiere" ToRole="PersoneController"/>
                 <NavigationProperty Name="PersoneControlli" Relationship="CatalogServiceCCA.Cantiere_PersoneControlli" FromRole="Cantiere" ToRole="PersoneControlli"/>
@@ -724,6 +773,7 @@
                 <Property Name="idInfortunio" Type="Edm.String" MaxLength="2" Nullable="false"/>
                 <Property Name="impresa" Type="Edm.String" MaxLength="20" Nullable="false"/>
                 <Property Name="numeroOccorrenze" Type="Edm.Int32"/>
+                <NavigationProperty Name="Infortuni" Relationship="CatalogServiceCCA.Infortuni_Infortuni" FromRole="Infortuni" ToRole="Infortuni1"/>
             </EntityType>
             <EntityType Name="InfortuniDescr">
                 <Key>
@@ -981,6 +1031,7 @@
                 <Property Name="codSezioneSup" Type="Edm.String" MaxLength="100"/>
                 <Property Name="codVoceSup" Type="Edm.String" MaxLength="100"/>
                 <Property Name="flagNota" Type="Edm.String" MaxLength="1"/>
+                <NavigationProperty Name="PJE_Anagrafiche_Descr" Relationship="CatalogServiceCCA.PJE_Anagrafiche_PJE_Anagrafiche_Descr" FromRole="PJE_Anagrafiche" ToRole="PJE_Anagrafiche_Descr"/>
             </EntityType>
             <EntityType Name="PJE_Anagrafiche_Descr">
                 <Key>
@@ -1362,6 +1413,7 @@
                 <Property Name="company_code" Type="Edm.String" MaxLength="4" Nullable="false"/>
                 <Property Name="id_regola" Type="Edm.String" MaxLength="5" Nullable="false"/>
                 <Property Name="fotoObbligatoria" Type="Edm.String" MaxLength="1"/>
+                <NavigationProperty Name="Regole_Oro_Descr" Relationship="CatalogServiceCCA.Regole_Oro_Regole_Oro_Descr" FromRole="Regole_Oro" ToRole="Regole_Oro_Descr"/>
             </EntityType>
             <EntityType Name="Regole_Oro_Descr">
                 <Key>
@@ -1578,20 +1630,18 @@
                 <Key>
                     <PropertyRef Name="idCodice"/>
                     <PropertyRef Name="company_code"/>
-                    <PropertyRef Name="language_key"/>
                 </Key>
                 <Property Name="idCodice" Type="Edm.String" MaxLength="4" Nullable="false"/>
                 <Property Name="company_code" Type="Edm.String" MaxLength="4" Nullable="false"/>
                 <Property Name="tipoSostegno" Type="Edm.String" MaxLength="2"/>
                 <Property Name="ordine" Type="Edm.Int32"/>
-                <Property Name="language_key" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="2"/>
                 <Property Name="descrizione" Type="Edm.String" MaxLength="100"/>
             </EntityType>
             <EntityType Name="joinAnagraficaProfili">
                 <Key>
                     <PropertyRef Name="id_profilo"/>
                     <PropertyRef Name="company_code"/>
-                    <PropertyRef Name="language_key"/>
                 </Key>
                 <Property Name="id_profilo" Type="Edm.String" MaxLength="30" Nullable="false"/>
                 <Property Name="company_code" Type="Edm.String" MaxLength="4" Nullable="false"/>
@@ -1600,33 +1650,31 @@
                 <Property Name="flagLavoriMTBTATTP" Type="Edm.String" MaxLength="1"/>
                 <Property Name="flagPosaContatore" Type="Edm.String" MaxLength="1"/>
                 <Property Name="flagProfiloAttivo" Type="Edm.String" MaxLength="1"/>
-                <Property Name="language_key" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="2"/>
                 <Property Name="descProfilo" Type="Edm.String" MaxLength="100"/>
             </EntityType>
             <EntityType Name="joinAnagraficaProfiliControllore">
                 <Key>
                     <PropertyRef Name="CodiceProfilo"/>
                     <PropertyRef Name="company_code"/>
-                    <PropertyRef Name="language_key"/>
                 </Key>
                 <Property Name="CodiceProfilo" Type="Edm.String" MaxLength="50" Nullable="false"/>
                 <Property Name="company_code" Type="Edm.String" MaxLength="4" Nullable="false"/>
                 <Property Name="controlliILEnel" Type="Edm.String" MaxLength="1"/>
                 <Property Name="ordinamento" Type="Edm.Int32"/>
-                <Property Name="language_key" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="2"/>
                 <Property Name="descrizioneProfilo" Type="Edm.String" MaxLength="50"/>
             </EntityType>
             <EntityType Name="joinAttivitaRilevata">
                 <Key>
                     <PropertyRef Name="id_AttivitaRilevata"/>
                     <PropertyRef Name="company_code"/>
-                    <PropertyRef Name="language_key"/>
                 </Key>
                 <Property Name="id_AttivitaRilevata" Type="Edm.String" MaxLength="20" Nullable="false"/>
                 <Property Name="company_code" Type="Edm.String" MaxLength="4" Nullable="false"/>
                 <Property Name="id_MacroAttivita" Type="Edm.String" MaxLength="20"/>
                 <Property Name="profilo_Impresa" Type="Edm.String" MaxLength="5"/>
-                <Property Name="language_key" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="2"/>
                 <Property Name="desc_AttivitaRilevata" Type="Edm.String" MaxLength="200"/>
                 <NavigationProperty Name="toMacroAttivita" Relationship="CatalogServiceCCA.joinAttivitaRilevata_toMacroAttivita" FromRole="joinAttivitaRilevata" ToRole="Macro_Attivita"/>
             </EntityType>
@@ -1635,13 +1683,12 @@
                     <PropertyRef Name="idInfortunio"/>
                     <PropertyRef Name="company_code"/>
                     <PropertyRef Name="impresa"/>
-                    <PropertyRef Name="language_key"/>
                 </Key>
                 <Property Name="idInfortunio" Type="Edm.String" MaxLength="2" Nullable="false"/>
                 <Property Name="company_code" Type="Edm.String" MaxLength="4" Nullable="false"/>
                 <Property Name="impresa" Type="Edm.String" MaxLength="20" Nullable="false"/>
                 <Property Name="numeroOccorrenze" Type="Edm.Int32"/>
-                <Property Name="language_key" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="2"/>
                 <Property Name="descrizioneInfortunio" Type="Edm.String" MaxLength="30"/>
             </EntityType>
             <EntityType Name="join_Attivita_Cantiere">
@@ -1650,7 +1697,6 @@
                     <PropertyRef Name="company_code"/>
                     <PropertyRef Name="id_cantiere"/>
                     <PropertyRef Name="num_doc_sap_origine"/>
-                    <PropertyRef Name="language_key"/>
                 </Key>
                 <Property Name="item_attivita" Type="Edm.String" MaxLength="50" Nullable="false"/>
                 <Property Name="company_code" Type="Edm.String" MaxLength="4" Nullable="false"/>
@@ -1676,7 +1722,7 @@
                 <Property Name="site1" Type="Edm.String" MaxLength="5"/>
                 <Property Name="site2_nm" Type="Edm.String" MaxLength="5"/>
                 <Property Name="site2_inf" Type="Edm.String" MaxLength="5"/>
-                <Property Name="language_key" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="2"/>
                 <Property Name="descrizione_attivita" Type="Edm.String" MaxLength="50"/>
             </EntityType>
             <EntityType Name="join_PJE_Anagrafiche">
@@ -1684,7 +1730,6 @@
                     <PropertyRef Name="codVoce"/>
                     <PropertyRef Name="company_code"/>
                     <PropertyRef Name="codSezione"/>
-                    <PropertyRef Name="language_key"/>
                 </Key>
                 <Property Name="codVoce" Type="Edm.String" MaxLength="2" Nullable="false"/>
                 <Property Name="company_code" Type="Edm.String" MaxLength="4" Nullable="false"/>
@@ -1692,19 +1737,18 @@
                 <Property Name="codSezioneSup" Type="Edm.String" MaxLength="100"/>
                 <Property Name="codVoceSup" Type="Edm.String" MaxLength="100"/>
                 <Property Name="flagNota" Type="Edm.String" MaxLength="1"/>
-                <Property Name="language_key" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="2"/>
                 <Property Name="descVoce" Type="Edm.String" MaxLength="100"/>
             </EntityType>
             <EntityType Name="join_Regole_Oro">
                 <Key>
                     <PropertyRef Name="id_regola"/>
                     <PropertyRef Name="company_code"/>
-                    <PropertyRef Name="language_key"/>
                 </Key>
                 <Property Name="id_regola" Type="Edm.String" MaxLength="5" Nullable="false"/>
                 <Property Name="company_code" Type="Edm.String" MaxLength="4" Nullable="false"/>
                 <Property Name="fotoObbligatoria" Type="Edm.String" MaxLength="1"/>
-                <Property Name="language_key" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="2"/>
                 <Property Name="descrizione" Type="Edm.String" MaxLength="500"/>
             </EntityType>
             <EntityType Name="listaControlloriNonHSE">
@@ -1975,6 +2019,18 @@
                 <End Role="AllegatiCantiere" Type="CatalogServiceCCA.AllegatiCantiere" Multiplicity="*"/>
                 <End Role="Sezionamento" Type="CatalogServiceCCA.Sezionamento" Multiplicity="*"/>
             </Association>
+            <Association Name="AnagraficaCondizioniSostegno_AnagraficaCondizioniSostegnoDescr">
+                <End Role="AnagraficaCondizioniSostegno" Type="CatalogServiceCCA.AnagraficaCondizioniSostegno" Multiplicity="*"/>
+                <End Role="AnagraficaCondizioniSostegnoDescr" Type="CatalogServiceCCA.AnagraficaCondizioniSostegnoDescr" Multiplicity="*"/>
+            </Association>
+            <Association Name="AnagraficaProfili_AnagraficaProfiliDescr">
+                <End Role="AnagraficaProfili" Type="CatalogServiceCCA.AnagraficaProfili" Multiplicity="*"/>
+                <End Role="AnagraficaProfiliDescr" Type="CatalogServiceCCA.AnagraficaProfiliDescr" Multiplicity="*"/>
+            </Association>
+            <Association Name="AnagraficaProfiliControllore_AnagraficaProfiliControllore_Descr">
+                <End Role="AnagraficaProfiliControllore" Type="CatalogServiceCCA.AnagraficaProfiliControllore" Multiplicity="*"/>
+                <End Role="AnagraficaProfiliControllore_Descr" Type="CatalogServiceCCA.AnagraficaProfiliControllore_Descr" Multiplicity="*"/>
+            </Association>
             <Association Name="AttivitaRilevata_toMacroAttivita">
                 <End Role="AttivitaRilevata" Type="CatalogServiceCCA.AttivitaRilevata" Multiplicity="*"/>
                 <End Role="Macro_Attivita" Type="CatalogServiceCCA.Macro_Attivita" Multiplicity="*"/>
@@ -1991,6 +2047,18 @@
                     </Dependent>
                 </ReferentialConstraint>
             </Association>
+            <Association Name="AttivitaRilevata_AttivitaRilevataDescr">
+                <End Role="AttivitaRilevata" Type="CatalogServiceCCA.AttivitaRilevata" Multiplicity="*"/>
+                <End Role="AttivitaRilevataDescr" Type="CatalogServiceCCA.AttivitaRilevataDescr" Multiplicity="*"/>
+            </Association>
+            <Association Name="Attivita_Cantiere_Attivita_Cantiere_Descr">
+                <End Role="Attivita_Cantiere" Type="CatalogServiceCCA.Attivita_Cantiere" Multiplicity="*"/>
+                <End Role="Attivita_Cantiere_Descr" Type="CatalogServiceCCA.Attivita_Cantiere_Descr" Multiplicity="*"/>
+            </Association>
+            <Association Name="Attivita_CantiereControlli_Attivita_Cantiere_Descr">
+                <End Role="Attivita_CantiereControlli" Type="CatalogServiceCCA.Attivita_CantiereControlli" Multiplicity="*"/>
+                <End Role="Attivita_Cantiere_Descr" Type="CatalogServiceCCA.Attivita_Cantiere_Descr" Multiplicity="*"/>
+            </Association>
             <Association Name="Cantiere_join_Attivita_Cantiere">
                 <End Role="Cantiere" Type="CatalogServiceCCA.Cantiere" Multiplicity="*"/>
                 <End Role="join_Attivita_Cantiere" Type="CatalogServiceCCA.join_Attivita_Cantiere" Multiplicity="*"/>
@@ -1998,6 +2066,10 @@
             <Association Name="Cantiere_Attivita_CantiereControlli">
                 <End Role="Cantiere" Type="CatalogServiceCCA.Cantiere" Multiplicity="*"/>
                 <End Role="Attivita_CantiereControlli" Type="CatalogServiceCCA.Attivita_CantiereControlli" Multiplicity="*"/>
+            </Association>
+            <Association Name="Cantiere_Attivita_Cantiere">
+                <End Role="Cantiere" Type="CatalogServiceCCA.Cantiere" Multiplicity="*"/>
+                <End Role="Attivita_Cantiere" Type="CatalogServiceCCA.Attivita_Cantiere" Multiplicity="*"/>
             </Association>
             <Association Name="Cantiere_Persone">
                 <End Role="Cantiere" Type="CatalogServiceCCA.Cantiere" Multiplicity="*"/>
@@ -2051,6 +2123,10 @@
                 <End Role="CondizioniSostegno" Type="CatalogServiceCCA.CondizioniSostegno" Multiplicity="*"/>
                 <End Role="joinAnagraficaCondizioniSostegno" Type="CatalogServiceCCA.joinAnagraficaCondizioniSostegno" Multiplicity="*"/>
             </Association>
+            <Association Name="Infortuni_Infortuni">
+                <End Role="Infortuni" Type="CatalogServiceCCA.Infortuni" Multiplicity="*"/>
+                <End Role="Infortuni1" Type="CatalogServiceCCA.Infortuni" Multiplicity="*"/>
+            </Association>
             <Association Name="Mezzi_StoricoMezzi">
                 <End Role="Mezzi" Type="CatalogServiceCCA.Mezzi" Multiplicity="*"/>
                 <End Role="StoricoMezzi" Type="CatalogServiceCCA.StoricoMezzi" Multiplicity="*"/>
@@ -2074,6 +2150,10 @@
             <Association Name="PJC_lista_Cantiere_PJC_lista">
                 <End Role="PJC_lista_Cantiere" Type="CatalogServiceCCA.PJC_lista_Cantiere" Multiplicity="*"/>
                 <End Role="PJC_lista" Type="CatalogServiceCCA.PJC_lista" Multiplicity="*"/>
+            </Association>
+            <Association Name="PJE_Anagrafiche_PJE_Anagrafiche_Descr">
+                <End Role="PJE_Anagrafiche" Type="CatalogServiceCCA.PJE_Anagrafiche" Multiplicity="*"/>
+                <End Role="PJE_Anagrafiche_Descr" Type="CatalogServiceCCA.PJE_Anagrafiche_Descr" Multiplicity="*"/>
             </Association>
             <Association Name="PJE_Risp_join_PJE_Anagrafiche">
                 <End Role="PJE_Risp" Type="CatalogServiceCCA.PJE_Risp" Multiplicity="*"/>
@@ -2113,9 +2193,11 @@
                 <ReferentialConstraint>
                     <Principal Role="joinAttivitaRilevata">
                         <PropertyRef Name="id_AttivitaRilevata"/>
+                        <PropertyRef Name="company_code"/>
                     </Principal>
                     <Dependent Role="PersoneControlli">
                         <PropertyRef Name="id_AttivitaRilevata"/>
+                        <PropertyRef Name="company_code"/>
                     </Dependent>
                 </ReferentialConstraint>
             </Association>
@@ -2133,11 +2215,17 @@
                 <ReferentialConstraint>
                     <Principal Role="join_Regole_Oro">
                         <PropertyRef Name="id_regola"/>
+                        <PropertyRef Name="company_code"/>
                     </Principal>
                     <Dependent Role="RegoleCantiere">
                         <PropertyRef Name="id_regola"/>
+                        <PropertyRef Name="company_code"/>
                     </Dependent>
                 </ReferentialConstraint>
+            </Association>
+            <Association Name="Regole_Oro_Regole_Oro_Descr">
+                <End Role="Regole_Oro" Type="CatalogServiceCCA.Regole_Oro" Multiplicity="*"/>
+                <End Role="Regole_Oro_Descr" Type="CatalogServiceCCA.Regole_Oro_Descr" Multiplicity="*"/>
             </Association>
             <Association Name="Sezionamento_SezionamentoRegole">
                 <End Role="Sezionamento" Type="CatalogServiceCCA.Sezionamento" Multiplicity="*"/>

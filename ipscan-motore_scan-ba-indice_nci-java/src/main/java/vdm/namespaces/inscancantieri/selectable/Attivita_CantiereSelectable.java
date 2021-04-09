@@ -45,6 +45,7 @@ import vdm.namespaces.inscancantieri.Attivita_Cantiere;
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_Cantiere#SITE1 SITE1}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_Cantiere#SITE2_NM SITE2_NM}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_Cantiere#SITE2_INF SITE2_INF}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Attivita_Cantiere#TO_ATTIVITA_CANTIERE_DESCR TO_ATTIVITA_CANTIERE_DESCR}</li>
  * </ul>
  * 
  */

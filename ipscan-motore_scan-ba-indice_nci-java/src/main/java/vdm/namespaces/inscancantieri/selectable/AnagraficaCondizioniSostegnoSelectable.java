@@ -25,6 +25,7 @@ import vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno;
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno#ID_CODICE ID_CODICE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno#TIPO_SOSTEGNO TIPO_SOSTEGNO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno#ORDINE ORDINE}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.AnagraficaCondizioniSostegno#TO_ANAGRAFICA_CONDIZIONI_SOSTEGNO_DESCR TO_ANAGRAFICA_CONDIZIONI_SOSTEGNO_DESCR}</li>
  * </ul>
  * 
  */

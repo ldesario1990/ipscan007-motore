@@ -458,12 +458,11 @@ public class Join_Attivita_Cantiere
      */
     public final static Join_Attivita_CantiereField<String> SITE2_INF = new Join_Attivita_CantiereField<String>("site2_inf");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
      * 
      * @return
      *     The language_key contained in this entity.
      */
-    @Key
     @SerializedName("language_key")
     @JsonProperty("language_key")
     @Nullable
@@ -814,7 +813,7 @@ public class Join_Attivita_Cantiere
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
      * 
      * @param language_key
      *     The language_key to set.
@@ -852,7 +851,6 @@ public class Join_Attivita_Cantiere
         result.put("company_code", getCompany_code());
         result.put("id_cantiere", getId_cantiere());
         result.put("num_doc_sap_origine", getNum_doc_sap_origine());
-        result.put("language_key", getLanguage_key());
         return result;
     }
 

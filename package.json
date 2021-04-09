@@ -25,30 +25,6 @@
           "db",
           "srv"
         ]
-      },
-      "in_SCAN_Contratti": {
-        "kind": "odata",
-        "model": "ipscan-motore_scan-ba-dati_contratto-java/external/csn/in_SCAN_Contratti.json"
-      },
-      "in_SCAN_Motore_Calcolo": {
-        "kind": "odata",
-        "model": "ipscan-motore_scan-ba-dati_contratto-java/external/csn/in_SCAN_Motore_Calcolo.json"
-      },
-      "in_SCAN_Cantieri": {
-        "kind": "odata",
-        "model": "ipscan-motore_scan-ba-matching_index-java/external/csn/in_SCAN_Cantieri.json"
-      },
-      "in_SCAN_Controlli": {
-        "kind": "odata",
-        "model": "ipscan-motore_scan-ba-matching_index-java/external/csn/in_SCAN_Controlli.json"
-      },
-      "in_SCAN_CheckList": {
-        "kind": "odata",
-        "model": "ipscan-motore_scan-ba-indice_nci-java/external/edmx/in_SCAN_CheckList.json"
-      },
-      "in_SCAN_IndiceRischio": {
-        "kind": "odata",
-        "model": "ipscan-motore_scan-ba-matching_index-java/external/edmx/in_SCAN_IndiceRischio.json"
       }
     },
     "odata": {

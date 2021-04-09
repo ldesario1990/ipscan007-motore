@@ -36,17 +36,14 @@ public class JoinInfortuniByKeyFluentHelper
      *     Service path to be used to fetch a single {@code JoinInfortuni}
      * @param company_code
      *     
-     * @param language_key
-     *     
      */
     public JoinInfortuniByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idInfortunio, final String company_code, final String impresa, final String language_key) {
+        final String servicePath, final String idInfortunio, final String company_code, final String impresa) {
         super(servicePath);
         this.key.put("idInfortunio", idInfortunio);
         this.key.put("company_code", company_code);
         this.key.put("impresa", impresa);
-        this.key.put("language_key", language_key);
     }
 
     @Override

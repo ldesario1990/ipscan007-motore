@@ -34,16 +34,13 @@ public class JoinAnagraficaCondizioniSostegnoByKeyFluentHelper
      *     Service path to be used to fetch a single {@code JoinAnagraficaCondizioniSostegno}
      * @param company_code
      *     
-     * @param language_key
-     *     
      */
     public JoinAnagraficaCondizioniSostegnoByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String idCodice, final String company_code, final String language_key) {
+        final String servicePath, final String idCodice, final String company_code) {
         super(servicePath);
         this.key.put("idCodice", idCodice);
         this.key.put("company_code", company_code);
-        this.key.put("language_key", language_key);
     }
 
     @Override

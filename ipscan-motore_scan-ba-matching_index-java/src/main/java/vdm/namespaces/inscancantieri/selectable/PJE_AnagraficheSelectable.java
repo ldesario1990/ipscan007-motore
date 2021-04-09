@@ -27,6 +27,7 @@ import vdm.namespaces.inscancantieri.PJE_Anagrafiche;
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Anagrafiche#COD_SEZIONE_SUP COD_SEZIONE_SUP}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Anagrafiche#COD_VOCE_SUP COD_VOCE_SUP}</li>
  * <li>{@link vdm.namespaces.inscancantieri.PJE_Anagrafiche#FLAG_NOTA FLAG_NOTA}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.PJE_Anagrafiche#TO_PJE_ANAGRAFICHE_DESCR TO_PJE_ANAGRAFICHE_DESCR}</li>
  * </ul>
  * 
  */

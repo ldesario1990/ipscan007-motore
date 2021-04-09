@@ -136,12 +136,11 @@ public class JoinAnagraficaCondizioniSostegno
      */
     public final static JoinAnagraficaCondizioniSostegnoField<Integer> ORDINE = new JoinAnagraficaCondizioniSostegnoField<Integer>("ordine");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
      * 
      * @return
      *     The language_key contained in this entity.
      */
-    @Key
     @SerializedName("language_key")
     @JsonProperty("language_key")
     @Nullable
@@ -232,7 +231,7 @@ public class JoinAnagraficaCondizioniSostegno
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>language_key</b></p>
      * 
      * @param language_key
      *     The language_key to set.
@@ -268,7 +267,6 @@ public class JoinAnagraficaCondizioniSostegno
         final Map<String, Object> result = Maps.newHashMap();
         result.put("idCodice", getIdCodice());
         result.put("company_code", getCompany_code());
-        result.put("language_key", getLanguage_key());
         return result;
     }
 

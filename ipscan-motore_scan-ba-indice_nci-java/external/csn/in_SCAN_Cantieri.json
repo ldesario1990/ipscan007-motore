@@ -184,6 +184,13 @@
         },
         "ordine": {
           "type": "cds.Integer"
+        },
+        "AnagraficaCondizioniSostegnoDescr": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Cantieri.AnagraficaCondizioniSostegnoDescr",
+          "cardinality": {
+            "max": "*"
+          }
         }
       }
     },
@@ -268,6 +275,13 @@
         "flagProfiloAttivo": {
           "type": "cds.String",
           "length": 1
+        },
+        "AnagraficaProfiliDescr": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Cantieri.AnagraficaProfiliDescr",
+          "cardinality": {
+            "max": "*"
+          }
         }
       }
     },
@@ -305,6 +319,13 @@
         },
         "ordinamento": {
           "type": "cds.Integer"
+        },
+        "AnagraficaProfiliControllore_Descr": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Cantieri.AnagraficaProfiliControllore_Descr",
+          "cardinality": {
+            "max": "*"
+          }
         }
       }
     },
@@ -541,6 +562,13 @@
               ]
             }
           ]
+        },
+        "AttivitaRilevataDescr": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Cantieri.AttivitaRilevataDescr",
+          "cardinality": {
+            "max": "*"
+          }
         }
       }
     },
@@ -597,6 +625,11 @@
           "type": "cds.String",
           "length": 50
         },
+        "posizione_lcl": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
         "num_doc_sap_origine": {
           "key": true,
           "type": "cds.String",
@@ -623,10 +656,6 @@
         "stato_attivita": {
           "type": "cds.String",
           "length": 1
-        },
-        "posizione_lcl": {
-          "type": "cds.String",
-          "length": 20
         },
         "nota": {
           "type": "cds.String",
@@ -695,6 +724,13 @@
         "site2_inf": {
           "type": "cds.String",
           "length": 5
+        },
+        "Attivita_Cantiere_Descr": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Cantieri.Attivita_Cantiere_Descr",
+          "cardinality": {
+            "max": "*"
+          }
         }
       }
     },
@@ -722,6 +758,11 @@
           "type": "cds.String",
           "length": 25
         },
+        "posizione_lcl": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
         "num_doc_sap_origine": {
           "key": true,
           "type": "cds.String",
@@ -748,10 +789,6 @@
         "stato_attivita": {
           "type": "cds.String",
           "length": 1
-        },
-        "posizione_lcl": {
-          "type": "cds.String",
-          "length": 20
         },
         "nota": {
           "type": "cds.String",
@@ -804,6 +841,13 @@
         "parte": {
           "type": "cds.String",
           "length": 5
+        },
+        "Attivita_Cantiere_Descr": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Cantieri.Attivita_Cantiere_Descr",
+          "cardinality": {
+            "max": "*"
+          }
         }
       }
     },
@@ -1106,6 +1150,13 @@
         "Attivita_CantiereControlli": {
           "type": "cds.Association",
           "target": "in_SCAN_Cantieri.Attivita_CantiereControlli",
+          "cardinality": {
+            "max": "*"
+          }
+        },
+        "Attivita_Cantiere": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Cantieri.Attivita_Cantiere",
           "cardinality": {
             "max": "*"
           }
@@ -1542,6 +1593,13 @@
         },
         "numeroOccorrenze": {
           "type": "cds.Integer"
+        },
+        "Infortuni": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Cantieri.Infortuni",
+          "cardinality": {
+            "max": "*"
+          }
         }
       }
     },
@@ -2336,6 +2394,13 @@
         "flagNota": {
           "type": "cds.String",
           "length": 1
+        },
+        "PJE_Anagrafiche_Descr": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Cantieri.PJE_Anagrafiche_Descr",
+          "cardinality": {
+            "max": "*"
+          }
         }
       }
     },
@@ -3166,6 +3231,19 @@
               "ref": [
                 "id_AttivitaRilevata"
               ]
+            },
+            "and",
+            {
+              "ref": [
+                "joinAttivitaRilevata",
+                "company_code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "company_code"
+              ]
             }
           ]
         },
@@ -3580,6 +3658,19 @@
               "ref": [
                 "id_regola"
               ]
+            },
+            "and",
+            {
+              "ref": [
+                "join_Regole_Oro",
+                "company_code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "company_code"
+              ]
             }
           ]
         }
@@ -3616,6 +3707,13 @@
         "fotoObbligatoria": {
           "type": "cds.String",
           "length": 1
+        },
+        "Regole_Oro_Descr": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Cantieri.Regole_Oro_Descr",
+          "cardinality": {
+            "max": "*"
+          }
         }
       }
     },
@@ -4226,17 +4324,16 @@
           "type": "cds.String",
           "length": 4
         },
-        "language_key": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
         "tipoSostegno": {
           "type": "cds.String",
           "length": 2
         },
         "ordine": {
           "type": "cds.Integer"
+        },
+        "language_key": {
+          "type": "cds.String",
+          "length": 2
         },
         "descrizione": {
           "type": "cds.String",
@@ -4258,11 +4355,6 @@
           "type": "cds.String",
           "length": 4
         },
-        "language_key": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
         "flagFigura": {
           "type": "cds.String",
           "length": 1
@@ -4282,6 +4374,10 @@
         "flagProfiloAttivo": {
           "type": "cds.String",
           "length": 1
+        },
+        "language_key": {
+          "type": "cds.String",
+          "length": 2
         },
         "descProfilo": {
           "type": "cds.String",
@@ -4303,17 +4399,16 @@
           "type": "cds.String",
           "length": 4
         },
-        "language_key": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
         "controlliILEnel": {
           "type": "cds.String",
           "length": 1
         },
         "ordinamento": {
           "type": "cds.Integer"
+        },
+        "language_key": {
+          "type": "cds.String",
+          "length": 2
         },
         "descrizioneProfilo": {
           "type": "cds.String",
@@ -4335,11 +4430,6 @@
           "type": "cds.String",
           "length": 4
         },
-        "language_key": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
         "id_MacroAttivita": {
           "type": "cds.String",
           "length": 20
@@ -4347,6 +4437,10 @@
         "profilo_Impresa": {
           "type": "cds.String",
           "length": 5
+        },
+        "language_key": {
+          "type": "cds.String",
+          "length": 2
         },
         "desc_AttivitaRilevata": {
           "type": "cds.String",
@@ -4380,13 +4474,12 @@
           "type": "cds.String",
           "length": 20
         },
-        "language_key": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
         "numeroOccorrenze": {
           "type": "cds.Integer"
+        },
+        "language_key": {
+          "type": "cds.String",
+          "length": 2
         },
         "descrizioneInfortunio": {
           "type": "cds.String",
@@ -4417,11 +4510,6 @@
           "key": true,
           "type": "cds.String",
           "length": 25
-        },
-        "language_key": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
         },
         "codice_attivita": {
           "type": "cds.String",
@@ -4503,6 +4591,10 @@
           "type": "cds.String",
           "length": 5
         },
+        "language_key": {
+          "type": "cds.String",
+          "length": 2
+        },
         "descrizione_attivita": {
           "type": "cds.String",
           "length": 50
@@ -4528,11 +4620,6 @@
           "type": "cds.String",
           "length": 2
         },
-        "language_key": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
         "codSezioneSup": {
           "type": "cds.String",
           "length": 100
@@ -4544,6 +4631,10 @@
         "flagNota": {
           "type": "cds.String",
           "length": 1
+        },
+        "language_key": {
+          "type": "cds.String",
+          "length": 2
         },
         "descVoce": {
           "type": "cds.String",
@@ -4565,14 +4656,13 @@
           "type": "cds.String",
           "length": 4
         },
-        "language_key": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
         "fotoObbligatoria": {
           "type": "cds.String",
           "length": 1
+        },
+        "language_key": {
+          "type": "cds.String",
+          "length": 2
         },
         "descrizione": {
           "type": "cds.String",

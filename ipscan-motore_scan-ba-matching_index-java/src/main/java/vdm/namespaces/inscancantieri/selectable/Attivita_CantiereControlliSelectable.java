@@ -42,6 +42,7 @@ import vdm.namespaces.inscancantieri.Attivita_CantiereControlli;
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#TIPOLOGIA_IMPIANTO TIPOLOGIA_IMPIANTO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#SEZIONE SEZIONE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#PARTE PARTE}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Attivita_CantiereControlli#TO_ATTIVITA_CANTIERE_DESCR TO_ATTIVITA_CANTIERE_DESCR}</li>
  * </ul>
  * 
  */

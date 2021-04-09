@@ -1,0 +1,114 @@
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" Version="1.0" xmlns:sap="http://www.sap.com/Protocols/SAPData" xmlns:ux="http://www.sap.com/Protocols/OData4SAP/UX" xmlns:gp="http://www.sap.com/Protocols/SAPData/GenericPlayer">
+    <edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+        <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata">
+        <Schema Namespace="CatalogServiceCCO" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ControlloDaPianificazione">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="id_controllo"/>
+                </Key>
+                <Property Name="companyCode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="id_controllo" Type="Edm.String" Nullable="false" MaxLength="25"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="id_cantiere" Type="Edm.String" MaxLength="40"/>
+                <Property Name="stato_controllo" Type="Edm.String" MaxLength="2"/>
+                <Property Name="soggetto_controllo" Type="Edm.String" MaxLength="20"/>
+                <Property Name="tipo" Type="Edm.String" MaxLength="1"/>
+                <Property Name="area_operativa" Type="Edm.String" MaxLength="4"/>
+                <Property Name="zona" Type="Edm.String" MaxLength="3"/>
+                <Property Name="unita_operativa" Type="Edm.String" MaxLength="10"/>
+                <Property Name="indirizzo" Type="Edm.String" MaxLength="200"/>
+                <Property Name="cft_ubicazioni" Type="Edm.String" MaxLength="10"/>
+                <Property Name="stop_work_policy" Type="Edm.Int32"/>
+                <Property Name="assegnatario" Type="Edm.String" MaxLength="12"/>
+                <Property Name="data_esecuzione_controllo" Type="Edm.String" MaxLength="8"/>
+                <Property Name="oraCreazioneControllo" Type="Edm.String" MaxLength="6"/>
+                <Property Name="ora_inizio_controllo" Type="Edm.String" MaxLength="8"/>
+                <Property Name="ora_fine_controllo" Type="Edm.String" MaxLength="8"/>
+                <Property Name="creatore" Type="Edm.String" MaxLength="12"/>
+                <Property Name="controllore" Type="Edm.String" MaxLength="12"/>
+                <Property Name="nome_controllore" Type="Edm.String" MaxLength="20"/>
+                <Property Name="cognome_controllore" Type="Edm.String" MaxLength="20"/>
+                <Property Name="preposto" Type="Edm.String" MaxLength="12"/>
+                <Property Name="numero_operatori" Type="Edm.String" MaxLength="3"/>
+                <Property Name="geolocalizzazione" Type="Edm.String" MaxLength="50"/>
+                <Property Name="codRifiutoControllore" Type="Edm.String" MaxLength="2"/>
+                <Property Name="nota" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="tipoControllo" Type="Edm.String" MaxLength="2"/>
+                <Property Name="contratto" Type="Edm.String" MaxLength="50"/>
+                <Property Name="esitoControllo" Type="Edm.String" MaxLength="3"/>
+                <Property Name="firmaChiusuraControllo" Type="Edm.String" MaxLength="100"/>
+                <Property Name="codChiusuraControllo" Type="Edm.String" MaxLength="2"/>
+                <Property Name="notaChiusuraControllo" Type="Edm.String" MaxLength="200"/>
+                <Property Name="notaAttivita" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="anno" Type="Edm.String" MaxLength="4"/>
+                <Property Name="flagPreChecklist" Type="Edm.String" MaxLength="1"/>
+                <Property Name="ragione_sociale" Type="Edm.String" MaxLength="255"/>
+                <Property Name="notaRigettoResp" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="mailControllore" Type="Edm.String" MaxLength="100"/>
+                <Property Name="mailAssegnatario" Type="Edm.String" MaxLength="100"/>
+                <Property Name="ordineControllo" Type="Edm.Int32"/>
+                <Property Name="checklistAssociate" Type="Edm.String" MaxLength="100"/>
+                <Property Name="idTeam" Type="Edm.String" MaxLength="36"/>
+                <Property Name="nomeTeam" Type="Edm.String" MaxLength="50"/>
+                <Property Name="esclusivoTeam" Type="Edm.String" MaxLength="1"/>
+                <Property Name="odmCantiere" Type="Edm.String" MaxLength="200"/>
+                <Property Name="tipoCreazione" Type="Edm.String" MaxLength="2"/>
+                <Property Name="profilo" Type="Edm.String" MaxLength="30"/>
+                <Property Name="controlloSuGuasto" Type="Edm.String" MaxLength="1"/>
+                <Property Name="flagIrregolaritaSospeso" Type="Edm.String" MaxLength="1"/>
+                <Property Name="lcl" Type="Edm.String" MaxLength="20"/>
+                <Property Name="QCAN" Type="Edm.String" MaxLength="1"/>
+                <Property Name="joinTestTempl_companyCode" Type="Edm.String" MaxLength="4"/>
+                <Property Name="joinTestTempl_id_controllo" Type="Edm.String" MaxLength="25"/>
+                <Property Name="joinTestTempl_idTemplate" Type="Edm.String" MaxLength="20"/>
+                <Property Name="joinTestTempl_language_key" Type="Edm.String" MaxLength="25"/>
+                <Property Name="Testata_TemplateAmbiente_companyCode" Type="Edm.String" MaxLength="4"/>
+                <Property Name="Testata_TemplateAmbiente_id_controllo" Type="Edm.String" MaxLength="25"/>
+                <Property Name="Testata_TemplateAmbiente_idTemplate" Type="Edm.String" MaxLength="20"/>
+            </EntityType>
+            <EntityContainer Name="EntityContainer" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="ControlloDaPianificazione" EntityType="CatalogServiceCCO.ControlloDaPianificazione"/>
+            </EntityContainer>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceCCO.ControlloDaPianificazione">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceCCO.EntityContainer/ControlloDaPianificazione">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

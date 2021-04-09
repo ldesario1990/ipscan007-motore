@@ -12,26 +12,39 @@ import java.time.ZonedDateTime;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataExceptionType;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataQuery;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataQueryBuilder;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataQueryResult;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ODataField;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.annotation.Key;
+import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.ODataTypeValueSerializer;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.VdmEntity;
 import com.sap.cloud.sdk.typeconverter.TypeConverter;
+import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.ToString;
+import org.apache.olingo.odata2.api.edm.EdmSimpleTypeKind;
 import vdm.namespaces.inscancantieri.field.Attivita_CantiereControlliField;
+import vdm.namespaces.inscancantieri.link.Attivita_CantiereControlliLink;
 import vdm.namespaces.inscancantieri.selectable.Attivita_CantiereControlliSelectable;
 import vdm.services.InSCANCantieriService;
 
@@ -243,11 +256,12 @@ public class Attivita_CantiereControlli
      */
     public final static Attivita_CantiereControlliField<String> STATO_ATTIVITA = new Attivita_CantiereControlliField<String>("stato_attivita");
     /**
-     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>posizione_lcl</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>posizione_lcl</b></p>
      * 
      * @return
      *     The posizione_lcl contained in this entity.
      */
+    @Key
     @SerializedName("posizione_lcl")
     @JsonProperty("posizione_lcl")
     @Nullable
@@ -483,6 +497,21 @@ public class Attivita_CantiereControlli
      * 
      */
     public final static Attivita_CantiereControlliField<String> PARTE = new Attivita_CantiereControlliField<String>("parte");
+    /**
+     * Navigation property <b>Attivita_Cantiere_Descr</b> for <b>Attivita_CantiereControlli</b> to multiple <b>Attivita_Cantiere_Descr</b>.
+     * 
+     */
+    @SerializedName("Attivita_Cantiere_Descr")
+    @JsonProperty("Attivita_Cantiere_Descr")
+    @ODataField(odataName = "Attivita_Cantiere_Descr")
+    @Getter(AccessLevel.NONE)
+    @Setter(AccessLevel.NONE)
+    private List<Attivita_Cantiere_Descr> toAttivita_Cantiere_Descr;
+    /**
+     * Use with available fluent helpers to apply the <b>Attivita_Cantiere_Descr</b> navigation property to query operations.
+     * 
+     */
+    public final static Attivita_CantiereControlliLink<Attivita_Cantiere_Descr> TO_ATTIVITA_CANTIERE_DESCR = new Attivita_CantiereControlliLink<Attivita_Cantiere_Descr>("Attivita_Cantiere_Descr");
 
     /**
      * {@inheritDoc}
@@ -625,7 +654,7 @@ public class Attivita_CantiereControlli
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>posizione_lcl</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>posizione_lcl</b></p>
      * 
      * @param posizione_lcl
      *     The posizione_lcl to set.
@@ -832,6 +861,7 @@ public class Attivita_CantiereControlli
         result.put("id_cantiere", getId_cantiere());
         result.put("item_attivita", getItem_attivita());
         result.put("id_controllo", getId_controllo());
+        result.put("posizione_lcl", getPosizione_lcl());
         result.put("num_doc_sap_origine", getNum_doc_sap_origine());
         return result;
     }
@@ -1029,6 +1059,33 @@ public class Attivita_CantiereControlli
         }
         // navigation properties
         {
+            if ((values).containsKey("Attivita_Cantiere_Descr")) {
+                final Object value = (values).remove("Attivita_Cantiere_Descr");
+                if (value instanceof Iterable) {
+                    if (toAttivita_Cantiere_Descr == null) {
+                        toAttivita_Cantiere_Descr = Lists.newArrayList();
+                    } else {
+                        toAttivita_Cantiere_Descr = Lists.newArrayList(toAttivita_Cantiere_Descr);
+                    }
+                    int i = 0;
+                    for (Object item: ((Iterable<?> ) value)) {
+                        if (!(item instanceof Map)) {
+                            continue;
+                        }
+                        Attivita_Cantiere_Descr entity;
+                        if (toAttivita_Cantiere_Descr.size()>i) {
+                            entity = toAttivita_Cantiere_Descr.get(i);
+                        } else {
+                            entity = new Attivita_Cantiere_Descr();
+                            toAttivita_Cantiere_Descr.add(entity);
+                        }
+                        i = (i + 1);
+                        @SuppressWarnings("unchecked")
+                        final Map<String, Object> inputMap = ((Map<String, Object> ) item);
+                        entity.fromMap(inputMap);
+                    }
+                }
+            }
         }
         super.fromMap(values);
     }
@@ -1115,6 +1172,161 @@ public class Attivita_CantiereControlli
     @Override
     protected String getDefaultServicePath() {
         return InSCANCantieriService.DEFAULT_SERVICE_PATH;
+    }
+
+    @Nonnull
+    @Override
+    protected Map<String, Object> toMapOfNavigationProperties() {
+        final Map<String, Object> values = super.toMapOfNavigationProperties();
+        if (toAttivita_Cantiere_Descr!= null) {
+            (values).put("Attivita_Cantiere_Descr", toAttivita_Cantiere_Descr);
+        }
+        return values;
+    }
+
+    /**
+     * Fetches the <b>Attivita_Cantiere_Descr</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>Attivita_Cantiere_Descr</b>.
+     * <p>
+     * Please note: This method will not cache or persist the query results.
+     * 
+     * @return
+     *     List containing one or more associated <b>Attivita_Cantiere_Descr</b> entities. If no entities are associated then an empty list is returned. 
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<Attivita_Cantiere_Descr> fetchAttivita_Cantiere_Descr()
+        throws ODataException
+    {
+        final ErpConfigContext erpConfigContext = getErpConfigContext();
+        if (erpConfigContext == null) {
+            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type Attivita_Cantiere_Descr.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
+        }
+        final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
+        odataResourceUrl.append("(");
+        odataResourceUrl.append("company_code=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(company_code));
+        odataResourceUrl.append(",id_cantiere=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_cantiere));
+        odataResourceUrl.append(",item_attivita=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(item_attivita));
+        odataResourceUrl.append(",id_controllo=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_controllo));
+        odataResourceUrl.append(",posizione_lcl=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(posizione_lcl));
+        odataResourceUrl.append(",num_doc_sap_origine=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(num_doc_sap_origine));
+        odataResourceUrl.append(")/");
+        odataResourceUrl.append("Attivita_Cantiere_Descr");
+        final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();
+        final ODataQuery query = builder.build();
+        final ODataQueryResult result = query.execute(erpConfigContext);
+        final List<Attivita_Cantiere_Descr> entityList = result.asList(Attivita_Cantiere_Descr.class);
+        for (Attivita_Cantiere_Descr entity: entityList) {
+            entity.attachToService(getServicePathForFetch(), erpConfigContext);
+        }
+        return entityList;
+    }
+
+    /**
+     * Retrieval of associated <b>Attivita_Cantiere_Descr</b> entities (one to many). This corresponds to the OData navigation property <b>Attivita_Cantiere_Descr</b>.
+     * <p>
+     * If the navigation property <b>Attivita_Cantiere_Descr</b> of a queried <b>Attivita_CantiereControlli</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @return
+     *     List of associated <b>Attivita_Cantiere_Descr</b> entities.
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<Attivita_Cantiere_Descr> getAttivita_Cantiere_DescrOrFetch()
+        throws ODataException
+    {
+        if (toAttivita_Cantiere_Descr == null) {
+            toAttivita_Cantiere_Descr = fetchAttivita_Cantiere_Descr();
+        }
+        return toAttivita_Cantiere_Descr;
+    }
+
+    /**
+     * Retrieval of associated <b>Attivita_Cantiere_Descr</b> entities (one to many). This corresponds to the OData navigation property <b>Attivita_Cantiere_Descr</b>.
+     * <p>
+     * If the navigation property for an entity <b>Attivita_CantiereControlli</b> has not been resolved yet, this method will <b>not query</b> further information. Instead its <code>Optional</code> result state will be <code>empty</code>.
+     * 
+     * @return
+     *     If the information for navigation property <b>Attivita_Cantiere_Descr</b> is already loaded, the result will contain the <b>Attivita_Cantiere_Descr</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
+     */
+    @Nonnull
+    public Optional<List<Attivita_Cantiere_Descr>> getAttivita_Cantiere_DescrIfPresent() {
+        return Optional.ofNullable(toAttivita_Cantiere_Descr);
+    }
+
+    /**
+     * Overwrites the list of associated <b>Attivita_Cantiere_Descr</b> entities for the loaded navigation property <b>Attivita_Cantiere_Descr</b>.
+     * <p>
+     * If the navigation property <b>Attivita_Cantiere_Descr</b> of a queried <b>Attivita_CantiereControlli</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param value
+     *     List of <b>Attivita_Cantiere_Descr</b> entities.
+     */
+    public void setAttivita_Cantiere_Descr(
+        @Nonnull
+        final List<Attivita_Cantiere_Descr> value) {
+        if (toAttivita_Cantiere_Descr == null) {
+            toAttivita_Cantiere_Descr = Lists.newArrayList();
+        }
+        toAttivita_Cantiere_Descr.clear();
+        toAttivita_Cantiere_Descr.addAll(value);
+    }
+
+    /**
+     * Adds elements to the list of associated <b>Attivita_Cantiere_Descr</b> entities. This corresponds to the OData navigation property <b>Attivita_Cantiere_Descr</b>.
+     * <p>
+     * If the navigation property <b>Attivita_Cantiere_Descr</b> of a queried <b>Attivita_CantiereControlli</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param entity
+     *     Array of <b>Attivita_Cantiere_Descr</b> entities.
+     */
+    public void addAttivita_Cantiere_Descr(Attivita_Cantiere_Descr... entity) {
+        if (toAttivita_Cantiere_Descr == null) {
+            toAttivita_Cantiere_Descr = Lists.newArrayList();
+        }
+        toAttivita_Cantiere_Descr.addAll(Lists.newArrayList(entity));
+    }
+
+
+    /**
+     * Helper class to allow for fluent creation of Attivita_CantiereControlli instances.
+     * 
+     */
+    public final static class Attivita_CantiereControlliBuilder {
+
+        private List<Attivita_Cantiere_Descr> toAttivita_Cantiere_Descr = Lists.newArrayList();
+
+        private Attivita_CantiereControlli.Attivita_CantiereControlliBuilder toAttivita_Cantiere_Descr(final List<Attivita_Cantiere_Descr> value) {
+            toAttivita_Cantiere_Descr.addAll(value);
+            return this;
+        }
+
+        /**
+         * Navigation property <b>Attivita_Cantiere_Descr</b> for <b>Attivita_CantiereControlli</b> to multiple <b>Attivita_Cantiere_Descr</b>.
+         * 
+         * @param value
+         *     The Attivita_Cantiere_Descrs to build this Attivita_CantiereControlli with.
+         * @return
+         *     This Builder to allow for a fluent interface.
+         */
+        @Nonnull
+        public Attivita_CantiereControlli.Attivita_CantiereControlliBuilder attivita_Cantiere_Descr(Attivita_Cantiere_Descr... value) {
+            return toAttivita_Cantiere_Descr(Lists.newArrayList(value));
+        }
+
     }
 
 }

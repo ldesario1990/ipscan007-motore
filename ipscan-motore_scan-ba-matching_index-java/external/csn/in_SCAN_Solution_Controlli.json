@@ -1,0 +1,259 @@
+{
+  "definitions": {
+    "in_SCAN_Solution_Controlli": {
+      "kind": "service"
+    },
+    "in_SCAN_Solution_Controlli.ControlloDaPianificazione": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "id_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "id_cantiere": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "stato_controllo": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "soggetto_controllo": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "tipo": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "area_operativa": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "zona": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "unita_operativa": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "indirizzo": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "cft_ubicazioni": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "stop_work_policy": {
+          "type": "cds.Integer"
+        },
+        "assegnatario": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "data_esecuzione_controllo": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "oraCreazioneControllo": {
+          "type": "cds.String",
+          "length": 6
+        },
+        "ora_inizio_controllo": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "ora_fine_controllo": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "creatore": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "controllore": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "nome_controllore": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "cognome_controllore": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "preposto": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "numero_operatori": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "geolocalizzazione": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "codRifiutoControllore": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "nota": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "tipoControllo": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "contratto": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "esitoControllo": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "firmaChiusuraControllo": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "codChiusuraControllo": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "notaChiusuraControllo": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "notaAttivita": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "anno": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "flagPreChecklist": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "ragione_sociale": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "notaRigettoResp": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "mailControllore": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "mailAssegnatario": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "ordineControllo": {
+          "type": "cds.Integer"
+        },
+        "checklistAssociate": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "idTeam": {
+          "type": "cds.String",
+          "length": 36
+        },
+        "nomeTeam": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "esclusivoTeam": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "odmCantiere": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "tipoCreazione": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "profilo": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "controlloSuGuasto": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "flagIrregolaritaSospeso": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "lcl": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "QCAN": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "joinTestTempl_companyCode": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "joinTestTempl_id_controllo": {
+          "type": "cds.String",
+          "length": 25
+        },
+        "joinTestTempl_idTemplate": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "joinTestTempl_language_key": {
+          "type": "cds.String",
+          "length": 25
+        },
+        "Testata_TemplateAmbiente_companyCode": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "Testata_TemplateAmbiente_id_controllo": {
+          "type": "cds.String",
+          "length": 25
+        },
+        "Testata_TemplateAmbiente_idTemplate": {
+          "type": "cds.String",
+          "length": 20
+        }
+      }
+    }
+  }
+}

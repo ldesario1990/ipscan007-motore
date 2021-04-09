@@ -34,16 +34,13 @@ public class Join_Regole_OroByKeyFluentHelper
      *     
      * @param id_regola
      *     
-     * @param language_key
-     *     
      */
     public Join_Regole_OroByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String id_regola, final String company_code, final String language_key) {
+        final String servicePath, final String id_regola, final String company_code) {
         super(servicePath);
         this.key.put("id_regola", id_regola);
         this.key.put("company_code", company_code);
-        this.key.put("language_key", language_key);
     }
 
     @Override

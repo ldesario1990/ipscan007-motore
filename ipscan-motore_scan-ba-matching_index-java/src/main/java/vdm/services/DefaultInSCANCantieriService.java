@@ -966,8 +966,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public Attivita_CantiereByKeyFluentHelper getAttivita_CantiereByKey(final String company_code, final String id_cantiere, final String item_attivita, final String num_doc_sap_origine) {
-        return new Attivita_CantiereByKeyFluentHelper(servicePath, company_code, id_cantiere, item_attivita, num_doc_sap_origine);
+    public Attivita_CantiereByKeyFluentHelper getAttivita_CantiereByKey(final String company_code, final String id_cantiere, final String item_attivita, final String posizione_lcl, final String num_doc_sap_origine) {
+        return new Attivita_CantiereByKeyFluentHelper(servicePath, company_code, id_cantiere, item_attivita, posizione_lcl, num_doc_sap_origine);
     }
 
     @Override
@@ -1002,8 +1002,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public Attivita_CantiereControlliByKeyFluentHelper getAttivita_CantiereControlliByKey(final String company_code, final String id_cantiere, final String item_attivita, final String id_controllo, final String num_doc_sap_origine) {
-        return new Attivita_CantiereControlliByKeyFluentHelper(servicePath, company_code, id_cantiere, item_attivita, id_controllo, num_doc_sap_origine);
+    public Attivita_CantiereControlliByKeyFluentHelper getAttivita_CantiereControlliByKey(final String company_code, final String id_cantiere, final String item_attivita, final String id_controllo, final String posizione_lcl, final String num_doc_sap_origine) {
+        return new Attivita_CantiereControlliByKeyFluentHelper(servicePath, company_code, id_cantiere, item_attivita, id_controllo, posizione_lcl, num_doc_sap_origine);
     }
 
     @Override
@@ -2658,8 +2658,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public JoinAnagraficaCondizioniSostegnoByKeyFluentHelper getJoinAnagraficaCondizioniSostegnoByKey(final String idCodice, final String company_code, final String language_key) {
-        return new JoinAnagraficaCondizioniSostegnoByKeyFluentHelper(servicePath, idCodice, company_code, language_key);
+    public JoinAnagraficaCondizioniSostegnoByKeyFluentHelper getJoinAnagraficaCondizioniSostegnoByKey(final String idCodice, final String company_code) {
+        return new JoinAnagraficaCondizioniSostegnoByKeyFluentHelper(servicePath, idCodice, company_code);
     }
 
     @Override
@@ -2694,8 +2694,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public JoinAnagraficaProfiliByKeyFluentHelper getJoinAnagraficaProfiliByKey(final String id_profilo, final String company_code, final String language_key) {
-        return new JoinAnagraficaProfiliByKeyFluentHelper(servicePath, id_profilo, company_code, language_key);
+    public JoinAnagraficaProfiliByKeyFluentHelper getJoinAnagraficaProfiliByKey(final String id_profilo, final String company_code) {
+        return new JoinAnagraficaProfiliByKeyFluentHelper(servicePath, id_profilo, company_code);
     }
 
     @Override
@@ -2730,8 +2730,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public JoinAnagraficaProfiliControlloreByKeyFluentHelper getJoinAnagraficaProfiliControlloreByKey(final String codiceProfilo, final String company_code, final String language_key) {
-        return new JoinAnagraficaProfiliControlloreByKeyFluentHelper(servicePath, codiceProfilo, company_code, language_key);
+    public JoinAnagraficaProfiliControlloreByKeyFluentHelper getJoinAnagraficaProfiliControlloreByKey(final String codiceProfilo, final String company_code) {
+        return new JoinAnagraficaProfiliControlloreByKeyFluentHelper(servicePath, codiceProfilo, company_code);
     }
 
     @Override
@@ -2766,8 +2766,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public JoinAttivitaRilevataByKeyFluentHelper getJoinAttivitaRilevataByKey(final String id_AttivitaRilevata, final String company_code, final String language_key) {
-        return new JoinAttivitaRilevataByKeyFluentHelper(servicePath, id_AttivitaRilevata, company_code, language_key);
+    public JoinAttivitaRilevataByKeyFluentHelper getJoinAttivitaRilevataByKey(final String id_AttivitaRilevata, final String company_code) {
+        return new JoinAttivitaRilevataByKeyFluentHelper(servicePath, id_AttivitaRilevata, company_code);
     }
 
     @Override
@@ -2802,8 +2802,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public JoinInfortuniByKeyFluentHelper getJoinInfortuniByKey(final String idInfortunio, final String company_code, final String impresa, final String language_key) {
-        return new JoinInfortuniByKeyFluentHelper(servicePath, idInfortunio, company_code, impresa, language_key);
+    public JoinInfortuniByKeyFluentHelper getJoinInfortuniByKey(final String idInfortunio, final String company_code, final String impresa) {
+        return new JoinInfortuniByKeyFluentHelper(servicePath, idInfortunio, company_code, impresa);
     }
 
     @Override
@@ -2838,8 +2838,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public Join_Attivita_CantiereByKeyFluentHelper getJoin_Attivita_CantiereByKey(final String item_attivita, final String company_code, final String id_cantiere, final String num_doc_sap_origine, final String language_key) {
-        return new Join_Attivita_CantiereByKeyFluentHelper(servicePath, item_attivita, company_code, id_cantiere, num_doc_sap_origine, language_key);
+    public Join_Attivita_CantiereByKeyFluentHelper getJoin_Attivita_CantiereByKey(final String item_attivita, final String company_code, final String id_cantiere, final String num_doc_sap_origine) {
+        return new Join_Attivita_CantiereByKeyFluentHelper(servicePath, item_attivita, company_code, id_cantiere, num_doc_sap_origine);
     }
 
     @Override
@@ -2874,8 +2874,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public Join_PJE_AnagraficheByKeyFluentHelper getJoin_PJE_AnagraficheByKey(final String codVoce, final String company_code, final String codSezione, final String language_key) {
-        return new Join_PJE_AnagraficheByKeyFluentHelper(servicePath, codVoce, company_code, codSezione, language_key);
+    public Join_PJE_AnagraficheByKeyFluentHelper getJoin_PJE_AnagraficheByKey(final String codVoce, final String company_code, final String codSezione) {
+        return new Join_PJE_AnagraficheByKeyFluentHelper(servicePath, codVoce, company_code, codSezione);
     }
 
     @Override
@@ -2910,8 +2910,8 @@ public class DefaultInSCANCantieriService
 
     @Override
     @Nonnull
-    public Join_Regole_OroByKeyFluentHelper getJoin_Regole_OroByKey(final String id_regola, final String company_code, final String language_key) {
-        return new Join_Regole_OroByKeyFluentHelper(servicePath, id_regola, company_code, language_key);
+    public Join_Regole_OroByKeyFluentHelper getJoin_Regole_OroByKey(final String id_regola, final String company_code) {
+        return new Join_Regole_OroByKeyFluentHelper(servicePath, id_regola, company_code);
     }
 
     @Override

@@ -28,6 +28,7 @@ import vdm.namespaces.inscancantieri.AnagraficaProfili;
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaProfili#FLAG_LAVORI_MTBTATTP FLAG_LAVORI_MTBTATTP}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaProfili#FLAG_POSA_CONTATORE FLAG_POSA_CONTATORE}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaProfili#FLAG_PROFILO_ATTIVO FLAG_PROFILO_ATTIVO}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.AnagraficaProfili#TO_ANAGRAFICA_PROFILI_DESCR TO_ANAGRAFICA_PROFILI_DESCR}</li>
  * </ul>
  * 
  */

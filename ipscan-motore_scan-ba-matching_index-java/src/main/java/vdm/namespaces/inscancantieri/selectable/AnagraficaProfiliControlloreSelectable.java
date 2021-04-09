@@ -25,6 +25,7 @@ import vdm.namespaces.inscancantieri.AnagraficaProfiliControllore;
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore#CODICE_PROFILO CODICE_PROFILO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore#CONTROLLI_IL_ENEL CONTROLLI_IL_ENEL}</li>
  * <li>{@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore#ORDINAMENTO ORDINAMENTO}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.AnagraficaProfiliControllore#TO_ANAGRAFICA_PROFILI_CONTROLLORE_DESCR TO_ANAGRAFICA_PROFILI_CONTROLLORE_DESCR}</li>
  * </ul>
  * 
  */

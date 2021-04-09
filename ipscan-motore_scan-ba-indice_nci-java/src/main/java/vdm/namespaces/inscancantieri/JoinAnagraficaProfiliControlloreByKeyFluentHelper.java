@@ -34,16 +34,13 @@ public class JoinAnagraficaProfiliControlloreByKeyFluentHelper
      *     
      * @param codiceProfilo
      *     
-     * @param language_key
-     *     
      */
     public JoinAnagraficaProfiliControlloreByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String codiceProfilo, final String company_code, final String language_key) {
+        final String servicePath, final String codiceProfilo, final String company_code) {
         super(servicePath);
         this.key.put("CodiceProfilo", codiceProfilo);
         this.key.put("company_code", company_code);
-        this.key.put("language_key", language_key);
     }
 
     @Override

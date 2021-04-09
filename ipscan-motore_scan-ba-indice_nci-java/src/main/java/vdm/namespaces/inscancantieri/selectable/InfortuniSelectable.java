@@ -25,6 +25,7 @@ import vdm.namespaces.inscancantieri.Infortuni;
  * <li>{@link vdm.namespaces.inscancantieri.Infortuni#ID_INFORTUNIO ID_INFORTUNIO}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Infortuni#IMPRESA IMPRESA}</li>
  * <li>{@link vdm.namespaces.inscancantieri.Infortuni#NUMERO_OCCORRENZE NUMERO_OCCORRENZE}</li>
+ * <li>{@link vdm.namespaces.inscancantieri.Infortuni#TO_INFORTUNI TO_INFORTUNI}</li>
  * </ul>
  * 
  */
