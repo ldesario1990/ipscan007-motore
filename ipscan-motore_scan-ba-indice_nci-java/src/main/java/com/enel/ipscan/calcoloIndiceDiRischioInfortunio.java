@@ -294,12 +294,12 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 
 			try {
 				new DefaultInSCANMotoreCalcoloService().createIndiceRischioInfortuni(frequenzaInfortuni)
-						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 						// .execute(new ErpConfigContext("destinazioneMotore"));
 			} catch (ODataException erroreCreazione) {
 				try {
 					new DefaultInSCANMotoreCalcoloService().updateIndiceRischioInfortuni(frequenzaInfortuni)
-							.modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							.modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 							// .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 				} catch (ODataException erroreUpdate) {
 					// ---
@@ -323,7 +323,7 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 		try {
 
 			listaContratti = servizioContratti.getAllContratti().filter(Contratti.FLAG_ATTIVO.eq("X")).select()
-					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneContratti"));
+					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
 					// .execute(new ErpConfigContext("destinazioneContratti"));
 
 		} catch (ODataException erroreLetturaServizio) {

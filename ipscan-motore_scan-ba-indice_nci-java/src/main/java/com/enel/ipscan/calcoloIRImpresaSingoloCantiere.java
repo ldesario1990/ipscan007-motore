@@ -232,7 +232,7 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
 							.filter(IndiciNonConformita.SOGGETTO_CONTROLLO
                                     .eq(listaCantieri.get(indexCantiere).getImpresa_esecutrice_lavori()))
                             .filter(IndiciNonConformita.COMPANY_CODE.eq(country))        
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 							// .execute(new ErpConfigContext("destinazioneMotore"));
 
 					listaNCIImpresa.forEach(nciImpresa -> {
@@ -249,7 +249,7 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
 							.orderBy(IndiciNonConformita.INDICE_NCI, Order.DESC)
                             .filter(IndiciNonConformita.TIPO.eq("I"))
                             .filter(IndiciNonConformita.COMPANY_CODE.eq(country))
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 							// .execute(new ErpConfigContext("destinazioneMotore"));
 
 					listaNCIMaggiore.forEach(NCIMaggiore -> {
@@ -471,7 +471,7 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
 							.filter(NonConformitaPreposti.PREPOSTO
                                     .eq(listaCantieri.get(indexCantiere).getMatricola_preposto()))
                             .filter(NonConformitaPreposti.COMPANY_CODE.eq(country))        
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 							// .execute(new ErpConfigContext("destinazioneMotore"));
 
 					listaNCIPreposti.forEach(nciPreposto -> {
@@ -486,7 +486,7 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
 							.top(1).orderBy(NonConformitaPreposti.NCI_PREPOSTO, Order.DESC)
                             .filter(NonConformitaPreposti.TIPO.eq("I")).filter(NonConformitaPreposti.DATA.eq(oggi))
                             .filter(NonConformitaPreposti.COMPANY_CODE.eq(country))
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 							// .execute(new ErpConfigContext("destinazioneMotore"));
 
 					listaNCIMaggioreCoeff3.forEach(NCIMaggiore -> {
@@ -557,7 +557,7 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
                                     .eq(listaCantieri.get(indexCantiere).getImpresa_esecutrice_lavori()))
                             .filter(FrequenzaInfortuniImpresa.COMPANY_CODE.eq(country))        
 							.orderBy(FrequenzaInfortuniImpresa.DATA, Order.DESC)
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 							// .execute(new ErpConfigContext("destinazioneMotore"));
 
 					listaFRI.forEach(record -> {
@@ -569,7 +569,7 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
 					listaFRI = servizioMotore.getAllFrequenzaInfortuniImpresa()
                             .filter(FrequenzaInfortuniImpresa.DATA.eq(oggi))
                             .filter(FrequenzaInfortuniImpresa.COMPANY_CODE.eq(country)) 
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 							// .execute(new ErpConfigContext("destinazioneMotore"));
 
 					for (int i = 0; i < listaFRI.size(); i++) {
@@ -653,7 +653,7 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
 							.filter(IndiceRischioInfortuni.SOGGETTO_CONTROLLO
                                     .eq(listaCantieri.get(indexCantiere).getMatricola_preposto().toUpperCase()))
                             .filter(IndiceRischioInfortuni.COMPANY_CODE.eq(country))        
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 							// .execute(new ErpConfigContext("destinazioneMotore"));
 					listaIndiceRischioInfortuni.forEach(item -> {
 						indicePreposto = Float.valueOf(item.getIndiceDiRischio());
@@ -664,7 +664,7 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
 					List<IndiceRischioInfortuni> massimoIndiceRischioInfortuni = servizioMotore
                             .getAllIndiceRischioInfortuni().select().filter(IndiceRischioInfortuni.DATA.eq(oggi))
                             .filter(IndiceRischioInfortuni.COMPANY_CODE.eq(country)) 
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 							// .execute(new ErpConfigContext("destinazioneMotore"));
 
 					massimoIndiceRischioInfortuni.forEach(item -> {
@@ -853,7 +853,7 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
 					.filter(FrequenzaInfortuniImpresaRischioSpec.RISCHIO_SPECIFICO.eq(rischioSpecifico))
                     .filter(FrequenzaInfortuniImpresaRischioSpec.DATA.eq(oggi)).select()
                     .filter(FrequenzaInfortuniImpresaRischioSpec.COMPANY_CODE.eq(country))
-					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 					// .execute(new ErpConfigContext("destinazioneMotore"));
 
 			for (i = 0; i < listaFRiRischioSpecifico.size(); i++) {
@@ -867,7 +867,7 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
 					.filter(FrequenzaInfortuniImpresaRischioSpec.RISCHIO_SPECIFICO.eq(rischioSpecifico))
                     .filter(FrequenzaInfortuniImpresaRischioSpec.DATA.eq(oggi)).select()
                     .filter(FrequenzaInfortuniImpresaRischioSpec.COMPANY_CODE.eq(country))
-					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 					// .execute(new ErpConfigContext("destinazioneMotore"));
 
 			for (i = 0; i < listaFRiRischioSpecifico2.size(); i++) {

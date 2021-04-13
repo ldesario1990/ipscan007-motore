@@ -282,7 +282,7 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 						.filter(NonConformitaUnitaOperativa.UNITA_OPERATIVA.eq(listaUnitaOperative.get(i).getUnita_operativa()))
                         .filter(NonConformitaUnitaOperativa.RISCHIO_SPECIFICO.eq("TOTAL"))
                         .filter(NonConformitaUnitaOperativa.COMPANY_CODE.eq(country))
-						.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore")); 
+						.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM")); 
 						// .select().execute(new ErpConfigContext("destinazioneMotore")); 
 						
 					sJobOutput += "Estrazione NCI UO OK \n";
@@ -331,13 +331,13 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 					
 					try {
 						sJobOutput += "SALVO DB \n";
-						new DefaultInSCANMotoreCalcoloService().createSafetyIndexEnel(nuovoSafetyIndex).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						new DefaultInSCANMotoreCalcoloService().createSafetyIndexEnel(nuovoSafetyIndex).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 						// new DefaultInSCANMotoreCalcoloService().createSafetyIndexEnel(nuovoSafetyIndex).execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "SALVATAGGIO OK \n";
 					} 
 					catch (ODataException erroreCreazione) {
 						sJobOutput += "MODIFICO DB \n";
-						new DefaultInSCANMotoreCalcoloService().updateSafetyIndexEnel(nuovoSafetyIndex).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						new DefaultInSCANMotoreCalcoloService().updateSafetyIndexEnel(nuovoSafetyIndex).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 						// new DefaultInSCANMotoreCalcoloService().updateSafetyIndexEnel(nuovoSafetyIndex).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "MODIFICO OK \n";
 					}

@@ -347,7 +347,7 @@ public class calcoloNCIPreposto extends HttpServlet {
 						nuovoNonConformitaPreposti.setNciUTS(String.valueOf(nciMR));
 					}
 
-					new DefaultInSCANMotoreCalcoloService().createNonConformitaPreposti(nuovoNonConformitaPreposti).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+					new DefaultInSCANMotoreCalcoloService().createNonConformitaPreposti(nuovoNonConformitaPreposti).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 					// new DefaultInSCANMotoreCalcoloService().createNonConformitaPreposti(nuovoNonConformitaPreposti).execute(new ErpConfigContext("destinazioneMotore"));
 					
 					sJobOutput += new Gson().toJson(nuovoNonConformitaPreposti) + "\n";
@@ -356,7 +356,7 @@ public class calcoloNCIPreposto extends HttpServlet {
 				catch (Exception e) {
 					try {
 						// Record per update
-						new DefaultInSCANMotoreCalcoloService().updateNonConformitaPreposti(nuovoNonConformitaPreposti).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						new DefaultInSCANMotoreCalcoloService().updateNonConformitaPreposti(nuovoNonConformitaPreposti).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 						// new DefaultInSCANMotoreCalcoloService().updateNonConformitaPreposti(nuovoNonConformitaPreposti).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 					} 
 					catch (ODataException erroreOdata) {

@@ -133,7 +133,7 @@ public interface InSCANMotoreCalcoloService
      * If no other path was provided via the {@link #withServicePath(String)} method, this is the default service path used to access the endpoint.
      * 
      */
-    String DEFAULT_SERVICE_PATH = "/in_SCAN_Motore_Calcolo";
+    String DEFAULT_SERVICE_PATH = "/mewskpiriskV2";
 
     /**
      * Overrides the default service path and returns a new service instance with the specified service path. Also adjusts the respective entity URLs.

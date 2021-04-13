@@ -198,7 +198,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 				try {
 					List<ViewPuntiConsuntivati> listaPuntiConsuntivati = servizioContratti.getAllViewPuntiConsuntivati()
 							.filter(ViewPuntiConsuntivati.IMPRESA_ESECUTRICE_LAVORI.eq(impresa.getSoggetto_controllo()))
-							.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneContratti"));
+							.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
 							// .select().execute(new ErpConfigContext("destinazioneContratti"));
 					listaPuntiConsuntivati.forEach(riga -> {
 						sommaPuntiConsuntivati = riga.getSommaPuntiConsuntivati().floatValue();
@@ -248,7 +248,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 
 				try {
 					new DefaultInSCANMotoreCalcoloService().createFrequenzaInfortuniImpresa(frequenzaInfortuni)
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 							// .execute(new ErpConfigContext("destinazioneMotore"));
 					sJobOutput += "Inserimento OK" + frequenzaInfortuni.getSoggetto_controllo() + "\n";
 				}
@@ -257,7 +257,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 				catch (ODataException erroreCreazione) {
 					try {
 						new DefaultInSCANMotoreCalcoloService().updateFrequenzaInfortuniImpresa(frequenzaInfortuni)
-								.modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+								.modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 								// .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "Modifica OK" + frequenzaInfortuni.getSoggetto_controllo() + "\n";
 					} catch (ODataException erroreUpdate) {
@@ -282,7 +282,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 				try {
 					new DefaultInSCANMotoreCalcoloService()
 							.createFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniEL)
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 							// .execute(new ErpConfigContext("destinazioneMotore"));
 					sJobOutput += "Inserimento EL OK: " + frequenzaInfortuniEL.getSoggetto_controllo() + "\n";
 				}
@@ -292,7 +292,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 					try {
 						new DefaultInSCANMotoreCalcoloService()
 								.updateFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniEL).modifyingEntity()
-								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 								// .execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "Modifica EL OK: " + frequenzaInfortuniEL.getSoggetto_controllo() + "\n";
 					} catch (ODataException erroreUpdate) {
@@ -315,8 +315,8 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 				try {
 					new DefaultInSCANMotoreCalcoloService()
 							.createFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniMR)
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
-							// .execute(new ErpConfigContext("destinazioneMotore"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+						
 					sJobOutput += "Inserimento MR OK: " + frequenzaInfortuniMR.getSoggetto_controllo() + "\n";
 				}
 
@@ -325,7 +325,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 					try {
 						new DefaultInSCANMotoreCalcoloService()
 								.updateFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniMR).modifyingEntity()
-								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 								// .execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "Modifica MR OK: " + frequenzaInfortuniMR.getSoggetto_controllo() + "\n";
 					} catch (ODataException erroreUpdate) {
@@ -348,7 +348,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 				try {
 					new DefaultInSCANMotoreCalcoloService()
 							.createFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniCA)
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 							// .execute(new ErpConfigContext("destinazioneMotore"));
 					sJobOutput += "Inserimento CA OK: " + frequenzaInfortuniCA.getSoggetto_controllo() + "\n";
 				}
@@ -358,7 +358,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
 					try {
 						new DefaultInSCANMotoreCalcoloService()
 								.updateFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniCA).modifyingEntity()
-								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 								// .execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "Modifica CA OK: " + frequenzaInfortuniCA.getSoggetto_controllo() + "\n";
 					} catch (ODataException erroreUpdate) {

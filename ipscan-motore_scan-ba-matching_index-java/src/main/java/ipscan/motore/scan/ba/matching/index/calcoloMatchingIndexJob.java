@@ -513,13 +513,13 @@ public class calcoloMatchingIndexJob extends HttpServlet {
                     nuovoMatchingIndex.setCompanyCode(country);
 					try {
 						new DefaultInSCANMotoreCalcoloService().createMatchingIndex(nuovoMatchingIndex)
-								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 								// .execute(new ErpConfigContext("destinazioneMotore"));
 					} catch (ODataException e1) {
 						e1.printStackTrace();
 						try {
 							new DefaultInSCANMotoreCalcoloService().updateMatchingIndex(nuovoMatchingIndex)
-									.modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+									.modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 									// .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 						} catch (ODataException e2) {
 							e2.printStackTrace();

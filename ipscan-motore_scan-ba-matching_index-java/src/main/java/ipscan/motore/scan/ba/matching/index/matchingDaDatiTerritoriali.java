@@ -78,6 +78,9 @@ import vdm.services.DefaultInSCANControlliService;
 import vdm.services.DefaultInSCANSolutionControlliService;
 // MICROSERVIZIO MOTORE
 import vdm.services.DefaultInSCANMotoreCalcoloService; 
+import vdm.services.DefaultInSCANIndiceRischioService; 
+
+import vdm.namespaces.inscanindicerischio.Coefficienti;
 
 @WebServlet("/matchingDaDatiTerritoriali")
 @ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
@@ -129,7 +132,38 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
         JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
         String country = oInfoResult.get("country").getAsString();
         //------------------------------------------------
-		
+			DefaultInSCANIndiceRischioService servizioCoefficientiCorrettivi = new DefaultInSCANIndiceRischioService();
+
+                try {
+            // Recupero i coefficienti parametrici del Detection Rate
+            List<Coefficienti> listaCoefficien = new ArrayList<>();
+            	listaCoefficien = servizioCoefficientiCorrettivi.getAllCoefficienti()
+					.filter(Coefficienti.ID_COEFF.eq("detectionRateRS")
+                            .or(Coefficienti.ID_COEFF.eq("detectionRateContr")))
+                    .filter(Coefficienti.COMPANY_CODE.eq(country))        
+					.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+                System.out.println("dopo read coeff");
+                } catch (ODataException e) {
+                        e.printStackTrace();
+                          System.out.println("dopo catch read coeff");
+                    
+                }
+                try {
+                    Coefficienti coef = new Coefficienti();
+                    coef.setCompanyCode(country);
+                    coef.setId_Tab("dddd");
+                    coef.setId_Coeff("aaa");
+
+                    	servizioCoefficientiCorrettivi.createCoefficienti(coef)
+								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+								// .execute(new ErpConfigContext("destinazioneMotore"));
+					
+  System.out.println("dopo creat coeff");
+                } catch (ODataException e) {
+                        e.printStackTrace();
+                          System.out.println("dopo catch coeff");
+                    
+                }
 		
 	// 2 - Recupero i cantieri appartenenti a quella territorialità
 	
@@ -150,49 +184,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		List<String> listaControlloriAssengati = new ArrayList<>();
 		
 		// 4 - per ogni cantiere al punto 2 estraggo la tabella di matching index ordinata per matching index descrescente per il cantiere che serve
-              System.out.println("prima del listaCantieri ");
-          ControlloDaPianificazione controlloSol = new ControlloDaPianificazione();
-    controlloSol.setId_controllo("abcdefghilmno");
-                       controlloSol.setCompanyCode(country);
-                        controlloSol.setId_cantiere("2d32ac6b-faf4-45c4-91ed-27941bbc2026");
-                       controlloSol.setStato_controllo("CP");
-                       controlloSol.setSoggetto_controllo("01660280221");
-                       controlloSol.setTipo("I");
-                       controlloSol.setArea_operativa("D400");
-                       controlloSol.setZona("44H");
-                       controlloSol.setUnita_operativa("D41C00");
-                       controlloSol.setIndirizzo("Viale Egeo 150");
-                       controlloSol.setCft_ubicazioni("b");
-                       controlloSol.setAssegnatario("af13537");
-                       controlloSol.setData_esecuzione_controllo("20201111");
-                       controlloSol.setOraCreazioneControllo("111111");
-                       controlloSol.setControllore("ae71961");
-                       controlloSol.setNome_controllore("michele");
-                       controlloSol.setCognome_controllore("michele");
-                       controlloSol.setPreposto("ae70213");
-                       controlloSol.setNumero_operatori("1");
-                       controlloSol.setTipoControllo("FL");
-                       controlloSol.setContratto("8111135344");
-                       controlloSol.setRagione_sociale("ARCIPELAGO SOC. CONSORTILE A R.L.");
-                       controlloSol.setMailAssegnatario("andrea.p.sabeone@accenture.com");
-                       controlloSol.setOrdineControllo(1000);
-                       controlloSol.setTipoCreazione("04");
-                       controlloSol.setProfilo("Capo Unità SIA");
-                       controlloSol.setLcl("6301209367");
-                       controlloSol.setCreatore("Auto");
-                       
-                       Controllo nuovoCont = new Controllo();    
-                       nuovoCont.setId_controllo("abcdefghilmno");
-                                          nuovoCont.setCompanyCode(country);
-                    try{              
-                        new DefaultInSCANSolutionControlliService().createControlloDaPianificazione(controlloSol).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore") );
-                        System.out.println("dopo create solution ");
-                        new DefaultInSCANControlliService().createControllo(nuovoCont).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli") );
-System.out.println("dopo create dominio ");
-        } catch (ODataException erroreCreazione){
-            System.out.println("catch create solution ");
-                        
-                    }
+           
+      
 
 
 		for (int i = 0; i < listaCantieri.size(); i++ ){
@@ -205,16 +198,13 @@ System.out.println("dopo create dominio ");
 		// 5 - Recupero tutti i controllori associati al cantiere ordinati per matching index
 		
 			List<MatchingIndex> tabMatchingIndexCantiere = this._cercaControllori( listaCantieri.get(i), tabellaMatchingIndex, country );
-			  System.out.println("prima del tabMatchingindexCantiere ");
-			// Provo ad assegnare un controllore
+				// Provo ad assegnare un controllore
 			for ( int i2 = 0; i2 < tabMatchingIndexCantiere.size(); i2++ ) {
 				
 			// 6 - Controllo se il controllore è disponibile	
-				  System.out.println("prima del checkdisponibile ");
 				if ( this._checkDisponibile( tabMatchingIndexCantiere.get(i2).getIdControllore() , listaControlloriDisponibili ) ) {
 				
 				// 6 - Controllo se il controllore è già stato assegnato per cantieri con indice di rischio più alto
-				System.out.println("prima del assegnazione ");
 					if ( !this._checkAssegnazione( tabMatchingIndexCantiere.get(i2).getIdControllore(), listaControlloriAssengati ) ) {
 						
 						// Se il controllore è disponibile e non è stato usato per cantieri con IR più alto 
@@ -253,11 +243,9 @@ System.out.println("dopo create dominio ");
 					// 8 - Lo aggiungo alla lista dei controllori già usati
 					
 						listaControlloriAssengati.add(tabMatchingIndexCantiere.get(i2).getIdControllore());
-						  System.out.println("prima del sJobID " + sJobID);
-                          // Se viene chiamato dal job creo il controllo
+					    // Se viene chiamato dal job creo il controllo
                           if(!sJobID.equals("")){
-                            System.out.println("dopo del sJobID " + sJobID);
-							
+                       	
 							// Tipo Controllo
 							String sTipoControllo = this._setTipoControllo(listaCantieri.get(i).getZona(),oDatiControllore.get("ZonaControllore"));
 
@@ -290,9 +278,6 @@ System.out.println("dopo create dominio ");
 							nuovoControllo.setNumero_operatori(String.valueOf(listaCantieri.get(i).getNumero_operatori()));
 							nuovoControllo.setTipoControllo(sTipoControllo);
 							nuovoControllo.setContratto(listaCantieri.get(i).getContratto());
-							//nuovoControllo.setDescrizione_area(listaCantieri.get(i).getDescrizione_area());
-							//nuovoControllo.setDescrizione_zona(listaCantieri.get(i).getDescrizione_zona());
-							//nuovoControllo.setDescrizione_unita_operativa(listaCantieri.get(i).getDescrizione_unita_operativa());
 							nuovoControllo.setRagione_sociale(listaCantieri.get(i).getRagione_sociale());
 							nuovoControllo.setMailAssegnatario(datiAssegnatario.get(1));
 							nuovoControllo.setOrdineControllo(1000);
@@ -333,13 +318,11 @@ System.out.println("dopo create dominio ");
                        controlloSolution.setCreatore("Auto");
                        controlloSolution.setCompanyCode(country);
 
-							try{
-                         System.out.println("prima della create controllo");     
+							try{                            
 								oSpoolJob.addProperty("AVVIO SALVATAGGIO", "startSave");
 								new DefaultInSCANControlliService().createControllo(nuovoControllo).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli") );
 								new DefaultInSCANSolutionControlliService().createControlloDaPianificazione(controlloSolution).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore") );
-								// new DefaultInSCANControlliService().createControlloDaPianificazione(nuovoControllo).execute( new ErpConfigContext("destinazioneControlli") );
-                                System.out.println("dopo la create controllo");  
+							 
                                 oSpoolJob.addProperty(sIDControllo, "Creazione OK");
 								//oSpoolJob.addProperty(oDatiControllore.get("Profilo").toString(), "Profilo OK");
 								//nuovo try-catch per invio notifica push --> scrivere altro .java che gestisce l'invio della notifica, cui passare solo l'oggetto da sparare a SendNotificaServlet
@@ -558,8 +541,8 @@ System.out.println("dopo create dominio ");
             .filter(MatchingIndex.ID_CANTIERE.eq(idCantiere))
             .filter(MatchingIndex.COMPANY_CODE.eq(country))
 			.orderBy(MatchingIndex.MATCHING_INDEX, Order.DESC)
-			.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
-			// .execute( new ErpConfigContext("destinazioneMotore") );
+			.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+			
 		} catch ( ODataException e ) {
 			e.printStackTrace();
 		}

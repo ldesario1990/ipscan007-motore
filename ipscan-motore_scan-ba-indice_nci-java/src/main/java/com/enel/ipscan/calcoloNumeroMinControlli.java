@@ -275,7 +275,7 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 						final List<SafetyIndex> listaSafetyIndex = servizioMotoreCalcolo.getAllSafetyIndex()
                             .filter(SafetyIndex.IMPRESA.eq(datiCalcControlli.getImpresa_esecutrice_lavori()))
                             .filter(SafetyIndex.COMPANY_CODE.eq(country))
-							.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore")); 
+							.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM")); 
 							// .select().execute(new ErpConfigContext("destinazioneMotore")); 
 		
 						
@@ -291,14 +291,14 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 						
 						try {
 							
-							new DefaultInSCANMotoreCalcoloService().createNumeroMinimoControlliDaEseguire(numeroMinimoControlli).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							new DefaultInSCANMotoreCalcoloService().createNumeroMinimoControlliDaEseguire(numeroMinimoControlli).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 							// new DefaultInSCANMotoreCalcoloService().createNumeroMinimoControlliDaEseguire(numeroMinimoControlli).execute(new ErpConfigContext("destinazioneMotore"));
 							
 						} 
 						catch (ODataException erroreCreazione) {
 							try {
 							
-								new DefaultInSCANMotoreCalcoloService().updateNumeroMinimoControlliDaEseguire(numeroMinimoControlli).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+								new DefaultInSCANMotoreCalcoloService().updateNumeroMinimoControlliDaEseguire(numeroMinimoControlli).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 								// new DefaultInSCANMotoreCalcoloService().updateNumeroMinimoControlliDaEseguire(numeroMinimoControlli).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 							
 							}

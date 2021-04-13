@@ -66,7 +66,7 @@ public class recuperoDatiContratto extends HttpServlet {
 				ODataQueryBuilder.withEntity("/sap/opu/odata/sap/ZSCAN_PUNTI_CONSUNTIVATI_SRV", "puntiConsuntivatiPreventivatiSet")
 				.build().execute(DestSingleton.getInstance().getErpHttpDestination("IPSCAN_HTTP_sap_contabile_ita_SCM")).asList(PuntiConsuntivatiPreventivati.class);
 				// execute(new ErpConfigContext("IPSCAN_HTTP_sap_contabile_ita_SCM")).asList(PuntiConsuntivatiPreventivati.class);
-				
+			
 			// final List<PuntiConsuntivatiPreventivati> contrattiECC = new DefaultZSCANPUNTICONSUNTIVATISRVService()
 			// 	.getAllDatiCalcControlli().select()
 			// 	.execute(new ErpConfigContext("IPSCAN_HTTP_sap_contabile_ita"));
@@ -95,13 +95,13 @@ public class recuperoDatiContratto extends HttpServlet {
 				
 				// Provo l'inserimento, in caso di errore faccio update del record
 				try {
-					new DefaultInSCANContrattiService().createDatiCalcControlli(contrattoDaInserire).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneContratti"));
+					new DefaultInSCANContrattiService().createDatiCalcControlli(contrattoDaInserire).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
 					// new DefaultInSCANContrattiService().createDatiCalcControlli(contrattoDaInserire).execute(new ErpConfigContext("destinazioneContratti"));
 					sJobOutput += "Contratto " + contrattoECC.getContratto() + "inserito correttamente \n";
 				} 
 				catch (ODataException erroreCreazione) {
 					try {
-						new DefaultInSCANContrattiService().updateDatiCalcControlli(contrattoDaInserire).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneContratti"));
+						new DefaultInSCANContrattiService().updateDatiCalcControlli(contrattoDaInserire).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
 						// new DefaultInSCANContrattiService().updateDatiCalcControlli(contrattoDaInserire).modifyingEntity().execute(new ErpConfigContext("destinazioneContratti"));
 						sJobOutput += "Contratto " + contrattoECC.getContratto() + "modificato correttamente \n";
 					}

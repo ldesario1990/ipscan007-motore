@@ -109,7 +109,7 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
 					final List<SafetyIndexEnel> safetyIndexEnel = servizioMotoreDiCalcolo.getAllSafetyIndexEnel().select()
                           .filter(SafetyIndexEnel.UNITA_OPERATIVA.eq(unitaOperativa))
                           .filter(SafetyIndexEnel.COMPANY_CODE.eq(country))
-						  .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						  .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 						  //.execute(new ErpConfigContext("destinazioneMotore"));
 					
 					safetyIndexEnel.forEach( valore -> { safetyIndex  = Float.valueOf(valore.getSafetyIndex().toString());});
@@ -119,7 +119,7 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
 					final List<NumeroOperativiUO> listNumeroOperai = servizioMotoreDiCalcolo.getAllNumeroOperativiUO().select()
                           .filter(NumeroOperativiUO.UNITA_OPERATIVA.eq(unitaOperativa))
                           .filter(NumeroOperativiUO.COMPANY_CODE.eq(country))
-						  .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						  .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 						  //.execute(new ErpConfigContext("destinazioneMotore"));
 					
 					listNumeroOperai.forEach( numero -> { numeroOperai  = numero.getNumeroOperai();});
@@ -146,7 +146,7 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
 					try {
 						//Nuovo inserimento
 						sJobOutput += "Inizio inserimento \n";
-						new DefaultInSCANMotoreCalcoloService().createSafetyIndexAnnuiUE(nuovoValoreVFEi).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));	
+						new DefaultInSCANMotoreCalcoloService().createSafetyIndexAnnuiUE(nuovoValoreVFEi).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));	
 						// new DefaultInSCANMotoreCalcoloService().createSafetyIndexAnnuiUE(nuovoValoreVFEi).execute(new ErpConfigContext("destinazioneMotore"));	
 						sJobOutput += "Inserimento OK \n";
 					}
@@ -154,7 +154,7 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
 						try {
 							sJobOutput += "Inizio modifica \n" ;
 							new DefaultInSCANMotoreCalcoloService().updateSafetyIndexAnnuiUE(nuovoValoreVFEi)
-							.modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							.modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 							// .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 							sJobOutput += "Modifica OK \n";
 						} catch (ODataException ODataException1)  {

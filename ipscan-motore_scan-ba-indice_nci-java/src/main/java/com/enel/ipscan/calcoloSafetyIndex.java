@@ -281,7 +281,7 @@ public class calcoloSafetyIndex extends HttpServlet {
 					final List<IndiciNonConformita> listaNCI = servizioMotoreCalcolo.getAllIndiciNonConformita()
                         .filter(IndiciNonConformita.SOGGETTO_CONTROLLO.eq( listaSoggettiControllati.get(i).getSoggetto_controllo() ))
                         .filter(IndiciNonConformita.COMPANY_CODE.eq(country))
-						.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore")); 
+						.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM")); 
 						// .select().execute(new ErpConfigContext("destinazioneMotore")); 
 						
 					sJobOutput += "Estrazione NCI Impresa OK \n";
@@ -330,13 +330,13 @@ public class calcoloSafetyIndex extends HttpServlet {
 					
 					try {
 						sJobOutput += "SALVO DB \n";
-						new DefaultInSCANMotoreCalcoloService().createSafetyIndex(nuovoSafetyIndex).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						new DefaultInSCANMotoreCalcoloService().createSafetyIndex(nuovoSafetyIndex).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 						// new DefaultInSCANMotoreCalcoloService().createSafetyIndex(nuovoSafetyIndex).execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "SALVATAGGIO OK \n";
 					} 
 					catch (ODataException erroreCreazione) {
 						sJobOutput += "MODIFICO DB \n";
-						new DefaultInSCANMotoreCalcoloService().updateSafetyIndex(nuovoSafetyIndex).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						new DefaultInSCANMotoreCalcoloService().updateSafetyIndex(nuovoSafetyIndex).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 						// new DefaultInSCANMotoreCalcoloService().updateSafetyIndex(nuovoSafetyIndex).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "MODIFICO OK \n";
 					}

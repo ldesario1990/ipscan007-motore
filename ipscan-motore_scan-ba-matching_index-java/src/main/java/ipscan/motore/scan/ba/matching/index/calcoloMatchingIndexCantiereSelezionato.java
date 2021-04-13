@@ -462,12 +462,12 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
 	
 					try {
 						new DefaultInSCANMotoreCalcoloService().createMatchingIndex(nuovoMatchingIndex)
-								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 								// .execute(new ErpConfigContext("destinazioneMotore"));
 					} catch (ODataException e1) {
 						try {
 							new DefaultInSCANMotoreCalcoloService().updateMatchingIndex(nuovoMatchingIndex)
-									.modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+									.modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 									// .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 						} catch (ODataException e2) {
 						}

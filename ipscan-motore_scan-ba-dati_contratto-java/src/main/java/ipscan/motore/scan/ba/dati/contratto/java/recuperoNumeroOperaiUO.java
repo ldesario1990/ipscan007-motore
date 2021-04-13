@@ -96,13 +96,13 @@ public class recuperoNumeroOperaiUO extends HttpServlet {
 				
 				// Provo l'inserimento, in caso di errore faccio update del record
 				try {
-					new DefaultInSCANMotoreCalcoloService().createNumeroOperativiUO(numeroOperatiDaInserire).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+					new DefaultInSCANMotoreCalcoloService().createNumeroOperativiUO(numeroOperatiDaInserire).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 					// new DefaultInSCANMotoreCalcoloService().createNumeroOperativiUO(numeroOperatiDaInserire).execute(new ErpConfigContext("destinazioneMotore"));
 					sJobOutput += "UO " + listUO.getZzclav() + "inserita correttamente \n";
 				} 
 				catch (ODataException erroreCreazione) {
 					try {
-						new DefaultInSCANMotoreCalcoloService().updateNumeroOperativiUO(numeroOperatiDaInserire).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						new DefaultInSCANMotoreCalcoloService().updateNumeroOperativiUO(numeroOperatiDaInserire).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 						// new DefaultInSCANMotoreCalcoloService().updateNumeroOperativiUO(numeroOperatiDaInserire).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "UO " + listUO.getZzclav() + "modificata correttamente \n";
 					}

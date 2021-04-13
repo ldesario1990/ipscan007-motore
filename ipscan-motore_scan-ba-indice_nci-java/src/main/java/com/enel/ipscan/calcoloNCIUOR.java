@@ -302,14 +302,14 @@ public class calcoloNCIUOR extends HttpServlet {
 					try {
 						
 						// Nuovo inserimento
-						new DefaultInSCANMotoreCalcoloService().createNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));	
+						new DefaultInSCANMotoreCalcoloService().createNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));	
 						// new DefaultInSCANMotoreCalcoloService().createNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).execute(new ErpConfigContext("destinazioneMotore"));	
 						sJobOutput += "Inserimento riuscito \n";
 						
 					}
 					catch (Exception e) {
 						try {
-							new DefaultInSCANMotoreCalcoloService().updateNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+							new DefaultInSCANMotoreCalcoloService().updateNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 							// new DefaultInSCANMotoreCalcoloService().updateNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 							sJobOutput += "Modifica riuscita \n";
 						} 

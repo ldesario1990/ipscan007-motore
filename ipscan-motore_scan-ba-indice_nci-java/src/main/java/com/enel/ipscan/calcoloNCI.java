@@ -436,12 +436,12 @@ public class calcoloNCI extends HttpServlet {
 						//indiciNCI.setNCRischioUTS( String.valueOf(NCRischioUTS) );
 						indiciNCI.setNCRischioUTS( Utility.roundToDecimalPosix(NCRischioMR, "8") );
 						
-						new DefaultInSCANMotoreCalcoloService().createIndiciNonConformita(indiciNCI).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore")); 
+						new DefaultInSCANMotoreCalcoloService().createIndiciNonConformita(indiciNCI).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM")); 
 						// new DefaultInSCANMotoreCalcoloService().createIndiciNonConformita(indiciNCI).execute(new ErpConfigContext("destinazioneMotore")); 
 						
 					}
 					catch (Exception e) {
-						new DefaultInSCANMotoreCalcoloService().updateIndiciNonConformita(indiciNCI).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						new DefaultInSCANMotoreCalcoloService().updateIndiciNonConformita(indiciNCI).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 						// new DefaultInSCANMotoreCalcoloService().updateIndiciNonConformita(indiciNCI).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 					}
 						
