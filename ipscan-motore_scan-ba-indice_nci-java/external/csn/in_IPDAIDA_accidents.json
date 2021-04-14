@@ -1,0 +1,2704 @@
+{
+  "definitions": {
+    "in_IPDAIDA_accidents": {
+      "kind": "service"
+    },
+    "in_IPDAIDA_accidents.AZIONI_TEXT": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "idnm": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "idaction": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "segn_type": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "segnalazione": {
+          "type": "cds.String",
+          "length": 11
+        },
+        "act_type": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "act_subtype": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "descr": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "resptype": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "respnome": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "data_attuazione": {
+          "type": "cds.Date"
+        },
+        "date": {
+          "type": "cds.Date"
+        },
+        "respcognome": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "resp": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "priority": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "azstat": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "azstat_text": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "ticket_qst": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "deleted": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "text_act_type": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "text_act_subtype": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "langu_act_type": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "langu_act_subtype": {
+          "type": "cds.String",
+          "length": 4
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.Absences": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "idinf": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "idcert": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "ncert": {
+          "type": "cds.Integer"
+        },
+        "certificate": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "reldat": {
+          "type": "cds.Date"
+        },
+        "comdat": {
+          "type": "cds.Date"
+        },
+        "privacy": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "begdat": {
+          "type": "cds.Date"
+        },
+        "enddat": {
+          "type": "cds.Date"
+        },
+        "abs_days": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.AccidentAnalisys": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "idinf": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "idgda": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "segnalazione": {
+          "type": "cds.String",
+          "length": 11
+        },
+        "granr": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "evidence": {
+          "type": "cds.String",
+          "length": 2000
+        },
+        "observation": {
+          "type": "cds.String",
+          "length": 2000
+        },
+        "evdesc": {
+          "type": "cds.String",
+          "length": 2000
+        },
+        "actdesc": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "workdesc": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "hapdesc": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "usualwork": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "nreportgda": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "gdatype": {
+          "type": "cds.String",
+          "length": 1
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.AccidentChangelog": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "idinf": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "idlog": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "logty": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "status_fr": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "status_to": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "note": {
+          "type": "cds.String",
+          "length": 1000
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.AccidentWorkInfo": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "idinf": {
+          "key": true,
+          "type": "cds.String",
+          "length": 36
+        },
+        "idreq": {
+          "key": true,
+          "type": "cds.String",
+          "length": 15
+        },
+        "idwork": {
+          "key": true,
+          "type": "cds.String",
+          "length": 15
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "sede_tecnica": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "sede_tecnica_d": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "cit": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "cit_d": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "plant": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "act_date": {
+          "type": "cds.Date"
+        },
+        "geolon": {
+          "type": "cds.Decimal",
+          "precision": 18,
+          "scale": 10
+        },
+        "geolat": {
+          "type": "cds.Decimal",
+          "precision": 18,
+          "scale": 10
+        },
+        "service_name": {
+          "type": "cds.String",
+          "length": 10
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.Accidents": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "id": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "segnalazione": {
+          "type": "cds.String",
+          "length": 11
+        },
+        "app": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "who": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "holdingcode": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "exclusioncause": {
+          "type": "cds.LargeString"
+        },
+        "bukrs": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "team": {
+          "type": "cds.Integer"
+        },
+        "taskforce": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "kont": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "lcl": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "ticket_agisci": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "site1": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "site2": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "workplace": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "wheredesc": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "area": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "zona": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "unop": {
+          "type": "cds.String",
+          "length": 6
+        },
+        "geolon": {
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2
+        },
+        "geolat": {
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2
+        },
+        "country": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "region": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "province": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "city": {
+          "type": "cds.String",
+          "length": 6
+        },
+        "local": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "street": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "evdat": {
+          "type": "cds.Date"
+        },
+        "evtim": {
+          "type": "cds.Time"
+        },
+        "segdat": {
+          "type": "cds.Date"
+        },
+        "leadat": {
+          "type": "cds.Date"
+        },
+        "leatim": {
+          "type": "cds.Time"
+        },
+        "hours": {
+          "type": "cds.Integer"
+        },
+        "shift": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "night": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "avail": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "prework": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "evdesc": {
+          "type": "cds.String",
+          "length": 2000
+        },
+        "worktype": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "workact": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "actdesc": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "workdesc": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "usualwork": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "hapdesc": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "dlthere": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "truth": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "truth_text": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "consdesc": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "death": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "deadate": {
+          "type": "cds.Date"
+        },
+        "height": {
+          "type": "cds.Integer"
+        },
+        "dearisk": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "disability": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "recap": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "diagn": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "progn": {
+          "type": "cds.Integer"
+        },
+        "gravity": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "cause1": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "cause2": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "cause3": {
+          "type": "cds.String",
+          "length": 5
+        },
+        "risk": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "anno": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "annoev": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "category": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "plant": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "not_rec": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "relapse": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "rej_inail": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "declass": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "primaprogn": {
+          "type": "cds.Integer"
+        },
+        "backtowork": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "materialagent1": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "materialagent2": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "materialagent3": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "causasogg1": {
+          "type": "cds.String",
+          "length": 7
+        },
+        "causasogg2": {
+          "type": "cds.String",
+          "length": 7
+        },
+        "causasoggomis1": {
+          "type": "cds.String",
+          "length": 7
+        },
+        "causasoggomis2": {
+          "type": "cds.String",
+          "length": 7
+        },
+        "causaoggettiva1": {
+          "type": "cds.String",
+          "length": 7
+        },
+        "causaoggettiva2": {
+          "type": "cds.String",
+          "length": 7
+        },
+        "injuredaction1": {
+          "type": "cds.String",
+          "length": 7
+        },
+        "injuredaction2": {
+          "type": "cds.String",
+          "length": 7
+        },
+        "workactdetails": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "gdatype": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "nreportgda": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "databozza": {
+          "type": "cds.Date"
+        },
+        "Codelists": {
+          "type": "cds.Association",
+          "target": "in_IPDAIDA_accidents.Codelists",
+          "cardinality": {
+            "max": "*"
+          }
+        },
+        "SafetyWorkarea": {
+          "type": "cds.Association",
+          "target": "in_IPDAIDA_accidents.SafetyWorkarea",
+          "cardinality": {
+            "max": "*"
+          }
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.Actions": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "idnm": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "idaction": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "segn_type": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "segnalazione": {
+          "type": "cds.String",
+          "length": 11
+        },
+        "act_type": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "act_subtype": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "descr": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "date": {
+          "type": "cds.Date"
+        },
+        "resptype": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "resp": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "respnome": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "respcognome": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "priority": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "azstat": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "ticket_qst": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "data_attuazione": {
+          "type": "cds.Date"
+        },
+        "deleted": {
+          "type": "cds.String",
+          "length": 1
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.Annex3_accident": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "idIncident": {
+          "key": true,
+          "type": "cds.String",
+          "length": 11
+        },
+        "idInf": {
+          "type": "cds.UUID"
+        },
+        "HoldingCode": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "incidentTimestamp": {
+          "type": "cds.Timestamp"
+        },
+        "incidentLocationGeolon": {
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2
+        },
+        "incidentLocationGeolat": {
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2
+        },
+        "incidentLocationCountry": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "incidentLocationRegion": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "incidentLocationProvince": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "incidentLocationCity": {
+          "type": "cds.String",
+          "length": 6
+        },
+        "CITY_TEXT": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REGION_TEXT": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "PROVINCE_TEXT": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "incidentLocationLocal": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "incidentContext": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "injuredType": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "injuryType": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "orgUnitCode": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "idActivityType": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "activityTypeDescription": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "idContractor": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "idContract": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "ContractorName": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "ContractorCUI": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "injuryLoca": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "Global_ID": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "idEnelWork": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "idContractorEmployeeNam": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "idContractorEmployeeSur": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "idContractorEmployeeLCL": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "idPlant": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "Facility": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "incidentCategory": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "accidentSeverity": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "accidentRecordability": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "incidentType": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "incidentSubType": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "accidentFirstPrognosisDays": {
+          "type": "cds.Integer"
+        },
+        "incidentStatus": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "firstDayOut": {
+          "type": "cds.Date"
+        },
+        "lastDayOut": {
+          "type": "cds.Date"
+        },
+        "accidentTotalLostDays": {
+          "type": "cds.Integer"
+        },
+        "incidentDescription": {
+          "type": "cds.String",
+          "length": 2000
+        },
+        "incidentNotes": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "orgUnitCode2": {
+          "type": "cds.String",
+          "length": 6
+        },
+        "WORKPLACE": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "EVDAT": {
+          "type": "cds.Date"
+        },
+        "CATEGORY": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "GRAVITY": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "DIAGN": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "WorkCode": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "WorkCodeDescr": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "idContractorWork_preposto": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "EXCLUSIONCAUSE": {
+          "type": "cds.LargeString"
+        },
+        "DiagMedInfo": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "rol_gender": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "rol_natio": {
+          "type": "cds.String",
+          "length": 5
+        },
+        "rol_age": {
+          "type": "cds.String",
+          "length": 3
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.Attachments": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "id_ref": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "id_doc": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "ref_num": {
+          "key": true,
+          "type": "cds.String",
+          "length": 35
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "docname": {
+          "type": "cds.String",
+          "length": 60
+        },
+        "image_small": {
+          "type": "cds.LargeBinary"
+        },
+        "image_string": {
+          "type": "cds.LargeString"
+        },
+        "refdat": {
+          "type": "cds.Date"
+        },
+        "doctype": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "segntype": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "restricted": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "desc": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "deleted": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "segnalazione": {
+          "type": "cds.String",
+          "length": 11
+        },
+        "preview": {
+          "type": "cds.String",
+          "length": 1
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.CAUSE_TEXT": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "idnm": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "idcausa": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "segnalazione": {
+          "type": "cds.String",
+          "length": 11
+        },
+        "rca1": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "rca2": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "rca3": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "firstcause": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "descr": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "ticket_cmd": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "deleted": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "segn_type": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "critical": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "text_rca1": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "text_rca2": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "text_rca3": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "langu_rca1": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "langu_rca2": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "langu_rca3": {
+          "type": "cds.String",
+          "length": 4
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.Causes": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "idnm": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "idcausa": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "segn_type": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "segnalazione": {
+          "type": "cds.String",
+          "length": 11
+        },
+        "rca1": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "rca2": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "rca3": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "firstcause": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "descr": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "ticket_cmd": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "deleted": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "critical": {
+          "type": "cds.String",
+          "length": 1
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.CausesActionLink": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "idcausa": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "idazione": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.ChangeGravityGraph": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "gravity": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "area": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "who": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1
+        },
+        "annoev": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "CASE_GRAVITY": {
+          "type": "cds.String",
+          "length": 5
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.Codelists": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "field_name": {
+          "key": true,
+          "type": "cds.String",
+          "length": 15
+        },
+        "langu": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "valore": {
+          "key": true,
+          "type": "cds.String",
+          "length": 15
+        },
+        "group_p": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "campo_up": {
+          "key": true,
+          "type": "cds.String",
+          "length": 15
+        },
+        "valore_up": {
+          "key": true,
+          "type": "cds.String",
+          "length": 15
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "text": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "active": {
+          "type": "cds.String",
+          "length": 1
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.CountGravityGraph": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "area": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "who": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1
+        },
+        "CASE_GRAVITY": {
+          "key": true,
+          "type": "cds.String",
+          "length": 5
+        },
+        "annoev": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "TOT": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.CountGravityPerAnnoGraph": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "area": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "who": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1
+        },
+        "anno": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "TOT": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.CountPerAreaMInj": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "annoev": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "area": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "countInj": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.HS_ACCIDENT": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "idIncident": {
+          "key": true,
+          "type": "cds.String",
+          "length": 11
+        },
+        "incidentTimestamp": {
+          "type": "cds.Timestamp"
+        },
+        "incidentLocationGeolon": {
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2
+        },
+        "incidentLocationGeolat": {
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2
+        },
+        "incidentLocationCountry": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "incidentLocationRegion": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "incidentLocationProvince": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "incidentLocationCity": {
+          "type": "cds.String",
+          "length": 6
+        },
+        "incidentLocationLocal": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "incidentContext": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "injuredType": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "injuryType": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "orgUnitCode": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "idActivityType": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "activityTypeDescription": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "idEnelWork_Preposto": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "idContract": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "idContractor": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "injuryLoca": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "Global_ID": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "idEnelWork": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "idContractorEmployeeNam": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "idContractorEmployeeSur": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "idOtherInjuredNam": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "idOtherInjuredSur": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "idContractorEmployeeLCL": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "idPlant": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "incidentCategory": {
+          "type": "cds.String",
+          "length": 5
+        },
+        "accidentSeverity": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "accidentRecordability": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "incidentType": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "incidentSubType": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "accidentFirstPrognosisDays": {
+          "type": "cds.Integer"
+        },
+        "incidentStatus": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "firstDayOut": {
+          "type": "cds.Date"
+        },
+        "lastDayOut": {
+          "type": "cds.Date"
+        },
+        "accidentTotalLostDays": {
+          "type": "cds.Integer"
+        },
+        "incidentDescription": {
+          "type": "cds.String",
+          "length": 2000
+        },
+        "incidentNotes": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "orgUnitCode2": {
+          "type": "cds.String",
+          "length": 6
+        },
+        "WorkCode": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "WorkCodeDescr": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "idContractorWork_preposto": {
+          "type": "cds.String",
+          "length": 30
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.INJ_List": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "SEGNALAZIONE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 11
+        },
+        "EVDAT": {
+          "type": "cds.Date"
+        },
+        "STATUS": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "WHO": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "GRAVITY": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "BUKRS": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "AREA": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "zona": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "UNOP": {
+          "type": "cds.String",
+          "length": 6
+        },
+        "NOT_REC": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "PRIMAPROGN": {
+          "type": "cds.Integer"
+        },
+        "DECLASS": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "REJ_INAIL": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "CAUSE1": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "REPINJ_STATUS": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_WHO": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_GRAVITY": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "PROGN": {
+          "type": "cds.Integer"
+        },
+        "REPINJ_AREA": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_ZONA": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_IMPNAM": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "REPINJ_IMP_NR": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "REPINJ_IMP_PIVA": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "KONT": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "EVDESC": {
+          "type": "cds.String",
+          "length": 2000
+        },
+        "REPINJ_ROL_NAM": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "REPINJ_ROL_NR": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "REPINJ_ROL_SUR": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "CONSDESC": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "REPINJ_WORKPLACE": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_SITE1": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_WORKTYPE": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_RISK": {
+          "type": "cds.String",
+          "length": 1000
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.Injuries": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "idinf": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "idinj": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "injtype": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "injdet": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "injloca": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "injdesc": {
+          "type": "cds.String",
+          "length": 500
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.InvolvedPeople": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "idinf": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "idrole": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "rol_typ": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "rol_nr": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "rol_nam": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "rol_sur": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "rol_bda": {
+          "type": "cds.Date"
+        },
+        "contact": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "imp_nr": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "imp_cui": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "imp_nam": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "imp_piva": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "attendance": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "who": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "declarations": {
+          "type": "cds.LargeString"
+        },
+        "rol_gender": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "rol_natio": {
+          "type": "cds.String",
+          "length": 5
+        },
+        "rol_age": {
+          "type": "cds.String",
+          "length": 3
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.InvolvedVeichles": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "idinf": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "idcar": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "dri_nam": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "dri_sur": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "driaddr": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "dritel": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "driass": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "authority": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "plate": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "owner": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "own_nam": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "own_sur": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "ownaddr": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "owntel": {
+          "type": "cds.String",
+          "length": 10
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.NIGA_KPI": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "segnalazione": {
+          "key": true,
+          "type": "cds.String",
+          "length": 11
+        },
+        "begdat": {
+          "key": true,
+          "type": "cds.Date"
+        },
+        "enddat": {
+          "key": true,
+          "type": "cds.Date"
+        },
+        "evdat": {
+          "type": "cds.Date"
+        },
+        "zona": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "gravity": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "who": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "not_rec": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "risk": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.REPORT_AZIONI": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "REPAZ_ID_AZIONE": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "REPAZ_IDCAUSA": {
+          "key": true,
+          "type": "cds.String",
+          "length": 40
+        },
+        "REPAZ_SEGNALAZIONE": {
+          "type": "cds.String",
+          "length": 11
+        },
+        "REPAZ_COD_TYPE": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "REPAZ_CRNAM": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "REPAZ_SEGN_TYPE": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPAZ_ACT_TYPE": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPAZ_ACT_SUBTYPE": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPAZ_RESP_MAT": {
+          "type": "cds.String",
+          "length": 15
+        },
+        "REPAZ_RESPNOME": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "REPAZ_DATA_ATTUAZIONE": {
+          "type": "cds.Date"
+        },
+        "REPAZ_RESPCOGNOME": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "REPAZ_RESP": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "REPAZ_DATE": {
+          "type": "cds.Date"
+        },
+        "REPAZ_AZSTAT": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPAZ_LANGU": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "REPAZ_DESCR": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPAZ_TICKET_QST": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "REPAZ_RCA1": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPAZ_RCA2": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPAZ_RCA3": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPAZ_TICKET_CMD": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "REPAZ_CAUSA_DESCR": {
+          "type": "cds.String",
+          "length": 1000
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.REPORT_CODE": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "REPINJ_SEGNALAZIONE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 11
+        },
+        "REPINJ_EVDAT": {
+          "type": "cds.Date"
+        },
+        "REPINJ_STATUS": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_WHO": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_LANGU": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "REPINJ_GRAVITY": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_NOT_REC": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "REPINJ_CAUSE1": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_CAUSE2": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_BEGDAT": {
+          "type": "cds.Date"
+        },
+        "REPINJ_FIRSTEND": {
+          "type": "cds.Date"
+        },
+        "REPINJ_ENDDAT": {
+          "type": "cds.Date"
+        },
+        "REPINJ_PROGN": {
+          "type": "cds.Integer"
+        },
+        "REPINJ_AREA": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_ZONA": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_IMP_NAM": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "REPINJ_IMP_NR": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "REPINJ_KONT": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "REPINJ_EVDESC": {
+          "type": "cds.String",
+          "length": 2000
+        },
+        "REPINJ_ROL_NAM": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "REPINJ_ROL_SUR": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "REPINJ_INJURED": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "REPINJ_CONSDESC": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "REPINJ_REJ_INAIL": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "REPINJ_WORKPLACE": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_SITE1": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_WORKTYPE": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_RISK": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_COMMACC": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "REPINJ_SITETYPE": {
+          "type": "cds.String",
+          "length": 3
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.REPORT_INJ": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "REPINJ_SEGNALAZIONE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 11
+        },
+        "REPINJ_IDCAUSA": {
+          "key": true,
+          "type": "cds.String",
+          "length": 40
+        },
+        "REPINJ_EVDAT": {
+          "type": "cds.Date"
+        },
+        "REPINJ_STATUS": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_WHO": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_GRAVITY": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_NOT_REC": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "REPINJ_CAUSE1": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_CAUSE2": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_BEGDAT": {
+          "type": "cds.Date"
+        },
+        "REPINJ_FIRSTEND": {
+          "type": "cds.Date"
+        },
+        "REPINJ_ENDDAT": {
+          "type": "cds.Date"
+        },
+        "REPINJ_PROGN": {
+          "type": "cds.Integer"
+        },
+        "REPINJ_AREA": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_ZONA": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_IMPNAM": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "REPINJ_IMP_NR": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "REPINJ_KONT": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "REPINJ_EVDESC": {
+          "type": "cds.String",
+          "length": 2000
+        },
+        "REPINJ_ROL_NAM": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "REPINJ_ROL_SUR": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "REPINJ_CONSDESC": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "REPINJ_WORKPLACE": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_SITE1": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_WORKTYPE": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_RISK": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_RCA1": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_RCA2": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_RCA3": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_COMMACC": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "REPINJ_SITETYPE": {
+          "type": "cds.String",
+          "length": 3
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.REPORT_INJ2": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "REPINJ_SEGNALAZIONE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 11
+        },
+        "REPINJ_ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "REPINJ_EVDAT": {
+          "type": "cds.Date"
+        },
+        "REPINJ_STATUS": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_WHO": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_LANGU": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "REPINJ_GRAVITY": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_NOT_REC": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "REPINJ_CAUSE1": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_CAUSE2": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_BEGDAT": {
+          "type": "cds.Date"
+        },
+        "REPINJ_FIRSTEND": {
+          "type": "cds.Date"
+        },
+        "REPINJ_ENDDAT": {
+          "type": "cds.Date"
+        },
+        "REPINJ_PROGN": {
+          "type": "cds.Integer"
+        },
+        "REPINJ_REJ_INAIL": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "DECLASS": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "REPINJ_AREA": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_ZONA": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_IMP_NAM": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "REPINJ_IMP_NR": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "REPINJ_KONT": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "REPINJ_EVDESC": {
+          "type": "cds.String",
+          "length": 2000
+        },
+        "REPINJ_EXCLUSIONCAUSE": {
+          "type": "cds.LargeString"
+        },
+        "REPINJ_ROL_NAM": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "REPINJ_ROL_SUR": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "REPINJ_INJURED": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "REPINJ_GENDER": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "REPINJ_NATIO": {
+          "type": "cds.String",
+          "length": 5
+        },
+        "REPINJ_AGE": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "REPINJ_CONSDESC": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "REPINJ_WORKPLACE": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_SITE1": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_WORKTYPE": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_RISK": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_ABS_DAYS": {
+          "type": "cds.Integer"
+        },
+        "REPINJ_COMMACC": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "REPINJ_SITETYPE": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "REPINJ_RLDATE": {
+          "type": "cds.Date"
+        },
+        "REPINJ_REPGDA": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "REPINJ_GDATYPE": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "REPINJ_NREPGDA": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "REPINJ_COORDINATORE": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "REPINJ_TOTALACT": {
+          "type": "cds.Integer"
+        },
+        "REPINJ_COMPLETEDACT": {
+          "type": "cds.Integer"
+        },
+        "REPINJ_CURRENTACT": {
+          "type": "cds.Integer"
+        },
+        "REPINJ_EXPIREDACT": {
+          "type": "cds.Integer"
+        },
+        "REPINJ_INJDATESYSTEM": {
+          "type": "cds.Date"
+        },
+        "REPINJ_INJDATEREGISTER": {
+          "type": "cds.Timestamp"
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.REPORT_INJ_MINMAX": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "REPINJ_ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "REPINJ_BEGDAT": {
+          "type": "cds.Date"
+        },
+        "REPINJ_FIRSTEND": {
+          "type": "cds.Date"
+        },
+        "REPINJ_ENDDAT": {
+          "type": "cds.Date"
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.SafetyWorkarea": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "wa": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "group_p": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "langu": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "level": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "node_up": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "text": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "cenel": {
+          "type": "cds.String",
+          "length": 25
+        },
+        "uosap": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "active": {
+          "type": "cds.String",
+          "length": 1
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.TimelineAnalisys": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "idgda": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "idtl": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "segnalazione": {
+          "type": "cds.String",
+          "length": 11
+        },
+        "date": {
+          "type": "cds.Date"
+        },
+        "time": {
+          "type": "cds.Time"
+        },
+        "seqnr": {
+          "type": "cds.Integer"
+        },
+        "evdesc": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "classi": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "note": {
+          "type": "cds.String",
+          "length": 200
+        }
+      }
+    },
+    "in_IPDAIDA_accidents.ViewPerAnnoInj": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "annoev": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "numNM": {
+          "type": "cds.Integer"
+        }
+      }
+    }
+  }
+}

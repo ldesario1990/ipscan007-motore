@@ -48,8 +48,8 @@ import vdm.namespaces.inscaninfortuni.ViewInfortuniPreposto;
 import vdm.services.DefaultInSCANInfortuniService;
 
 // MICROSERVIZIO DI AIDA
-import vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENT;
-import vdm.services.DefaultInIPDAIDANearmissInfortuniService;
+import vdm.namespaces.inipdaidaaccidents.HS_ACCIDENT;
+import vdm.services.DefaultInIPDAIDAAccidentsService;
 
 // MICROSERVIZIO CANTIERI
 import vdm.services.DefaultInSCANCantieriService;
@@ -83,7 +83,7 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 		String sRunAt = this.getHeaderParam(request, "x-sap-run-at");
 
 		// dichiarazione del servizio AIDA
-		DefaultInIPDAIDANearmissInfortuniService servizioAida = new DefaultInIPDAIDANearmissInfortuniService();
+		DefaultInIPDAIDAAccidentsService servizioAida = new DefaultInIPDAIDAAccidentsService();
 
 		String anno = String.valueOf(LocalDate.now().getYear());
 		String mese = String.valueOf(String.format("%02d", LocalDate.now().getMonthValue()));

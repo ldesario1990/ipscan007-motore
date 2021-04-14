@@ -1,0 +1,2391 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="CatalogAccidents" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityContainer Name="EntityContainer" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="AZIONI_TEXT" EntityType="CatalogAccidents.AZIONI_TEXT"/>
+                <EntitySet Name="Absences" EntityType="CatalogAccidents.Absences"/>
+                <EntitySet Name="AccidentAnalisys" EntityType="CatalogAccidents.AccidentAnalisys"/>
+                <EntitySet Name="AccidentChangelog" EntityType="CatalogAccidents.AccidentChangelog"/>
+                <EntitySet Name="AccidentWorkInfo" EntityType="CatalogAccidents.AccidentWorkInfo"/>
+                <EntitySet Name="Accidents" EntityType="CatalogAccidents.Accidents"/>
+                <EntitySet Name="Actions" EntityType="CatalogAccidents.Actions"/>
+                <EntitySet Name="Annex3_accident" EntityType="CatalogAccidents.Annex3_accident"/>
+                <EntitySet Name="Attachments" EntityType="CatalogAccidents.Attachments"/>
+                <EntitySet Name="CAUSE_TEXT" EntityType="CatalogAccidents.CAUSE_TEXT"/>
+                <EntitySet Name="Causes" EntityType="CatalogAccidents.Causes"/>
+                <EntitySet Name="CausesActionLink" EntityType="CatalogAccidents.CausesActionLink"/>
+                <EntitySet Name="ChangeGravityGraph" EntityType="CatalogAccidents.ChangeGravityGraph"/>
+                <EntitySet Name="Codelists" EntityType="CatalogAccidents.Codelists"/>
+                <EntitySet Name="CountGravityGraph" EntityType="CatalogAccidents.CountGravityGraph"/>
+                <EntitySet Name="CountGravityPerAnnoGraph" EntityType="CatalogAccidents.CountGravityPerAnnoGraph"/>
+                <EntitySet Name="CountPerAreaMInj" EntityType="CatalogAccidents.CountPerAreaMInj"/>
+                <EntitySet Name="HS_ACCIDENT" EntityType="CatalogAccidents.HS_ACCIDENT"/>
+                <EntitySet Name="INJ_List" EntityType="CatalogAccidents.INJ_List"/>
+                <EntitySet Name="Injuries" EntityType="CatalogAccidents.Injuries"/>
+                <EntitySet Name="InvolvedPeople" EntityType="CatalogAccidents.InvolvedPeople"/>
+                <EntitySet Name="InvolvedVeichles" EntityType="CatalogAccidents.InvolvedVeichles"/>
+                <EntitySet Name="NIGA_KPI" EntityType="CatalogAccidents.NIGA_KPI"/>
+                <EntitySet Name="REPORT_AZIONI" EntityType="CatalogAccidents.REPORT_AZIONI"/>
+                <EntitySet Name="REPORT_CODE" EntityType="CatalogAccidents.REPORT_CODE"/>
+                <EntitySet Name="REPORT_INJ" EntityType="CatalogAccidents.REPORT_INJ"/>
+                <EntitySet Name="REPORT_INJ2" EntityType="CatalogAccidents.REPORT_INJ2"/>
+                <EntitySet Name="REPORT_INJ_MINMAX" EntityType="CatalogAccidents.REPORT_INJ_MINMAX"/>
+                <EntitySet Name="SafetyWorkarea" EntityType="CatalogAccidents.SafetyWorkarea"/>
+                <EntitySet Name="TimelineAnalisys" EntityType="CatalogAccidents.TimelineAnalisys"/>
+                <EntitySet Name="ViewPerAnnoInj" EntityType="CatalogAccidents.ViewPerAnnoInj"/>
+                <AssociationSet Name="Accidents_Codelists" Association="CatalogAccidents.Accidents_Codelists">
+                    <End Role="Accidents" EntitySet="Accidents"/>
+                    <End Role="Codelists" EntitySet="Codelists"/>
+                </AssociationSet>
+                <AssociationSet Name="Accidents_SafetyWorkarea" Association="CatalogAccidents.Accidents_SafetyWorkarea">
+                    <End Role="Accidents" EntitySet="Accidents"/>
+                    <End Role="SafetyWorkarea" EntitySet="SafetyWorkarea"/>
+                </AssociationSet>
+            </EntityContainer>
+            <EntityType Name="AZIONI_TEXT">
+                <Key>
+                    <PropertyRef Name="idnm"/>
+                    <PropertyRef Name="idaction"/>
+                    <PropertyRef Name="segn_type"/>
+                </Key>
+                <Property Name="idnm" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="idaction" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="segn_type" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="segnalazione" Type="Edm.String" MaxLength="11"/>
+                <Property Name="act_type" Type="Edm.String" MaxLength="4"/>
+                <Property Name="act_subtype" Type="Edm.String" MaxLength="4"/>
+                <Property Name="descr" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="resptype" Type="Edm.String" MaxLength="10"/>
+                <Property Name="respnome" Type="Edm.String" MaxLength="30"/>
+                <Property Name="data_attuazione" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="date" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="respcognome" Type="Edm.String" MaxLength="30"/>
+                <Property Name="resp" Type="Edm.String" MaxLength="15"/>
+                <Property Name="priority" Type="Edm.String" MaxLength="1"/>
+                <Property Name="azstat" Type="Edm.String" MaxLength="4"/>
+                <Property Name="azstat_text" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="ticket_qst" Type="Edm.String" MaxLength="20"/>
+                <Property Name="deleted" Type="Edm.String" MaxLength="1"/>
+                <Property Name="text_act_type" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="text_act_subtype" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="langu_act_type" Type="Edm.String" MaxLength="4"/>
+                <Property Name="langu_act_subtype" Type="Edm.String" MaxLength="4"/>
+            </EntityType>
+            <EntityType Name="Absences">
+                <Key>
+                    <PropertyRef Name="idinf"/>
+                    <PropertyRef Name="idcert"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="idinf" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="idcert" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="ncert" Type="Edm.Int32"/>
+                <Property Name="certificate" Type="Edm.String" MaxLength="10"/>
+                <Property Name="reldat" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="comdat" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="privacy" Type="Edm.String" MaxLength="1"/>
+                <Property Name="begdat" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="enddat" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="abs_days" Type="Edm.Int32"/>
+            </EntityType>
+            <EntityType Name="AccidentAnalisys">
+                <Key>
+                    <PropertyRef Name="idinf"/>
+                    <PropertyRef Name="idgda"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="idinf" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="idgda" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="segnalazione" Type="Edm.String" MaxLength="11"/>
+                <Property Name="granr" Type="Edm.String" MaxLength="20"/>
+                <Property Name="evidence" Type="Edm.String" MaxLength="2000"/>
+                <Property Name="observation" Type="Edm.String" MaxLength="2000"/>
+                <Property Name="evdesc" Type="Edm.String" MaxLength="2000"/>
+                <Property Name="actdesc" Type="Edm.String" MaxLength="500"/>
+                <Property Name="workdesc" Type="Edm.String" MaxLength="500"/>
+                <Property Name="hapdesc" Type="Edm.String" MaxLength="500"/>
+                <Property Name="usualwork" Type="Edm.String" MaxLength="1"/>
+                <Property Name="nreportgda" Type="Edm.String" MaxLength="20"/>
+                <Property Name="gdatype" Type="Edm.String" MaxLength="1"/>
+            </EntityType>
+            <EntityType Name="AccidentChangelog">
+                <Key>
+                    <PropertyRef Name="idinf"/>
+                    <PropertyRef Name="idlog"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="idinf" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="idlog" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="logty" Type="Edm.String" MaxLength="10"/>
+                <Property Name="status_fr" Type="Edm.String" MaxLength="4"/>
+                <Property Name="status_to" Type="Edm.String" MaxLength="4"/>
+                <Property Name="note" Type="Edm.String" MaxLength="1000"/>
+            </EntityType>
+            <EntityType Name="AccidentWorkInfo">
+                <Key>
+                    <PropertyRef Name="idinf"/>
+                    <PropertyRef Name="idreq"/>
+                    <PropertyRef Name="idwork"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="idinf" Type="Edm.String" MaxLength="36" Nullable="false"/>
+                <Property Name="idreq" Type="Edm.String" MaxLength="15" Nullable="false"/>
+                <Property Name="idwork" Type="Edm.String" MaxLength="15" Nullable="false"/>
+                <Property Name="sede_tecnica" Type="Edm.String" MaxLength="30"/>
+                <Property Name="sede_tecnica_d" Type="Edm.String" MaxLength="50"/>
+                <Property Name="cit" Type="Edm.String" MaxLength="10"/>
+                <Property Name="cit_d" Type="Edm.String" MaxLength="50"/>
+                <Property Name="plant" Type="Edm.String" MaxLength="20"/>
+                <Property Name="act_date" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="geolon" Type="Edm.Decimal" Scale="10" Precision="18"/>
+                <Property Name="geolat" Type="Edm.Decimal" Scale="10" Precision="18"/>
+                <Property Name="service_name" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="Accidents">
+                <Key>
+                    <PropertyRef Name="id"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="id" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="segnalazione" Type="Edm.String" MaxLength="11"/>
+                <Property Name="app" Type="Edm.String" MaxLength="1"/>
+                <Property Name="who" Type="Edm.String" MaxLength="1"/>
+                <Property Name="status" Type="Edm.String" MaxLength="4"/>
+                <Property Name="holdingcode" Type="Edm.String" MaxLength="30"/>
+                <Property Name="exclusioncause" Type="Edm.String"/>
+                <Property Name="bukrs" Type="Edm.String" MaxLength="4"/>
+                <Property Name="team" Type="Edm.Int32"/>
+                <Property Name="taskforce" Type="Edm.String" MaxLength="1"/>
+                <Property Name="kont" Type="Edm.String" MaxLength="10"/>
+                <Property Name="lcl" Type="Edm.String" MaxLength="10"/>
+                <Property Name="ticket_agisci" Type="Edm.String" MaxLength="10"/>
+                <Property Name="site1" Type="Edm.String" MaxLength="3"/>
+                <Property Name="site2" Type="Edm.String" MaxLength="3"/>
+                <Property Name="workplace" Type="Edm.String" MaxLength="3"/>
+                <Property Name="wheredesc" Type="Edm.String" MaxLength="500"/>
+                <Property Name="area" Type="Edm.String" MaxLength="4"/>
+                <Property Name="zona" Type="Edm.String" MaxLength="4"/>
+                <Property Name="unop" Type="Edm.String" MaxLength="6"/>
+                <Property Name="geolon" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="geolat" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="country" Type="Edm.String" MaxLength="2"/>
+                <Property Name="region" Type="Edm.String" MaxLength="2"/>
+                <Property Name="province" Type="Edm.String" MaxLength="3"/>
+                <Property Name="city" Type="Edm.String" MaxLength="6"/>
+                <Property Name="local" Type="Edm.String" MaxLength="30"/>
+                <Property Name="street" Type="Edm.String" MaxLength="50"/>
+                <Property Name="evdat" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="evtim" Type="Edm.Time"/>
+                <Property Name="segdat" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="leadat" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="leatim" Type="Edm.Time"/>
+                <Property Name="hours" Type="Edm.Int32"/>
+                <Property Name="shift" Type="Edm.String" MaxLength="1"/>
+                <Property Name="night" Type="Edm.String" MaxLength="1"/>
+                <Property Name="avail" Type="Edm.String" MaxLength="1"/>
+                <Property Name="prework" Type="Edm.String" MaxLength="1"/>
+                <Property Name="evdesc" Type="Edm.String" MaxLength="2000"/>
+                <Property Name="worktype" Type="Edm.String" MaxLength="3"/>
+                <Property Name="workact" Type="Edm.String" MaxLength="4"/>
+                <Property Name="actdesc" Type="Edm.String" MaxLength="500"/>
+                <Property Name="workdesc" Type="Edm.String" MaxLength="500"/>
+                <Property Name="usualwork" Type="Edm.String" MaxLength="1"/>
+                <Property Name="hapdesc" Type="Edm.String" MaxLength="500"/>
+                <Property Name="dlthere" Type="Edm.String" MaxLength="1"/>
+                <Property Name="truth" Type="Edm.String" MaxLength="1"/>
+                <Property Name="truth_text" Type="Edm.String" MaxLength="500"/>
+                <Property Name="consdesc" Type="Edm.String" MaxLength="500"/>
+                <Property Name="death" Type="Edm.String" MaxLength="1"/>
+                <Property Name="deadate" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="height" Type="Edm.Int32"/>
+                <Property Name="dearisk" Type="Edm.String" MaxLength="1"/>
+                <Property Name="disability" Type="Edm.String" MaxLength="1"/>
+                <Property Name="recap" Type="Edm.String" MaxLength="200"/>
+                <Property Name="diagn" Type="Edm.String" MaxLength="500"/>
+                <Property Name="progn" Type="Edm.Int32"/>
+                <Property Name="gravity" Type="Edm.String" MaxLength="4"/>
+                <Property Name="cause1" Type="Edm.String" MaxLength="4"/>
+                <Property Name="cause2" Type="Edm.String" MaxLength="4"/>
+                <Property Name="cause3" Type="Edm.String" MaxLength="5"/>
+                <Property Name="risk" Type="Edm.String" MaxLength="3"/>
+                <Property Name="anno" Type="Edm.String" MaxLength="4"/>
+                <Property Name="annoev" Type="Edm.String" MaxLength="4"/>
+                <Property Name="category" Type="Edm.String" MaxLength="3"/>
+                <Property Name="plant" Type="Edm.String" MaxLength="30"/>
+                <Property Name="not_rec" Type="Edm.String" MaxLength="1"/>
+                <Property Name="relapse" Type="Edm.String" MaxLength="1"/>
+                <Property Name="rej_inail" Type="Edm.String" MaxLength="1"/>
+                <Property Name="declass" Type="Edm.String" MaxLength="1"/>
+                <Property Name="primaprogn" Type="Edm.Int32"/>
+                <Property Name="backtowork" Type="Edm.String" MaxLength="1"/>
+                <Property Name="materialagent1" Type="Edm.String" MaxLength="8"/>
+                <Property Name="materialagent2" Type="Edm.String" MaxLength="8"/>
+                <Property Name="materialagent3" Type="Edm.String" MaxLength="8"/>
+                <Property Name="causasogg1" Type="Edm.String" MaxLength="7"/>
+                <Property Name="causasogg2" Type="Edm.String" MaxLength="7"/>
+                <Property Name="causasoggomis1" Type="Edm.String" MaxLength="7"/>
+                <Property Name="causasoggomis2" Type="Edm.String" MaxLength="7"/>
+                <Property Name="causaoggettiva1" Type="Edm.String" MaxLength="7"/>
+                <Property Name="causaoggettiva2" Type="Edm.String" MaxLength="7"/>
+                <Property Name="injuredaction1" Type="Edm.String" MaxLength="7"/>
+                <Property Name="injuredaction2" Type="Edm.String" MaxLength="7"/>
+                <Property Name="workactdetails" Type="Edm.String" MaxLength="10"/>
+                <Property Name="gdatype" Type="Edm.String" MaxLength="1"/>
+                <Property Name="nreportgda" Type="Edm.String" MaxLength="20"/>
+                <Property Name="databozza" Type="Edm.DateTime" sap:display-format="Date"/>
+                <NavigationProperty Name="Codelists" Relationship="CatalogAccidents.Accidents_Codelists" FromRole="Accidents" ToRole="Codelists"/>
+                <NavigationProperty Name="SafetyWorkarea" Relationship="CatalogAccidents.Accidents_SafetyWorkarea" FromRole="Accidents" ToRole="SafetyWorkarea"/>
+            </EntityType>
+            <EntityType Name="Actions">
+                <Key>
+                    <PropertyRef Name="idnm"/>
+                    <PropertyRef Name="idaction"/>
+                    <PropertyRef Name="segn_type"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="idnm" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="idaction" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="segn_type" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="segnalazione" Type="Edm.String" MaxLength="11"/>
+                <Property Name="act_type" Type="Edm.String" MaxLength="4"/>
+                <Property Name="act_subtype" Type="Edm.String" MaxLength="4"/>
+                <Property Name="descr" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="date" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="resptype" Type="Edm.String" MaxLength="10"/>
+                <Property Name="resp" Type="Edm.String" MaxLength="15"/>
+                <Property Name="respnome" Type="Edm.String" MaxLength="30"/>
+                <Property Name="respcognome" Type="Edm.String" MaxLength="30"/>
+                <Property Name="priority" Type="Edm.String" MaxLength="1"/>
+                <Property Name="azstat" Type="Edm.String" MaxLength="4"/>
+                <Property Name="ticket_qst" Type="Edm.String" MaxLength="20"/>
+                <Property Name="data_attuazione" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="deleted" Type="Edm.String" MaxLength="1"/>
+            </EntityType>
+            <EntityType Name="Annex3_accident">
+                <Key>
+                    <PropertyRef Name="idIncident"/>
+                </Key>
+                <Property Name="idIncident" Type="Edm.String" MaxLength="11" Nullable="false"/>
+                <Property Name="idInf" Type="Edm.Guid"/>
+                <Property Name="HoldingCode" Type="Edm.String" MaxLength="30"/>
+                <Property Name="incidentTimestamp" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="incidentLocationGeolon" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="incidentLocationGeolat" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="incidentLocationCountry" Type="Edm.String" MaxLength="2"/>
+                <Property Name="incidentLocationRegion" Type="Edm.String" MaxLength="2"/>
+                <Property Name="incidentLocationProvince" Type="Edm.String" MaxLength="3"/>
+                <Property Name="incidentLocationCity" Type="Edm.String" MaxLength="6"/>
+                <Property Name="CITY_TEXT" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REGION_TEXT" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="PROVINCE_TEXT" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="incidentLocationLocal" Type="Edm.String" MaxLength="30"/>
+                <Property Name="incidentContext" Type="Edm.String" MaxLength="1"/>
+                <Property Name="injuredType" Type="Edm.String" MaxLength="1"/>
+                <Property Name="injuryType" Type="Edm.String" MaxLength="3"/>
+                <Property Name="orgUnitCode" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="idActivityType" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="activityTypeDescription" Type="Edm.String" MaxLength="4"/>
+                <Property Name="idContractor" Type="Edm.String" MaxLength="30"/>
+                <Property Name="idContract" Type="Edm.String" MaxLength="10"/>
+                <Property Name="ContractorName" Type="Edm.String" MaxLength="100"/>
+                <Property Name="ContractorCUI" Type="Edm.String" MaxLength="10"/>
+                <Property Name="injuryLoca" Type="Edm.String" MaxLength="3"/>
+                <Property Name="Global_ID" Type="Edm.String" MaxLength="10"/>
+                <Property Name="idEnelWork" Type="Edm.String" MaxLength="15"/>
+                <Property Name="idContractorEmployeeNam" Type="Edm.String" MaxLength="30"/>
+                <Property Name="idContractorEmployeeSur" Type="Edm.String" MaxLength="30"/>
+                <Property Name="idContractorEmployeeLCL" Type="Edm.String" MaxLength="10"/>
+                <Property Name="idPlant" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="Facility" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="incidentCategory" Type="Edm.String" MaxLength="3"/>
+                <Property Name="accidentSeverity" Type="Edm.String" MaxLength="4"/>
+                <Property Name="accidentRecordability" Type="Edm.String" MaxLength="2"/>
+                <Property Name="incidentType" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="incidentSubType" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="accidentFirstPrognosisDays" Type="Edm.Int32"/>
+                <Property Name="incidentStatus" Type="Edm.String" MaxLength="1"/>
+                <Property Name="firstDayOut" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="lastDayOut" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="accidentTotalLostDays" Type="Edm.Int32"/>
+                <Property Name="incidentDescription" Type="Edm.String" MaxLength="2000"/>
+                <Property Name="incidentNotes" Type="Edm.String" MaxLength="200"/>
+                <Property Name="orgUnitCode2" Type="Edm.String" MaxLength="6"/>
+                <Property Name="WORKPLACE" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="EVDAT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="CATEGORY" Type="Edm.String" MaxLength="3"/>
+                <Property Name="GRAVITY" Type="Edm.String" MaxLength="4"/>
+                <Property Name="DIAGN" Type="Edm.String" MaxLength="500"/>
+                <Property Name="WorkCode" Type="Edm.String" MaxLength="10"/>
+                <Property Name="WorkCodeDescr" Type="Edm.String" MaxLength="50"/>
+                <Property Name="idContractorWork_preposto" Type="Edm.String" MaxLength="30"/>
+                <Property Name="EXCLUSIONCAUSE" Type="Edm.String"/>
+                <Property Name="DiagMedInfo" Type="Edm.String" MaxLength="500"/>
+                <Property Name="rol_gender" Type="Edm.String" MaxLength="2"/>
+                <Property Name="rol_natio" Type="Edm.String" MaxLength="5"/>
+                <Property Name="rol_age" Type="Edm.String" MaxLength="3"/>
+            </EntityType>
+            <EntityType Name="Attachments">
+                <Key>
+                    <PropertyRef Name="id_ref"/>
+                    <PropertyRef Name="id_doc"/>
+                    <PropertyRef Name="ref_num"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="id_ref" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="id_doc" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="ref_num" Type="Edm.String" MaxLength="35" Nullable="false"/>
+                <Property Name="docname" Type="Edm.String" MaxLength="60"/>
+                <Property Name="image_small" Type="Edm.Binary"/>
+                <Property Name="image_string" Type="Edm.String"/>
+                <Property Name="refdat" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="doctype" Type="Edm.String" MaxLength="2"/>
+                <Property Name="segntype" Type="Edm.String" MaxLength="2"/>
+                <Property Name="restricted" Type="Edm.String" MaxLength="1"/>
+                <Property Name="desc" Type="Edm.String" MaxLength="100"/>
+                <Property Name="deleted" Type="Edm.String" MaxLength="1"/>
+                <Property Name="segnalazione" Type="Edm.String" MaxLength="11"/>
+                <Property Name="preview" Type="Edm.String" MaxLength="1"/>
+            </EntityType>
+            <EntityType Name="CAUSE_TEXT">
+                <Key>
+                    <PropertyRef Name="idnm"/>
+                    <PropertyRef Name="idcausa"/>
+                </Key>
+                <Property Name="idnm" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="idcausa" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="segnalazione" Type="Edm.String" MaxLength="11"/>
+                <Property Name="rca1" Type="Edm.String" MaxLength="4"/>
+                <Property Name="rca2" Type="Edm.String" MaxLength="4"/>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="rca3" Type="Edm.String" MaxLength="4"/>
+                <Property Name="firstcause" Type="Edm.String" MaxLength="1"/>
+                <Property Name="descr" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="ticket_cmd" Type="Edm.String" MaxLength="20"/>
+                <Property Name="deleted" Type="Edm.String" MaxLength="1"/>
+                <Property Name="segn_type" Type="Edm.String" MaxLength="2"/>
+                <Property Name="critical" Type="Edm.String" MaxLength="1"/>
+                <Property Name="text_rca1" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="text_rca2" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="text_rca3" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="langu_rca1" Type="Edm.String" MaxLength="4"/>
+                <Property Name="langu_rca2" Type="Edm.String" MaxLength="4"/>
+                <Property Name="langu_rca3" Type="Edm.String" MaxLength="4"/>
+            </EntityType>
+            <EntityType Name="Causes">
+                <Key>
+                    <PropertyRef Name="idnm"/>
+                    <PropertyRef Name="idcausa"/>
+                    <PropertyRef Name="segn_type"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="idnm" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="idcausa" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="segn_type" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="segnalazione" Type="Edm.String" MaxLength="11"/>
+                <Property Name="rca1" Type="Edm.String" MaxLength="4"/>
+                <Property Name="rca2" Type="Edm.String" MaxLength="4"/>
+                <Property Name="rca3" Type="Edm.String" MaxLength="4"/>
+                <Property Name="firstcause" Type="Edm.String" MaxLength="1"/>
+                <Property Name="descr" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="ticket_cmd" Type="Edm.String" MaxLength="20"/>
+                <Property Name="deleted" Type="Edm.String" MaxLength="1"/>
+                <Property Name="critical" Type="Edm.String" MaxLength="1"/>
+            </EntityType>
+            <EntityType Name="CausesActionLink">
+                <Key>
+                    <PropertyRef Name="idcausa"/>
+                    <PropertyRef Name="idazione"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="idcausa" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="idazione" Type="Edm.Guid" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="ChangeGravityGraph">
+                <Key>
+                    <PropertyRef Name="gravity"/>
+                    <PropertyRef Name="area"/>
+                    <PropertyRef Name="who"/>
+                    <PropertyRef Name="annoev"/>
+                </Key>
+                <Property Name="CASE_GRAVITY" Type="Edm.String" MaxLength="5"/>
+                <Property Name="gravity" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="area" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="who" Type="Edm.String" MaxLength="1" Nullable="false"/>
+                <Property Name="annoev" Type="Edm.String" MaxLength="4" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="Codelists">
+                <Key>
+                    <PropertyRef Name="field_name"/>
+                    <PropertyRef Name="langu"/>
+                    <PropertyRef Name="valore"/>
+                    <PropertyRef Name="group_p"/>
+                    <PropertyRef Name="campo_up"/>
+                    <PropertyRef Name="valore_up"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="field_name" Type="Edm.String" MaxLength="15" Nullable="false"/>
+                <Property Name="langu" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="valore" Type="Edm.String" MaxLength="15" Nullable="false"/>
+                <Property Name="group_p" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="text" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="campo_up" Type="Edm.String" MaxLength="15" Nullable="false"/>
+                <Property Name="valore_up" Type="Edm.String" MaxLength="15" Nullable="false"/>
+                <Property Name="active" Type="Edm.String" MaxLength="1"/>
+            </EntityType>
+            <EntityType Name="CountGravityGraph">
+                <Key>
+                    <PropertyRef Name="area"/>
+                    <PropertyRef Name="who"/>
+                    <PropertyRef Name="CASE_GRAVITY"/>
+                    <PropertyRef Name="annoev"/>
+                </Key>
+                <Property Name="area" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="who" Type="Edm.String" MaxLength="1" Nullable="false"/>
+                <Property Name="CASE_GRAVITY" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="annoev" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="TOT" Type="Edm.Int32"/>
+            </EntityType>
+            <EntityType Name="CountGravityPerAnnoGraph">
+                <Key>
+                    <PropertyRef Name="area"/>
+                    <PropertyRef Name="who"/>
+                    <PropertyRef Name="anno"/>
+                </Key>
+                <Property Name="area" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="who" Type="Edm.String" MaxLength="1" Nullable="false"/>
+                <Property Name="anno" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="TOT" Type="Edm.Int32"/>
+            </EntityType>
+            <EntityType Name="CountPerAreaMInj">
+                <Key>
+                    <PropertyRef Name="annoev"/>
+                </Key>
+                <Property Name="annoev" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="area" Type="Edm.String" MaxLength="4"/>
+                <Property Name="countInj" Type="Edm.Int32"/>
+            </EntityType>
+            <EntityType Name="HS_ACCIDENT">
+                <Key>
+                    <PropertyRef Name="idIncident"/>
+                </Key>
+                <Property Name="idIncident" Type="Edm.String" MaxLength="11" Nullable="false"/>
+                <Property Name="incidentTimestamp" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="incidentLocationGeolon" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="incidentLocationGeolat" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="incidentLocationCountry" Type="Edm.String" MaxLength="2"/>
+                <Property Name="incidentLocationRegion" Type="Edm.String" MaxLength="2"/>
+                <Property Name="incidentLocationProvince" Type="Edm.String" MaxLength="3"/>
+                <Property Name="incidentLocationCity" Type="Edm.String" MaxLength="6"/>
+                <Property Name="incidentLocationLocal" Type="Edm.String" MaxLength="30"/>
+                <Property Name="incidentContext" Type="Edm.String" MaxLength="1"/>
+                <Property Name="injuredType" Type="Edm.String" MaxLength="1"/>
+                <Property Name="injuryType" Type="Edm.String" MaxLength="3"/>
+                <Property Name="orgUnitCode" Type="Edm.String" MaxLength="8"/>
+                <Property Name="idActivityType" Type="Edm.String" MaxLength="3"/>
+                <Property Name="activityTypeDescription" Type="Edm.String" MaxLength="4"/>
+                <Property Name="idEnelWork_Preposto" Type="Edm.String" MaxLength="10"/>
+                <Property Name="idContract" Type="Edm.String" MaxLength="10"/>
+                <Property Name="idContractor" Type="Edm.String" MaxLength="30"/>
+                <Property Name="injuryLoca" Type="Edm.String" MaxLength="3"/>
+                <Property Name="Global_ID" Type="Edm.String" MaxLength="10"/>
+                <Property Name="idEnelWork" Type="Edm.String" MaxLength="15"/>
+                <Property Name="idContractorEmployeeNam" Type="Edm.String" MaxLength="30"/>
+                <Property Name="idContractorEmployeeSur" Type="Edm.String" MaxLength="30"/>
+                <Property Name="idOtherInjuredNam" Type="Edm.String" MaxLength="30"/>
+                <Property Name="idOtherInjuredSur" Type="Edm.String" MaxLength="30"/>
+                <Property Name="idContractorEmployeeLCL" Type="Edm.String" MaxLength="10"/>
+                <Property Name="idPlant" Type="Edm.String" MaxLength="3"/>
+                <Property Name="incidentCategory" Type="Edm.String" MaxLength="5"/>
+                <Property Name="accidentSeverity" Type="Edm.String" MaxLength="4"/>
+                <Property Name="accidentRecordability" Type="Edm.String" MaxLength="2"/>
+                <Property Name="incidentType" Type="Edm.String" MaxLength="4"/>
+                <Property Name="incidentSubType" Type="Edm.String" MaxLength="4"/>
+                <Property Name="accidentFirstPrognosisDays" Type="Edm.Int32"/>
+                <Property Name="incidentStatus" Type="Edm.String" MaxLength="1"/>
+                <Property Name="firstDayOut" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="lastDayOut" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="accidentTotalLostDays" Type="Edm.Int32"/>
+                <Property Name="incidentDescription" Type="Edm.String" MaxLength="2000"/>
+                <Property Name="incidentNotes" Type="Edm.String" MaxLength="200"/>
+                <Property Name="orgUnitCode2" Type="Edm.String" MaxLength="6"/>
+                <Property Name="WorkCode" Type="Edm.String" MaxLength="10"/>
+                <Property Name="WorkCodeDescr" Type="Edm.String" MaxLength="50"/>
+                <Property Name="idContractorWork_preposto" Type="Edm.String" MaxLength="30"/>
+            </EntityType>
+            <EntityType Name="INJ_List">
+                <Key>
+                    <PropertyRef Name="SEGNALAZIONE"/>
+                </Key>
+                <Property Name="SEGNALAZIONE" Type="Edm.String" MaxLength="11" Nullable="false"/>
+                <Property Name="EVDAT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="STATUS" Type="Edm.String" MaxLength="4"/>
+                <Property Name="WHO" Type="Edm.String" MaxLength="1"/>
+                <Property Name="GRAVITY" Type="Edm.String" MaxLength="4"/>
+                <Property Name="BUKRS" Type="Edm.String" MaxLength="4"/>
+                <Property Name="AREA" Type="Edm.String" MaxLength="4"/>
+                <Property Name="zona" Type="Edm.String" MaxLength="4"/>
+                <Property Name="UNOP" Type="Edm.String" MaxLength="6"/>
+                <Property Name="NOT_REC" Type="Edm.String" MaxLength="1"/>
+                <Property Name="PRIMAPROGN" Type="Edm.Int32"/>
+                <Property Name="DECLASS" Type="Edm.String" MaxLength="1"/>
+                <Property Name="REJ_INAIL" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CAUSE1" Type="Edm.String" MaxLength="4"/>
+                <Property Name="REPINJ_STATUS" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_WHO" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_GRAVITY" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="PROGN" Type="Edm.Int32"/>
+                <Property Name="REPINJ_AREA" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_ZONA" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_IMPNAM" Type="Edm.String" MaxLength="100"/>
+                <Property Name="REPINJ_IMP_NR" Type="Edm.String" MaxLength="10"/>
+                <Property Name="REPINJ_IMP_PIVA" Type="Edm.String" MaxLength="30"/>
+                <Property Name="KONT" Type="Edm.String" MaxLength="10"/>
+                <Property Name="EVDESC" Type="Edm.String" MaxLength="2000"/>
+                <Property Name="REPINJ_ROL_NAM" Type="Edm.String" MaxLength="30"/>
+                <Property Name="REPINJ_ROL_NR" Type="Edm.String" MaxLength="10"/>
+                <Property Name="REPINJ_ROL_SUR" Type="Edm.String" MaxLength="30"/>
+                <Property Name="CONSDESC" Type="Edm.String" MaxLength="500"/>
+                <Property Name="REPINJ_WORKPLACE" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_SITE1" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_WORKTYPE" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_RISK" Type="Edm.String" MaxLength="1000"/>
+            </EntityType>
+            <EntityType Name="Injuries">
+                <Key>
+                    <PropertyRef Name="idinf"/>
+                    <PropertyRef Name="idinj"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="idinf" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="idinj" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="injtype" Type="Edm.String" MaxLength="3"/>
+                <Property Name="injdet" Type="Edm.String" MaxLength="3"/>
+                <Property Name="injloca" Type="Edm.String" MaxLength="3"/>
+                <Property Name="injdesc" Type="Edm.String" MaxLength="500"/>
+            </EntityType>
+            <EntityType Name="InvolvedPeople">
+                <Key>
+                    <PropertyRef Name="idinf"/>
+                    <PropertyRef Name="idrole"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="idinf" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="idrole" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="rol_typ" Type="Edm.String" MaxLength="3"/>
+                <Property Name="rol_nr" Type="Edm.String" MaxLength="10"/>
+                <Property Name="rol_nam" Type="Edm.String" MaxLength="30"/>
+                <Property Name="rol_sur" Type="Edm.String" MaxLength="30"/>
+                <Property Name="rol_bda" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="contact" Type="Edm.String" MaxLength="100"/>
+                <Property Name="imp_nr" Type="Edm.String" MaxLength="10"/>
+                <Property Name="imp_cui" Type="Edm.String" MaxLength="10"/>
+                <Property Name="imp_nam" Type="Edm.String" MaxLength="100"/>
+                <Property Name="imp_piva" Type="Edm.String" MaxLength="30"/>
+                <Property Name="attendance" Type="Edm.String" MaxLength="1"/>
+                <Property Name="who" Type="Edm.String" MaxLength="1"/>
+                <Property Name="declarations" Type="Edm.String"/>
+                <Property Name="rol_gender" Type="Edm.String" MaxLength="2"/>
+                <Property Name="rol_natio" Type="Edm.String" MaxLength="5"/>
+                <Property Name="rol_age" Type="Edm.String" MaxLength="3"/>
+            </EntityType>
+            <EntityType Name="InvolvedVeichles">
+                <Key>
+                    <PropertyRef Name="idinf"/>
+                    <PropertyRef Name="idcar"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="idinf" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="idcar" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="dri_nam" Type="Edm.String" MaxLength="30"/>
+                <Property Name="dri_sur" Type="Edm.String" MaxLength="30"/>
+                <Property Name="driaddr" Type="Edm.String" MaxLength="100"/>
+                <Property Name="dritel" Type="Edm.String" MaxLength="10"/>
+                <Property Name="driass" Type="Edm.String" MaxLength="30"/>
+                <Property Name="authority" Type="Edm.String" MaxLength="30"/>
+                <Property Name="plate" Type="Edm.String" MaxLength="10"/>
+                <Property Name="owner" Type="Edm.String" MaxLength="1"/>
+                <Property Name="own_nam" Type="Edm.String" MaxLength="30"/>
+                <Property Name="own_sur" Type="Edm.String" MaxLength="30"/>
+                <Property Name="ownaddr" Type="Edm.String" MaxLength="100"/>
+                <Property Name="owntel" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="NIGA_KPI">
+                <Key>
+                    <PropertyRef Name="segnalazione"/>
+                    <PropertyRef Name="begdat"/>
+                    <PropertyRef Name="enddat"/>
+                </Key>
+                <Property Name="segnalazione" Type="Edm.String" MaxLength="11" Nullable="false"/>
+                <Property Name="evdat" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="zona" Type="Edm.String" MaxLength="4"/>
+                <Property Name="status" Type="Edm.String" MaxLength="4"/>
+                <Property Name="gravity" Type="Edm.String" MaxLength="4"/>
+                <Property Name="who" Type="Edm.String" MaxLength="1"/>
+                <Property Name="not_rec" Type="Edm.String" MaxLength="1"/>
+                <Property Name="risk" Type="Edm.String" MaxLength="3"/>
+                <Property Name="begdat" Type="Edm.DateTime" Nullable="false" sap:display-format="Date"/>
+                <Property Name="enddat" Type="Edm.DateTime" Nullable="false" sap:display-format="Date"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+            </EntityType>
+            <EntityType Name="REPORT_AZIONI">
+                <Key>
+                    <PropertyRef Name="REPAZ_ID_AZIONE"/>
+                    <PropertyRef Name="REPAZ_IDCAUSA"/>
+                </Key>
+                <Property Name="REPAZ_ID_AZIONE" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="REPAZ_IDCAUSA" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="REPAZ_SEGNALAZIONE" Type="Edm.String" MaxLength="11"/>
+                <Property Name="REPAZ_COD_TYPE" Type="Edm.String" MaxLength="2"/>
+                <Property Name="REPAZ_CRNAM" Type="Edm.String" MaxLength="255"/>
+                <Property Name="REPAZ_SEGN_TYPE" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPAZ_ACT_TYPE" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPAZ_ACT_SUBTYPE" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPAZ_RESP_MAT" Type="Edm.String" MaxLength="15"/>
+                <Property Name="REPAZ_RESPNOME" Type="Edm.String" MaxLength="30"/>
+                <Property Name="REPAZ_DATA_ATTUAZIONE" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPAZ_RESPCOGNOME" Type="Edm.String" MaxLength="30"/>
+                <Property Name="REPAZ_RESP" Type="Edm.String" MaxLength="50"/>
+                <Property Name="REPAZ_DATE" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPAZ_AZSTAT" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPAZ_LANGU" Type="Edm.String" MaxLength="4"/>
+                <Property Name="REPAZ_DESCR" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPAZ_TICKET_QST" Type="Edm.String" MaxLength="20"/>
+                <Property Name="REPAZ_RCA1" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPAZ_RCA2" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPAZ_RCA3" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPAZ_TICKET_CMD" Type="Edm.String" MaxLength="20"/>
+                <Property Name="REPAZ_CAUSA_DESCR" Type="Edm.String" MaxLength="1000"/>
+            </EntityType>
+            <EntityType Name="REPORT_CODE">
+                <Key>
+                    <PropertyRef Name="REPINJ_SEGNALAZIONE"/>
+                </Key>
+                <Property Name="REPINJ_SEGNALAZIONE" Type="Edm.String" MaxLength="11" Nullable="false"/>
+                <Property Name="REPINJ_EVDAT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPINJ_STATUS" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_WHO" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_LANGU" Type="Edm.String" MaxLength="4"/>
+                <Property Name="REPINJ_GRAVITY" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_NOT_REC" Type="Edm.String" MaxLength="1"/>
+                <Property Name="REPINJ_CAUSE1" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_CAUSE2" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_BEGDAT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPINJ_FIRSTEND" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPINJ_ENDDAT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPINJ_PROGN" Type="Edm.Int32"/>
+                <Property Name="REPINJ_AREA" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_ZONA" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_IMP_NAM" Type="Edm.String" MaxLength="100"/>
+                <Property Name="REPINJ_IMP_NR" Type="Edm.String" MaxLength="10"/>
+                <Property Name="REPINJ_KONT" Type="Edm.String" MaxLength="10"/>
+                <Property Name="REPINJ_EVDESC" Type="Edm.String" MaxLength="2000"/>
+                <Property Name="REPINJ_ROL_NAM" Type="Edm.String" MaxLength="30"/>
+                <Property Name="REPINJ_ROL_SUR" Type="Edm.String" MaxLength="30"/>
+                <Property Name="REPINJ_INJURED" Type="Edm.String" MaxLength="100"/>
+                <Property Name="REPINJ_CONSDESC" Type="Edm.String" MaxLength="500"/>
+                <Property Name="REPINJ_REJ_INAIL" Type="Edm.String" MaxLength="1"/>
+                <Property Name="REPINJ_WORKPLACE" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_SITE1" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_WORKTYPE" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_RISK" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_COMMACC" Type="Edm.String" MaxLength="1"/>
+                <Property Name="REPINJ_SITETYPE" Type="Edm.String" MaxLength="3"/>
+            </EntityType>
+            <EntityType Name="REPORT_INJ">
+                <Key>
+                    <PropertyRef Name="REPINJ_SEGNALAZIONE"/>
+                    <PropertyRef Name="REPINJ_IDCAUSA"/>
+                </Key>
+                <Property Name="REPINJ_SEGNALAZIONE" Type="Edm.String" MaxLength="11" Nullable="false"/>
+                <Property Name="REPINJ_IDCAUSA" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="REPINJ_EVDAT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPINJ_STATUS" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_WHO" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_GRAVITY" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_NOT_REC" Type="Edm.String" MaxLength="1"/>
+                <Property Name="REPINJ_CAUSE1" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_CAUSE2" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_BEGDAT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPINJ_FIRSTEND" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPINJ_ENDDAT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPINJ_PROGN" Type="Edm.Int32"/>
+                <Property Name="REPINJ_AREA" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_ZONA" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_IMPNAM" Type="Edm.String" MaxLength="100"/>
+                <Property Name="REPINJ_IMP_NR" Type="Edm.String" MaxLength="10"/>
+                <Property Name="REPINJ_KONT" Type="Edm.String" MaxLength="10"/>
+                <Property Name="REPINJ_EVDESC" Type="Edm.String" MaxLength="2000"/>
+                <Property Name="REPINJ_ROL_NAM" Type="Edm.String" MaxLength="30"/>
+                <Property Name="REPINJ_ROL_SUR" Type="Edm.String" MaxLength="30"/>
+                <Property Name="REPINJ_CONSDESC" Type="Edm.String" MaxLength="500"/>
+                <Property Name="REPINJ_WORKPLACE" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_SITE1" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_WORKTYPE" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_RISK" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_RCA1" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_RCA2" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_RCA3" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_COMMACC" Type="Edm.String" MaxLength="1"/>
+                <Property Name="REPINJ_SITETYPE" Type="Edm.String" MaxLength="3"/>
+            </EntityType>
+            <EntityType Name="REPORT_INJ2">
+                <Key>
+                    <PropertyRef Name="REPINJ_SEGNALAZIONE"/>
+                    <PropertyRef Name="REPINJ_ID"/>
+                </Key>
+                <Property Name="REPINJ_SEGNALAZIONE" Type="Edm.String" MaxLength="11" Nullable="false"/>
+                <Property Name="REPINJ_ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="REPINJ_EVDAT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPINJ_STATUS" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_WHO" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_LANGU" Type="Edm.String" MaxLength="4"/>
+                <Property Name="REPINJ_GRAVITY" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_NOT_REC" Type="Edm.String" MaxLength="1"/>
+                <Property Name="REPINJ_CAUSE1" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_CAUSE2" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_BEGDAT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPINJ_FIRSTEND" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPINJ_ENDDAT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPINJ_PROGN" Type="Edm.Int32"/>
+                <Property Name="REPINJ_REJ_INAIL" Type="Edm.String" MaxLength="1"/>
+                <Property Name="DECLASS" Type="Edm.String" MaxLength="1"/>
+                <Property Name="REPINJ_AREA" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_ZONA" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_IMP_NAM" Type="Edm.String" MaxLength="100"/>
+                <Property Name="REPINJ_IMP_NR" Type="Edm.String" MaxLength="10"/>
+                <Property Name="REPINJ_KONT" Type="Edm.String" MaxLength="10"/>
+                <Property Name="REPINJ_EVDESC" Type="Edm.String" MaxLength="2000"/>
+                <Property Name="REPINJ_EXCLUSIONCAUSE" Type="Edm.String"/>
+                <Property Name="REPINJ_ROL_NAM" Type="Edm.String" MaxLength="30"/>
+                <Property Name="REPINJ_ROL_SUR" Type="Edm.String" MaxLength="30"/>
+                <Property Name="REPINJ_INJURED" Type="Edm.String" MaxLength="100"/>
+                <Property Name="REPINJ_GENDER" Type="Edm.String" MaxLength="2"/>
+                <Property Name="REPINJ_NATIO" Type="Edm.String" MaxLength="5"/>
+                <Property Name="REPINJ_AGE" Type="Edm.String" MaxLength="3"/>
+                <Property Name="REPINJ_CONSDESC" Type="Edm.String" MaxLength="500"/>
+                <Property Name="REPINJ_WORKPLACE" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_SITE1" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_WORKTYPE" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_RISK" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="REPINJ_ABS_DAYS" Type="Edm.Int32"/>
+                <Property Name="REPINJ_COMMACC" Type="Edm.String" MaxLength="1"/>
+                <Property Name="REPINJ_SITETYPE" Type="Edm.String" MaxLength="3"/>
+                <Property Name="REPINJ_RLDATE" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPINJ_REPGDA" Type="Edm.String" MaxLength="3"/>
+                <Property Name="REPINJ_GDATYPE" Type="Edm.String" MaxLength="1"/>
+                <Property Name="REPINJ_NREPGDA" Type="Edm.String" MaxLength="20"/>
+                <Property Name="REPINJ_COORDINATORE" Type="Edm.String" MaxLength="100"/>
+                <Property Name="REPINJ_TOTALACT" Type="Edm.Int32"/>
+                <Property Name="REPINJ_COMPLETEDACT" Type="Edm.Int32"/>
+                <Property Name="REPINJ_CURRENTACT" Type="Edm.Int32"/>
+                <Property Name="REPINJ_EXPIREDACT" Type="Edm.Int32"/>
+                <Property Name="REPINJ_INJDATESYSTEM" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPINJ_INJDATEREGISTER" Type="Edm.DateTimeOffset" Precision="7"/>
+            </EntityType>
+            <EntityType Name="REPORT_INJ_MINMAX">
+                <Key>
+                    <PropertyRef Name="REPINJ_ID"/>
+                </Key>
+                <Property Name="REPINJ_ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="REPINJ_BEGDAT" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPINJ_FIRSTEND" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="REPINJ_ENDDAT" Type="Edm.DateTime" sap:display-format="Date"/>
+            </EntityType>
+            <EntityType Name="SafetyWorkarea">
+                <Key>
+                    <PropertyRef Name="wa"/>
+                    <PropertyRef Name="group_p"/>
+                    <PropertyRef Name="langu"/>
+                    <PropertyRef Name="level"/>
+                    <PropertyRef Name="node_up"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="wa" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="group_p" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="langu" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="level" Type="Edm.String" MaxLength="3" Nullable="false"/>
+                <Property Name="node_up" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="text" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="cenel" Type="Edm.String" MaxLength="25"/>
+                <Property Name="uosap" Type="Edm.String" MaxLength="8"/>
+                <Property Name="active" Type="Edm.String" MaxLength="1"/>
+            </EntityType>
+            <EntityType Name="TimelineAnalisys">
+                <Key>
+                    <PropertyRef Name="idgda"/>
+                    <PropertyRef Name="idtl"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="idgda" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="idtl" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="segnalazione" Type="Edm.String" MaxLength="11"/>
+                <Property Name="date" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="time" Type="Edm.Time"/>
+                <Property Name="seqnr" Type="Edm.Int32"/>
+                <Property Name="evdesc" Type="Edm.String" MaxLength="200"/>
+                <Property Name="classi" Type="Edm.String" MaxLength="2"/>
+                <Property Name="note" Type="Edm.String" MaxLength="200"/>
+            </EntityType>
+            <EntityType Name="ViewPerAnnoInj">
+                <Key>
+                    <PropertyRef Name="annoev"/>
+                </Key>
+                <Property Name="numNM" Type="Edm.Int32"/>
+                <Property Name="annoev" Type="Edm.String" MaxLength="4" Nullable="false"/>
+            </EntityType>
+            <Association Name="Accidents_Codelists">
+                <End Role="Accidents" Type="CatalogAccidents.Accidents" Multiplicity="*"/>
+                <End Role="Codelists" Type="CatalogAccidents.Codelists" Multiplicity="*"/>
+            </Association>
+            <Association Name="Accidents_SafetyWorkarea">
+                <End Role="Accidents" Type="CatalogAccidents.Accidents" Multiplicity="*"/>
+                <End Role="SafetyWorkarea" Type="CatalogAccidents.SafetyWorkarea" Multiplicity="*"/>
+            </Association>
+            <Annotations Target="CatalogAccidents.AZIONI_TEXT/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.AZIONI_TEXT/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.EntityContainer/Absences" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Absences/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Absences/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Absences/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Absences/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.EntityContainer/AccidentAnalisys" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.AccidentAnalisys/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.AccidentAnalisys/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.AccidentAnalisys/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.AccidentAnalisys/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.EntityContainer/AccidentChangelog" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.AccidentChangelog/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.AccidentChangelog/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.AccidentChangelog/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.AccidentChangelog/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.EntityContainer/AccidentWorkInfo" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.AccidentWorkInfo/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.AccidentWorkInfo/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.AccidentWorkInfo/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.AccidentWorkInfo/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.EntityContainer/Accidents" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/segnalazione" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>idincident}"/>
+                <Annotation Term="Core.Description" String="{i18n>idincidentdescr}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/app" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>mobileflag}"/>
+                <Annotation Term="Core.Description" String="{i18n>mobileflagdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/who" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>injuredtype}"/>
+                <Annotation Term="Core.Description" String="{i18n>injuredtypedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/status" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>accidentstatus}"/>
+                <Annotation Term="Core.Description" String="{i18n>accstatusdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/bukrs" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>companycode}"/>
+                <Annotation Term="Core.Description" String="{i18n>companycodedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/team" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>team}"/>
+                <Annotation Term="Core.Description" String="{i18n>teamdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/taskforce" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>taskforce}"/>
+                <Annotation Term="Core.Description" String="{i18n>taskforcedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/kont" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>contractref}"/>
+                <Annotation Term="Core.Description" String="{i18n>contractrefdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/lcl" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>lclref}"/>
+                <Annotation Term="Core.Description" String="{i18n>lclrefdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/ticket_agisci" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ticketref}"/>
+                <Annotation Term="Core.Description" String="{i18n>ticketrefdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/site1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>site1}"/>
+                <Annotation Term="Core.Description" String="{i18n>site1desc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/site2" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>site2}"/>
+                <Annotation Term="Core.Description" String="{i18n>site2desc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/workplace" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>workplace}"/>
+                <Annotation Term="Core.Description" String="{i18n>workplacedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/wheredesc" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>wheredesc}"/>
+                <Annotation Term="Core.Description" String="{i18n>wheredescdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/area" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>departmentref}"/>
+                <Annotation Term="Core.Description" String="{i18n>deptrefdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/zona" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>branchdeptref}"/>
+                <Annotation Term="Core.Description" String="{i18n>branchdeptdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/unop" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>operationalunitref}"/>
+                <Annotation Term="Core.Description" String="{i18n>operunitdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/geolon" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>geolon}"/>
+                <Annotation Term="Core.Description" String="{i18n>geolondesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/geolat" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>geolat}"/>
+                <Annotation Term="Core.Description" String="{i18n>geolatdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/country" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>country}"/>
+                <Annotation Term="Core.Description" String="{i18n>countrydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/region" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>region}"/>
+                <Annotation Term="Core.Description" String="{i18n>regiondesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/province" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>province}"/>
+                <Annotation Term="Core.Description" String="{i18n>provincedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/city" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>city}"/>
+                <Annotation Term="Core.Description" String="{i18n>citydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/local" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>local}"/>
+                <Annotation Term="Core.Description" String="{i18n>localdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/street" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>street}"/>
+                <Annotation Term="Core.Description" String="{i18n>streetdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/evdat" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>evdat}"/>
+                <Annotation Term="Core.Description" String="{i18n>evdatdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/evtim" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>evtim}"/>
+                <Annotation Term="Core.Description" String="{i18n>evtimsdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/segdat" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>segdat}"/>
+                <Annotation Term="Core.Description" String="{i18n>segdatdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/leadat" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>leavedate}"/>
+                <Annotation Term="Core.Description" String="{i18n>totallostdaysdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/leatim" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>totallostdays}"/>
+                <Annotation Term="Core.Description" String="{i18n>leavedatedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/hours" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>hoursincebegin}"/>
+                <Annotation Term="Core.Description" String="{i18n>hoursincebegindesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/shift" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>shift}"/>
+                <Annotation Term="Core.Description" String="{i18n>shiftdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/night" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>nihtshift}"/>
+                <Annotation Term="Core.Description" String="{i18n>nihtshiftdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/avail" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>avail}"/>
+                <Annotation Term="Core.Description" String="{i18n>availdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/prework" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>prework}"/>
+                <Annotation Term="Core.Description" String="{i18n>preworkdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/evdesc" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>evdesc}"/>
+                <Annotation Term="Core.Description" String="{i18n>evdescdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/worktype" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>worktype}"/>
+                <Annotation Term="Core.Description" String="{i18n>worktypedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/workact" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>workact}"/>
+                <Annotation Term="Core.Description" String="{i18n>workactdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/actdesc" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>actdesc}"/>
+                <Annotation Term="Core.Description" String="{i18n>actdescdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/workdesc" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>workdesc}"/>
+                <Annotation Term="Core.Description" String="{i18n>workdescdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/usualwork" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>usualwork}"/>
+                <Annotation Term="Core.Description" String="{i18n>usualworkdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/hapdesc" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>hapdesc}"/>
+                <Annotation Term="Core.Description" String="{i18n>hapdescdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/dlthere" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>dlthere}"/>
+                <Annotation Term="Core.Description" String="{i18n>dltheredesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/truth" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>truth}"/>
+                <Annotation Term="Core.Description" String="{i18n>truthdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/truth_text" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>truth_text}"/>
+                <Annotation Term="Core.Description" String="{i18n>truth_textdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/consdesc" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>consdesc}"/>
+                <Annotation Term="Core.Description" String="{i18n>consdescdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/death" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>death}"/>
+                <Annotation Term="Core.Description" String="{i18n>deathdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/deadate" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>deadate}"/>
+                <Annotation Term="Core.Description" String="{i18n>deadatedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/height" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>height}"/>
+                <Annotation Term="Core.Description" String="{i18n>heightdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/dearisk" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>dearisk}"/>
+                <Annotation Term="Core.Description" String="{i18n>deariskdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/disability" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>disability}"/>
+                <Annotation Term="Core.Description" String="{i18n>disabilitydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/recap" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>recap}"/>
+                <Annotation Term="Core.Description" String="{i18n>recapdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/diagn" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>diagn}"/>
+                <Annotation Term="Core.Description" String="{i18n>diagndesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/progn" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>accfirtsprognosysdays}"/>
+                <Annotation Term="Core.Description" String="{i18n>accfirtsprognosysdaysdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/gravity" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>incidentseverity}"/>
+                <Annotation Term="Core.Description" String="{i18n>incidentseveritydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/cause1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>cause1}"/>
+                <Annotation Term="Core.Description" String="{i18n>cause1desc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/cause2" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>cause2}"/>
+                <Annotation Term="Core.Description" String="{i18n>cause2desc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/cause3" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>cause3}"/>
+                <Annotation Term="Core.Description" String="{i18n>cause3desc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/risk" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>risk}"/>
+                <Annotation Term="Core.Description" String="{i18n>riskdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/anno" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>anno}"/>
+                <Annotation Term="Core.Description" String="{i18n>annodesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/annoev" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>annoev}"/>
+                <Annotation Term="Core.Description" String="{i18n>annoevdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/category" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>incidentcategory}"/>
+                <Annotation Term="Core.Description" String="{i18n>incidentcatdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/not_rec" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>recordability}"/>
+                <Annotation Term="Core.Description" String="{i18n>recordabilitydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/relapse" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>relapse}"/>
+                <Annotation Term="Core.Description" String="{i18n>relapsedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/rej_inail" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>rej_inail}"/>
+                <Annotation Term="Core.Description" String="{i18n>rej_inaildesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Accidents/declass" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>declass}"/>
+                <Annotation Term="Core.Description" String="{i18n>declassdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.EntityContainer/Actions" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Actions/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Actions/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Actions/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Actions/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/idIncident" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>idincident}"/>
+                <Annotation Term="Core.Description" String="{i18n>idincidentdescr}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/incidentTimestamp" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/incidentLocationGeolon" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>geolon}"/>
+                <Annotation Term="Core.Description" String="{i18n>geolondesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/incidentLocationGeolat" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>geolat}"/>
+                <Annotation Term="Core.Description" String="{i18n>geolatdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/incidentLocationCountry" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>country}"/>
+                <Annotation Term="Core.Description" String="{i18n>countrydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/incidentLocationRegion" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>region}"/>
+                <Annotation Term="Core.Description" String="{i18n>regiondesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/incidentLocationProvince" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>province}"/>
+                <Annotation Term="Core.Description" String="{i18n>provincedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/incidentLocationCity" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>city}"/>
+                <Annotation Term="Core.Description" String="{i18n>citydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/incidentLocationLocal" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>local}"/>
+                <Annotation Term="Core.Description" String="{i18n>localdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/incidentContext" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/injuredType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/activityTypeDescription" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>workact}"/>
+                <Annotation Term="Core.Description" String="{i18n>workactdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/idContract" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/ContractorName" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/ContractorCUI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/idContractorEmployeeLCL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>lclref}"/>
+                <Annotation Term="Core.Description" String="{i18n>lclrefdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/accidentSeverity" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/accidentRecordability" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/incidentStatus" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/firstDayOut" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/lastDayOut" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/accidentTotalLostDays" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>accfirtsprognosysdays}"/>
+                <Annotation Term="Core.Description" String="{i18n>accfirtsprognosysdaysdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/incidentDescription" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>evdesc}"/>
+                <Annotation Term="Core.Description" String="{i18n>evdescdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/incidentNotes" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>recap}"/>
+                <Annotation Term="Core.Description" String="{i18n>recapdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/orgUnitCode2" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>operationalunitref}"/>
+                <Annotation Term="Core.Description" String="{i18n>operunitdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/EVDAT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>evdat}"/>
+                <Annotation Term="Core.Description" String="{i18n>evdatdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/CATEGORY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>incidentcategory}"/>
+                <Annotation Term="Core.Description" String="{i18n>incidentcatdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/GRAVITY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>incidentseverity}"/>
+                <Annotation Term="Core.Description" String="{i18n>incidentseveritydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/DIAGN" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>diagn}"/>
+                <Annotation Term="Core.Description" String="{i18n>diagndesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Annex3_accident/DiagMedInfo" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>consdesc}"/>
+                <Annotation Term="Core.Description" String="{i18n>consdescdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.EntityContainer/Attachments" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Attachments/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Attachments/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Attachments/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Attachments/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CAUSE_TEXT/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CAUSE_TEXT/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.EntityContainer/Causes" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Causes/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Causes/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Causes/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Causes/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.EntityContainer/CausesActionLink" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CausesActionLink/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CausesActionLink/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CausesActionLink/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CausesActionLink/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.ChangeGravityGraph/CASE_GRAVITY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.ChangeGravityGraph/gravity" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>incidentseverity}"/>
+                <Annotation Term="Core.Description" String="{i18n>incidentseveritydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.ChangeGravityGraph/area" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>departmentref}"/>
+                <Annotation Term="Core.Description" String="{i18n>deptrefdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.ChangeGravityGraph/who" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>injuredtype}"/>
+                <Annotation Term="Core.Description" String="{i18n>injuredtypedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.ChangeGravityGraph/annoev" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>annoev}"/>
+                <Annotation Term="Core.Description" String="{i18n>annoevdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.EntityContainer/Codelists" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Codelists/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Codelists/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Codelists/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Codelists/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CountGravityGraph/area" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>departmentref}"/>
+                <Annotation Term="Core.Description" String="{i18n>deptrefdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CountGravityGraph/who" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>injuredtype}"/>
+                <Annotation Term="Core.Description" String="{i18n>injuredtypedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CountGravityGraph/CASE_GRAVITY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CountGravityGraph/annoev" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>annoev}"/>
+                <Annotation Term="Core.Description" String="{i18n>annoevdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CountGravityGraph/TOT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CountGravityPerAnnoGraph/area" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>departmentref}"/>
+                <Annotation Term="Core.Description" String="{i18n>deptrefdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CountGravityPerAnnoGraph/who" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>injuredtype}"/>
+                <Annotation Term="Core.Description" String="{i18n>injuredtypedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CountGravityPerAnnoGraph/anno" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>anno}"/>
+                <Annotation Term="Core.Description" String="{i18n>annodesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CountGravityPerAnnoGraph/TOT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CountPerAreaMInj/annoev" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>annoev}"/>
+                <Annotation Term="Core.Description" String="{i18n>annoevdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CountPerAreaMInj/area" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>departmentref}"/>
+                <Annotation Term="Core.Description" String="{i18n>deptrefdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.CountPerAreaMInj/countInj" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/idIncident" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>idincident}"/>
+                <Annotation Term="Core.Description" String="{i18n>idincidentdescr}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/incidentTimestamp" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/incidentLocationGeolon" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>geolon}"/>
+                <Annotation Term="Core.Description" String="{i18n>geolondesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/incidentLocationGeolat" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>geolat}"/>
+                <Annotation Term="Core.Description" String="{i18n>geolatdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/incidentLocationCountry" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>country}"/>
+                <Annotation Term="Core.Description" String="{i18n>countrydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/incidentLocationRegion" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>region}"/>
+                <Annotation Term="Core.Description" String="{i18n>regiondesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/incidentLocationProvince" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>province}"/>
+                <Annotation Term="Core.Description" String="{i18n>provincedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/incidentLocationCity" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>city}"/>
+                <Annotation Term="Core.Description" String="{i18n>citydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/incidentLocationLocal" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>local}"/>
+                <Annotation Term="Core.Description" String="{i18n>localdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/incidentContext" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/injuredType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/idActivityType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>worktype}"/>
+                <Annotation Term="Core.Description" String="{i18n>worktypedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/activityTypeDescription" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>workact}"/>
+                <Annotation Term="Core.Description" String="{i18n>workactdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/idContract" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>contractref}"/>
+                <Annotation Term="Core.Description" String="{i18n>contractrefdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/idContractorEmployeeLCL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>lclref}"/>
+                <Annotation Term="Core.Description" String="{i18n>lclrefdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/idPlant" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>site1}"/>
+                <Annotation Term="Core.Description" String="{i18n>site1desc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/incidentCategory" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/accidentSeverity" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/accidentRecordability" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/incidentType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>cause1}"/>
+                <Annotation Term="Core.Description" String="{i18n>cause1desc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/incidentSubType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>cause2}"/>
+                <Annotation Term="Core.Description" String="{i18n>cause2desc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/incidentStatus" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/firstDayOut" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/lastDayOut" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/accidentTotalLostDays" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>accfirtsprognosysdays}"/>
+                <Annotation Term="Core.Description" String="{i18n>accfirtsprognosysdaysdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/incidentDescription" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>evdesc}"/>
+                <Annotation Term="Core.Description" String="{i18n>evdescdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/incidentNotes" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>recap}"/>
+                <Annotation Term="Core.Description" String="{i18n>recapdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.HS_ACCIDENT/orgUnitCode2" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>operationalunitref}"/>
+                <Annotation Term="Core.Description" String="{i18n>operunitdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.INJ_List/SEGNALAZIONE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>idincident}"/>
+                <Annotation Term="Core.Description" String="{i18n>idincidentdescr}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.INJ_List/EVDAT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>evdat}"/>
+                <Annotation Term="Core.Description" String="{i18n>evdatdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.INJ_List/STATUS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>accidentstatus}"/>
+                <Annotation Term="Core.Description" String="{i18n>accstatusdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.INJ_List/WHO" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>injuredtype}"/>
+                <Annotation Term="Core.Description" String="{i18n>injuredtypedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.INJ_List/GRAVITY" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>incidentseverity}"/>
+                <Annotation Term="Core.Description" String="{i18n>incidentseveritydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.INJ_List/BUKRS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>companycode}"/>
+                <Annotation Term="Core.Description" String="{i18n>companycodedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.INJ_List/AREA" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>departmentref}"/>
+                <Annotation Term="Core.Description" String="{i18n>deptrefdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.INJ_List/zona" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>branchdeptref}"/>
+                <Annotation Term="Core.Description" String="{i18n>branchdeptdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.INJ_List/UNOP" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>operationalunitref}"/>
+                <Annotation Term="Core.Description" String="{i18n>operunitdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.INJ_List/NOT_REC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>recordability}"/>
+                <Annotation Term="Core.Description" String="{i18n>recordabilitydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.INJ_List/DECLASS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>declass}"/>
+                <Annotation Term="Core.Description" String="{i18n>declassdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.INJ_List/REJ_INAIL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>rej_inail}"/>
+                <Annotation Term="Core.Description" String="{i18n>rej_inaildesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.INJ_List/CAUSE1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>cause1}"/>
+                <Annotation Term="Core.Description" String="{i18n>cause1desc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.INJ_List/PROGN" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>accfirtsprognosysdays}"/>
+                <Annotation Term="Core.Description" String="{i18n>accfirtsprognosysdaysdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.INJ_List/KONT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>contractref}"/>
+                <Annotation Term="Core.Description" String="{i18n>contractrefdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.INJ_List/EVDESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>evdesc}"/>
+                <Annotation Term="Core.Description" String="{i18n>evdescdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.INJ_List/CONSDESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>consdesc}"/>
+                <Annotation Term="Core.Description" String="{i18n>consdescdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.EntityContainer/Injuries" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Injuries/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Injuries/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Injuries/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.Injuries/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.EntityContainer/InvolvedPeople" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.InvolvedPeople/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.InvolvedPeople/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.InvolvedPeople/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.InvolvedPeople/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.EntityContainer/InvolvedVeichles" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.InvolvedVeichles/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.InvolvedVeichles/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.InvolvedVeichles/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.InvolvedVeichles/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.NIGA_KPI/segnalazione" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>idincident}"/>
+                <Annotation Term="Core.Description" String="{i18n>idincidentdescr}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.NIGA_KPI/evdat" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>evdat}"/>
+                <Annotation Term="Core.Description" String="{i18n>evdatdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.NIGA_KPI/zona" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>branchdeptref}"/>
+                <Annotation Term="Core.Description" String="{i18n>branchdeptdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.NIGA_KPI/status" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>accidentstatus}"/>
+                <Annotation Term="Core.Description" String="{i18n>accstatusdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.NIGA_KPI/gravity" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>incidentseverity}"/>
+                <Annotation Term="Core.Description" String="{i18n>incidentseveritydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.NIGA_KPI/who" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>injuredtype}"/>
+                <Annotation Term="Core.Description" String="{i18n>injuredtypedesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.NIGA_KPI/not_rec" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>recordability}"/>
+                <Annotation Term="Core.Description" String="{i18n>recordabilitydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.NIGA_KPI/risk" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>risk}"/>
+                <Annotation Term="Core.Description" String="{i18n>riskdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.NIGA_KPI/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_AZIONI/REPAZ_IDCAUSA" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_AZIONI/REPAZ_CRNAM" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_AZIONI/REPAZ_RESP" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_CODE/REPINJ_SEGNALAZIONE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>idincident}"/>
+                <Annotation Term="Core.Description" String="{i18n>idincidentdescr}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_CODE/REPINJ_EVDAT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>evdat}"/>
+                <Annotation Term="Core.Description" String="{i18n>evdatdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_CODE/REPINJ_NOT_REC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>recordability}"/>
+                <Annotation Term="Core.Description" String="{i18n>recordabilitydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_CODE/REPINJ_BEGDAT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_CODE/REPINJ_FIRSTEND" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_CODE/REPINJ_ENDDAT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_CODE/REPINJ_PROGN" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>accfirtsprognosysdays}"/>
+                <Annotation Term="Core.Description" String="{i18n>accfirtsprognosysdaysdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_CODE/REPINJ_KONT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>contractref}"/>
+                <Annotation Term="Core.Description" String="{i18n>contractrefdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_CODE/REPINJ_EVDESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>evdesc}"/>
+                <Annotation Term="Core.Description" String="{i18n>evdescdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_CODE/REPINJ_INJURED" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_CODE/REPINJ_CONSDESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>consdesc}"/>
+                <Annotation Term="Core.Description" String="{i18n>consdescdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_CODE/REPINJ_REJ_INAIL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>rej_inail}"/>
+                <Annotation Term="Core.Description" String="{i18n>rej_inaildesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_CODE/REPINJ_COMMACC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_CODE/REPINJ_SITETYPE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ/REPINJ_SEGNALAZIONE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>idincident}"/>
+                <Annotation Term="Core.Description" String="{i18n>idincidentdescr}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ/REPINJ_IDCAUSA" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ/REPINJ_EVDAT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>evdat}"/>
+                <Annotation Term="Core.Description" String="{i18n>evdatdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ/REPINJ_NOT_REC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>recordability}"/>
+                <Annotation Term="Core.Description" String="{i18n>recordabilitydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ/REPINJ_BEGDAT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ/REPINJ_FIRSTEND" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ/REPINJ_ENDDAT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ/REPINJ_PROGN" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>accfirtsprognosysdays}"/>
+                <Annotation Term="Core.Description" String="{i18n>accfirtsprognosysdaysdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ/REPINJ_KONT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>contractref}"/>
+                <Annotation Term="Core.Description" String="{i18n>contractrefdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ/REPINJ_EVDESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>evdesc}"/>
+                <Annotation Term="Core.Description" String="{i18n>evdescdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ/REPINJ_CONSDESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>consdesc}"/>
+                <Annotation Term="Core.Description" String="{i18n>consdescdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ/REPINJ_COMMACC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ/REPINJ_SITETYPE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_SEGNALAZIONE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>idincident}"/>
+                <Annotation Term="Core.Description" String="{i18n>idincidentdescr}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_EVDAT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>evdat}"/>
+                <Annotation Term="Core.Description" String="{i18n>evdatdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_NOT_REC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>recordability}"/>
+                <Annotation Term="Core.Description" String="{i18n>recordabilitydesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_BEGDAT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_FIRSTEND" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_ENDDAT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_PROGN" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_REJ_INAIL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>rej_inail}"/>
+                <Annotation Term="Core.Description" String="{i18n>rej_inaildesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/DECLASS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>declass}"/>
+                <Annotation Term="Core.Description" String="{i18n>declassdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_KONT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>contractref}"/>
+                <Annotation Term="Core.Description" String="{i18n>contractrefdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_EVDESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>evdesc}"/>
+                <Annotation Term="Core.Description" String="{i18n>evdescdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_INJURED" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_CONSDESC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>consdesc}"/>
+                <Annotation Term="Core.Description" String="{i18n>consdescdesc}"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_ABS_DAYS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_COMMACC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_SITETYPE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_REPGDA" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_COORDINATORE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ2/REPINJ_INJDATEREGISTER" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ_MINMAX/REPINJ_BEGDAT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ_MINMAX/REPINJ_FIRSTEND" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.REPORT_INJ_MINMAX/REPINJ_ENDDAT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.EntityContainer/SafetyWorkarea" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.SafetyWorkarea/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.SafetyWorkarea/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.SafetyWorkarea/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.SafetyWorkarea/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.EntityContainer/TimelineAnalisys" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.TimelineAnalisys/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.TimelineAnalisys/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.TimelineAnalisys/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.TimelineAnalisys/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.ViewPerAnnoInj/numNM" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogAccidents.ViewPerAnnoInj/annoev" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Label" String="{i18n>annoev}"/>
+                <Annotation Term="Core.Description" String="{i18n>annoevdesc}"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

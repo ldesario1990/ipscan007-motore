@@ -50,8 +50,8 @@ import vdm.namespaces.inscaninfortuni.Storico_Infortuni;
 import vdm.services.DefaultInSCANInfortuniService;
 
 // MICROSERVIZIO DI AIDA
-import vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENT;
-import vdm.services.DefaultInIPDAIDANearmissInfortuniService;
+import vdm.namespaces.inipdaidaaccidents.HS_ACCIDENT;
+import vdm.services.DefaultInIPDAIDAAccidentsService;
 
 // MICROSERVIZIO COEFFICIENTI CORRETTIVI
 import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI;
@@ -100,7 +100,7 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 		DefaultInSCANInfortuniService servizioInfortuni = new DefaultInSCANInfortuniService();
 
 		// dichiarazione del servizio AIDA
-		DefaultInIPDAIDANearmissInfortuniService servizioAida = new DefaultInIPDAIDANearmissInfortuniService();
+		DefaultInIPDAIDAAccidentsService servizioAida = new DefaultInIPDAIDAAccidentsService();
 
 		// ----- LOGICA ESECUTIVA
 
