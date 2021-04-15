@@ -142,28 +142,10 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
                             .or(Coefficienti.ID_COEFF.eq("detectionRateContr")))
                     .filter(Coefficienti.COMPANY_CODE.eq(country))        
 					.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
-                System.out.println("dopo read coeff");
+               
                 } catch (ODataException e) {
-                        e.printStackTrace();
-                          System.out.println("dopo catch read coeff");
-                    
-                }
-                try {
-                    Coefficienti coef = new Coefficienti();
-                    coef.setCompanyCode(country);
-                    coef.setId_Tab("dddd");
-                    coef.setId_Coeff("aaa");
-
-                    	servizioCoefficientiCorrettivi.createCoefficienti(coef)
-								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
-								// .execute(new ErpConfigContext("destinazioneMotore"));
-					
-  System.out.println("dopo creat coeff");
-                } catch (ODataException e) {
-                        e.printStackTrace();
-                          System.out.println("dopo catch coeff");
-                    
-                }
+                        e.printStackTrace();                                   
+                }               					
 		
 	// 2 - Recupero i cantieri appartenenti a quella territorialità
 	

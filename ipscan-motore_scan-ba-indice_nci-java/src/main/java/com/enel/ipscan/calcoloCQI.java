@@ -77,7 +77,7 @@ public class calcoloCQI extends HttpServlet {
 			final List<SoggettiControllati> listaSoggettiControllati = servizioControlli.getAllSoggettiControllati()
 				.filter(SoggettiControllati.SOGGETTO_CONTROLLO.ne(""))
 				.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli")); 
-				// .select().execute(new ErpConfigContext("destinazioneControlli")); 
+				
 		
 			// Per ogni soggetto controllato (IMRPESA)
 			listaSoggettiControllati.forEach( soggettoControllato -> {
@@ -91,7 +91,7 @@ public class calcoloCQI extends HttpServlet {
 						servizioControlli.getAllViewCalcoloCQIperContratto()
 						.filter(ViewCalcoloCQIperContratto.SOGGETTO_CONTROLLO.eq(soggettoControllato.getSoggetto_controllo()))
 						.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
-						// .select().execute(new ErpConfigContext("destinazioneControlli"));
+						
 						
 					regolaritaCQITotale = 0; irregolaritaCQITotale = 0;
 					
@@ -144,13 +144,13 @@ public class calcoloCQI extends HttpServlet {
 							// SALVATAGGIO
 							try {
 								new DefaultInSCANMotoreCalcoloService().createCqiImpresa(cqiImpresaContratto).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
-								// new DefaultInSCANMotoreCalcoloService().createCqiImpresa(cqiImpresaContratto).execute(new ErpConfigContext("destinazioneMotoreDOM"));
+								
 							}
 							// MODIFICA in caso di record esistente
 							catch (Exception e) {
 								try {
 									new DefaultInSCANMotoreCalcoloService().updateCqiImpresa(cqiImpresaContratto).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
-									// new DefaultInSCANMotoreCalcoloService().updateCqiImpresa(cqiImpresaContratto).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+								
 								}
 								catch (ODataException erroreOdata) { }
                             }
@@ -188,12 +188,12 @@ public class calcoloCQI extends HttpServlet {
 					// SALVATAGGIO
 					try {
 						new DefaultInSCANMotoreCalcoloService().createCqiImpresa(cqiImpresaTotale).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
-						// new DefaultInSCANMotoreCalcoloService().createCqiImpresa(cqiImpresaTotale).execute(new ErpConfigContext("destinazioneMotore"));
+						
 					}
 					// MODIFICA
 					catch (Exception e) {
 						new DefaultInSCANMotoreCalcoloService().updateCqiImpresa(cqiImpresaTotale).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
-						// new DefaultInSCANMotoreCalcoloService().updateCqiImpresa(cqiImpresaTotale).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+						
 					}
 					
 					sJobOutput += "Impresa: " + soggettoControllato.getSoggetto_controllo() + " OK \n";
