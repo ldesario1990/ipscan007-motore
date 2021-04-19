@@ -18,6 +18,8 @@ import vdm.namespaces.inscancontrolli.ControlloDaPianificazione;
 import vdm.namespaces.inscancontrolli.ControlloPreChecklist;
 import vdm.namespaces.inscancontrolli.Feedbackpreposto;
 import vdm.namespaces.inscancontrolli.IrregolaritaRisorse;
+import vdm.namespaces.inscancontrolli.JoinPosTemplate;
+import vdm.namespaces.inscancontrolli.JoinTestTempl;
 import vdm.namespaces.inscancontrolli.ListaPreposti;
 import vdm.namespaces.inscancontrolli.ListaUnitaOperative;
 import vdm.namespaces.inscancontrolli.NotaControllo;
@@ -1207,6 +1209,78 @@ public class DefaultInSCANControlliServiceBatchChangeSet
         @Nonnull
         final ControlliDaSboccare controlliDaSboccare) {
         return addRequestDelete(service::deleteControlliDaSboccare, controlliDaSboccare);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANControlliServiceBatchChangeSet createJoinPosTemplate(
+        @Nonnull
+        final JoinPosTemplate joinPosTemplate) {
+        return addRequestCreate(service::createJoinPosTemplate, joinPosTemplate);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANControlliServiceBatchChangeSet updateJoinPosTemplate(
+        @Nonnull
+        final JoinPosTemplate joinPosTemplate) {
+        return addRequestUpdate(service::updateJoinPosTemplate, joinPosTemplate);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANControlliServiceBatchChangeSet deleteJoinPosTemplate(
+        @Nonnull
+        final JoinPosTemplate joinPosTemplate) {
+        return addRequestDelete(service::deleteJoinPosTemplate, joinPosTemplate);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANControlliServiceBatchChangeSet createJoinTestTempl(
+        @Nonnull
+        final JoinTestTempl joinTestTempl) {
+        return addRequestCreate(service::createJoinTestTempl, joinTestTempl);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANControlliServiceBatchChangeSet updateJoinTestTempl(
+        @Nonnull
+        final JoinTestTempl joinTestTempl) {
+        return addRequestUpdate(service::updateJoinTestTempl, joinTestTempl);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InSCANControlliServiceBatchChangeSet deleteJoinTestTempl(
+        @Nonnull
+        final JoinTestTempl joinTestTempl) {
+        return addRequestDelete(service::deleteJoinTestTempl, joinTestTempl);
     }
 
     /**

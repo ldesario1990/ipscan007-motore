@@ -958,6 +958,32 @@ public class ControlloDaPianificazione
      */
     public final static ControlloDaPianificazioneField<String> LCL = new ControlloDaPianificazioneField<String>("lcl");
     /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>QCAN</b></p>
+     * 
+     * @return
+     *     The qCAN contained in this entity.
+     */
+    @SerializedName("QCAN")
+    @JsonProperty("QCAN")
+    @Nullable
+    @ODataField(odataName = "QCAN")
+    private String qCAN;
+    /**
+     * Use with available fluent helpers to apply the <b>QCAN</b> field to query operations.
+     * 
+     */
+    public final static ControlloDaPianificazioneField<String> QCAN = new ControlloDaPianificazioneField<String>("QCAN");
+    /**
+     * Navigation property <b>joinTestTempl</b> for <b>ControlloDaPianificazione</b> to multiple <b>JoinTestTempl</b>.
+     * 
+     */
+    @SerializedName("joinTestTempl")
+    @JsonProperty("joinTestTempl")
+    @ODataField(odataName = "joinTestTempl")
+    @Getter(AccessLevel.NONE)
+    @Setter(AccessLevel.NONE)
+    private List<JoinTestTempl> toJoinTestTempl;
+    /**
      * Navigation property <b>Testata_TemplateAmbiente</b> for <b>ControlloDaPianificazione</b> to multiple <b>Testata_TemplateAmbiente</b>.
      * 
      */
@@ -967,6 +993,11 @@ public class ControlloDaPianificazione
     @Getter(AccessLevel.NONE)
     @Setter(AccessLevel.NONE)
     private List<Testata_TemplateAmbiente> toTestata_TemplateAmbiente;
+    /**
+     * Use with available fluent helpers to apply the <b>joinTestTempl</b> navigation property to query operations.
+     * 
+     */
+    public final static ControlloDaPianificazioneLink<JoinTestTempl> TO_JOIN_TEST_TEMPL = new ControlloDaPianificazioneLink<JoinTestTempl>("joinTestTempl");
     /**
      * Use with available fluent helpers to apply the <b>Testata_TemplateAmbiente</b> navigation property to query operations.
      * 
@@ -1685,6 +1716,19 @@ public class ControlloDaPianificazione
         this.lcl = lcl;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>QCAN</b></p>
+     * 
+     * @param qCAN
+     *     The qCAN to set.
+     */
+    public void setQCAN(
+        @Nullable
+        final String qCAN) {
+        rememberChangedField("QCAN", this.qCAN);
+        this.qCAN = qCAN;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "ControlloDaPianificazione";
@@ -1757,6 +1801,7 @@ public class ControlloDaPianificazione
         values.put("controlloSuGuasto", getControlloSuGuasto());
         values.put("flagIrregolaritaSospeso", getFlagIrregolaritaSospeso());
         values.put("lcl", getLcl());
+        values.put("QCAN", getQCAN());
         return values;
     }
 
@@ -2089,12 +2134,45 @@ public class ControlloDaPianificazione
                     setLcl(((String) value));
                 }
             }
+            if (values.containsKey("QCAN")) {
+                final Object value = values.remove("QCAN");
+                if ((value == null)||(!value.equals(getQCAN()))) {
+                    setQCAN(((String) value));
+                }
+            }
         }
         // structured properties
         {
         }
         // navigation properties
         {
+            if ((values).containsKey("joinTestTempl")) {
+                final Object value = (values).remove("joinTestTempl");
+                if (value instanceof Iterable) {
+                    if (toJoinTestTempl == null) {
+                        toJoinTestTempl = Lists.newArrayList();
+                    } else {
+                        toJoinTestTempl = Lists.newArrayList(toJoinTestTempl);
+                    }
+                    int i = 0;
+                    for (Object item: ((Iterable<?> ) value)) {
+                        if (!(item instanceof Map)) {
+                            continue;
+                        }
+                        JoinTestTempl entity;
+                        if (toJoinTestTempl.size()>i) {
+                            entity = toJoinTestTempl.get(i);
+                        } else {
+                            entity = new JoinTestTempl();
+                            toJoinTestTempl.add(entity);
+                        }
+                        i = (i + 1);
+                        @SuppressWarnings("unchecked")
+                        final Map<String, Object> inputMap = ((Map<String, Object> ) item);
+                        entity.fromMap(inputMap);
+                    }
+                }
+            }
             if ((values).containsKey("Testata_TemplateAmbiente")) {
                 final Object value = (values).remove("Testata_TemplateAmbiente");
                 if (value instanceof Iterable) {
@@ -2214,10 +2292,121 @@ public class ControlloDaPianificazione
     @Override
     protected Map<String, Object> toMapOfNavigationProperties() {
         final Map<String, Object> values = super.toMapOfNavigationProperties();
+        if (toJoinTestTempl!= null) {
+            (values).put("joinTestTempl", toJoinTestTempl);
+        }
         if (toTestata_TemplateAmbiente!= null) {
             (values).put("Testata_TemplateAmbiente", toTestata_TemplateAmbiente);
         }
         return values;
+    }
+
+    /**
+     * Fetches the <b>JoinTestTempl</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>joinTestTempl</b>.
+     * <p>
+     * Please note: This method will not cache or persist the query results.
+     * 
+     * @return
+     *     List containing one or more associated <b>JoinTestTempl</b> entities. If no entities are associated then an empty list is returned. 
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<JoinTestTempl> fetchJoinTestTempl()
+        throws ODataException
+    {
+        final ErpConfigContext erpConfigContext = getErpConfigContext();
+        if (erpConfigContext == null) {
+            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type JoinTestTempl.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
+        }
+        final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
+        odataResourceUrl.append("(");
+        odataResourceUrl.append("companyCode=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(companyCode));
+        odataResourceUrl.append(",id_controllo=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_controllo));
+        odataResourceUrl.append(")/");
+        odataResourceUrl.append("joinTestTempl");
+        final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();
+        final ODataQuery query = builder.build();
+        final ODataQueryResult result = query.execute(erpConfigContext);
+        final List<JoinTestTempl> entityList = result.asList(JoinTestTempl.class);
+        for (JoinTestTempl entity: entityList) {
+            entity.attachToService(getServicePathForFetch(), erpConfigContext);
+        }
+        return entityList;
+    }
+
+    /**
+     * Retrieval of associated <b>JoinTestTempl</b> entities (one to many). This corresponds to the OData navigation property <b>joinTestTempl</b>.
+     * <p>
+     * If the navigation property <b>joinTestTempl</b> of a queried <b>ControlloDaPianificazione</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @return
+     *     List of associated <b>JoinTestTempl</b> entities.
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<JoinTestTempl> getJoinTestTemplOrFetch()
+        throws ODataException
+    {
+        if (toJoinTestTempl == null) {
+            toJoinTestTempl = fetchJoinTestTempl();
+        }
+        return toJoinTestTempl;
+    }
+
+    /**
+     * Retrieval of associated <b>JoinTestTempl</b> entities (one to many). This corresponds to the OData navigation property <b>joinTestTempl</b>.
+     * <p>
+     * If the navigation property for an entity <b>ControlloDaPianificazione</b> has not been resolved yet, this method will <b>not query</b> further information. Instead its <code>Optional</code> result state will be <code>empty</code>.
+     * 
+     * @return
+     *     If the information for navigation property <b>joinTestTempl</b> is already loaded, the result will contain the <b>JoinTestTempl</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
+     */
+    @Nonnull
+    public Optional<List<JoinTestTempl>> getJoinTestTemplIfPresent() {
+        return Optional.ofNullable(toJoinTestTempl);
+    }
+
+    /**
+     * Overwrites the list of associated <b>JoinTestTempl</b> entities for the loaded navigation property <b>joinTestTempl</b>.
+     * <p>
+     * If the navigation property <b>joinTestTempl</b> of a queried <b>ControlloDaPianificazione</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param value
+     *     List of <b>JoinTestTempl</b> entities.
+     */
+    public void setJoinTestTempl(
+        @Nonnull
+        final List<JoinTestTempl> value) {
+        if (toJoinTestTempl == null) {
+            toJoinTestTempl = Lists.newArrayList();
+        }
+        toJoinTestTempl.clear();
+        toJoinTestTempl.addAll(value);
+    }
+
+    /**
+     * Adds elements to the list of associated <b>JoinTestTempl</b> entities. This corresponds to the OData navigation property <b>joinTestTempl</b>.
+     * <p>
+     * If the navigation property <b>joinTestTempl</b> of a queried <b>ControlloDaPianificazione</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param entity
+     *     Array of <b>JoinTestTempl</b> entities.
+     */
+    public void addJoinTestTempl(JoinTestTempl... entity) {
+        if (toJoinTestTempl == null) {
+            toJoinTestTempl = Lists.newArrayList();
+        }
+        toJoinTestTempl.addAll(Lists.newArrayList(entity));
     }
 
     /**
@@ -2335,7 +2524,26 @@ public class ControlloDaPianificazione
      */
     public final static class ControlloDaPianificazioneBuilder {
 
+        private List<JoinTestTempl> toJoinTestTempl = Lists.newArrayList();
         private List<Testata_TemplateAmbiente> toTestata_TemplateAmbiente = Lists.newArrayList();
+
+        private ControlloDaPianificazione.ControlloDaPianificazioneBuilder toJoinTestTempl(final List<JoinTestTempl> value) {
+            toJoinTestTempl.addAll(value);
+            return this;
+        }
+
+        /**
+         * Navigation property <b>joinTestTempl</b> for <b>ControlloDaPianificazione</b> to multiple <b>JoinTestTempl</b>.
+         * 
+         * @param value
+         *     The JoinTestTempls to build this ControlloDaPianificazione with.
+         * @return
+         *     This Builder to allow for a fluent interface.
+         */
+        @Nonnull
+        public ControlloDaPianificazione.ControlloDaPianificazioneBuilder joinTestTempl(JoinTestTempl... value) {
+            return toJoinTestTempl(Lists.newArrayList(value));
+        }
 
         private ControlloDaPianificazione.ControlloDaPianificazioneBuilder toTestata_TemplateAmbiente(final List<Testata_TemplateAmbiente> value) {
             toTestata_TemplateAmbiente.addAll(value);

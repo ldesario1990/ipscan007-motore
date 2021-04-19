@@ -12,26 +12,39 @@ import java.time.ZonedDateTime;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataExceptionType;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataQuery;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataQueryBuilder;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataQueryResult;
 import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ODataField;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.annotation.Key;
+import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.ODataTypeValueSerializer;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.VdmEntity;
 import com.sap.cloud.sdk.typeconverter.TypeConverter;
+import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.ToString;
+import org.apache.olingo.odata2.api.edm.EdmSimpleTypeKind;
 import vdm.namespaces.inscancontrolli.field.Posizione_TemplateField;
+import vdm.namespaces.inscancontrolli.link.Posizione_TemplateLink;
 import vdm.namespaces.inscancontrolli.selectable.Posizione_TemplateSelectable;
 import vdm.services.InSCANControlliService;
 
@@ -434,6 +447,21 @@ public class Posizione_Template
      * 
      */
     public final static Posizione_TemplateField<String> ID_RISCHIO_PRECHECKLIST = new Posizione_TemplateField<String>("idRischioPrechecklist");
+    /**
+     * Navigation property <b>Testo_Domanda</b> for <b>Posizione_Template</b> to multiple <b>Testo_Domanda</b>.
+     * 
+     */
+    @SerializedName("Testo_Domanda")
+    @JsonProperty("Testo_Domanda")
+    @ODataField(odataName = "Testo_Domanda")
+    @Getter(AccessLevel.NONE)
+    @Setter(AccessLevel.NONE)
+    private List<Testo_Domanda> toTesto_Domanda;
+    /**
+     * Use with available fluent helpers to apply the <b>Testo_Domanda</b> navigation property to query operations.
+     * 
+     */
+    public final static Posizione_TemplateLink<Testo_Domanda> TO_TESTO_DOMANDA = new Posizione_TemplateLink<Testo_Domanda>("Testo_Domanda");
 
     /**
      * {@inheritDoc}
@@ -919,6 +947,33 @@ public class Posizione_Template
         }
         // navigation properties
         {
+            if ((values).containsKey("Testo_Domanda")) {
+                final Object value = (values).remove("Testo_Domanda");
+                if (value instanceof Iterable) {
+                    if (toTesto_Domanda == null) {
+                        toTesto_Domanda = Lists.newArrayList();
+                    } else {
+                        toTesto_Domanda = Lists.newArrayList(toTesto_Domanda);
+                    }
+                    int i = 0;
+                    for (Object item: ((Iterable<?> ) value)) {
+                        if (!(item instanceof Map)) {
+                            continue;
+                        }
+                        Testo_Domanda entity;
+                        if (toTesto_Domanda.size()>i) {
+                            entity = toTesto_Domanda.get(i);
+                        } else {
+                            entity = new Testo_Domanda();
+                            toTesto_Domanda.add(entity);
+                        }
+                        i = (i + 1);
+                        @SuppressWarnings("unchecked")
+                        final Map<String, Object> inputMap = ((Map<String, Object> ) item);
+                        entity.fromMap(inputMap);
+                    }
+                }
+            }
         }
         super.fromMap(values);
     }
@@ -1005,6 +1060,157 @@ public class Posizione_Template
     @Override
     protected String getDefaultServicePath() {
         return InSCANControlliService.DEFAULT_SERVICE_PATH;
+    }
+
+    @Nonnull
+    @Override
+    protected Map<String, Object> toMapOfNavigationProperties() {
+        final Map<String, Object> values = super.toMapOfNavigationProperties();
+        if (toTesto_Domanda!= null) {
+            (values).put("Testo_Domanda", toTesto_Domanda);
+        }
+        return values;
+    }
+
+    /**
+     * Fetches the <b>Testo_Domanda</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>Testo_Domanda</b>.
+     * <p>
+     * Please note: This method will not cache or persist the query results.
+     * 
+     * @return
+     *     List containing one or more associated <b>Testo_Domanda</b> entities. If no entities are associated then an empty list is returned. 
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<Testo_Domanda> fetchTesto_Domanda()
+        throws ODataException
+    {
+        final ErpConfigContext erpConfigContext = getErpConfigContext();
+        if (erpConfigContext == null) {
+            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type Testo_Domanda.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
+        }
+        final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
+        odataResourceUrl.append("(");
+        odataResourceUrl.append("companyCode=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(companyCode));
+        odataResourceUrl.append(",id_controllo=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_controllo));
+        odataResourceUrl.append(",idTemplate=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(idTemplate));
+        odataResourceUrl.append(",idDomanda=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(idDomanda));
+        odataResourceUrl.append(")/");
+        odataResourceUrl.append("Testo_Domanda");
+        final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();
+        final ODataQuery query = builder.build();
+        final ODataQueryResult result = query.execute(erpConfigContext);
+        final List<Testo_Domanda> entityList = result.asList(Testo_Domanda.class);
+        for (Testo_Domanda entity: entityList) {
+            entity.attachToService(getServicePathForFetch(), erpConfigContext);
+        }
+        return entityList;
+    }
+
+    /**
+     * Retrieval of associated <b>Testo_Domanda</b> entities (one to many). This corresponds to the OData navigation property <b>Testo_Domanda</b>.
+     * <p>
+     * If the navigation property <b>Testo_Domanda</b> of a queried <b>Posizione_Template</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @return
+     *     List of associated <b>Testo_Domanda</b> entities.
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<Testo_Domanda> getTesto_DomandaOrFetch()
+        throws ODataException
+    {
+        if (toTesto_Domanda == null) {
+            toTesto_Domanda = fetchTesto_Domanda();
+        }
+        return toTesto_Domanda;
+    }
+
+    /**
+     * Retrieval of associated <b>Testo_Domanda</b> entities (one to many). This corresponds to the OData navigation property <b>Testo_Domanda</b>.
+     * <p>
+     * If the navigation property for an entity <b>Posizione_Template</b> has not been resolved yet, this method will <b>not query</b> further information. Instead its <code>Optional</code> result state will be <code>empty</code>.
+     * 
+     * @return
+     *     If the information for navigation property <b>Testo_Domanda</b> is already loaded, the result will contain the <b>Testo_Domanda</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
+     */
+    @Nonnull
+    public Optional<List<Testo_Domanda>> getTesto_DomandaIfPresent() {
+        return Optional.ofNullable(toTesto_Domanda);
+    }
+
+    /**
+     * Overwrites the list of associated <b>Testo_Domanda</b> entities for the loaded navigation property <b>Testo_Domanda</b>.
+     * <p>
+     * If the navigation property <b>Testo_Domanda</b> of a queried <b>Posizione_Template</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param value
+     *     List of <b>Testo_Domanda</b> entities.
+     */
+    public void setTesto_Domanda(
+        @Nonnull
+        final List<Testo_Domanda> value) {
+        if (toTesto_Domanda == null) {
+            toTesto_Domanda = Lists.newArrayList();
+        }
+        toTesto_Domanda.clear();
+        toTesto_Domanda.addAll(value);
+    }
+
+    /**
+     * Adds elements to the list of associated <b>Testo_Domanda</b> entities. This corresponds to the OData navigation property <b>Testo_Domanda</b>.
+     * <p>
+     * If the navigation property <b>Testo_Domanda</b> of a queried <b>Posizione_Template</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param entity
+     *     Array of <b>Testo_Domanda</b> entities.
+     */
+    public void addTesto_Domanda(Testo_Domanda... entity) {
+        if (toTesto_Domanda == null) {
+            toTesto_Domanda = Lists.newArrayList();
+        }
+        toTesto_Domanda.addAll(Lists.newArrayList(entity));
+    }
+
+
+    /**
+     * Helper class to allow for fluent creation of Posizione_Template instances.
+     * 
+     */
+    public final static class Posizione_TemplateBuilder {
+
+        private List<Testo_Domanda> toTesto_Domanda = Lists.newArrayList();
+
+        private Posizione_Template.Posizione_TemplateBuilder toTesto_Domanda(final List<Testo_Domanda> value) {
+            toTesto_Domanda.addAll(value);
+            return this;
+        }
+
+        /**
+         * Navigation property <b>Testo_Domanda</b> for <b>Posizione_Template</b> to multiple <b>Testo_Domanda</b>.
+         * 
+         * @param value
+         *     The Testo_Domandas to build this Posizione_Template with.
+         * @return
+         *     This Builder to allow for a fluent interface.
+         */
+        @Nonnull
+        public Posizione_Template.Posizione_TemplateBuilder testo_Domanda(Testo_Domanda... value) {
+            return toTesto_Domanda(Lists.newArrayList(value));
+        }
+
     }
 
 }

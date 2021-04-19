@@ -361,6 +361,22 @@ public class JoinTestTempl
      */
     public final static JoinTestTemplField<String> FLAG_UPDATE = new JoinTestTemplField<String>("flagUpdate");
     /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>completa</b></p>
+     * 
+     * @return
+     *     The completa contained in this entity.
+     */
+    @SerializedName("completa")
+    @JsonProperty("completa")
+    @Nullable
+    @ODataField(odataName = "completa")
+    private String completa;
+    /**
+     * Use with available fluent helpers to apply the <b>completa</b> field to query operations.
+     * 
+     */
+    public final static JoinTestTemplField<String> COMPLETA = new JoinTestTemplField<String>("completa");
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>language_key</b></p>
      * 
      * @return
@@ -639,6 +655,19 @@ public class JoinTestTempl
     }
 
     /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>completa</b></p>
+     * 
+     * @param completa
+     *     The completa to set.
+     */
+    public void setCompleta(
+        @Nullable
+        final String completa) {
+        rememberChangedField("completa", this.completa);
+        this.completa = completa;
+    }
+
+    /**
      * (Key Field) Constraints: Not nullable, Maximum length: 25 <p>Original property name from the Odata EDM: <b>language_key</b></p>
      * 
      * @param language_key
@@ -702,6 +731,7 @@ public class JoinTestTempl
         values.put("numConformita", getNumConformita());
         values.put("numNonConformita", getNumNonConformita());
         values.put("flagUpdate", getFlagUpdate());
+        values.put("completa", getCompleta());
         values.put("language_key", getLanguage_key());
         values.put("descrizioneTemplate", getDescrizioneTemplate());
         return values;
@@ -818,6 +848,12 @@ public class JoinTestTempl
                 final Object value = values.remove("flagUpdate");
                 if ((value == null)||(!value.equals(getFlagUpdate()))) {
                     setFlagUpdate(((String) value));
+                }
+            }
+            if (values.containsKey("completa")) {
+                final Object value = values.remove("completa");
+                if ((value == null)||(!value.equals(getCompleta()))) {
+                    setCompleta(((String) value));
                 }
             }
             if (values.containsKey("language_key")) {

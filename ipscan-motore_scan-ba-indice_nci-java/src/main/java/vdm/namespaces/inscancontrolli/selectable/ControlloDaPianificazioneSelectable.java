@@ -71,6 +71,8 @@ import vdm.namespaces.inscancontrolli.ControlloDaPianificazione;
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#CONTROLLO_SU_GUASTO CONTROLLO_SU_GUASTO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#FLAG_IRREGOLARITA_SOSPESO FLAG_IRREGOLARITA_SOSPESO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#LCL LCL}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#QCAN QCAN}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#TO_JOIN_TEST_TEMPL TO_JOIN_TEST_TEMPL}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ControlloDaPianificazione#TO_TESTATA_TEMPLATE_AMBIENTE TO_TESTATA_TEMPLATE_AMBIENTE}</li>
  * </ul>
  * 

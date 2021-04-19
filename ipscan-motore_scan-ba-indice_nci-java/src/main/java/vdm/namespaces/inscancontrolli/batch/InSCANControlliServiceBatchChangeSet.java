@@ -18,6 +18,8 @@ import vdm.namespaces.inscancontrolli.ControlloDaPianificazione;
 import vdm.namespaces.inscancontrolli.ControlloPreChecklist;
 import vdm.namespaces.inscancontrolli.Feedbackpreposto;
 import vdm.namespaces.inscancontrolli.IrregolaritaRisorse;
+import vdm.namespaces.inscancontrolli.JoinPosTemplate;
+import vdm.namespaces.inscancontrolli.JoinTestTempl;
 import vdm.namespaces.inscancontrolli.ListaPreposti;
 import vdm.namespaces.inscancontrolli.ListaUnitaOperative;
 import vdm.namespaces.inscancontrolli.NotaControllo;
@@ -1278,6 +1280,84 @@ public interface InSCANControlliServiceBatchChangeSet
     InSCANControlliServiceBatchChangeSet deleteControlliDaSboccare(
         @Nonnull
         final ControlliDaSboccare controlliDaSboccare);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity and save it to the S/4HANA system.
+     * 
+     * @param joinPosTemplate
+     *     {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANControlliServiceBatchChangeSet createJoinPosTemplate(
+        @Nonnull
+        final JoinPosTemplate joinPosTemplate);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity and save it to the S/4HANA system.
+     * 
+     * @param joinPosTemplate
+     *     {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANControlliServiceBatchChangeSet updateJoinPosTemplate(
+        @Nonnull
+        final JoinPosTemplate joinPosTemplate);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity in the S/4HANA system.
+     * 
+     * @param joinPosTemplate
+     *     {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANControlliServiceBatchChangeSet deleteJoinPosTemplate(
+        @Nonnull
+        final JoinPosTemplate joinPosTemplate);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity and save it to the S/4HANA system.
+     * 
+     * @param joinTestTempl
+     *     {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANControlliServiceBatchChangeSet createJoinTestTempl(
+        @Nonnull
+        final JoinTestTempl joinTestTempl);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity and save it to the S/4HANA system.
+     * 
+     * @param joinTestTempl
+     *     {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANControlliServiceBatchChangeSet updateJoinTestTempl(
+        @Nonnull
+        final JoinTestTempl joinTestTempl);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity in the S/4HANA system.
+     * 
+     * @param joinTestTempl
+     *     {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InSCANControlliServiceBatchChangeSet deleteJoinTestTempl(
+        @Nonnull
+        final JoinTestTempl joinTestTempl);
 
     /**
      * Create a new {@link vdm.namespaces.inscancontrolli.ListaPreposti ListaPreposti} entity and save it to the S/4HANA system.

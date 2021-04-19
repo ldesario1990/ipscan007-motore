@@ -241,12 +241,14 @@ public class chiusuraControlli extends HttpServlet {
 			// Estraggo tutti i controlli nei seguenti stati:
 			// CP -> proposti
 			// AC -> accettati
-			// IC -> in corso
+            // IC -> in corso
+            //QCAN NE X
 			
 			final List<Controllo> listaControlli = servizioControlli.getAllControllo().select()
                 .filter(Controllo.STATO_CONTROLLO.eq("CP").or( Controllo.STATO_CONTROLLO.eq("AC") ).or( Controllo.STATO_CONTROLLO.eq("IC") ))
                 .filter(Controllo.COMPANY_CODE.eq(country))
-				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+                .filter(Controllo.QCAN.ne("X"))
+				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
 				// .execute(new ErpConfigContext("destinazioneCantieri"));
 			
 			// Cambio lo stato di tutti questi controlli rimasti pending in NE -> Non Effettuato

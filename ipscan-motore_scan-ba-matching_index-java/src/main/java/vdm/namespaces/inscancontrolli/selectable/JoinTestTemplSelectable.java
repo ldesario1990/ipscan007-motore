@@ -35,6 +35,7 @@ import vdm.namespaces.inscancontrolli.JoinTestTempl;
  * <li>{@link vdm.namespaces.inscancontrolli.JoinTestTempl#NUM_CONFORMITA NUM_CONFORMITA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.JoinTestTempl#NUM_NON_CONFORMITA NUM_NON_CONFORMITA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.JoinTestTempl#FLAG_UPDATE FLAG_UPDATE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.JoinTestTempl#COMPLETA COMPLETA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.JoinTestTempl#LANGUAGE_KEY LANGUAGE_KEY}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.JoinTestTempl#DESCRIZIONE_TEMPLATE DESCRIZIONE_TEMPLATE}</li>
  * </ul>

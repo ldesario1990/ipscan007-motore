@@ -87,7 +87,7 @@ public class ViewCountControlliUOper
      */
     public final static ViewCountControlliUOperField<String> STATO = new ViewCountControlliUOperField<String>("stato");
     /**
-     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>dt</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 6 <p>Original property name from the Odata EDM: <b>dt</b></p>
      * 
      * @return
      *     The dt contained in this entity.
@@ -161,7 +161,7 @@ public class ViewCountControlliUOper
     }
 
     /**
-     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>dt</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 6 <p>Original property name from the Odata EDM: <b>dt</b></p>
      * 
      * @param dt
      *     The dt to set.

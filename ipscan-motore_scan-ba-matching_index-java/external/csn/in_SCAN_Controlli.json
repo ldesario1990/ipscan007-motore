@@ -302,6 +302,17 @@
           "type": "cds.String",
           "length": 20
         },
+        "QCAN": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "joinTestTempl": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Controlli.joinTestTempl",
+          "cardinality": {
+            "max": "*"
+          }
+        },
         "Testata_TemplateAmbiente": {
           "type": "cds.Association",
           "target": "in_SCAN_Controlli.Testata_TemplateAmbiente",
@@ -528,6 +539,17 @@
         "lcl": {
           "type": "cds.String",
           "length": 20
+        },
+        "QCAN": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "joinTestTempl": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Controlli.joinTestTempl",
+          "cardinality": {
+            "max": "*"
+          }
         },
         "Testata_TemplateAmbiente": {
           "type": "cds.Association",
@@ -1037,6 +1059,13 @@
         "idRischioPrechecklist": {
           "type": "cds.String",
           "length": 2
+        },
+        "Testo_Domanda": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Controlli.Testo_Domanda",
+          "cardinality": {
+            "max": "*"
+          }
         }
       }
     },
@@ -1555,6 +1584,24 @@
         "flagUpdate": {
           "type": "cds.String",
           "length": 1
+        },
+        "completa": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "joinPosTemplate": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Controlli.joinPosTemplate",
+          "cardinality": {
+            "max": "*"
+          }
+        },
+        "Testata_Template_Descr": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Controlli.Testata_Template_Descr",
+          "cardinality": {
+            "max": "*"
+          }
         }
       }
     },
@@ -1645,6 +1692,24 @@
         "flagUpdate": {
           "type": "cds.String",
           "length": 1
+        },
+        "completa": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "joinPosTemplate": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Controlli.joinPosTemplate",
+          "cardinality": {
+            "max": "*"
+          }
+        },
+        "Testata_Template_Descr": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Controlli.Testata_Template_Descr",
+          "cardinality": {
+            "max": "*"
+          }
         }
       }
     },
@@ -1998,6 +2063,185 @@
         }
       }
     },
+    "in_SCAN_Controlli.joinPosTemplate": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "id_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "idTemplate": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "idDomanda": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "language_key": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "numeroDomanda": {
+          "type": "cds.Integer"
+        },
+        "codiceIdentificativo": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "risposta": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "pesoDomanda": {
+          "type": "cds.String",
+          "length": 5
+        },
+        "tipoRischio": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "nota": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "utente": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "data": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "ora": {
+          "type": "cds.String",
+          "length": 6
+        },
+        "FlagRispNC": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "campoFlagFoto": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "campoFlagFotoRegolarita": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "idRaggruppamento": {
+          "type": "cds.String",
+          "length": 11
+        },
+        "idRischioPrechecklist": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "testoDomanda": {
+          "type": "cds.String",
+          "length": 500
+        }
+      }
+    },
+    "in_SCAN_Controlli.joinTestTempl": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "id_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "idTemplate": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "language_key": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "idTipologia": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "statoTemplate": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "utente": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "data": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "ora": {
+          "type": "cds.String",
+          "length": 6
+        },
+        "Num_G": {
+          "type": "cds.Integer"
+        },
+        "Num_GG": {
+          "type": "cds.Integer"
+        },
+        "Num_GR": {
+          "type": "cds.Integer"
+        },
+        "calcoloNC": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "nota": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "codice_opzione": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "calcoloCQI": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "numConformita": {
+          "type": "cds.Integer"
+        },
+        "numNonConformita": {
+          "type": "cds.Integer"
+        },
+        "flagUpdate": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "completa": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "descrizioneTemplate": {
+          "type": "cds.String",
+          "length": 50
+        }
+      }
+    },
     "in_SCAN_Controlli.listaPreposti": {
       "kind": "entity",
       "@cds.persistence.skip": true,
@@ -2284,7 +2528,8 @@
         },
         "dt": {
           "key": true,
-          "type": "cds.LargeString"
+          "type": "cds.String",
+          "length": 6
         },
         "val": {
           "type": "cds.Integer"
@@ -2302,7 +2547,8 @@
         },
         "dt": {
           "key": true,
-          "type": "cds.LargeString"
+          "type": "cds.String",
+          "length": 6
         },
         "area_operativa": {
           "key": true,
@@ -2325,7 +2571,8 @@
         },
         "dt": {
           "key": true,
-          "type": "cds.LargeString"
+          "type": "cds.String",
+          "length": 6
         },
         "unita_operativa": {
           "key": true,
@@ -2348,7 +2595,8 @@
         },
         "dt": {
           "key": true,
-          "type": "cds.LargeString"
+          "type": "cds.String",
+          "length": 6
         },
         "zona": {
           "key": true,
@@ -2712,6 +2960,10 @@
         "creatore": {
           "type": "cds.String",
           "length": 12
+        },
+        "completa": {
+          "type": "cds.String",
+          "length": 1
         }
       }
     },

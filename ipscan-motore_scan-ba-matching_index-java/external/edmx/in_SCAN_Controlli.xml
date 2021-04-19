@@ -45,6 +45,8 @@
                 <EntitySet Name="ViewTileControlliZona" EntityType="CatalogServiceCCO.ViewTileControlliZona"/>
                 <EntitySet Name="autorizzazioneMassivaControlli" EntityType="CatalogServiceCCO.autorizzazioneMassivaControlli"/>
                 <EntitySet Name="controlliDaSboccare" EntityType="CatalogServiceCCO.controlliDaSboccare"/>
+                <EntitySet Name="joinPosTemplate" EntityType="CatalogServiceCCO.joinPosTemplate"/>
+                <EntitySet Name="joinTestTempl" EntityType="CatalogServiceCCO.joinTestTempl"/>
                 <EntitySet Name="listaPreposti" EntityType="CatalogServiceCCO.listaPreposti"/>
                 <EntitySet Name="listaUnitaOperative" EntityType="CatalogServiceCCO.listaUnitaOperative"/>
                 <EntitySet Name="ultimoStatoControllo" EntityType="CatalogServiceCCO.ultimoStatoControllo"/>
@@ -63,9 +65,17 @@
                 <EntitySet Name="viewTileControlloriAnnuali" EntityType="CatalogServiceCCO.viewTileControlloriAnnuali"/>
                 <EntitySet Name="viewTileDaAutorizzare" EntityType="CatalogServiceCCO.viewTileDaAutorizzare"/>
                 <EntitySet Name="viewTileProgressivoControlli" EntityType="CatalogServiceCCO.viewTileProgressivoControlli"/>
+                <AssociationSet Name="Controllo_joinTestTempl" Association="CatalogServiceCCO.Controllo_joinTestTempl">
+                    <End Role="Controllo" EntitySet="Controllo"/>
+                    <End Role="joinTestTempl" EntitySet="joinTestTempl"/>
+                </AssociationSet>
                 <AssociationSet Name="Controllo_Testata_TemplateAmbiente" Association="CatalogServiceCCO.Controllo_Testata_TemplateAmbiente">
                     <End Role="Controllo" EntitySet="Controllo"/>
                     <End Role="Testata_TemplateAmbiente" EntitySet="Testata_TemplateAmbiente"/>
+                </AssociationSet>
+                <AssociationSet Name="ControlloDaPianificazione_joinTestTempl" Association="CatalogServiceCCO.ControlloDaPianificazione_joinTestTempl">
+                    <End Role="ControlloDaPianificazione" EntitySet="ControlloDaPianificazione"/>
+                    <End Role="joinTestTempl" EntitySet="joinTestTempl"/>
                 </AssociationSet>
                 <AssociationSet Name="ControlloDaPianificazione_Testata_TemplateAmbiente" Association="CatalogServiceCCO.ControlloDaPianificazione_Testata_TemplateAmbiente">
                     <End Role="ControlloDaPianificazione" EntitySet="ControlloDaPianificazione"/>
@@ -75,9 +85,29 @@
                     <End Role="ControlloPreChecklist" EntitySet="ControlloPreChecklist"/>
                     <End Role="SezioniPreChecklist" EntitySet="SezioniPreChecklist"/>
                 </AssociationSet>
+                <AssociationSet Name="Posizione_Template_Testo_Domanda" Association="CatalogServiceCCO.Posizione_Template_Testo_Domanda">
+                    <End Role="Posizione_Template" EntitySet="Posizione_Template"/>
+                    <End Role="Testo_Domanda" EntitySet="Testo_Domanda"/>
+                </AssociationSet>
                 <AssociationSet Name="StoricoStatiControllo_Opzioni_RifiutaControllo" Association="CatalogServiceCCO.StoricoStatiControllo_Opzioni_RifiutaControllo">
                     <End Role="StoricoStatiControllo" EntitySet="StoricoStatiControllo"/>
                     <End Role="Opzioni_RifiutaControllo" EntitySet="Opzioni_RifiutaControllo"/>
+                </AssociationSet>
+                <AssociationSet Name="Testata_Template_joinPosTemplate" Association="CatalogServiceCCO.Testata_Template_joinPosTemplate">
+                    <End Role="Testata_Template" EntitySet="Testata_Template"/>
+                    <End Role="joinPosTemplate" EntitySet="joinPosTemplate"/>
+                </AssociationSet>
+                <AssociationSet Name="Testata_Template_Testata_Template_Descr" Association="CatalogServiceCCO.Testata_Template_Testata_Template_Descr">
+                    <End Role="Testata_Template" EntitySet="Testata_Template"/>
+                    <End Role="Testata_Template_Descr" EntitySet="Testata_Template_Descr"/>
+                </AssociationSet>
+                <AssociationSet Name="Testata_TemplateAmbiente_joinPosTemplate" Association="CatalogServiceCCO.Testata_TemplateAmbiente_joinPosTemplate">
+                    <End Role="Testata_TemplateAmbiente" EntitySet="Testata_TemplateAmbiente"/>
+                    <End Role="joinPosTemplate" EntitySet="joinPosTemplate"/>
+                </AssociationSet>
+                <AssociationSet Name="Testata_TemplateAmbiente_Testata_Template_Descr" Association="CatalogServiceCCO.Testata_TemplateAmbiente_Testata_Template_Descr">
+                    <End Role="Testata_TemplateAmbiente" EntitySet="Testata_TemplateAmbiente"/>
+                    <End Role="Testata_Template_Descr" EntitySet="Testata_Template_Descr"/>
                 </AssociationSet>
             </EntityContainer>
             <EntityType Name="AllegatiControllo">
@@ -165,6 +195,8 @@
                 <Property Name="controlloSuGuasto" Type="Edm.String" MaxLength="1"/>
                 <Property Name="flagIrregolaritaSospeso" Type="Edm.String" MaxLength="1"/>
                 <Property Name="lcl" Type="Edm.String" MaxLength="20"/>
+                <Property Name="QCAN" Type="Edm.String" MaxLength="1"/>
+                <NavigationProperty Name="joinTestTempl" Relationship="CatalogServiceCCO.Controllo_joinTestTempl" FromRole="Controllo" ToRole="joinTestTempl"/>
                 <NavigationProperty Name="Testata_TemplateAmbiente" Relationship="CatalogServiceCCO.Controllo_Testata_TemplateAmbiente" FromRole="Controllo" ToRole="Testata_TemplateAmbiente"/>
             </EntityType>
             <EntityType Name="ControlloDaPianificazione">
@@ -226,6 +258,8 @@
                 <Property Name="controlloSuGuasto" Type="Edm.String" MaxLength="1"/>
                 <Property Name="flagIrregolaritaSospeso" Type="Edm.String" MaxLength="1"/>
                 <Property Name="lcl" Type="Edm.String" MaxLength="20"/>
+                <Property Name="QCAN" Type="Edm.String" MaxLength="1"/>
+                <NavigationProperty Name="joinTestTempl" Relationship="CatalogServiceCCO.ControlloDaPianificazione_joinTestTempl" FromRole="ControlloDaPianificazione" ToRole="joinTestTempl"/>
                 <NavigationProperty Name="Testata_TemplateAmbiente" Relationship="CatalogServiceCCO.ControlloDaPianificazione_Testata_TemplateAmbiente" FromRole="ControlloDaPianificazione" ToRole="Testata_TemplateAmbiente"/>
             </EntityType>
             <EntityType Name="ControlloPreChecklist">
@@ -399,6 +433,7 @@
                 <Property Name="campoFlagFotoRegolarita" Type="Edm.String" MaxLength="1"/>
                 <Property Name="idRaggruppamento" Type="Edm.String" MaxLength="11"/>
                 <Property Name="idRischioPrechecklist" Type="Edm.String" MaxLength="2"/>
+                <NavigationProperty Name="Testo_Domanda" Relationship="CatalogServiceCCO.Posizione_Template_Testo_Domanda" FromRole="Posizione_Template" ToRole="Testo_Domanda"/>
             </EntityType>
             <EntityType Name="RipresaDatiStorico">
                 <Key>
@@ -582,6 +617,9 @@
                 <Property Name="numConformita" Type="Edm.Int32"/>
                 <Property Name="numNonConformita" Type="Edm.Int32"/>
                 <Property Name="flagUpdate" Type="Edm.String" MaxLength="1"/>
+                <Property Name="completa" Type="Edm.String" MaxLength="1"/>
+                <NavigationProperty Name="joinPosTemplate" Relationship="CatalogServiceCCO.Testata_Template_joinPosTemplate" FromRole="Testata_Template" ToRole="joinPosTemplate"/>
+                <NavigationProperty Name="Testata_Template_Descr" Relationship="CatalogServiceCCO.Testata_Template_Testata_Template_Descr" FromRole="Testata_Template" ToRole="Testata_Template_Descr"/>
             </EntityType>
             <EntityType Name="Testata_TemplateAmbiente">
                 <Key>
@@ -611,6 +649,9 @@
                 <Property Name="numConformita" Type="Edm.Int32"/>
                 <Property Name="numNonConformita" Type="Edm.Int32"/>
                 <Property Name="flagUpdate" Type="Edm.String" MaxLength="1"/>
+                <Property Name="completa" Type="Edm.String" MaxLength="1"/>
+                <NavigationProperty Name="joinPosTemplate" Relationship="CatalogServiceCCO.Testata_TemplateAmbiente_joinPosTemplate" FromRole="Testata_TemplateAmbiente" ToRole="joinPosTemplate"/>
+                <NavigationProperty Name="Testata_Template_Descr" Relationship="CatalogServiceCCO.Testata_TemplateAmbiente_Testata_Template_Descr" FromRole="Testata_TemplateAmbiente" ToRole="Testata_Template_Descr"/>
             </EntityType>
             <EntityType Name="Testata_TemplateQualita">
                 <Key>
@@ -737,6 +778,64 @@
                 <Property Name="nota" Type="Edm.String" MaxLength="1000"/>
                 <Property Name="assegnatario" Type="Edm.String" MaxLength="12"/>
             </EntityType>
+            <EntityType Name="joinPosTemplate">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="id_controllo"/>
+                    <PropertyRef Name="idTemplate"/>
+                    <PropertyRef Name="idDomanda"/>
+                    <PropertyRef Name="language_key"/>
+                </Key>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="id_controllo" Type="Edm.String" MaxLength="25" Nullable="false"/>
+                <Property Name="idTemplate" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="idDomanda" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="numeroDomanda" Type="Edm.Int32"/>
+                <Property Name="codiceIdentificativo" Type="Edm.String" MaxLength="4"/>
+                <Property Name="risposta" Type="Edm.String" MaxLength="3"/>
+                <Property Name="pesoDomanda" Type="Edm.String" MaxLength="5"/>
+                <Property Name="tipoRischio" Type="Edm.String" MaxLength="3"/>
+                <Property Name="nota" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="utente" Type="Edm.String" MaxLength="12"/>
+                <Property Name="data" Type="Edm.String" MaxLength="8"/>
+                <Property Name="ora" Type="Edm.String" MaxLength="6"/>
+                <Property Name="FlagRispNC" Type="Edm.String" MaxLength="1"/>
+                <Property Name="campoFlagFoto" Type="Edm.String" MaxLength="1"/>
+                <Property Name="campoFlagFotoRegolarita" Type="Edm.String" MaxLength="1"/>
+                <Property Name="idRaggruppamento" Type="Edm.String" MaxLength="11"/>
+                <Property Name="idRischioPrechecklist" Type="Edm.String" MaxLength="2"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="testoDomanda" Type="Edm.String" MaxLength="500"/>
+            </EntityType>
+            <EntityType Name="joinTestTempl">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="id_controllo"/>
+                    <PropertyRef Name="idTemplate"/>
+                    <PropertyRef Name="language_key"/>
+                </Key>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="id_controllo" Type="Edm.String" MaxLength="25" Nullable="false"/>
+                <Property Name="idTemplate" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="idTipologia" Type="Edm.String" MaxLength="3"/>
+                <Property Name="statoTemplate" Type="Edm.String" MaxLength="2"/>
+                <Property Name="utente" Type="Edm.String" MaxLength="12"/>
+                <Property Name="data" Type="Edm.String" MaxLength="8"/>
+                <Property Name="ora" Type="Edm.String" MaxLength="6"/>
+                <Property Name="Num_G" Type="Edm.Int32"/>
+                <Property Name="Num_GG" Type="Edm.Int32"/>
+                <Property Name="Num_GR" Type="Edm.Int32"/>
+                <Property Name="calcoloNC" Type="Edm.String" MaxLength="1"/>
+                <Property Name="nota" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="codice_opzione" Type="Edm.String" MaxLength="2"/>
+                <Property Name="calcoloCQI" Type="Edm.String" MaxLength="1"/>
+                <Property Name="numConformita" Type="Edm.Int32"/>
+                <Property Name="numNonConformita" Type="Edm.Int32"/>
+                <Property Name="flagUpdate" Type="Edm.String" MaxLength="1"/>
+                <Property Name="completa" Type="Edm.String" MaxLength="1"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="25" Nullable="false"/>
+                <Property Name="descrizioneTemplate" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
             <EntityType Name="listaPreposti">
                 <Key>
                     <PropertyRef Name="preposto"/>
@@ -852,7 +951,7 @@
                     <PropertyRef Name="dt"/>
                 </Key>
                 <Property Name="stato" Type="Edm.String" MaxLength="2" Nullable="false"/>
-                <Property Name="dt" Type="Edm.String" Nullable="false"/>
+                <Property Name="dt" Type="Edm.String" MaxLength="6" Nullable="false"/>
                 <Property Name="val" Type="Edm.Int32"/>
             </EntityType>
             <EntityType Name="viewCountControlliArea">
@@ -862,7 +961,7 @@
                     <PropertyRef Name="area_operativa"/>
                 </Key>
                 <Property Name="stato" Type="Edm.String" MaxLength="2" Nullable="false"/>
-                <Property Name="dt" Type="Edm.String" Nullable="false"/>
+                <Property Name="dt" Type="Edm.String" MaxLength="6" Nullable="false"/>
                 <Property Name="area_operativa" Type="Edm.String" MaxLength="4" Nullable="false"/>
                 <Property Name="val" Type="Edm.Int32"/>
             </EntityType>
@@ -873,7 +972,7 @@
                     <PropertyRef Name="unita_operativa"/>
                 </Key>
                 <Property Name="stato" Type="Edm.String" MaxLength="2" Nullable="false"/>
-                <Property Name="dt" Type="Edm.String" Nullable="false"/>
+                <Property Name="dt" Type="Edm.String" MaxLength="6" Nullable="false"/>
                 <Property Name="unita_operativa" Type="Edm.String" MaxLength="10" Nullable="false"/>
                 <Property Name="val" Type="Edm.Int32"/>
             </EntityType>
@@ -884,7 +983,7 @@
                     <PropertyRef Name="zona"/>
                 </Key>
                 <Property Name="stato" Type="Edm.String" MaxLength="2" Nullable="false"/>
-                <Property Name="dt" Type="Edm.String" Nullable="false"/>
+                <Property Name="dt" Type="Edm.String" MaxLength="6" Nullable="false"/>
                 <Property Name="zona" Type="Edm.String" MaxLength="3" Nullable="false"/>
                 <Property Name="val" Type="Edm.Int32"/>
             </EntityType>
@@ -988,6 +1087,7 @@
                 <Property Name="ragione_sociale" Type="Edm.String" MaxLength="255"/>
                 <Property Name="tipoCreazione" Type="Edm.String" MaxLength="2"/>
                 <Property Name="creatore" Type="Edm.String" MaxLength="12"/>
+                <Property Name="completa" Type="Edm.String" MaxLength="1"/>
             </EntityType>
             <EntityType Name="viewTileControlloriAnnuali">
                 <Key>
@@ -1013,9 +1113,17 @@
                 <Property Name="IRREGOLARI" Type="Edm.Int32"/>
                 <Property Name="SWP" Type="Edm.Int32"/>
             </EntityType>
+            <Association Name="Controllo_joinTestTempl">
+                <End Role="Controllo" Type="CatalogServiceCCO.Controllo" Multiplicity="*"/>
+                <End Role="joinTestTempl" Type="CatalogServiceCCO.joinTestTempl" Multiplicity="*"/>
+            </Association>
             <Association Name="Controllo_Testata_TemplateAmbiente">
                 <End Role="Controllo" Type="CatalogServiceCCO.Controllo" Multiplicity="*"/>
                 <End Role="Testata_TemplateAmbiente" Type="CatalogServiceCCO.Testata_TemplateAmbiente" Multiplicity="*"/>
+            </Association>
+            <Association Name="ControlloDaPianificazione_joinTestTempl">
+                <End Role="ControlloDaPianificazione" Type="CatalogServiceCCO.ControlloDaPianificazione" Multiplicity="*"/>
+                <End Role="joinTestTempl" Type="CatalogServiceCCO.joinTestTempl" Multiplicity="*"/>
             </Association>
             <Association Name="ControlloDaPianificazione_Testata_TemplateAmbiente">
                 <End Role="ControlloDaPianificazione" Type="CatalogServiceCCO.ControlloDaPianificazione" Multiplicity="*"/>
@@ -1025,9 +1133,29 @@
                 <End Role="ControlloPreChecklist" Type="CatalogServiceCCO.ControlloPreChecklist" Multiplicity="*"/>
                 <End Role="SezioniPreChecklist" Type="CatalogServiceCCO.SezioniPreChecklist" Multiplicity="*"/>
             </Association>
+            <Association Name="Posizione_Template_Testo_Domanda">
+                <End Role="Posizione_Template" Type="CatalogServiceCCO.Posizione_Template" Multiplicity="*"/>
+                <End Role="Testo_Domanda" Type="CatalogServiceCCO.Testo_Domanda" Multiplicity="*"/>
+            </Association>
             <Association Name="StoricoStatiControllo_Opzioni_RifiutaControllo">
                 <End Role="StoricoStatiControllo" Type="CatalogServiceCCO.StoricoStatiControllo" Multiplicity="*"/>
                 <End Role="Opzioni_RifiutaControllo" Type="CatalogServiceCCO.Opzioni_RifiutaControllo" Multiplicity="*"/>
+            </Association>
+            <Association Name="Testata_Template_joinPosTemplate">
+                <End Role="Testata_Template" Type="CatalogServiceCCO.Testata_Template" Multiplicity="*"/>
+                <End Role="joinPosTemplate" Type="CatalogServiceCCO.joinPosTemplate" Multiplicity="*"/>
+            </Association>
+            <Association Name="Testata_Template_Testata_Template_Descr">
+                <End Role="Testata_Template" Type="CatalogServiceCCO.Testata_Template" Multiplicity="*"/>
+                <End Role="Testata_Template_Descr" Type="CatalogServiceCCO.Testata_Template_Descr" Multiplicity="*"/>
+            </Association>
+            <Association Name="Testata_TemplateAmbiente_joinPosTemplate">
+                <End Role="Testata_TemplateAmbiente" Type="CatalogServiceCCO.Testata_TemplateAmbiente" Multiplicity="*"/>
+                <End Role="joinPosTemplate" Type="CatalogServiceCCO.joinPosTemplate" Multiplicity="*"/>
+            </Association>
+            <Association Name="Testata_TemplateAmbiente_Testata_Template_Descr">
+                <End Role="Testata_TemplateAmbiente" Type="CatalogServiceCCO.Testata_TemplateAmbiente" Multiplicity="*"/>
+                <End Role="Testata_Template_Descr" Type="CatalogServiceCCO.Testata_Template_Descr" Multiplicity="*"/>
             </Association>
             <Annotations Target="CatalogServiceCCO.EntityContainer/AllegatiControllo" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="Capabilities.DeleteRestrictions">
@@ -2117,6 +2245,40 @@
                 <Annotation Term="Capabilities.UpdateRestrictions">
                     <Record Type="Capabilities.UpdateRestrictionsType">
                         <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.EntityContainer/joinPosTemplate" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.EntityContainer/joinTestTempl" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
                     </Record>
                 </Annotation>
             </Annotations>

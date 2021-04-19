@@ -39,6 +39,9 @@ import vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente;
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#NUM_CONFORMITA NUM_CONFORMITA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#NUM_NON_CONFORMITA NUM_NON_CONFORMITA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#FLAG_UPDATE FLAG_UPDATE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#COMPLETA COMPLETA}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#TO_JOIN_POS_TEMPLATE TO_JOIN_POS_TEMPLATE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Testata_TemplateAmbiente#TO_TESTATA_TEMPLATE_DESCR TO_TESTATA_TEMPLATE_DESCR}</li>
  * </ul>
  * 
  */

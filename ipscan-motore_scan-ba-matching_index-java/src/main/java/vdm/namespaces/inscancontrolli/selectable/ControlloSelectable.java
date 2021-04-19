@@ -71,6 +71,7 @@ import vdm.namespaces.inscancontrolli.Controllo;
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#CONTROLLO_SU_GUASTO CONTROLLO_SU_GUASTO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#FLAG_IRREGOLARITA_SOSPESO FLAG_IRREGOLARITA_SOSPESO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#LCL LCL}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Controllo#QCAN QCAN}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#TO_JOIN_TEST_TEMPL TO_JOIN_TEST_TEMPL}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Controllo#TO_TESTATA_TEMPLATE_AMBIENTE TO_TESTATA_TEMPLATE_AMBIENTE}</li>
  * </ul>

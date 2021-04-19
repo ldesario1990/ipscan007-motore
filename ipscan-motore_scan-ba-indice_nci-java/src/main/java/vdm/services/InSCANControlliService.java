@@ -59,6 +59,18 @@ import vdm.namespaces.inscancontrolli.IrregolaritaRisorseCreateFluentHelper;
 import vdm.namespaces.inscancontrolli.IrregolaritaRisorseDeleteFluentHelper;
 import vdm.namespaces.inscancontrolli.IrregolaritaRisorseFluentHelper;
 import vdm.namespaces.inscancontrolli.IrregolaritaRisorseUpdateFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinPosTemplate;
+import vdm.namespaces.inscancontrolli.JoinPosTemplateByKeyFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinPosTemplateCreateFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinPosTemplateDeleteFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinPosTemplateFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinPosTemplateUpdateFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinTestTempl;
+import vdm.namespaces.inscancontrolli.JoinTestTemplByKeyFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinTestTemplCreateFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinTestTemplDeleteFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinTestTemplFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinTestTemplUpdateFluentHelper;
 import vdm.namespaces.inscancontrolli.ListaPreposti;
 import vdm.namespaces.inscancontrolli.ListaPrepostiByKeyFluentHelper;
 import vdm.namespaces.inscancontrolli.ListaPrepostiCreateFluentHelper;
@@ -320,7 +332,7 @@ public interface InSCANControlliService
      * If no other path was provided via the {@link #withServicePath(String)} method, this is the default service path used to access the endpoint.
      * 
      */
-     String DEFAULT_SERVICE_PATH = "/mesafcontrolsV2";
+    String DEFAULT_SERVICE_PATH = "/mesafcontrolsV2";
 
     /**
      * Overrides the default service path and returns a new service instance with the specified service path. Also adjusts the respective entity URLs.
@@ -2263,6 +2275,138 @@ public interface InSCANControlliService
     ControlliDaSboccareDeleteFluentHelper deleteControlliDaSboccare(
         @Nonnull
         final ControlliDaSboccare controlliDaSboccare);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinPosTemplateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinPosTemplateFluentHelper getAllJoinPosTemplate();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity using key fields.
+     * 
+     * @param companyCode
+     *     
+     * @param idDomanda
+     *     
+     * @param idTemplate
+     *     
+     * @param id_controllo
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinPosTemplateByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinPosTemplateByKeyFluentHelper getJoinPosTemplateByKey(final String companyCode, final String id_controllo, final String idTemplate, final String idDomanda, final String language_key);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity and save it to the S/4HANA system.
+     * 
+     * @param joinPosTemplate
+     *     {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinPosTemplateCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinPosTemplateCreateFluentHelper createJoinPosTemplate(
+        @Nonnull
+        final JoinPosTemplate joinPosTemplate);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity and save it to the S/4HANA system.
+     * 
+     * @param joinPosTemplate
+     *     {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinPosTemplateUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinPosTemplateUpdateFluentHelper updateJoinPosTemplate(
+        @Nonnull
+        final JoinPosTemplate joinPosTemplate);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity in the S/4HANA system.
+     * 
+     * @param joinPosTemplate
+     *     {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancontrolli.JoinPosTemplate JoinPosTemplate} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinPosTemplateDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinPosTemplateDeleteFluentHelper deleteJoinPosTemplate(
+        @Nonnull
+        final JoinPosTemplate joinPosTemplate);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinTestTemplFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinTestTemplFluentHelper getAllJoinTestTempl();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity using key fields.
+     * 
+     * @param companyCode
+     *     
+     * @param idTemplate
+     *     
+     * @param id_controllo
+     *     
+     * @param language_key
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinTestTemplByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinTestTemplByKeyFluentHelper getJoinTestTemplByKey(final String companyCode, final String id_controllo, final String idTemplate, final String language_key);
+
+    /**
+     * Create a new {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity and save it to the S/4HANA system.
+     * 
+     * @param joinTestTempl
+     *     {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinTestTemplCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinTestTemplCreateFluentHelper createJoinTestTempl(
+        @Nonnull
+        final JoinTestTempl joinTestTempl);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity and save it to the S/4HANA system.
+     * 
+     * @param joinTestTempl
+     *     {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinTestTemplUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinTestTemplUpdateFluentHelper updateJoinTestTempl(
+        @Nonnull
+        final JoinTestTempl joinTestTempl);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity in the S/4HANA system.
+     * 
+     * @param joinTestTempl
+     *     {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inscancontrolli.JoinTestTempl JoinTestTempl} entity. To perform execution, call the {@link vdm.namespaces.inscancontrolli.JoinTestTemplDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    JoinTestTemplDeleteFluentHelper deleteJoinTestTempl(
+        @Nonnull
+        final JoinTestTempl joinTestTempl);
 
     /**
      * Fetch multiple {@link vdm.namespaces.inscancontrolli.ListaPreposti ListaPreposti} entities.

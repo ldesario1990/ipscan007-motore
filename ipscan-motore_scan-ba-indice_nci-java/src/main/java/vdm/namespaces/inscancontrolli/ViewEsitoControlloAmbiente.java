@@ -744,6 +744,22 @@ public class ViewEsitoControlloAmbiente
      * 
      */
     public final static ViewEsitoControlloAmbienteField<String> CREATORE = new ViewEsitoControlloAmbienteField<String>("creatore");
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>completa</b></p>
+     * 
+     * @return
+     *     The completa contained in this entity.
+     */
+    @SerializedName("completa")
+    @JsonProperty("completa")
+    @Nullable
+    @ODataField(odataName = "completa")
+    private String completa;
+    /**
+     * Use with available fluent helpers to apply the <b>completa</b> field to query operations.
+     * 
+     */
+    public final static ViewEsitoControlloAmbienteField<String> COMPLETA = new ViewEsitoControlloAmbienteField<String>("completa");
 
     /**
      * {@inheritDoc}
@@ -1301,6 +1317,19 @@ public class ViewEsitoControlloAmbiente
         this.creatore = creatore;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>completa</b></p>
+     * 
+     * @param completa
+     *     The completa to set.
+     */
+    public void setCompleta(
+        @Nullable
+        final String completa) {
+        rememberChangedField("completa", this.completa);
+        this.completa = completa;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "viewEsitoControlloAmbiente";
@@ -1362,6 +1391,7 @@ public class ViewEsitoControlloAmbiente
         values.put("ragione_sociale", getRagione_sociale());
         values.put("tipoCreazione", getTipoCreazione());
         values.put("creatore", getCreatore());
+        values.put("completa", getCompleta());
         return values;
     }
 
@@ -1620,6 +1650,12 @@ public class ViewEsitoControlloAmbiente
                 final Object value = values.remove("creatore");
                 if ((value == null)||(!value.equals(getCreatore()))) {
                     setCreatore(((String) value));
+                }
+            }
+            if (values.containsKey("completa")) {
+                final Object value = values.remove("completa");
+                if ((value == null)||(!value.equals(getCompleta()))) {
+                    setCompleta(((String) value));
                 }
             }
         }

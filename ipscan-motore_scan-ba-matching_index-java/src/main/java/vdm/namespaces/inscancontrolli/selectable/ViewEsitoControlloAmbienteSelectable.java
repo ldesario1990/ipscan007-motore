@@ -59,6 +59,7 @@ import vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente;
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#RAGIONE_SOCIALE RAGIONE_SOCIALE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#TIPO_CREAZIONE TIPO_CREAZIONE}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#CREATORE CREATORE}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.ViewEsitoControlloAmbiente#COMPLETA COMPLETA}</li>
  * </ul>
  * 
  */

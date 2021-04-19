@@ -958,6 +958,22 @@ public class ControlloDaPianificazione
      */
     public final static ControlloDaPianificazioneField<String> LCL = new ControlloDaPianificazioneField<String>("lcl");
     /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>QCAN</b></p>
+     * 
+     * @return
+     *     The qCAN contained in this entity.
+     */
+    @SerializedName("QCAN")
+    @JsonProperty("QCAN")
+    @Nullable
+    @ODataField(odataName = "QCAN")
+    private String qCAN;
+    /**
+     * Use with available fluent helpers to apply the <b>QCAN</b> field to query operations.
+     * 
+     */
+    public final static ControlloDaPianificazioneField<String> QCAN = new ControlloDaPianificazioneField<String>("QCAN");
+    /**
      * Navigation property <b>joinTestTempl</b> for <b>ControlloDaPianificazione</b> to multiple <b>JoinTestTempl</b>.
      * 
      */
@@ -1700,6 +1716,19 @@ public class ControlloDaPianificazione
         this.lcl = lcl;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>QCAN</b></p>
+     * 
+     * @param qCAN
+     *     The qCAN to set.
+     */
+    public void setQCAN(
+        @Nullable
+        final String qCAN) {
+        rememberChangedField("QCAN", this.qCAN);
+        this.qCAN = qCAN;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "ControlloDaPianificazione";
@@ -1772,6 +1801,7 @@ public class ControlloDaPianificazione
         values.put("controlloSuGuasto", getControlloSuGuasto());
         values.put("flagIrregolaritaSospeso", getFlagIrregolaritaSospeso());
         values.put("lcl", getLcl());
+        values.put("QCAN", getQCAN());
         return values;
     }
 
@@ -2102,6 +2132,12 @@ public class ControlloDaPianificazione
                 final Object value = values.remove("lcl");
                 if ((value == null)||(!value.equals(getLcl()))) {
                     setLcl(((String) value));
+                }
+            }
+            if (values.containsKey("QCAN")) {
+                final Object value = values.remove("QCAN");
+                if ((value == null)||(!value.equals(getQCAN()))) {
+                    setQCAN(((String) value));
                 }
             }
         }

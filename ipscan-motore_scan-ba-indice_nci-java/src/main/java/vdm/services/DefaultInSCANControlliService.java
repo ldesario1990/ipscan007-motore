@@ -59,6 +59,18 @@ import vdm.namespaces.inscancontrolli.IrregolaritaRisorseCreateFluentHelper;
 import vdm.namespaces.inscancontrolli.IrregolaritaRisorseDeleteFluentHelper;
 import vdm.namespaces.inscancontrolli.IrregolaritaRisorseFluentHelper;
 import vdm.namespaces.inscancontrolli.IrregolaritaRisorseUpdateFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinPosTemplate;
+import vdm.namespaces.inscancontrolli.JoinPosTemplateByKeyFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinPosTemplateCreateFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinPosTemplateDeleteFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinPosTemplateFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinPosTemplateUpdateFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinTestTempl;
+import vdm.namespaces.inscancontrolli.JoinTestTemplByKeyFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinTestTemplCreateFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinTestTemplDeleteFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinTestTemplFluentHelper;
+import vdm.namespaces.inscancontrolli.JoinTestTemplUpdateFluentHelper;
 import vdm.namespaces.inscancontrolli.ListaPreposti;
 import vdm.namespaces.inscancontrolli.ListaPrepostiByKeyFluentHelper;
 import vdm.namespaces.inscancontrolli.ListaPrepostiCreateFluentHelper;
@@ -1472,6 +1484,78 @@ public class DefaultInSCANControlliService
         @Nonnull
         final ControlliDaSboccare controlliDaSboccare) {
         return new ControlliDaSboccareDeleteFluentHelper(servicePath, controlliDaSboccare);
+    }
+
+    @Override
+    @Nonnull
+    public JoinPosTemplateFluentHelper getAllJoinPosTemplate() {
+        return new JoinPosTemplateFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public JoinPosTemplateByKeyFluentHelper getJoinPosTemplateByKey(final String companyCode, final String id_controllo, final String idTemplate, final String idDomanda, final String language_key) {
+        return new JoinPosTemplateByKeyFluentHelper(servicePath, companyCode, id_controllo, idTemplate, idDomanda, language_key);
+    }
+
+    @Override
+    @Nonnull
+    public JoinPosTemplateCreateFluentHelper createJoinPosTemplate(
+        @Nonnull
+        final JoinPosTemplate joinPosTemplate) {
+        return new JoinPosTemplateCreateFluentHelper(servicePath, joinPosTemplate);
+    }
+
+    @Override
+    @Nonnull
+    public JoinPosTemplateUpdateFluentHelper updateJoinPosTemplate(
+        @Nonnull
+        final JoinPosTemplate joinPosTemplate) {
+        return new JoinPosTemplateUpdateFluentHelper(servicePath, joinPosTemplate);
+    }
+
+    @Override
+    @Nonnull
+    public JoinPosTemplateDeleteFluentHelper deleteJoinPosTemplate(
+        @Nonnull
+        final JoinPosTemplate joinPosTemplate) {
+        return new JoinPosTemplateDeleteFluentHelper(servicePath, joinPosTemplate);
+    }
+
+    @Override
+    @Nonnull
+    public JoinTestTemplFluentHelper getAllJoinTestTempl() {
+        return new JoinTestTemplFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public JoinTestTemplByKeyFluentHelper getJoinTestTemplByKey(final String companyCode, final String id_controllo, final String idTemplate, final String language_key) {
+        return new JoinTestTemplByKeyFluentHelper(servicePath, companyCode, id_controllo, idTemplate, language_key);
+    }
+
+    @Override
+    @Nonnull
+    public JoinTestTemplCreateFluentHelper createJoinTestTempl(
+        @Nonnull
+        final JoinTestTempl joinTestTempl) {
+        return new JoinTestTemplCreateFluentHelper(servicePath, joinTestTempl);
+    }
+
+    @Override
+    @Nonnull
+    public JoinTestTemplUpdateFluentHelper updateJoinTestTempl(
+        @Nonnull
+        final JoinTestTempl joinTestTempl) {
+        return new JoinTestTemplUpdateFluentHelper(servicePath, joinTestTempl);
+    }
+
+    @Override
+    @Nonnull
+    public JoinTestTemplDeleteFluentHelper deleteJoinTestTempl(
+        @Nonnull
+        final JoinTestTempl joinTestTempl) {
+        return new JoinTestTemplDeleteFluentHelper(servicePath, joinTestTempl);
     }
 
     @Override

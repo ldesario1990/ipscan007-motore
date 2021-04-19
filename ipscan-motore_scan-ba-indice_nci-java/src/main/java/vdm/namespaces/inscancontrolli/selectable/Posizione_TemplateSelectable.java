@@ -39,6 +39,7 @@ import vdm.namespaces.inscancontrolli.Posizione_Template;
  * <li>{@link vdm.namespaces.inscancontrolli.Posizione_Template#CAMPO_FLAG_FOTO_REGOLARITA CAMPO_FLAG_FOTO_REGOLARITA}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Posizione_Template#ID_RAGGRUPPAMENTO ID_RAGGRUPPAMENTO}</li>
  * <li>{@link vdm.namespaces.inscancontrolli.Posizione_Template#ID_RISCHIO_PRECHECKLIST ID_RISCHIO_PRECHECKLIST}</li>
+ * <li>{@link vdm.namespaces.inscancontrolli.Posizione_Template#TO_TESTO_DOMANDA TO_TESTO_DOMANDA}</li>
  * </ul>
  * 
  */

@@ -447,6 +447,22 @@ public class Testata_TemplateAmbiente
      */
     public final static Testata_TemplateAmbienteField<String> FLAG_UPDATE = new Testata_TemplateAmbienteField<String>("flagUpdate");
     /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>completa</b></p>
+     * 
+     * @return
+     *     The completa contained in this entity.
+     */
+    @SerializedName("completa")
+    @JsonProperty("completa")
+    @Nullable
+    @ODataField(odataName = "completa")
+    private String completa;
+    /**
+     * Use with available fluent helpers to apply the <b>completa</b> field to query operations.
+     * 
+     */
+    public final static Testata_TemplateAmbienteField<String> COMPLETA = new Testata_TemplateAmbienteField<String>("completa");
+    /**
      * Navigation property <b>joinPosTemplate</b> for <b>Testata_TemplateAmbiente</b> to multiple <b>JoinPosTemplate</b>.
      * 
      */
@@ -457,10 +473,25 @@ public class Testata_TemplateAmbiente
     @Setter(AccessLevel.NONE)
     private List<JoinPosTemplate> toJoinPosTemplate;
     /**
+     * Navigation property <b>Testata_Template_Descr</b> for <b>Testata_TemplateAmbiente</b> to multiple <b>Testata_Template_Descr</b>.
+     * 
+     */
+    @SerializedName("Testata_Template_Descr")
+    @JsonProperty("Testata_Template_Descr")
+    @ODataField(odataName = "Testata_Template_Descr")
+    @Getter(AccessLevel.NONE)
+    @Setter(AccessLevel.NONE)
+    private List<Testata_Template_Descr> toTestata_Template_Descr;
+    /**
      * Use with available fluent helpers to apply the <b>joinPosTemplate</b> navigation property to query operations.
      * 
      */
     public final static Testata_TemplateAmbienteLink<JoinPosTemplate> TO_JOIN_POS_TEMPLATE = new Testata_TemplateAmbienteLink<JoinPosTemplate>("joinPosTemplate");
+    /**
+     * Use with available fluent helpers to apply the <b>Testata_Template_Descr</b> navigation property to query operations.
+     * 
+     */
+    public final static Testata_TemplateAmbienteLink<Testata_Template_Descr> TO_TESTATA_TEMPLATE_DESCR = new Testata_TemplateAmbienteLink<Testata_Template_Descr>("Testata_Template_Descr");
 
     /**
      * {@inheritDoc}
@@ -758,6 +789,19 @@ public class Testata_TemplateAmbiente
         this.flagUpdate = flagUpdate;
     }
 
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>completa</b></p>
+     * 
+     * @param completa
+     *     The completa to set.
+     */
+    public void setCompleta(
+        @Nullable
+        final String completa) {
+        rememberChangedField("completa", this.completa);
+        this.completa = completa;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "Testata_TemplateAmbiente";
@@ -799,6 +843,7 @@ public class Testata_TemplateAmbiente
         values.put("numConformita", getNumConformita());
         values.put("numNonConformita", getNumNonConformita());
         values.put("flagUpdate", getFlagUpdate());
+        values.put("completa", getCompleta());
         return values;
     }
 
@@ -939,6 +984,12 @@ public class Testata_TemplateAmbiente
                     setFlagUpdate(((String) value));
                 }
             }
+            if (values.containsKey("completa")) {
+                final Object value = values.remove("completa");
+                if ((value == null)||(!value.equals(getCompleta()))) {
+                    setCompleta(((String) value));
+                }
+            }
         }
         // structured properties
         {
@@ -964,6 +1015,33 @@ public class Testata_TemplateAmbiente
                         } else {
                             entity = new JoinPosTemplate();
                             toJoinPosTemplate.add(entity);
+                        }
+                        i = (i + 1);
+                        @SuppressWarnings("unchecked")
+                        final Map<String, Object> inputMap = ((Map<String, Object> ) item);
+                        entity.fromMap(inputMap);
+                    }
+                }
+            }
+            if ((values).containsKey("Testata_Template_Descr")) {
+                final Object value = (values).remove("Testata_Template_Descr");
+                if (value instanceof Iterable) {
+                    if (toTestata_Template_Descr == null) {
+                        toTestata_Template_Descr = Lists.newArrayList();
+                    } else {
+                        toTestata_Template_Descr = Lists.newArrayList(toTestata_Template_Descr);
+                    }
+                    int i = 0;
+                    for (Object item: ((Iterable<?> ) value)) {
+                        if (!(item instanceof Map)) {
+                            continue;
+                        }
+                        Testata_Template_Descr entity;
+                        if (toTestata_Template_Descr.size()>i) {
+                            entity = toTestata_Template_Descr.get(i);
+                        } else {
+                            entity = new Testata_Template_Descr();
+                            toTestata_Template_Descr.add(entity);
                         }
                         i = (i + 1);
                         @SuppressWarnings("unchecked")
@@ -1066,6 +1144,9 @@ public class Testata_TemplateAmbiente
         final Map<String, Object> values = super.toMapOfNavigationProperties();
         if (toJoinPosTemplate!= null) {
             (values).put("joinPosTemplate", toJoinPosTemplate);
+        }
+        if (toTestata_Template_Descr!= null) {
+            (values).put("Testata_Template_Descr", toTestata_Template_Descr);
         }
         return values;
     }
@@ -1180,6 +1261,116 @@ public class Testata_TemplateAmbiente
         toJoinPosTemplate.addAll(Lists.newArrayList(entity));
     }
 
+    /**
+     * Fetches the <b>Testata_Template_Descr</b> entities (one to many) associated with this entity. This corresponds to the OData navigation property <b>Testata_Template_Descr</b>.
+     * <p>
+     * Please note: This method will not cache or persist the query results.
+     * 
+     * @return
+     *     List containing one or more associated <b>Testata_Template_Descr</b> entities. If no entities are associated then an empty list is returned. 
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<Testata_Template_Descr> fetchTestata_Template_Descr()
+        throws ODataException
+    {
+        final ErpConfigContext erpConfigContext = getErpConfigContext();
+        if (erpConfigContext == null) {
+            throw new ODataException(ODataExceptionType.OTHER, "Failed to fetch related objects of type Testata_Template_Descr.", new IllegalStateException("Unable to execute OData query. The entity was created locally without an assigned ERP configuration context. This method is applicable only on entities which were retrieved or created using the OData VDM."));
+        }
+        final StringBuilder odataResourceUrl = new StringBuilder(getEntityCollection());
+        odataResourceUrl.append("(");
+        odataResourceUrl.append("companyCode=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(companyCode));
+        odataResourceUrl.append(",id_controllo=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(id_controllo));
+        odataResourceUrl.append(",idTemplate=");
+        odataResourceUrl.append(ODataTypeValueSerializer.of(EdmSimpleTypeKind.String).toUri(idTemplate));
+        odataResourceUrl.append(")/");
+        odataResourceUrl.append("Testata_Template_Descr");
+        final ODataQueryBuilder builder = ODataQueryBuilder.withEntity(getServicePathForFetch(), odataResourceUrl.toString()).withoutMetadata();
+        final ODataQuery query = builder.build();
+        final ODataQueryResult result = query.execute(erpConfigContext);
+        final List<Testata_Template_Descr> entityList = result.asList(Testata_Template_Descr.class);
+        for (Testata_Template_Descr entity: entityList) {
+            entity.attachToService(getServicePathForFetch(), erpConfigContext);
+        }
+        return entityList;
+    }
+
+    /**
+     * Retrieval of associated <b>Testata_Template_Descr</b> entities (one to many). This corresponds to the OData navigation property <b>Testata_Template_Descr</b>.
+     * <p>
+     * If the navigation property <b>Testata_Template_Descr</b> of a queried <b>Testata_TemplateAmbiente</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @return
+     *     List of associated <b>Testata_Template_Descr</b> entities.
+     * @throws ODataException
+     *     If the entity is unmanaged, i.e. it has not been retrieved using the OData VDM's services and therefore has no ERP configuration context assigned. An entity is managed if it has been either retrieved using the VDM's services or returned from the VDM's services as the result of a CREATE or UPDATE call. 
+     */
+    @Nonnull
+    public List<Testata_Template_Descr> getTestata_Template_DescrOrFetch()
+        throws ODataException
+    {
+        if (toTestata_Template_Descr == null) {
+            toTestata_Template_Descr = fetchTestata_Template_Descr();
+        }
+        return toTestata_Template_Descr;
+    }
+
+    /**
+     * Retrieval of associated <b>Testata_Template_Descr</b> entities (one to many). This corresponds to the OData navigation property <b>Testata_Template_Descr</b>.
+     * <p>
+     * If the navigation property for an entity <b>Testata_TemplateAmbiente</b> has not been resolved yet, this method will <b>not query</b> further information. Instead its <code>Optional</code> result state will be <code>empty</code>.
+     * 
+     * @return
+     *     If the information for navigation property <b>Testata_Template_Descr</b> is already loaded, the result will contain the <b>Testata_Template_Descr</b> entities. If not, an <code>Optional</code> with result state <code>empty</code> is returned.
+     */
+    @Nonnull
+    public Optional<List<Testata_Template_Descr>> getTestata_Template_DescrIfPresent() {
+        return Optional.ofNullable(toTestata_Template_Descr);
+    }
+
+    /**
+     * Overwrites the list of associated <b>Testata_Template_Descr</b> entities for the loaded navigation property <b>Testata_Template_Descr</b>.
+     * <p>
+     * If the navigation property <b>Testata_Template_Descr</b> of a queried <b>Testata_TemplateAmbiente</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param value
+     *     List of <b>Testata_Template_Descr</b> entities.
+     */
+    public void setTestata_Template_Descr(
+        @Nonnull
+        final List<Testata_Template_Descr> value) {
+        if (toTestata_Template_Descr == null) {
+            toTestata_Template_Descr = Lists.newArrayList();
+        }
+        toTestata_Template_Descr.clear();
+        toTestata_Template_Descr.addAll(value);
+    }
+
+    /**
+     * Adds elements to the list of associated <b>Testata_Template_Descr</b> entities. This corresponds to the OData navigation property <b>Testata_Template_Descr</b>.
+     * <p>
+     * If the navigation property <b>Testata_Template_Descr</b> of a queried <b>Testata_TemplateAmbiente</b> is operated lazily, an <b>ODataException</b> can be thrown in case of an OData query error.
+     * <p>
+     * Please note: <i>Lazy</i> loading of OData entity associations is the process of asynchronous retrieval and persisting of items from a navigation property. If a <i>lazy</i> property is requested by the application for the first time and it has not yet been loaded, an OData query will be run in order to load the missing information and its result will get cached for future invocations.
+     * 
+     * @param entity
+     *     Array of <b>Testata_Template_Descr</b> entities.
+     */
+    public void addTestata_Template_Descr(Testata_Template_Descr... entity) {
+        if (toTestata_Template_Descr == null) {
+            toTestata_Template_Descr = Lists.newArrayList();
+        }
+        toTestata_Template_Descr.addAll(Lists.newArrayList(entity));
+    }
+
 
     /**
      * Helper class to allow for fluent creation of Testata_TemplateAmbiente instances.
@@ -1188,6 +1379,7 @@ public class Testata_TemplateAmbiente
     public final static class Testata_TemplateAmbienteBuilder {
 
         private List<JoinPosTemplate> toJoinPosTemplate = Lists.newArrayList();
+        private List<Testata_Template_Descr> toTestata_Template_Descr = Lists.newArrayList();
 
         private Testata_TemplateAmbiente.Testata_TemplateAmbienteBuilder toJoinPosTemplate(final List<JoinPosTemplate> value) {
             toJoinPosTemplate.addAll(value);
@@ -1205,6 +1397,24 @@ public class Testata_TemplateAmbiente
         @Nonnull
         public Testata_TemplateAmbiente.Testata_TemplateAmbienteBuilder joinPosTemplate(JoinPosTemplate... value) {
             return toJoinPosTemplate(Lists.newArrayList(value));
+        }
+
+        private Testata_TemplateAmbiente.Testata_TemplateAmbienteBuilder toTestata_Template_Descr(final List<Testata_Template_Descr> value) {
+            toTestata_Template_Descr.addAll(value);
+            return this;
+        }
+
+        /**
+         * Navigation property <b>Testata_Template_Descr</b> for <b>Testata_TemplateAmbiente</b> to multiple <b>Testata_Template_Descr</b>.
+         * 
+         * @param value
+         *     The Testata_Template_Descrs to build this Testata_TemplateAmbiente with.
+         * @return
+         *     This Builder to allow for a fluent interface.
+         */
+        @Nonnull
+        public Testata_TemplateAmbiente.Testata_TemplateAmbienteBuilder testata_Template_Descr(Testata_Template_Descr... value) {
+            return toTestata_Template_Descr(Lists.newArrayList(value));
         }
 
     }
