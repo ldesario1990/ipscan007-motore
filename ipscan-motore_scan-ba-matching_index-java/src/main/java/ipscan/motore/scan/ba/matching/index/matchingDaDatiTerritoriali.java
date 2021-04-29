@@ -142,7 +142,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
                             .or(Coefficienti.ID_COEFF.eq("detectionRateContr")))
                     .filter(Coefficienti.COMPANY_CODE.eq(country))        
 					.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
-               
+    
+						
                 } catch (ODataException e) {
                         e.printStackTrace();                                   
                 }               					
@@ -150,7 +151,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 	// 2 - Recupero i cantieri appartenenti a quella territorialità
 	
 		List<Cantiere> listaCantieri = this._estraiCantieri(sArea, sZona, country);
-		
+			
 	// 3 - recupero tutti i controllori disponibili al momento
 	
 		List<Controllori> listaControlloriDisponibili = this._estraiControllori(country);
@@ -164,11 +165,9 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		
 		// Array contenente i controllori già utilizzati
 		List<String> listaControlloriAssengati = new ArrayList<>();
-		
 		// 4 - per ogni cantiere al punto 2 estraggo la tabella di matching index ordinata per matching index descrescente per il cantiere che serve
            
       
-
 
 		for (int i = 0; i < listaCantieri.size(); i++ ){
 			
@@ -182,10 +181,10 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 			List<MatchingIndex> tabMatchingIndexCantiere = this._cercaControllori( listaCantieri.get(i), tabellaMatchingIndex, country );
 				// Provo ad assegnare un controllore
 			for ( int i2 = 0; i2 < tabMatchingIndexCantiere.size(); i2++ ) {
-				
+			
 			// 6 - Controllo se il controllore è disponibile	
 				if ( this._checkDisponibile( tabMatchingIndexCantiere.get(i2).getIdControllore() , listaControlloriDisponibili ) ) {
-				
+			
 				// 6 - Controllo se il controllore è già stato assegnato per cantieri con indice di rischio più alto
 					if ( !this._checkAssegnazione( tabMatchingIndexCantiere.get(i2).getIdControllore(), listaControlloriAssengati ) ) {
 						
@@ -222,52 +221,19 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 						oSingoloMatching.addProperty("matchingIndex",				tabMatchingIndexCantiere.get(i2).getMatchingIndex() );
 						aMatchingOut.add(oSingoloMatching);
 						
-					// 8 - Lo aggiungo alla lista dei controllori già usati
-					
+					// 8 - Lo aggiungo alla lista dei controllori già usati					
 						listaControlloriAssengati.add(tabMatchingIndexCantiere.get(i2).getIdControllore());
 					    // Se viene chiamato dal job creo il controllo
                           if(!sJobID.equals("")){
-                       	
 							// Tipo Controllo
-							String sTipoControllo = this._setTipoControllo(listaCantieri.get(i).getZona(),oDatiControllore.get("ZonaControllore"));
-
-							// Genero Id controllo con il getTime della data odierna
-							String sIDControllo = this._creaIdControllo(listaCantieri.get(i).getTipo(),sTipoControllo);
-							
-							//funzione che, dal controllore e dal tipoControllo, restituisce una Lista [matricolaAssegnatario, mailAssegnatario]
-							List<String> datiAssegnatario = this._definisciAssegnatario(sTipoControllo, oDatiControllore);
-							
-							
-							Controllo nuovoControllo = new Controllo();
-						
-							nuovoControllo.setId_controllo(sIDControllo);
-							nuovoControllo.setId_cantiere(listaCantieri.get(i).getId_cantiere());
-							nuovoControllo.setStato_controllo("CP");
-							nuovoControllo.setSoggetto_controllo(listaCantieri.get(i).getImpresa_esecutrice_lavori());
-							nuovoControllo.setTipo(listaCantieri.get(i).getTipo());
-							nuovoControllo.setArea_operativa(listaCantieri.get(i).getArea_operativa());
-							nuovoControllo.setZona(listaCantieri.get(i).getZona());
-							nuovoControllo.setUnita_operativa(listaCantieri.get(i).getUnita_operativa());
-							nuovoControllo.setIndirizzo(listaCantieri.get(i).getIndirizzo());
-							nuovoControllo.setCft_ubicazioni("");
-							nuovoControllo.setAssegnatario(datiAssegnatario.get(0));
-							nuovoControllo.setData_esecuzione_controllo(listaCantieri.get(i).getData_pianificata());
-							nuovoControllo.setOraCreazioneControllo(sOrario);
-							nuovoControllo.setControllore(tabMatchingIndexCantiere.get(i2).getIdControllore());
-							nuovoControllo.setNome_controllore(oDatiControllore.get("NomeControllore"));
-							nuovoControllo.setCognome_controllore(oDatiControllore.get("CognomeControllore"));
-							nuovoControllo.setPreposto(listaCantieri.get(i).getMatricola_preposto());
-							nuovoControllo.setNumero_operatori(String.valueOf(listaCantieri.get(i).getNumero_operatori()));
-							nuovoControllo.setTipoControllo(sTipoControllo);
-							nuovoControllo.setContratto(listaCantieri.get(i).getContratto());
-							nuovoControllo.setRagione_sociale(listaCantieri.get(i).getRagione_sociale());
-							nuovoControllo.setMailAssegnatario(datiAssegnatario.get(1));
-							nuovoControllo.setOrdineControllo(1000);
-							nuovoControllo.setTipoCreazione("04");
-							nuovoControllo.setProfilo(oDatiControllore.get("Profilo"));
-							nuovoControllo.setLcl(listaCantieri.get(i).getLcl());
-                            nuovoControllo.setCreatore("Auto");
-                            nuovoControllo.setCompanyCode(country);					
+							String sTipoControllo = this._setTipoControllo(listaCantieri.get(i).getZona(),oDatiControllore.get("ZonaControllore"));                        
+                        
+                        // Genero Id controllo con il getTime della data odierna
+                        String sIDControllo = this._creaIdControllo(listaCantieri.get(i).getTipo(),sTipoControllo);
+                                            
+                        //funzione che, dal controllore e dal tipoControllo, restituisce una Lista [matricolaAssegnatario, mailAssegnatario]
+                        List<String> datiAssegnatario = this._definisciAssegnatario(sTipoControllo, oDatiControllore);										
+                       
                       
                        ControlloDaPianificazione controlloSolution = new ControlloDaPianificazione();
                             
@@ -302,14 +268,13 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 
 							try{                            
 								oSpoolJob.addProperty("AVVIO SALVATAGGIO", "startSave");
-								new DefaultInSCANControlliService().createControllo(nuovoControllo).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli") );
 								new DefaultInSCANSolutionControlliService().createControlloDaPianificazione(controlloSolution).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore") );
-							 
+							
                                 oSpoolJob.addProperty(sIDControllo, "Creazione OK");
 								//oSpoolJob.addProperty(oDatiControllore.get("Profilo").toString(), "Profilo OK");
 								//nuovo try-catch per invio notifica push --> scrivere altro .java che gestisce l'invio della notifica, cui passare solo l'oggetto da sparare a SendNotificaServlet
 								//invoco funzione che costruisce l'oggetto Json per la request
-								JsonObject oggettoPerNotifica = creaOggettoPerNotifica (nuovoControllo);
+								JsonObject oggettoPerNotifica = creaOggettoPerNotifica (controlloSolution);
 								CallSender.sendNotifica(oggettoPerNotifica);
 							}
 							catch(ODataException erroreCreazione){
@@ -618,7 +583,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
         return request.getHeader(valore);
     }
     
-    private JsonObject creaOggettoPerNotifica(Controllo nuovoControllo) {
+    private JsonObject creaOggettoPerNotifica(ControlloDaPianificazione nuovoControllo) {
     	JsonObject oggNotifica = new JsonObject();
     	//creo l'oggetto per la notifica
     	oggNotifica.addProperty("fonte", "assegnazioneControllo");
