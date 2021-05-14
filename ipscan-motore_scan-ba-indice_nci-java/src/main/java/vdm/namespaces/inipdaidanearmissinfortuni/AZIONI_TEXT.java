@@ -9,6 +9,7 @@
 package vdm.namespaces.inipdaidanearmissinfortuni;
 
 import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -74,22 +75,22 @@ public class AZIONI_TEXT
     }
     ;
     /**
-     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idNm</b></p>
+     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idnm</b></p>
      * 
      * @return
-     *     The idNm contained in this entity.
+     *     The idnm contained in this entity.
      */
     @Key
-    @SerializedName("idNm")
-    @JsonProperty("idNm")
+    @SerializedName("idnm")
+    @JsonProperty("idnm")
     @Nullable
-    @ODataField(odataName = "idNm")
-    private UUID idNm;
+    @ODataField(odataName = "idnm")
+    private UUID idnm;
     /**
-     * Use with available fluent helpers to apply the <b>idNm</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>idnm</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<UUID> ID_NM = new AZIONI_TEXTField<UUID>("idNm");
+    public final static AZIONI_TEXTField<UUID> IDNM = new AZIONI_TEXTField<UUID>("idnm");
     /**
      * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idaction</b></p>
      * 
@@ -108,402 +109,367 @@ public class AZIONI_TEXT
      */
     public final static AZIONI_TEXTField<UUID> IDACTION = new AZIONI_TEXTField<UUID>("idaction");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>SEGN_TYPE</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>segn_type</b></p>
      * 
      * @return
-     *     The sEGN_TYPE contained in this entity.
+     *     The segn_type contained in this entity.
      */
     @Key
-    @SerializedName("SEGN_TYPE")
-    @JsonProperty("SEGN_TYPE")
+    @SerializedName("segn_type")
+    @JsonProperty("segn_type")
     @Nullable
-    @ODataField(odataName = "SEGN_TYPE")
-    private String sEGN_TYPE;
+    @ODataField(odataName = "segn_type")
+    private String segn_type;
     /**
-     * Use with available fluent helpers to apply the <b>SEGN_TYPE</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>segn_type</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<String> SEGNTYPE = new AZIONI_TEXTField<String>("SEGN_TYPE");
+    public final static AZIONI_TEXTField<String> SEGN_TYPE = new AZIONI_TEXTField<String>("segn_type");
     /**
-     * Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>SEGNALAZIONE</b></p>
+     * Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>segnalazione</b></p>
      * 
      * @return
-     *     The sEGNALAZIONE contained in this entity.
+     *     The segnalazione contained in this entity.
      */
-    @SerializedName("SEGNALAZIONE")
-    @JsonProperty("SEGNALAZIONE")
+    @SerializedName("segnalazione")
+    @JsonProperty("segnalazione")
     @Nullable
-    @ODataField(odataName = "SEGNALAZIONE")
-    private String sEGNALAZIONE;
+    @ODataField(odataName = "segnalazione")
+    private String segnalazione;
     /**
-     * Use with available fluent helpers to apply the <b>SEGNALAZIONE</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>segnalazione</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<String> SEGNALAZIONE = new AZIONI_TEXTField<String>("SEGNALAZIONE");
+    public final static AZIONI_TEXTField<String> SEGNALAZIONE = new AZIONI_TEXTField<String>("segnalazione");
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>ACT_TYPE</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>act_type</b></p>
      * 
      * @return
-     *     The aCT_TYPE contained in this entity.
+     *     The act_type contained in this entity.
      */
-    @SerializedName("ACT_TYPE")
-    @JsonProperty("ACT_TYPE")
+    @SerializedName("act_type")
+    @JsonProperty("act_type")
     @Nullable
-    @ODataField(odataName = "ACT_TYPE")
-    private String aCT_TYPE;
+    @ODataField(odataName = "act_type")
+    private String act_type;
     /**
-     * Use with available fluent helpers to apply the <b>ACT_TYPE</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>act_type</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<String> ACTTYPE = new AZIONI_TEXTField<String>("ACT_TYPE");
+    public final static AZIONI_TEXTField<String> ACT_TYPE = new AZIONI_TEXTField<String>("act_type");
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>ACT_SUBTYPE</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>act_subtype</b></p>
      * 
      * @return
-     *     The aCT_SUBTYPE contained in this entity.
+     *     The act_subtype contained in this entity.
      */
-    @SerializedName("ACT_SUBTYPE")
-    @JsonProperty("ACT_SUBTYPE")
+    @SerializedName("act_subtype")
+    @JsonProperty("act_subtype")
     @Nullable
-    @ODataField(odataName = "ACT_SUBTYPE")
-    private String aCT_SUBTYPE;
+    @ODataField(odataName = "act_subtype")
+    private String act_subtype;
     /**
-     * Use with available fluent helpers to apply the <b>ACT_SUBTYPE</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>act_subtype</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<String> ACTSUBTYPE = new AZIONI_TEXTField<String>("ACT_SUBTYPE");
+    public final static AZIONI_TEXTField<String> ACT_SUBTYPE = new AZIONI_TEXTField<String>("act_subtype");
     /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>DESCR</b></p>
+     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>descr</b></p>
      * 
      * @return
-     *     The dESCR contained in this entity.
+     *     The descr contained in this entity.
      */
-    @SerializedName("DESCR")
-    @JsonProperty("DESCR")
+    @SerializedName("descr")
+    @JsonProperty("descr")
     @Nullable
-    @ODataField(odataName = "DESCR")
-    private String dESCR;
+    @ODataField(odataName = "descr")
+    private String descr;
     /**
-     * Use with available fluent helpers to apply the <b>DESCR</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>descr</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<String> DESCR = new AZIONI_TEXTField<String>("DESCR");
+    public final static AZIONI_TEXTField<String> DESCR = new AZIONI_TEXTField<String>("descr");
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>CRDAT</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @return
-     *     The cRDAT contained in this entity.
+     *     The createdAt contained in this entity.
      */
-    @SerializedName("CRDAT")
-    @JsonProperty("CRDAT")
+    @SerializedName("createdAt")
+    @JsonProperty("createdAt")
+    @Nullable
+    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
+    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
+    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
+    @ODataField(odataName = "createdAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
+    private ZonedDateTime createdAt;
+    /**
+     * Use with available fluent helpers to apply the <b>createdAt</b> field to query operations.
+     * 
+     */
+    public final static AZIONI_TEXTField<ZonedDateTime> CREATED_AT = new AZIONI_TEXTField<ZonedDateTime>("createdAt");
+    /**
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>createdBy</b></p>
+     * 
+     * @return
+     *     The createdBy contained in this entity.
+     */
+    @SerializedName("createdBy")
+    @JsonProperty("createdBy")
+    @Nullable
+    @ODataField(odataName = "createdBy")
+    private String createdBy;
+    /**
+     * Use with available fluent helpers to apply the <b>createdBy</b> field to query operations.
+     * 
+     */
+    public final static AZIONI_TEXTField<String> CREATED_BY = new AZIONI_TEXTField<String>("createdBy");
+    /**
+     * Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>resptype</b></p>
+     * 
+     * @return
+     *     The resptype contained in this entity.
+     */
+    @SerializedName("resptype")
+    @JsonProperty("resptype")
+    @Nullable
+    @ODataField(odataName = "resptype")
+    private String resptype;
+    /**
+     * Use with available fluent helpers to apply the <b>resptype</b> field to query operations.
+     * 
+     */
+    public final static AZIONI_TEXTField<String> RESPTYPE = new AZIONI_TEXTField<String>("resptype");
+    /**
+     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>respnome</b></p>
+     * 
+     * @return
+     *     The respnome contained in this entity.
+     */
+    @SerializedName("respnome")
+    @JsonProperty("respnome")
+    @Nullable
+    @ODataField(odataName = "respnome")
+    private String respnome;
+    /**
+     * Use with available fluent helpers to apply the <b>respnome</b> field to query operations.
+     * 
+     */
+    public final static AZIONI_TEXTField<String> RESPNOME = new AZIONI_TEXTField<String>("respnome");
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>data_attuazione</b></p>
+     * 
+     * @return
+     *     The data_attuazione contained in this entity.
+     */
+    @SerializedName("data_attuazione")
+    @JsonProperty("data_attuazione")
     @Nullable
     @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeSerializer.class)
     @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeDeserializer.class)
     @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeAdapter.class)
-    @ODataField(odataName = "CRDAT", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeCalendarConverter.class)
-    private LocalDateTime cRDAT;
+    @ODataField(odataName = "data_attuazione", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeCalendarConverter.class)
+    private LocalDateTime data_attuazione;
     /**
-     * Use with available fluent helpers to apply the <b>CRDAT</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>data_attuazione</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<LocalDateTime> CRDAT = new AZIONI_TEXTField<LocalDateTime>("CRDAT");
+    public final static AZIONI_TEXTField<LocalDateTime> DATA_ATTUAZIONE = new AZIONI_TEXTField<LocalDateTime>("data_attuazione");
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>AEDTM</b></p>
+     * Constraints: none<p>Original property name from the Odata EDM: <b>date</b></p>
      * 
      * @return
-     *     The aEDTM contained in this entity.
+     *     The date contained in this entity.
      */
-    @SerializedName("AEDTM")
-    @JsonProperty("AEDTM")
+    @SerializedName("date")
+    @JsonProperty("date")
     @Nullable
     @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeSerializer.class)
     @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeDeserializer.class)
     @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeAdapter.class)
-    @ODataField(odataName = "AEDTM", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeCalendarConverter.class)
-    private LocalDateTime aEDTM;
+    @ODataField(odataName = "date", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeCalendarConverter.class)
+    private LocalDateTime date;
     /**
-     * Use with available fluent helpers to apply the <b>AEDTM</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>date</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<LocalDateTime> AEDTM = new AZIONI_TEXTField<LocalDateTime>("AEDTM");
+    public final static AZIONI_TEXTField<LocalDateTime> DATE = new AZIONI_TEXTField<LocalDateTime>("date");
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>DATE</b></p>
-     * 
-     * @return
-     *     The dATE contained in this entity.
-     */
-    @SerializedName("DATE")
-    @JsonProperty("DATE")
-    @Nullable
-    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeSerializer.class)
-    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeDeserializer.class)
-    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeAdapter.class)
-    @ODataField(odataName = "DATE", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeCalendarConverter.class)
-    private LocalDateTime dATE;
-    /**
-     * Use with available fluent helpers to apply the <b>DATE</b> field to query operations.
-     * 
-     */
-    public final static AZIONI_TEXTField<LocalDateTime> DATE = new AZIONI_TEXTField<LocalDateTime>("DATE");
-    /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>CRNAM</b></p>
+     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>respcognome</b></p>
      * 
      * @return
-     *     The cRNAM contained in this entity.
+     *     The respcognome contained in this entity.
      */
-    @SerializedName("CRNAM")
-    @JsonProperty("CRNAM")
+    @SerializedName("respcognome")
+    @JsonProperty("respcognome")
     @Nullable
-    @ODataField(odataName = "CRNAM")
-    private String cRNAM;
+    @ODataField(odataName = "respcognome")
+    private String respcognome;
     /**
-     * Use with available fluent helpers to apply the <b>CRNAM</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>respcognome</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<String> CRNAM = new AZIONI_TEXTField<String>("CRNAM");
+    public final static AZIONI_TEXTField<String> RESPCOGNOME = new AZIONI_TEXTField<String>("respcognome");
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>AENAM</b></p>
+     * Constraints: Not nullable, Maximum length: 15 <p>Original property name from the Odata EDM: <b>resp</b></p>
      * 
      * @return
-     *     The aENAM contained in this entity.
+     *     The resp contained in this entity.
      */
-    @SerializedName("AENAM")
-    @JsonProperty("AENAM")
+    @SerializedName("resp")
+    @JsonProperty("resp")
     @Nullable
-    @ODataField(odataName = "AENAM")
-    private String aENAM;
+    @ODataField(odataName = "resp")
+    private String resp;
     /**
-     * Use with available fluent helpers to apply the <b>AENAM</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>resp</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<String> AENAM = new AZIONI_TEXTField<String>("AENAM");
+    public final static AZIONI_TEXTField<String> RESP = new AZIONI_TEXTField<String>("resp");
     /**
-     * Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>RESPTYPE</b></p>
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>priority</b></p>
      * 
      * @return
-     *     The rESPTYPE contained in this entity.
+     *     The priority contained in this entity.
      */
-    @SerializedName("RESPTYPE")
-    @JsonProperty("RESPTYPE")
+    @SerializedName("priority")
+    @JsonProperty("priority")
     @Nullable
-    @ODataField(odataName = "RESPTYPE")
-    private String rESPTYPE;
+    @ODataField(odataName = "priority")
+    private String priority;
     /**
-     * Use with available fluent helpers to apply the <b>RESPTYPE</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>priority</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<String> RESPTYPE = new AZIONI_TEXTField<String>("RESPTYPE");
+    public final static AZIONI_TEXTField<String> PRIORITY = new AZIONI_TEXTField<String>("priority");
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>RESPNOME</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>azstat</b></p>
      * 
      * @return
-     *     The rESPNOME contained in this entity.
+     *     The azstat contained in this entity.
      */
-    @SerializedName("RESPNOME")
-    @JsonProperty("RESPNOME")
+    @SerializedName("azstat")
+    @JsonProperty("azstat")
     @Nullable
-    @ODataField(odataName = "RESPNOME")
-    private String rESPNOME;
+    @ODataField(odataName = "azstat")
+    private String azstat;
     /**
-     * Use with available fluent helpers to apply the <b>RESPNOME</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>azstat</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<String> RESPNOME = new AZIONI_TEXTField<String>("RESPNOME");
+    public final static AZIONI_TEXTField<String> AZSTAT = new AZIONI_TEXTField<String>("azstat");
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>DATA_ATTUAZIONE</b></p>
+     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>azstat_text</b></p>
      * 
      * @return
-     *     The dATA_ATTUAZIONE contained in this entity.
+     *     The azstat_text contained in this entity.
      */
-    @SerializedName("DATA_ATTUAZIONE")
-    @JsonProperty("DATA_ATTUAZIONE")
+    @SerializedName("azstat_text")
+    @JsonProperty("azstat_text")
     @Nullable
-    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeSerializer.class)
-    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeDeserializer.class)
-    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeAdapter.class)
-    @ODataField(odataName = "DATA_ATTUAZIONE", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeCalendarConverter.class)
-    private LocalDateTime dATA_ATTUAZIONE;
+    @ODataField(odataName = "azstat_text")
+    private String azstat_text;
     /**
-     * Use with available fluent helpers to apply the <b>DATA_ATTUAZIONE</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>azstat_text</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<LocalDateTime> DATAATTUAZIONE = new AZIONI_TEXTField<LocalDateTime>("DATA_ATTUAZIONE");
+    public final static AZIONI_TEXTField<String> AZSTAT_TEXT = new AZIONI_TEXTField<String>("azstat_text");
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>RESPCOGNOME</b></p>
+     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>ticket_qst</b></p>
      * 
      * @return
-     *     The rESPCOGNOME contained in this entity.
+     *     The ticket_qst contained in this entity.
      */
-    @SerializedName("RESPCOGNOME")
-    @JsonProperty("RESPCOGNOME")
+    @SerializedName("ticket_qst")
+    @JsonProperty("ticket_qst")
     @Nullable
-    @ODataField(odataName = "RESPCOGNOME")
-    private String rESPCOGNOME;
+    @ODataField(odataName = "ticket_qst")
+    private String ticket_qst;
     /**
-     * Use with available fluent helpers to apply the <b>RESPCOGNOME</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>ticket_qst</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<String> RESPCOGNOME = new AZIONI_TEXTField<String>("RESPCOGNOME");
+    public final static AZIONI_TEXTField<String> TICKET_QST = new AZIONI_TEXTField<String>("ticket_qst");
     /**
-     * Constraints: Not nullable, Maximum length: 15 <p>Original property name from the Odata EDM: <b>RESP</b></p>
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>deleted</b></p>
      * 
      * @return
-     *     The rESP contained in this entity.
+     *     The deleted contained in this entity.
      */
-    @SerializedName("RESP")
-    @JsonProperty("RESP")
+    @SerializedName("deleted")
+    @JsonProperty("deleted")
     @Nullable
-    @ODataField(odataName = "RESP")
-    private String rESP;
+    @ODataField(odataName = "deleted")
+    private String deleted;
     /**
-     * Use with available fluent helpers to apply the <b>RESP</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>deleted</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<String> RESP = new AZIONI_TEXTField<String>("RESP");
+    public final static AZIONI_TEXTField<String> DELETED = new AZIONI_TEXTField<String>("deleted");
     /**
-     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>PRIORITY</b></p>
+     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>text_act_type</b></p>
      * 
      * @return
-     *     The pRIORITY contained in this entity.
+     *     The text_act_type contained in this entity.
      */
-    @SerializedName("PRIORITY")
-    @JsonProperty("PRIORITY")
+    @SerializedName("text_act_type")
+    @JsonProperty("text_act_type")
     @Nullable
-    @ODataField(odataName = "PRIORITY")
-    private String pRIORITY;
+    @ODataField(odataName = "text_act_type")
+    private String text_act_type;
     /**
-     * Use with available fluent helpers to apply the <b>PRIORITY</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>text_act_type</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<String> PRIORITY = new AZIONI_TEXTField<String>("PRIORITY");
+    public final static AZIONI_TEXTField<String> TEXT_ACT_TYPE = new AZIONI_TEXTField<String>("text_act_type");
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>AZSTAT</b></p>
+     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>text_act_subtype</b></p>
      * 
      * @return
-     *     The aZSTAT contained in this entity.
+     *     The text_act_subtype contained in this entity.
      */
-    @SerializedName("AZSTAT")
-    @JsonProperty("AZSTAT")
+    @SerializedName("text_act_subtype")
+    @JsonProperty("text_act_subtype")
     @Nullable
-    @ODataField(odataName = "AZSTAT")
-    private String aZSTAT;
+    @ODataField(odataName = "text_act_subtype")
+    private String text_act_subtype;
     /**
-     * Use with available fluent helpers to apply the <b>AZSTAT</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>text_act_subtype</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<String> AZSTAT = new AZIONI_TEXTField<String>("AZSTAT");
+    public final static AZIONI_TEXTField<String> TEXT_ACT_SUBTYPE = new AZIONI_TEXTField<String>("text_act_subtype");
     /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>AZSTAT_TEXT</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>langu_act_type</b></p>
      * 
      * @return
-     *     The aZSTAT_TEXT contained in this entity.
+     *     The langu_act_type contained in this entity.
      */
-    @SerializedName("AZSTAT_TEXT")
-    @JsonProperty("AZSTAT_TEXT")
+    @SerializedName("langu_act_type")
+    @JsonProperty("langu_act_type")
     @Nullable
-    @ODataField(odataName = "AZSTAT_TEXT")
-    private String aZSTAT_TEXT;
+    @ODataField(odataName = "langu_act_type")
+    private String langu_act_type;
     /**
-     * Use with available fluent helpers to apply the <b>AZSTAT_TEXT</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>langu_act_type</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<String> AZSTATTEXT = new AZIONI_TEXTField<String>("AZSTAT_TEXT");
+    public final static AZIONI_TEXTField<String> LANGU_ACT_TYPE = new AZIONI_TEXTField<String>("langu_act_type");
     /**
-     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>TICKET_QST</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>langu_act_subtype</b></p>
      * 
      * @return
-     *     The tICKET_QST contained in this entity.
+     *     The langu_act_subtype contained in this entity.
      */
-    @SerializedName("TICKET_QST")
-    @JsonProperty("TICKET_QST")
+    @SerializedName("langu_act_subtype")
+    @JsonProperty("langu_act_subtype")
     @Nullable
-    @ODataField(odataName = "TICKET_QST")
-    private String tICKET_QST;
+    @ODataField(odataName = "langu_act_subtype")
+    private String langu_act_subtype;
     /**
-     * Use with available fluent helpers to apply the <b>TICKET_QST</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>langu_act_subtype</b> field to query operations.
      * 
      */
-    public final static AZIONI_TEXTField<String> TICKETQST = new AZIONI_TEXTField<String>("TICKET_QST");
-    /**
-     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>DELETED</b></p>
-     * 
-     * @return
-     *     The dELETED contained in this entity.
-     */
-    @SerializedName("DELETED")
-    @JsonProperty("DELETED")
-    @Nullable
-    @ODataField(odataName = "DELETED")
-    private String dELETED;
-    /**
-     * Use with available fluent helpers to apply the <b>DELETED</b> field to query operations.
-     * 
-     */
-    public final static AZIONI_TEXTField<String> DELETED = new AZIONI_TEXTField<String>("DELETED");
-    /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>TEXT_ACT_TYPE</b></p>
-     * 
-     * @return
-     *     The tEXT_ACT_TYPE contained in this entity.
-     */
-    @SerializedName("TEXT_ACT_TYPE")
-    @JsonProperty("TEXT_ACT_TYPE")
-    @Nullable
-    @ODataField(odataName = "TEXT_ACT_TYPE")
-    private String tEXT_ACT_TYPE;
-    /**
-     * Use with available fluent helpers to apply the <b>TEXT_ACT_TYPE</b> field to query operations.
-     * 
-     */
-    public final static AZIONI_TEXTField<String> TEXTACTTYPE = new AZIONI_TEXTField<String>("TEXT_ACT_TYPE");
-    /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>TEXT_ACT_SUBTYPE</b></p>
-     * 
-     * @return
-     *     The tEXT_ACT_SUBTYPE contained in this entity.
-     */
-    @SerializedName("TEXT_ACT_SUBTYPE")
-    @JsonProperty("TEXT_ACT_SUBTYPE")
-    @Nullable
-    @ODataField(odataName = "TEXT_ACT_SUBTYPE")
-    private String tEXT_ACT_SUBTYPE;
-    /**
-     * Use with available fluent helpers to apply the <b>TEXT_ACT_SUBTYPE</b> field to query operations.
-     * 
-     */
-    public final static AZIONI_TEXTField<String> TEXTACTSUBTYPE = new AZIONI_TEXTField<String>("TEXT_ACT_SUBTYPE");
-    /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>LANGU_ACT_TYPE</b></p>
-     * 
-     * @return
-     *     The lANGU_ACT_TYPE contained in this entity.
-     */
-    @SerializedName("LANGU_ACT_TYPE")
-    @JsonProperty("LANGU_ACT_TYPE")
-    @Nullable
-    @ODataField(odataName = "LANGU_ACT_TYPE")
-    private String lANGU_ACT_TYPE;
-    /**
-     * Use with available fluent helpers to apply the <b>LANGU_ACT_TYPE</b> field to query operations.
-     * 
-     */
-    public final static AZIONI_TEXTField<String> LANGUACTTYPE = new AZIONI_TEXTField<String>("LANGU_ACT_TYPE");
-    /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>LANGU_ACT_SUBTYPE</b></p>
-     * 
-     * @return
-     *     The lANGU_ACT_SUBTYPE contained in this entity.
-     */
-    @SerializedName("LANGU_ACT_SUBTYPE")
-    @JsonProperty("LANGU_ACT_SUBTYPE")
-    @Nullable
-    @ODataField(odataName = "LANGU_ACT_SUBTYPE")
-    private String lANGU_ACT_SUBTYPE;
-    /**
-     * Use with available fluent helpers to apply the <b>LANGU_ACT_SUBTYPE</b> field to query operations.
-     * 
-     */
-    public final static AZIONI_TEXTField<String> LANGUACTSUBTYPE = new AZIONI_TEXTField<String>("LANGU_ACT_SUBTYPE");
+    public final static AZIONI_TEXTField<String> LANGU_ACT_SUBTYPE = new AZIONI_TEXTField<String>("langu_act_subtype");
 
     /**
      * {@inheritDoc}
@@ -516,16 +482,16 @@ public class AZIONI_TEXT
     }
 
     /**
-     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idNm</b></p>
+     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idnm</b></p>
      * 
-     * @param idNm
-     *     The idNm to set.
+     * @param idnm
+     *     The idnm to set.
      */
-    public void setIdNm(
+    public void setIdnm(
         @Nullable
-        final UUID idNm) {
-        rememberChangedField("idNm", this.idNm);
-        this.idNm = idNm;
+        final UUID idnm) {
+        rememberChangedField("idnm", this.idnm);
+        this.idnm = idnm;
     }
 
     /**
@@ -542,315 +508,289 @@ public class AZIONI_TEXT
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>SEGN_TYPE</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>segn_type</b></p>
      * 
-     * @param sEGN_TYPE
-     *     The sEGN_TYPE to set.
+     * @param segn_type
+     *     The segn_type to set.
      */
-    public void setSEGN_TYPE(
+    public void setSegn_type(
         @Nullable
-        final String sEGN_TYPE) {
-        rememberChangedField("SEGN_TYPE", this.sEGN_TYPE);
-        this.sEGN_TYPE = sEGN_TYPE;
+        final String segn_type) {
+        rememberChangedField("segn_type", this.segn_type);
+        this.segn_type = segn_type;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>SEGNALAZIONE</b></p>
+     * Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>segnalazione</b></p>
      * 
-     * @param sEGNALAZIONE
-     *     The sEGNALAZIONE to set.
+     * @param segnalazione
+     *     The segnalazione to set.
      */
-    public void setSEGNALAZIONE(
+    public void setSegnalazione(
         @Nullable
-        final String sEGNALAZIONE) {
-        rememberChangedField("SEGNALAZIONE", this.sEGNALAZIONE);
-        this.sEGNALAZIONE = sEGNALAZIONE;
+        final String segnalazione) {
+        rememberChangedField("segnalazione", this.segnalazione);
+        this.segnalazione = segnalazione;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>ACT_TYPE</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>act_type</b></p>
      * 
-     * @param aCT_TYPE
-     *     The aCT_TYPE to set.
+     * @param act_type
+     *     The act_type to set.
      */
-    public void setACT_TYPE(
+    public void setAct_type(
         @Nullable
-        final String aCT_TYPE) {
-        rememberChangedField("ACT_TYPE", this.aCT_TYPE);
-        this.aCT_TYPE = aCT_TYPE;
+        final String act_type) {
+        rememberChangedField("act_type", this.act_type);
+        this.act_type = act_type;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>ACT_SUBTYPE</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>act_subtype</b></p>
      * 
-     * @param aCT_SUBTYPE
-     *     The aCT_SUBTYPE to set.
+     * @param act_subtype
+     *     The act_subtype to set.
      */
-    public void setACT_SUBTYPE(
+    public void setAct_subtype(
         @Nullable
-        final String aCT_SUBTYPE) {
-        rememberChangedField("ACT_SUBTYPE", this.aCT_SUBTYPE);
-        this.aCT_SUBTYPE = aCT_SUBTYPE;
+        final String act_subtype) {
+        rememberChangedField("act_subtype", this.act_subtype);
+        this.act_subtype = act_subtype;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>DESCR</b></p>
+     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>descr</b></p>
      * 
-     * @param dESCR
-     *     The dESCR to set.
+     * @param descr
+     *     The descr to set.
      */
-    public void setDESCR(
+    public void setDescr(
         @Nullable
-        final String dESCR) {
-        rememberChangedField("DESCR", this.dESCR);
-        this.dESCR = dESCR;
+        final String descr) {
+        rememberChangedField("descr", this.descr);
+        this.descr = descr;
     }
 
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>CRDAT</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
-     * @param cRDAT
-     *     The cRDAT to set.
+     * @param createdAt
+     *     The createdAt to set.
      */
-    public void setCRDAT(
+    public void setCreatedAt(
         @Nullable
-        final LocalDateTime cRDAT) {
-        rememberChangedField("CRDAT", this.cRDAT);
-        this.cRDAT = cRDAT;
+        final ZonedDateTime createdAt) {
+        rememberChangedField("createdAt", this.createdAt);
+        this.createdAt = createdAt;
     }
 
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>AEDTM</b></p>
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>createdBy</b></p>
      * 
-     * @param aEDTM
-     *     The aEDTM to set.
+     * @param createdBy
+     *     The createdBy to set.
      */
-    public void setAEDTM(
+    public void setCreatedBy(
         @Nullable
-        final LocalDateTime aEDTM) {
-        rememberChangedField("AEDTM", this.aEDTM);
-        this.aEDTM = aEDTM;
+        final String createdBy) {
+        rememberChangedField("createdBy", this.createdBy);
+        this.createdBy = createdBy;
     }
 
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>DATE</b></p>
+     * Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>resptype</b></p>
      * 
-     * @param dATE
-     *     The dATE to set.
+     * @param resptype
+     *     The resptype to set.
      */
-    public void setDATE(
+    public void setResptype(
         @Nullable
-        final LocalDateTime dATE) {
-        rememberChangedField("DATE", this.dATE);
-        this.dATE = dATE;
+        final String resptype) {
+        rememberChangedField("resptype", this.resptype);
+        this.resptype = resptype;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>CRNAM</b></p>
+     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>respnome</b></p>
      * 
-     * @param cRNAM
-     *     The cRNAM to set.
+     * @param respnome
+     *     The respnome to set.
      */
-    public void setCRNAM(
+    public void setRespnome(
         @Nullable
-        final String cRNAM) {
-        rememberChangedField("CRNAM", this.cRNAM);
-        this.cRNAM = cRNAM;
+        final String respnome) {
+        rememberChangedField("respnome", this.respnome);
+        this.respnome = respnome;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>AENAM</b></p>
+     * Constraints: none<p>Original property name from the Odata EDM: <b>data_attuazione</b></p>
      * 
-     * @param aENAM
-     *     The aENAM to set.
+     * @param data_attuazione
+     *     The data_attuazione to set.
      */
-    public void setAENAM(
+    public void setData_attuazione(
         @Nullable
-        final String aENAM) {
-        rememberChangedField("AENAM", this.aENAM);
-        this.aENAM = aENAM;
+        final LocalDateTime data_attuazione) {
+        rememberChangedField("data_attuazione", this.data_attuazione);
+        this.data_attuazione = data_attuazione;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 10 <p>Original property name from the Odata EDM: <b>RESPTYPE</b></p>
+     * Constraints: none<p>Original property name from the Odata EDM: <b>date</b></p>
      * 
-     * @param rESPTYPE
-     *     The rESPTYPE to set.
+     * @param date
+     *     The date to set.
      */
-    public void setRESPTYPE(
+    public void setDate(
         @Nullable
-        final String rESPTYPE) {
-        rememberChangedField("RESPTYPE", this.rESPTYPE);
-        this.rESPTYPE = rESPTYPE;
+        final LocalDateTime date) {
+        rememberChangedField("date", this.date);
+        this.date = date;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>RESPNOME</b></p>
+     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>respcognome</b></p>
      * 
-     * @param rESPNOME
-     *     The rESPNOME to set.
+     * @param respcognome
+     *     The respcognome to set.
      */
-    public void setRESPNOME(
+    public void setRespcognome(
         @Nullable
-        final String rESPNOME) {
-        rememberChangedField("RESPNOME", this.rESPNOME);
-        this.rESPNOME = rESPNOME;
+        final String respcognome) {
+        rememberChangedField("respcognome", this.respcognome);
+        this.respcognome = respcognome;
     }
 
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>DATA_ATTUAZIONE</b></p>
+     * Constraints: Not nullable, Maximum length: 15 <p>Original property name from the Odata EDM: <b>resp</b></p>
      * 
-     * @param dATA_ATTUAZIONE
-     *     The dATA_ATTUAZIONE to set.
+     * @param resp
+     *     The resp to set.
      */
-    public void setDATA_ATTUAZIONE(
+    public void setResp(
         @Nullable
-        final LocalDateTime dATA_ATTUAZIONE) {
-        rememberChangedField("DATA_ATTUAZIONE", this.dATA_ATTUAZIONE);
-        this.dATA_ATTUAZIONE = dATA_ATTUAZIONE;
+        final String resp) {
+        rememberChangedField("resp", this.resp);
+        this.resp = resp;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>RESPCOGNOME</b></p>
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>priority</b></p>
      * 
-     * @param rESPCOGNOME
-     *     The rESPCOGNOME to set.
+     * @param priority
+     *     The priority to set.
      */
-    public void setRESPCOGNOME(
+    public void setPriority(
         @Nullable
-        final String rESPCOGNOME) {
-        rememberChangedField("RESPCOGNOME", this.rESPCOGNOME);
-        this.rESPCOGNOME = rESPCOGNOME;
+        final String priority) {
+        rememberChangedField("priority", this.priority);
+        this.priority = priority;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 15 <p>Original property name from the Odata EDM: <b>RESP</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>azstat</b></p>
      * 
-     * @param rESP
-     *     The rESP to set.
+     * @param azstat
+     *     The azstat to set.
      */
-    public void setRESP(
+    public void setAzstat(
         @Nullable
-        final String rESP) {
-        rememberChangedField("RESP", this.rESP);
-        this.rESP = rESP;
+        final String azstat) {
+        rememberChangedField("azstat", this.azstat);
+        this.azstat = azstat;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>PRIORITY</b></p>
+     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>azstat_text</b></p>
      * 
-     * @param pRIORITY
-     *     The pRIORITY to set.
+     * @param azstat_text
+     *     The azstat_text to set.
      */
-    public void setPRIORITY(
+    public void setAzstat_text(
         @Nullable
-        final String pRIORITY) {
-        rememberChangedField("PRIORITY", this.pRIORITY);
-        this.pRIORITY = pRIORITY;
+        final String azstat_text) {
+        rememberChangedField("azstat_text", this.azstat_text);
+        this.azstat_text = azstat_text;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>AZSTAT</b></p>
+     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>ticket_qst</b></p>
      * 
-     * @param aZSTAT
-     *     The aZSTAT to set.
+     * @param ticket_qst
+     *     The ticket_qst to set.
      */
-    public void setAZSTAT(
+    public void setTicket_qst(
         @Nullable
-        final String aZSTAT) {
-        rememberChangedField("AZSTAT", this.aZSTAT);
-        this.aZSTAT = aZSTAT;
+        final String ticket_qst) {
+        rememberChangedField("ticket_qst", this.ticket_qst);
+        this.ticket_qst = ticket_qst;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>AZSTAT_TEXT</b></p>
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>deleted</b></p>
      * 
-     * @param aZSTAT_TEXT
-     *     The aZSTAT_TEXT to set.
+     * @param deleted
+     *     The deleted to set.
      */
-    public void setAZSTAT_TEXT(
+    public void setDeleted(
         @Nullable
-        final String aZSTAT_TEXT) {
-        rememberChangedField("AZSTAT_TEXT", this.aZSTAT_TEXT);
-        this.aZSTAT_TEXT = aZSTAT_TEXT;
+        final String deleted) {
+        rememberChangedField("deleted", this.deleted);
+        this.deleted = deleted;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>TICKET_QST</b></p>
+     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>text_act_type</b></p>
      * 
-     * @param tICKET_QST
-     *     The tICKET_QST to set.
+     * @param text_act_type
+     *     The text_act_type to set.
      */
-    public void setTICKET_QST(
+    public void setText_act_type(
         @Nullable
-        final String tICKET_QST) {
-        rememberChangedField("TICKET_QST", this.tICKET_QST);
-        this.tICKET_QST = tICKET_QST;
+        final String text_act_type) {
+        rememberChangedField("text_act_type", this.text_act_type);
+        this.text_act_type = text_act_type;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>DELETED</b></p>
+     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>text_act_subtype</b></p>
      * 
-     * @param dELETED
-     *     The dELETED to set.
+     * @param text_act_subtype
+     *     The text_act_subtype to set.
      */
-    public void setDELETED(
+    public void setText_act_subtype(
         @Nullable
-        final String dELETED) {
-        rememberChangedField("DELETED", this.dELETED);
-        this.dELETED = dELETED;
+        final String text_act_subtype) {
+        rememberChangedField("text_act_subtype", this.text_act_subtype);
+        this.text_act_subtype = text_act_subtype;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>TEXT_ACT_TYPE</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>langu_act_type</b></p>
      * 
-     * @param tEXT_ACT_TYPE
-     *     The tEXT_ACT_TYPE to set.
+     * @param langu_act_type
+     *     The langu_act_type to set.
      */
-    public void setTEXT_ACT_TYPE(
+    public void setLangu_act_type(
         @Nullable
-        final String tEXT_ACT_TYPE) {
-        rememberChangedField("TEXT_ACT_TYPE", this.tEXT_ACT_TYPE);
-        this.tEXT_ACT_TYPE = tEXT_ACT_TYPE;
+        final String langu_act_type) {
+        rememberChangedField("langu_act_type", this.langu_act_type);
+        this.langu_act_type = langu_act_type;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>TEXT_ACT_SUBTYPE</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>langu_act_subtype</b></p>
      * 
-     * @param tEXT_ACT_SUBTYPE
-     *     The tEXT_ACT_SUBTYPE to set.
+     * @param langu_act_subtype
+     *     The langu_act_subtype to set.
      */
-    public void setTEXT_ACT_SUBTYPE(
+    public void setLangu_act_subtype(
         @Nullable
-        final String tEXT_ACT_SUBTYPE) {
-        rememberChangedField("TEXT_ACT_SUBTYPE", this.tEXT_ACT_SUBTYPE);
-        this.tEXT_ACT_SUBTYPE = tEXT_ACT_SUBTYPE;
-    }
-
-    /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>LANGU_ACT_TYPE</b></p>
-     * 
-     * @param lANGU_ACT_TYPE
-     *     The lANGU_ACT_TYPE to set.
-     */
-    public void setLANGU_ACT_TYPE(
-        @Nullable
-        final String lANGU_ACT_TYPE) {
-        rememberChangedField("LANGU_ACT_TYPE", this.lANGU_ACT_TYPE);
-        this.lANGU_ACT_TYPE = lANGU_ACT_TYPE;
-    }
-
-    /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>LANGU_ACT_SUBTYPE</b></p>
-     * 
-     * @param lANGU_ACT_SUBTYPE
-     *     The lANGU_ACT_SUBTYPE to set.
-     */
-    public void setLANGU_ACT_SUBTYPE(
-        @Nullable
-        final String lANGU_ACT_SUBTYPE) {
-        rememberChangedField("LANGU_ACT_SUBTYPE", this.lANGU_ACT_SUBTYPE);
-        this.lANGU_ACT_SUBTYPE = lANGU_ACT_SUBTYPE;
+        final String langu_act_subtype) {
+        rememberChangedField("langu_act_subtype", this.langu_act_subtype);
+        this.langu_act_subtype = langu_act_subtype;
     }
 
     @Override
@@ -862,9 +802,9 @@ public class AZIONI_TEXT
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
-        result.put("idNm", getIdNm());
+        result.put("idnm", getIdnm());
         result.put("idaction", getIdaction());
-        result.put("SEGN_TYPE", getSEGN_TYPE());
+        result.put("segn_type", getSegn_type());
         return result;
     }
 
@@ -872,32 +812,30 @@ public class AZIONI_TEXT
     @Override
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
-        values.put("idNm", getIdNm());
+        values.put("idnm", getIdnm());
         values.put("idaction", getIdaction());
-        values.put("SEGN_TYPE", getSEGN_TYPE());
-        values.put("SEGNALAZIONE", getSEGNALAZIONE());
-        values.put("ACT_TYPE", getACT_TYPE());
-        values.put("ACT_SUBTYPE", getACT_SUBTYPE());
-        values.put("DESCR", getDESCR());
-        values.put("CRDAT", getCRDAT());
-        values.put("AEDTM", getAEDTM());
-        values.put("DATE", getDATE());
-        values.put("CRNAM", getCRNAM());
-        values.put("AENAM", getAENAM());
-        values.put("RESPTYPE", getRESPTYPE());
-        values.put("RESPNOME", getRESPNOME());
-        values.put("DATA_ATTUAZIONE", getDATA_ATTUAZIONE());
-        values.put("RESPCOGNOME", getRESPCOGNOME());
-        values.put("RESP", getRESP());
-        values.put("PRIORITY", getPRIORITY());
-        values.put("AZSTAT", getAZSTAT());
-        values.put("AZSTAT_TEXT", getAZSTAT_TEXT());
-        values.put("TICKET_QST", getTICKET_QST());
-        values.put("DELETED", getDELETED());
-        values.put("TEXT_ACT_TYPE", getTEXT_ACT_TYPE());
-        values.put("TEXT_ACT_SUBTYPE", getTEXT_ACT_SUBTYPE());
-        values.put("LANGU_ACT_TYPE", getLANGU_ACT_TYPE());
-        values.put("LANGU_ACT_SUBTYPE", getLANGU_ACT_SUBTYPE());
+        values.put("segn_type", getSegn_type());
+        values.put("segnalazione", getSegnalazione());
+        values.put("act_type", getAct_type());
+        values.put("act_subtype", getAct_subtype());
+        values.put("descr", getDescr());
+        values.put("createdAt", getCreatedAt());
+        values.put("createdBy", getCreatedBy());
+        values.put("resptype", getResptype());
+        values.put("respnome", getRespnome());
+        values.put("data_attuazione", getData_attuazione());
+        values.put("date", getDate());
+        values.put("respcognome", getRespcognome());
+        values.put("resp", getResp());
+        values.put("priority", getPriority());
+        values.put("azstat", getAzstat());
+        values.put("azstat_text", getAzstat_text());
+        values.put("ticket_qst", getTicket_qst());
+        values.put("deleted", getDeleted());
+        values.put("text_act_type", getText_act_type());
+        values.put("text_act_subtype", getText_act_subtype());
+        values.put("langu_act_type", getLangu_act_type());
+        values.put("langu_act_subtype", getLangu_act_subtype());
         return values;
     }
 
@@ -906,10 +844,10 @@ public class AZIONI_TEXT
         final Map<String, Object> values = Maps.newHashMap(inputValues);
         // simple properties
         {
-            if (values.containsKey("idNm")) {
-                final Object value = values.remove("idNm");
-                if ((value == null)||(!value.equals(getIdNm()))) {
-                    setIdNm(((UUID) value));
+            if (values.containsKey("idnm")) {
+                final Object value = values.remove("idnm");
+                if ((value == null)||(!value.equals(getIdnm()))) {
+                    setIdnm(((UUID) value));
                 }
             }
             if (values.containsKey("idaction")) {
@@ -918,148 +856,136 @@ public class AZIONI_TEXT
                     setIdaction(((UUID) value));
                 }
             }
-            if (values.containsKey("SEGN_TYPE")) {
-                final Object value = values.remove("SEGN_TYPE");
-                if ((value == null)||(!value.equals(getSEGN_TYPE()))) {
-                    setSEGN_TYPE(((String) value));
+            if (values.containsKey("segn_type")) {
+                final Object value = values.remove("segn_type");
+                if ((value == null)||(!value.equals(getSegn_type()))) {
+                    setSegn_type(((String) value));
                 }
             }
-            if (values.containsKey("SEGNALAZIONE")) {
-                final Object value = values.remove("SEGNALAZIONE");
-                if ((value == null)||(!value.equals(getSEGNALAZIONE()))) {
-                    setSEGNALAZIONE(((String) value));
+            if (values.containsKey("segnalazione")) {
+                final Object value = values.remove("segnalazione");
+                if ((value == null)||(!value.equals(getSegnalazione()))) {
+                    setSegnalazione(((String) value));
                 }
             }
-            if (values.containsKey("ACT_TYPE")) {
-                final Object value = values.remove("ACT_TYPE");
-                if ((value == null)||(!value.equals(getACT_TYPE()))) {
-                    setACT_TYPE(((String) value));
+            if (values.containsKey("act_type")) {
+                final Object value = values.remove("act_type");
+                if ((value == null)||(!value.equals(getAct_type()))) {
+                    setAct_type(((String) value));
                 }
             }
-            if (values.containsKey("ACT_SUBTYPE")) {
-                final Object value = values.remove("ACT_SUBTYPE");
-                if ((value == null)||(!value.equals(getACT_SUBTYPE()))) {
-                    setACT_SUBTYPE(((String) value));
+            if (values.containsKey("act_subtype")) {
+                final Object value = values.remove("act_subtype");
+                if ((value == null)||(!value.equals(getAct_subtype()))) {
+                    setAct_subtype(((String) value));
                 }
             }
-            if (values.containsKey("DESCR")) {
-                final Object value = values.remove("DESCR");
-                if ((value == null)||(!value.equals(getDESCR()))) {
-                    setDESCR(((String) value));
+            if (values.containsKey("descr")) {
+                final Object value = values.remove("descr");
+                if ((value == null)||(!value.equals(getDescr()))) {
+                    setDescr(((String) value));
                 }
             }
-            if (values.containsKey("CRDAT")) {
-                final Object value = values.remove("CRDAT");
-                if ((value == null)||(!value.equals(getCRDAT()))) {
-                    setCRDAT(((LocalDateTime) value));
+            if (values.containsKey("createdAt")) {
+                final Object value = values.remove("createdAt");
+                if ((value == null)||(!value.equals(getCreatedAt()))) {
+                    setCreatedAt(((ZonedDateTime) value));
                 }
             }
-            if (values.containsKey("AEDTM")) {
-                final Object value = values.remove("AEDTM");
-                if ((value == null)||(!value.equals(getAEDTM()))) {
-                    setAEDTM(((LocalDateTime) value));
+            if (values.containsKey("createdBy")) {
+                final Object value = values.remove("createdBy");
+                if ((value == null)||(!value.equals(getCreatedBy()))) {
+                    setCreatedBy(((String) value));
                 }
             }
-            if (values.containsKey("DATE")) {
-                final Object value = values.remove("DATE");
-                if ((value == null)||(!value.equals(getDATE()))) {
-                    setDATE(((LocalDateTime) value));
+            if (values.containsKey("resptype")) {
+                final Object value = values.remove("resptype");
+                if ((value == null)||(!value.equals(getResptype()))) {
+                    setResptype(((String) value));
                 }
             }
-            if (values.containsKey("CRNAM")) {
-                final Object value = values.remove("CRNAM");
-                if ((value == null)||(!value.equals(getCRNAM()))) {
-                    setCRNAM(((String) value));
+            if (values.containsKey("respnome")) {
+                final Object value = values.remove("respnome");
+                if ((value == null)||(!value.equals(getRespnome()))) {
+                    setRespnome(((String) value));
                 }
             }
-            if (values.containsKey("AENAM")) {
-                final Object value = values.remove("AENAM");
-                if ((value == null)||(!value.equals(getAENAM()))) {
-                    setAENAM(((String) value));
+            if (values.containsKey("data_attuazione")) {
+                final Object value = values.remove("data_attuazione");
+                if ((value == null)||(!value.equals(getData_attuazione()))) {
+                    setData_attuazione(((LocalDateTime) value));
                 }
             }
-            if (values.containsKey("RESPTYPE")) {
-                final Object value = values.remove("RESPTYPE");
-                if ((value == null)||(!value.equals(getRESPTYPE()))) {
-                    setRESPTYPE(((String) value));
+            if (values.containsKey("date")) {
+                final Object value = values.remove("date");
+                if ((value == null)||(!value.equals(getDate()))) {
+                    setDate(((LocalDateTime) value));
                 }
             }
-            if (values.containsKey("RESPNOME")) {
-                final Object value = values.remove("RESPNOME");
-                if ((value == null)||(!value.equals(getRESPNOME()))) {
-                    setRESPNOME(((String) value));
+            if (values.containsKey("respcognome")) {
+                final Object value = values.remove("respcognome");
+                if ((value == null)||(!value.equals(getRespcognome()))) {
+                    setRespcognome(((String) value));
                 }
             }
-            if (values.containsKey("DATA_ATTUAZIONE")) {
-                final Object value = values.remove("DATA_ATTUAZIONE");
-                if ((value == null)||(!value.equals(getDATA_ATTUAZIONE()))) {
-                    setDATA_ATTUAZIONE(((LocalDateTime) value));
+            if (values.containsKey("resp")) {
+                final Object value = values.remove("resp");
+                if ((value == null)||(!value.equals(getResp()))) {
+                    setResp(((String) value));
                 }
             }
-            if (values.containsKey("RESPCOGNOME")) {
-                final Object value = values.remove("RESPCOGNOME");
-                if ((value == null)||(!value.equals(getRESPCOGNOME()))) {
-                    setRESPCOGNOME(((String) value));
+            if (values.containsKey("priority")) {
+                final Object value = values.remove("priority");
+                if ((value == null)||(!value.equals(getPriority()))) {
+                    setPriority(((String) value));
                 }
             }
-            if (values.containsKey("RESP")) {
-                final Object value = values.remove("RESP");
-                if ((value == null)||(!value.equals(getRESP()))) {
-                    setRESP(((String) value));
+            if (values.containsKey("azstat")) {
+                final Object value = values.remove("azstat");
+                if ((value == null)||(!value.equals(getAzstat()))) {
+                    setAzstat(((String) value));
                 }
             }
-            if (values.containsKey("PRIORITY")) {
-                final Object value = values.remove("PRIORITY");
-                if ((value == null)||(!value.equals(getPRIORITY()))) {
-                    setPRIORITY(((String) value));
+            if (values.containsKey("azstat_text")) {
+                final Object value = values.remove("azstat_text");
+                if ((value == null)||(!value.equals(getAzstat_text()))) {
+                    setAzstat_text(((String) value));
                 }
             }
-            if (values.containsKey("AZSTAT")) {
-                final Object value = values.remove("AZSTAT");
-                if ((value == null)||(!value.equals(getAZSTAT()))) {
-                    setAZSTAT(((String) value));
+            if (values.containsKey("ticket_qst")) {
+                final Object value = values.remove("ticket_qst");
+                if ((value == null)||(!value.equals(getTicket_qst()))) {
+                    setTicket_qst(((String) value));
                 }
             }
-            if (values.containsKey("AZSTAT_TEXT")) {
-                final Object value = values.remove("AZSTAT_TEXT");
-                if ((value == null)||(!value.equals(getAZSTAT_TEXT()))) {
-                    setAZSTAT_TEXT(((String) value));
+            if (values.containsKey("deleted")) {
+                final Object value = values.remove("deleted");
+                if ((value == null)||(!value.equals(getDeleted()))) {
+                    setDeleted(((String) value));
                 }
             }
-            if (values.containsKey("TICKET_QST")) {
-                final Object value = values.remove("TICKET_QST");
-                if ((value == null)||(!value.equals(getTICKET_QST()))) {
-                    setTICKET_QST(((String) value));
+            if (values.containsKey("text_act_type")) {
+                final Object value = values.remove("text_act_type");
+                if ((value == null)||(!value.equals(getText_act_type()))) {
+                    setText_act_type(((String) value));
                 }
             }
-            if (values.containsKey("DELETED")) {
-                final Object value = values.remove("DELETED");
-                if ((value == null)||(!value.equals(getDELETED()))) {
-                    setDELETED(((String) value));
+            if (values.containsKey("text_act_subtype")) {
+                final Object value = values.remove("text_act_subtype");
+                if ((value == null)||(!value.equals(getText_act_subtype()))) {
+                    setText_act_subtype(((String) value));
                 }
             }
-            if (values.containsKey("TEXT_ACT_TYPE")) {
-                final Object value = values.remove("TEXT_ACT_TYPE");
-                if ((value == null)||(!value.equals(getTEXT_ACT_TYPE()))) {
-                    setTEXT_ACT_TYPE(((String) value));
+            if (values.containsKey("langu_act_type")) {
+                final Object value = values.remove("langu_act_type");
+                if ((value == null)||(!value.equals(getLangu_act_type()))) {
+                    setLangu_act_type(((String) value));
                 }
             }
-            if (values.containsKey("TEXT_ACT_SUBTYPE")) {
-                final Object value = values.remove("TEXT_ACT_SUBTYPE");
-                if ((value == null)||(!value.equals(getTEXT_ACT_SUBTYPE()))) {
-                    setTEXT_ACT_SUBTYPE(((String) value));
-                }
-            }
-            if (values.containsKey("LANGU_ACT_TYPE")) {
-                final Object value = values.remove("LANGU_ACT_TYPE");
-                if ((value == null)||(!value.equals(getLANGU_ACT_TYPE()))) {
-                    setLANGU_ACT_TYPE(((String) value));
-                }
-            }
-            if (values.containsKey("LANGU_ACT_SUBTYPE")) {
-                final Object value = values.remove("LANGU_ACT_SUBTYPE");
-                if ((value == null)||(!value.equals(getLANGU_ACT_SUBTYPE()))) {
-                    setLANGU_ACT_SUBTYPE(((String) value));
+            if (values.containsKey("langu_act_subtype")) {
+                final Object value = values.remove("langu_act_subtype");
+                if ((value == null)||(!value.equals(getLangu_act_subtype()))) {
+                    setLangu_act_subtype(((String) value));
                 }
             }
         }

@@ -30,14 +30,14 @@ public class ViewPerAnnoInjByKeyFluentHelper
      * 
      * @param servicePath
      *     Service path to be used to fetch a single {@code ViewPerAnnoInj}
-     * @param aNNOEV
+     * @param annoev
      *     
      */
     public ViewPerAnnoInjByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String aNNOEV) {
+        final String servicePath, final String annoev) {
         super(servicePath);
-        this.key.put("ANNOEV", aNNOEV);
+        this.key.put("annoev", annoev);
     }
 
     @Override

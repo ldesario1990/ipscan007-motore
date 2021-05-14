@@ -39,9 +39,13 @@ import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2;
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJIMPNR REPINJIMPNR}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJKONT REPINJKONT}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJEVDESC REPINJEVDESC}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJEXCLUSIONCAUSE REPINJEXCLUSIONCAUSE}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJROLNAM REPINJROLNAM}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJROLSUR REPINJROLSUR}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJINJURED REPINJINJURED}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJGENDER REPINJGENDER}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJNATIO REPINJNATIO}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJAGE REPINJAGE}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJCONSDESC REPINJCONSDESC}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJWORKPLACE REPINJWORKPLACE}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#R_E_P_I_N_J_S_I_T_E1 R_E_P_I_N_J_S_I_T_E1}</li>
@@ -50,6 +54,17 @@ import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2;
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJABSDAYS REPINJABSDAYS}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJCOMMACC REPINJCOMMACC}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJSITETYPE REPINJSITETYPE}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJRLDATE REPINJRLDATE}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJREPGDA REPINJREPGDA}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJGDATYPE REPINJGDATYPE}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJNREPGDA REPINJNREPGDA}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJCOORDINATORE REPINJCOORDINATORE}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJTOTALACT REPINJTOTALACT}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJCOMPLETEDACT REPINJCOMPLETEDACT}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJCURRENTACT REPINJCURRENTACT}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJEXPIREDACT REPINJEXPIREDACT}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJINJDATESYSTEM REPINJINJDATESYSTEM}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2#REPINJINJDATEREGISTER REPINJINJDATEREGISTER}</li>
  * </ul>
  * 
  */

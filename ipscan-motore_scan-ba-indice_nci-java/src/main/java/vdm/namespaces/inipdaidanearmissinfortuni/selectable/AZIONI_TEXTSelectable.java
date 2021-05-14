@@ -17,32 +17,30 @@ import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#ID_NM ID_NM}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#IDNM IDNM}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#IDACTION IDACTION}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#SEGNTYPE SEGNTYPE}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#SEGN_TYPE SEGN_TYPE}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#SEGNALAZIONE SEGNALAZIONE}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#ACTTYPE ACTTYPE}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#ACTSUBTYPE ACTSUBTYPE}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#ACT_TYPE ACT_TYPE}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#ACT_SUBTYPE ACT_SUBTYPE}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#DESCR DESCR}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#CRDAT CRDAT}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#AEDTM AEDTM}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#DATE DATE}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#CRNAM CRNAM}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#AENAM AENAM}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#CREATED_AT CREATED_AT}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#CREATED_BY CREATED_BY}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#RESPTYPE RESPTYPE}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#RESPNOME RESPNOME}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#DATAATTUAZIONE DATAATTUAZIONE}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#DATA_ATTUAZIONE DATA_ATTUAZIONE}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#DATE DATE}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#RESPCOGNOME RESPCOGNOME}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#RESP RESP}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#PRIORITY PRIORITY}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#AZSTAT AZSTAT}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#AZSTATTEXT AZSTATTEXT}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#TICKETQST TICKETQST}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#AZSTAT_TEXT AZSTAT_TEXT}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#TICKET_QST TICKET_QST}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#DELETED DELETED}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#TEXTACTTYPE TEXTACTTYPE}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#TEXTACTSUBTYPE TEXTACTSUBTYPE}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#LANGUACTTYPE LANGUACTTYPE}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#LANGUACTSUBTYPE LANGUACTSUBTYPE}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#TEXT_ACT_TYPE TEXT_ACT_TYPE}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#TEXT_ACT_SUBTYPE TEXT_ACT_SUBTYPE}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#LANGU_ACT_TYPE LANGU_ACT_TYPE}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT#LANGU_ACT_SUBTYPE LANGU_ACT_SUBTYPE}</li>
  * </ul>
  * 
  */

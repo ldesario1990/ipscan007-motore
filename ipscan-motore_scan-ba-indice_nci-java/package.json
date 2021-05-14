@@ -1,6 +1,10 @@
 {
   "cds": {
     "requires": {
+      "in_IPDAIDA_nearmiss_infortuni": {
+        "kind": "odata",
+        "model": "external/csn/in_IPDAIDA_nearmiss_infortuni.json"
+      }
     }
   }
 }

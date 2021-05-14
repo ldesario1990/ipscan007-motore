@@ -86,22 +86,22 @@ public class ViewPerAnnoInj
      */
     public final static ViewPerAnnoInjField<Integer> NUM_NM = new ViewPerAnnoInjField<Integer>("numNM");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>ANNOEV</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>annoev</b></p>
      * 
      * @return
-     *     The aNNOEV contained in this entity.
+     *     The annoev contained in this entity.
      */
     @Key
-    @SerializedName("ANNOEV")
-    @JsonProperty("ANNOEV")
+    @SerializedName("annoev")
+    @JsonProperty("annoev")
     @Nullable
-    @ODataField(odataName = "ANNOEV")
-    private String aNNOEV;
+    @ODataField(odataName = "annoev")
+    private String annoev;
     /**
-     * Use with available fluent helpers to apply the <b>ANNOEV</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>annoev</b> field to query operations.
      * 
      */
-    public final static ViewPerAnnoInjField<String> ANNOEV = new ViewPerAnnoInjField<String>("ANNOEV");
+    public final static ViewPerAnnoInjField<String> ANNOEV = new ViewPerAnnoInjField<String>("annoev");
 
     /**
      * {@inheritDoc}
@@ -127,16 +127,16 @@ public class ViewPerAnnoInj
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>ANNOEV</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>annoev</b></p>
      * 
-     * @param aNNOEV
-     *     The aNNOEV to set.
+     * @param annoev
+     *     The annoev to set.
      */
-    public void setANNOEV(
+    public void setAnnoev(
         @Nullable
-        final String aNNOEV) {
-        rememberChangedField("ANNOEV", this.aNNOEV);
-        this.aNNOEV = aNNOEV;
+        final String annoev) {
+        rememberChangedField("annoev", this.annoev);
+        this.annoev = annoev;
     }
 
     @Override
@@ -148,7 +148,7 @@ public class ViewPerAnnoInj
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
-        result.put("ANNOEV", getANNOEV());
+        result.put("annoev", getAnnoev());
         return result;
     }
 
@@ -157,7 +157,7 @@ public class ViewPerAnnoInj
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
         values.put("numNM", getNumNM());
-        values.put("ANNOEV", getANNOEV());
+        values.put("annoev", getAnnoev());
         return values;
     }
 
@@ -172,10 +172,10 @@ public class ViewPerAnnoInj
                     setNumNM(((Integer) value));
                 }
             }
-            if (values.containsKey("ANNOEV")) {
-                final Object value = values.remove("ANNOEV");
-                if ((value == null)||(!value.equals(getANNOEV()))) {
-                    setANNOEV(((String) value));
+            if (values.containsKey("annoev")) {
+                final Object value = values.remove("annoev");
+                if ((value == null)||(!value.equals(getAnnoev()))) {
+                    setAnnoev(((String) value));
                 }
             }
         }

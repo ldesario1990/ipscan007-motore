@@ -29,22 +29,22 @@ public class AZIONI_TEXTByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT AZIONI_TEXT} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
-     * @param sEGN_TYPE
-     *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code AZIONI_TEXT}
-     * @param idNm
+     * @param idnm
      *     
      * @param idaction
+     *     
+     * @param segn_type
      *     
      */
     public AZIONI_TEXTByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final UUID idNm, final UUID idaction, final String sEGN_TYPE) {
+        final String servicePath, final UUID idnm, final UUID idaction, final String segn_type) {
         super(servicePath);
-        this.key.put("idNm", idNm);
+        this.key.put("idnm", idnm);
         this.key.put("idaction", idaction);
-        this.key.put("SEGN_TYPE", sEGN_TYPE);
+        this.key.put("segn_type", segn_type);
     }
 
     @Override

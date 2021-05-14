@@ -33,14 +33,14 @@ public class CAUSE_TEXTByKeyFluentHelper
      *     Service path to be used to fetch a single {@code CAUSE_TEXT}
      * @param idcausa
      *     
-     * @param idNm
+     * @param idnm
      *     
      */
     public CAUSE_TEXTByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final UUID idNm, final UUID idcausa) {
+        final String servicePath, final UUID idnm, final UUID idcausa) {
         super(servicePath);
-        this.key.put("idNm", idNm);
+        this.key.put("idnm", idnm);
         this.key.put("idcausa", idcausa);
     }
 

@@ -10,48 +10,37 @@ package vdm.namespaces.inipdaidanearmissinfortuni.batch;
 
 import javax.annotation.Nonnull;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.batch.BatchChangeSetFluentHelperBasic;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI;
 import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT;
-import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE;
+import vdm.namespaces.inipdaidanearmissinfortuni.Absences;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo;
+import vdm.namespaces.inipdaidanearmissinfortuni.Accidents;
+import vdm.namespaces.inipdaidanearmissinfortuni.Actions;
+import vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident;
+import vdm.namespaces.inipdaidanearmissinfortuni.Attachments;
 import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT;
+import vdm.namespaces.inipdaidanearmissinfortuni.Causes;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink;
 import vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraph;
-import vdm.namespaces.inipdaidanearmissinfortuni.Command_State;
+import vdm.namespaces.inipdaidanearmissinfortuni.Codelists;
 import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityGraph;
 import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityPerAnnoGraph;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph;
-import vdm.namespaces.inipdaidanearmissinfortuni.DOC;
-import vdm.namespaces.inipdaidanearmissinfortuni.HEADER;
+import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj;
 import vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENT;
-import vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG;
 import vdm.namespaces.inipdaidanearmissinfortuni.INJ_List;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE;
-import vdm.namespaces.inipdaidanearmissinfortuni.LOG;
+import vdm.namespaces.inipdaidanearmissinfortuni.Injuries;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles;
 import vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI;
-import vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB;
-import vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_AZIONI;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_CODE;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ_MINMAX;
-import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM;
-import vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES;
-import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno;
+import vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea;
+import vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys;
 import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInj;
-import vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA;
 import vdm.services.InIPDAIDANearmissInfortuniService;
 
 
@@ -84,186 +73,6 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
     @Override
     protected DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet getThis() {
         return this;
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createAIDA_BOLLETTINO(
-        @Nonnull
-        final AIDA_BOLLETTINO aIDA_BOLLETTINO) {
-        return addRequestCreate(service::createAIDA_BOLLETTINO, aIDA_BOLLETTINO);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAIDA_BOLLETTINO(
-        @Nonnull
-        final AIDA_BOLLETTINO aIDA_BOLLETTINO) {
-        return addRequestUpdate(service::updateAIDA_BOLLETTINO, aIDA_BOLLETTINO);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAIDA_BOLLETTINO(
-        @Nonnull
-        final AIDA_BOLLETTINO aIDA_BOLLETTINO) {
-        return addRequestDelete(service::deleteAIDA_BOLLETTINO, aIDA_BOLLETTINO);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createAIDA_INF_EXT_SERVICES(
-        @Nonnull
-        final AIDA_INF_EXT_SERVICES aIDA_INF_EXT_SERVICES) {
-        return addRequestCreate(service::createAIDA_INF_EXT_SERVICES, aIDA_INF_EXT_SERVICES);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAIDA_INF_EXT_SERVICES(
-        @Nonnull
-        final AIDA_INF_EXT_SERVICES aIDA_INF_EXT_SERVICES) {
-        return addRequestUpdate(service::updateAIDA_INF_EXT_SERVICES, aIDA_INF_EXT_SERVICES);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAIDA_INF_EXT_SERVICES(
-        @Nonnull
-        final AIDA_INF_EXT_SERVICES aIDA_INF_EXT_SERVICES) {
-        return addRequestDelete(service::deleteAIDA_INF_EXT_SERVICES, aIDA_INF_EXT_SERVICES);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createAIDA_SCOPESTATE(
-        @Nonnull
-        final AIDA_SCOPESTATE aIDA_SCOPESTATE) {
-        return addRequestCreate(service::createAIDA_SCOPESTATE, aIDA_SCOPESTATE);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAIDA_SCOPESTATE(
-        @Nonnull
-        final AIDA_SCOPESTATE aIDA_SCOPESTATE) {
-        return addRequestUpdate(service::updateAIDA_SCOPESTATE, aIDA_SCOPESTATE);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAIDA_SCOPESTATE(
-        @Nonnull
-        final AIDA_SCOPESTATE aIDA_SCOPESTATE) {
-        return addRequestDelete(service::deleteAIDA_SCOPESTATE, aIDA_SCOPESTATE);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createAZCALINK(
-        @Nonnull
-        final AZCALINK aZCALINK) {
-        return addRequestCreate(service::createAZCALINK, aZCALINK);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAZCALINK(
-        @Nonnull
-        final AZCALINK aZCALINK) {
-        return addRequestUpdate(service::updateAZCALINK, aZCALINK);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAZCALINK(
-        @Nonnull
-        final AZCALINK aZCALINK) {
-        return addRequestDelete(service::deleteAZCALINK, aZCALINK);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createAZIONI(
-        @Nonnull
-        final AZIONI aZIONI) {
-        return addRequestCreate(service::createAZIONI, aZIONI);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAZIONI(
-        @Nonnull
-        final AZIONI aZIONI) {
-        return addRequestUpdate(service::updateAZIONI, aZIONI);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAZIONI(
-        @Nonnull
-        final AZIONI aZIONI) {
-        return addRequestDelete(service::deleteAZIONI, aZIONI);
     }
 
     /**
@@ -308,10 +117,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createCAUSE(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createAbsences(
         @Nonnull
-        final CAUSE cAUSE) {
-        return addRequestCreate(service::createCAUSE, cAUSE);
+        final Absences absences) {
+        return addRequestCreate(service::createAbsences, absences);
     }
 
     /**
@@ -320,10 +129,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateCAUSE(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAbsences(
         @Nonnull
-        final CAUSE cAUSE) {
-        return addRequestUpdate(service::updateCAUSE, cAUSE);
+        final Absences absences) {
+        return addRequestUpdate(service::updateAbsences, absences);
     }
 
     /**
@@ -332,10 +141,262 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteCAUSE(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAbsences(
         @Nonnull
-        final CAUSE cAUSE) {
-        return addRequestDelete(service::deleteCAUSE, cAUSE);
+        final Absences absences) {
+        return addRequestDelete(service::deleteAbsences, absences);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createAccidentAnalisys(
+        @Nonnull
+        final AccidentAnalisys accidentAnalisys) {
+        return addRequestCreate(service::createAccidentAnalisys, accidentAnalisys);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAccidentAnalisys(
+        @Nonnull
+        final AccidentAnalisys accidentAnalisys) {
+        return addRequestUpdate(service::updateAccidentAnalisys, accidentAnalisys);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAccidentAnalisys(
+        @Nonnull
+        final AccidentAnalisys accidentAnalisys) {
+        return addRequestDelete(service::deleteAccidentAnalisys, accidentAnalisys);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createAccidentChangelog(
+        @Nonnull
+        final AccidentChangelog accidentChangelog) {
+        return addRequestCreate(service::createAccidentChangelog, accidentChangelog);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAccidentChangelog(
+        @Nonnull
+        final AccidentChangelog accidentChangelog) {
+        return addRequestUpdate(service::updateAccidentChangelog, accidentChangelog);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAccidentChangelog(
+        @Nonnull
+        final AccidentChangelog accidentChangelog) {
+        return addRequestDelete(service::deleteAccidentChangelog, accidentChangelog);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createAccidentWorkInfo(
+        @Nonnull
+        final AccidentWorkInfo accidentWorkInfo) {
+        return addRequestCreate(service::createAccidentWorkInfo, accidentWorkInfo);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAccidentWorkInfo(
+        @Nonnull
+        final AccidentWorkInfo accidentWorkInfo) {
+        return addRequestUpdate(service::updateAccidentWorkInfo, accidentWorkInfo);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAccidentWorkInfo(
+        @Nonnull
+        final AccidentWorkInfo accidentWorkInfo) {
+        return addRequestDelete(service::deleteAccidentWorkInfo, accidentWorkInfo);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createAccidents(
+        @Nonnull
+        final Accidents accidents) {
+        return addRequestCreate(service::createAccidents, accidents);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAccidents(
+        @Nonnull
+        final Accidents accidents) {
+        return addRequestUpdate(service::updateAccidents, accidents);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAccidents(
+        @Nonnull
+        final Accidents accidents) {
+        return addRequestDelete(service::deleteAccidents, accidents);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createActions(
+        @Nonnull
+        final Actions actions) {
+        return addRequestCreate(service::createActions, actions);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateActions(
+        @Nonnull
+        final Actions actions) {
+        return addRequestUpdate(service::updateActions, actions);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteActions(
+        @Nonnull
+        final Actions actions) {
+        return addRequestDelete(service::deleteActions, actions);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createAnnex3_accident(
+        @Nonnull
+        final Annex3_accident annex3_accident) {
+        return addRequestCreate(service::createAnnex3_accident, annex3_accident);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAnnex3_accident(
+        @Nonnull
+        final Annex3_accident annex3_accident) {
+        return addRequestUpdate(service::updateAnnex3_accident, annex3_accident);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAnnex3_accident(
+        @Nonnull
+        final Annex3_accident annex3_accident) {
+        return addRequestDelete(service::deleteAnnex3_accident, annex3_accident);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createAttachments(
+        @Nonnull
+        final Attachments attachments) {
+        return addRequestCreate(service::createAttachments, attachments);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAttachments(
+        @Nonnull
+        final Attachments attachments) {
+        return addRequestUpdate(service::updateAttachments, attachments);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAttachments(
+        @Nonnull
+        final Attachments attachments) {
+        return addRequestDelete(service::deleteAttachments, attachments);
     }
 
     /**
@@ -380,6 +441,78 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createCauses(
+        @Nonnull
+        final Causes causes) {
+        return addRequestCreate(service::createCauses, causes);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateCauses(
+        @Nonnull
+        final Causes causes) {
+        return addRequestUpdate(service::updateCauses, causes);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteCauses(
+        @Nonnull
+        final Causes causes) {
+        return addRequestDelete(service::deleteCauses, causes);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createCausesActionLink(
+        @Nonnull
+        final CausesActionLink causesActionLink) {
+        return addRequestCreate(service::createCausesActionLink, causesActionLink);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateCausesActionLink(
+        @Nonnull
+        final CausesActionLink causesActionLink) {
+        return addRequestUpdate(service::updateCausesActionLink, causesActionLink);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteCausesActionLink(
+        @Nonnull
+        final CausesActionLink causesActionLink) {
+        return addRequestDelete(service::deleteCausesActionLink, causesActionLink);
+    }
+
+    /**
+     * {@inheritDoc}
+     * 
+     */
+    @Nonnull
+    @Override
     public InIPDAIDANearmissInfortuniServiceBatchChangeSet createChangeGravityGraph(
         @Nonnull
         final ChangeGravityGraph changeGravityGraph) {
@@ -416,10 +549,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createCommand_State(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createCodelists(
         @Nonnull
-        final Command_State command_State) {
-        return addRequestCreate(service::createCommand_State, command_State);
+        final Codelists codelists) {
+        return addRequestCreate(service::createCodelists, codelists);
     }
 
     /**
@@ -428,10 +561,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateCommand_State(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateCodelists(
         @Nonnull
-        final Command_State command_State) {
-        return addRequestUpdate(service::updateCommand_State, command_State);
+        final Codelists codelists) {
+        return addRequestUpdate(service::updateCodelists, codelists);
     }
 
     /**
@@ -440,10 +573,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteCommand_State(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteCodelists(
         @Nonnull
-        final Command_State command_State) {
-        return addRequestDelete(service::deleteCommand_State, command_State);
+        final Codelists codelists) {
+        return addRequestDelete(service::deleteCodelists, codelists);
     }
 
     /**
@@ -524,10 +657,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createCountNMGraph(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createCountPerAreaMInj(
         @Nonnull
-        final CountNMGraph countNMGraph) {
-        return addRequestCreate(service::createCountNMGraph, countNMGraph);
+        final CountPerAreaMInj countPerAreaMInj) {
+        return addRequestCreate(service::createCountPerAreaMInj, countPerAreaMInj);
     }
 
     /**
@@ -536,10 +669,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateCountNMGraph(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateCountPerAreaMInj(
         @Nonnull
-        final CountNMGraph countNMGraph) {
-        return addRequestUpdate(service::updateCountNMGraph, countNMGraph);
+        final CountPerAreaMInj countPerAreaMInj) {
+        return addRequestUpdate(service::updateCountPerAreaMInj, countPerAreaMInj);
     }
 
     /**
@@ -548,118 +681,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteCountNMGraph(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteCountPerAreaMInj(
         @Nonnull
-        final CountNMGraph countNMGraph) {
-        return addRequestDelete(service::deleteCountNMGraph, countNMGraph);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createCountPerAreaGraph(
-        @Nonnull
-        final CountPerAreaGraph countPerAreaGraph) {
-        return addRequestCreate(service::createCountPerAreaGraph, countPerAreaGraph);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateCountPerAreaGraph(
-        @Nonnull
-        final CountPerAreaGraph countPerAreaGraph) {
-        return addRequestUpdate(service::updateCountPerAreaGraph, countPerAreaGraph);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteCountPerAreaGraph(
-        @Nonnull
-        final CountPerAreaGraph countPerAreaGraph) {
-        return addRequestDelete(service::deleteCountPerAreaGraph, countPerAreaGraph);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createDOC(
-        @Nonnull
-        final DOC dOC) {
-        return addRequestCreate(service::createDOC, dOC);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateDOC(
-        @Nonnull
-        final DOC dOC) {
-        return addRequestUpdate(service::updateDOC, dOC);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteDOC(
-        @Nonnull
-        final DOC dOC) {
-        return addRequestDelete(service::deleteDOC, dOC);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createHEADER(
-        @Nonnull
-        final HEADER hEADER) {
-        return addRequestCreate(service::createHEADER, hEADER);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateHEADER(
-        @Nonnull
-        final HEADER hEADER) {
-        return addRequestUpdate(service::updateHEADER, hEADER);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteHEADER(
-        @Nonnull
-        final HEADER hEADER) {
-        return addRequestDelete(service::deleteHEADER, hEADER);
+        final CountPerAreaMInj countPerAreaMInj) {
+        return addRequestDelete(service::deleteCountPerAreaMInj, countPerAreaMInj);
     }
 
     /**
@@ -704,294 +729,6 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createHS_NEARMISS(
-        @Nonnull
-        final HS_NEARMISS hS_NEARMISS) {
-        return addRequestCreate(service::createHS_NEARMISS, hS_NEARMISS);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateHS_NEARMISS(
-        @Nonnull
-        final HS_NEARMISS hS_NEARMISS) {
-        return addRequestUpdate(service::updateHS_NEARMISS, hS_NEARMISS);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteHS_NEARMISS(
-        @Nonnull
-        final HS_NEARMISS hS_NEARMISS) {
-        return addRequestDelete(service::deleteHS_NEARMISS, hS_NEARMISS);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_ABS(
-        @Nonnull
-        final INJ_ABS iNJ_ABS) {
-        return addRequestCreate(service::createINJ_ABS, iNJ_ABS);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_ABS(
-        @Nonnull
-        final INJ_ABS iNJ_ABS) {
-        return addRequestUpdate(service::updateINJ_ABS, iNJ_ABS);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_ABS(
-        @Nonnull
-        final INJ_ABS iNJ_ABS) {
-        return addRequestDelete(service::deleteINJ_ABS, iNJ_ABS);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_CARS(
-        @Nonnull
-        final INJ_CARS iNJ_CARS) {
-        return addRequestCreate(service::createINJ_CARS, iNJ_CARS);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_CARS(
-        @Nonnull
-        final INJ_CARS iNJ_CARS) {
-        return addRequestUpdate(service::updateINJ_CARS, iNJ_CARS);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_CARS(
-        @Nonnull
-        final INJ_CARS iNJ_CARS) {
-        return addRequestDelete(service::deleteINJ_CARS, iNJ_CARS);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_CLASSIFICATION(
-        @Nonnull
-        final INJ_CLASSIFICATION iNJ_CLASSIFICATION) {
-        return addRequestCreate(service::createINJ_CLASSIFICATION, iNJ_CLASSIFICATION);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_CLASSIFICATION(
-        @Nonnull
-        final INJ_CLASSIFICATION iNJ_CLASSIFICATION) {
-        return addRequestUpdate(service::updateINJ_CLASSIFICATION, iNJ_CLASSIFICATION);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_CLASSIFICATION(
-        @Nonnull
-        final INJ_CLASSIFICATION iNJ_CLASSIFICATION) {
-        return addRequestDelete(service::deleteINJ_CLASSIFICATION, iNJ_CLASSIFICATION);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_GDA_DETAILS(
-        @Nonnull
-        final INJ_GDA_DETAILS iNJ_GDA_DETAILS) {
-        return addRequestCreate(service::createINJ_GDA_DETAILS, iNJ_GDA_DETAILS);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_GDA_DETAILS(
-        @Nonnull
-        final INJ_GDA_DETAILS iNJ_GDA_DETAILS) {
-        return addRequestUpdate(service::updateINJ_GDA_DETAILS, iNJ_GDA_DETAILS);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_GDA_DETAILS(
-        @Nonnull
-        final INJ_GDA_DETAILS iNJ_GDA_DETAILS) {
-        return addRequestDelete(service::deleteINJ_GDA_DETAILS, iNJ_GDA_DETAILS);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_HEADER(
-        @Nonnull
-        final INJ_HEADER iNJ_HEADER) {
-        return addRequestCreate(service::createINJ_HEADER, iNJ_HEADER);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_HEADER(
-        @Nonnull
-        final INJ_HEADER iNJ_HEADER) {
-        return addRequestUpdate(service::updateINJ_HEADER, iNJ_HEADER);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_HEADER(
-        @Nonnull
-        final INJ_HEADER iNJ_HEADER) {
-        return addRequestDelete(service::deleteINJ_HEADER, iNJ_HEADER);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_INJURIES(
-        @Nonnull
-        final INJ_INJURIES iNJ_INJURIES) {
-        return addRequestCreate(service::createINJ_INJURIES, iNJ_INJURIES);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_INJURIES(
-        @Nonnull
-        final INJ_INJURIES iNJ_INJURIES) {
-        return addRequestUpdate(service::updateINJ_INJURIES, iNJ_INJURIES);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_INJURIES(
-        @Nonnull
-        final INJ_INJURIES iNJ_INJURIES) {
-        return addRequestDelete(service::deleteINJ_INJURIES, iNJ_INJURIES);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_LOG(
-        @Nonnull
-        final INJ_LOG iNJ_LOG) {
-        return addRequestCreate(service::createINJ_LOG, iNJ_LOG);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_LOG(
-        @Nonnull
-        final INJ_LOG iNJ_LOG) {
-        return addRequestUpdate(service::updateINJ_LOG, iNJ_LOG);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_LOG(
-        @Nonnull
-        final INJ_LOG iNJ_LOG) {
-        return addRequestDelete(service::deleteINJ_LOG, iNJ_LOG);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
     public InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_List(
         @Nonnull
         final INJ_List iNJ_List) {
@@ -1028,10 +765,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_ROLES(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createInjuries(
         @Nonnull
-        final INJ_ROLES iNJ_ROLES) {
-        return addRequestCreate(service::createINJ_ROLES, iNJ_ROLES);
+        final Injuries injuries) {
+        return addRequestCreate(service::createInjuries, injuries);
     }
 
     /**
@@ -1040,10 +777,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_ROLES(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateInjuries(
         @Nonnull
-        final INJ_ROLES iNJ_ROLES) {
-        return addRequestUpdate(service::updateINJ_ROLES, iNJ_ROLES);
+        final Injuries injuries) {
+        return addRequestUpdate(service::updateInjuries, injuries);
     }
 
     /**
@@ -1052,10 +789,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_ROLES(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteInjuries(
         @Nonnull
-        final INJ_ROLES iNJ_ROLES) {
-        return addRequestDelete(service::deleteINJ_ROLES, iNJ_ROLES);
+        final Injuries injuries) {
+        return addRequestDelete(service::deleteInjuries, injuries);
     }
 
     /**
@@ -1064,10 +801,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_TIMELINE(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createInvolvedPeople(
         @Nonnull
-        final INJ_TIMELINE iNJ_TIMELINE) {
-        return addRequestCreate(service::createINJ_TIMELINE, iNJ_TIMELINE);
+        final InvolvedPeople involvedPeople) {
+        return addRequestCreate(service::createInvolvedPeople, involvedPeople);
     }
 
     /**
@@ -1076,10 +813,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_TIMELINE(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateInvolvedPeople(
         @Nonnull
-        final INJ_TIMELINE iNJ_TIMELINE) {
-        return addRequestUpdate(service::updateINJ_TIMELINE, iNJ_TIMELINE);
+        final InvolvedPeople involvedPeople) {
+        return addRequestUpdate(service::updateInvolvedPeople, involvedPeople);
     }
 
     /**
@@ -1088,10 +825,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_TIMELINE(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteInvolvedPeople(
         @Nonnull
-        final INJ_TIMELINE iNJ_TIMELINE) {
-        return addRequestDelete(service::deleteINJ_TIMELINE, iNJ_TIMELINE);
+        final InvolvedPeople involvedPeople) {
+        return addRequestDelete(service::deleteInvolvedPeople, involvedPeople);
     }
 
     /**
@@ -1100,10 +837,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createLOG(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createInvolvedVeichles(
         @Nonnull
-        final LOG lOG) {
-        return addRequestCreate(service::createLOG, lOG);
+        final InvolvedVeichles involvedVeichles) {
+        return addRequestCreate(service::createInvolvedVeichles, involvedVeichles);
     }
 
     /**
@@ -1112,10 +849,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateLOG(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateInvolvedVeichles(
         @Nonnull
-        final LOG lOG) {
-        return addRequestUpdate(service::updateLOG, lOG);
+        final InvolvedVeichles involvedVeichles) {
+        return addRequestUpdate(service::updateInvolvedVeichles, involvedVeichles);
     }
 
     /**
@@ -1124,10 +861,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteLOG(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteInvolvedVeichles(
         @Nonnull
-        final LOG lOG) {
-        return addRequestDelete(service::deleteLOG, lOG);
+        final InvolvedVeichles involvedVeichles) {
+        return addRequestDelete(service::deleteInvolvedVeichles, involvedVeichles);
     }
 
     /**
@@ -1164,78 +901,6 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
         @Nonnull
         final NIGA_KPI nIGA_KPI) {
         return addRequestDelete(service::deleteNIGA_KPI, nIGA_KPI);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createPARAMETRIC_TAB(
-        @Nonnull
-        final PARAMETRIC_TAB pARAMETRIC_TAB) {
-        return addRequestCreate(service::createPARAMETRIC_TAB, pARAMETRIC_TAB);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updatePARAMETRIC_TAB(
-        @Nonnull
-        final PARAMETRIC_TAB pARAMETRIC_TAB) {
-        return addRequestUpdate(service::updatePARAMETRIC_TAB, pARAMETRIC_TAB);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deletePARAMETRIC_TAB(
-        @Nonnull
-        final PARAMETRIC_TAB pARAMETRIC_TAB) {
-        return addRequestDelete(service::deletePARAMETRIC_TAB, pARAMETRIC_TAB);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createPAR_COMMAND(
-        @Nonnull
-        final PAR_COMMAND pAR_COMMAND) {
-        return addRequestCreate(service::createPAR_COMMAND, pAR_COMMAND);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updatePAR_COMMAND(
-        @Nonnull
-        final PAR_COMMAND pAR_COMMAND) {
-        return addRequestUpdate(service::updatePAR_COMMAND, pAR_COMMAND);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deletePAR_COMMAND(
-        @Nonnull
-        final PAR_COMMAND pAR_COMMAND) {
-        return addRequestDelete(service::deletePAR_COMMAND, pAR_COMMAND);
     }
 
     /**
@@ -1424,10 +1089,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createREPORT_NM(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createSafetyWorkarea(
         @Nonnull
-        final REPORT_NM rEPORT_NM) {
-        return addRequestCreate(service::createREPORT_NM, rEPORT_NM);
+        final SafetyWorkarea safetyWorkarea) {
+        return addRequestCreate(service::createSafetyWorkarea, safetyWorkarea);
     }
 
     /**
@@ -1436,10 +1101,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateREPORT_NM(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateSafetyWorkarea(
         @Nonnull
-        final REPORT_NM rEPORT_NM) {
-        return addRequestUpdate(service::updateREPORT_NM, rEPORT_NM);
+        final SafetyWorkarea safetyWorkarea) {
+        return addRequestUpdate(service::updateSafetyWorkarea, safetyWorkarea);
     }
 
     /**
@@ -1448,10 +1113,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteREPORT_NM(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteSafetyWorkarea(
         @Nonnull
-        final REPORT_NM rEPORT_NM) {
-        return addRequestDelete(service::deleteREPORT_NM, rEPORT_NM);
+        final SafetyWorkarea safetyWorkarea) {
+        return addRequestDelete(service::deleteSafetyWorkarea, safetyWorkarea);
     }
 
     /**
@@ -1460,10 +1125,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createROLES_ATTRIBUTES(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createTimelineAnalisys(
         @Nonnull
-        final ROLES_ATTRIBUTES rOLES_ATTRIBUTES) {
-        return addRequestCreate(service::createROLES_ATTRIBUTES, rOLES_ATTRIBUTES);
+        final TimelineAnalisys timelineAnalisys) {
+        return addRequestCreate(service::createTimelineAnalisys, timelineAnalisys);
     }
 
     /**
@@ -1472,10 +1137,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateROLES_ATTRIBUTES(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateTimelineAnalisys(
         @Nonnull
-        final ROLES_ATTRIBUTES rOLES_ATTRIBUTES) {
-        return addRequestUpdate(service::updateROLES_ATTRIBUTES, rOLES_ATTRIBUTES);
+        final TimelineAnalisys timelineAnalisys) {
+        return addRequestUpdate(service::updateTimelineAnalisys, timelineAnalisys);
     }
 
     /**
@@ -1484,46 +1149,10 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
      */
     @Nonnull
     @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteROLES_ATTRIBUTES(
+    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteTimelineAnalisys(
         @Nonnull
-        final ROLES_ATTRIBUTES rOLES_ATTRIBUTES) {
-        return addRequestDelete(service::deleteROLES_ATTRIBUTES, rOLES_ATTRIBUTES);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createViewPerAnno(
-        @Nonnull
-        final ViewPerAnno viewPerAnno) {
-        return addRequestCreate(service::createViewPerAnno, viewPerAnno);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateViewPerAnno(
-        @Nonnull
-        final ViewPerAnno viewPerAnno) {
-        return addRequestUpdate(service::updateViewPerAnno, viewPerAnno);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteViewPerAnno(
-        @Nonnull
-        final ViewPerAnno viewPerAnno) {
-        return addRequestDelete(service::deleteViewPerAnno, viewPerAnno);
+        final TimelineAnalisys timelineAnalisys) {
+        return addRequestDelete(service::deleteTimelineAnalisys, timelineAnalisys);
     }
 
     /**
@@ -1560,42 +1189,6 @@ public class DefaultInIPDAIDANearmissInfortuniServiceBatchChangeSet
         @Nonnull
         final ViewPerAnnoInj viewPerAnnoInj) {
         return addRequestDelete(service::deleteViewPerAnnoInj, viewPerAnnoInj);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet createWORKAREA(
-        @Nonnull
-        final WORKAREA wORKAREA) {
-        return addRequestCreate(service::createWORKAREA, wORKAREA);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet updateWORKAREA(
-        @Nonnull
-        final WORKAREA wORKAREA) {
-        return addRequestUpdate(service::updateWORKAREA, wORKAREA);
-    }
-
-    /**
-     * {@inheritDoc}
-     * 
-     */
-    @Nonnull
-    @Override
-    public InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteWORKAREA(
-        @Nonnull
-        final WORKAREA wORKAREA) {
-        return addRequestDelete(service::deleteWORKAREA, wORKAREA);
     }
 
 }

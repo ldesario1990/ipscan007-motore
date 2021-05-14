@@ -9,6 +9,7 @@
 package vdm.namespaces.inipdaidanearmissinfortuni;
 
 import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -440,6 +441,22 @@ public class REPORT_INJ2
      */
     public final static REPORT_INJ2Field<String> REPINJEVDESC = new REPORT_INJ2Field<String>("REPINJ_EVDESC");
     /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>REPINJ_EXCLUSIONCAUSE</b></p>
+     * 
+     * @return
+     *     The rEPINJ_EXCLUSIONCAUSE contained in this entity.
+     */
+    @SerializedName("REPINJ_EXCLUSIONCAUSE")
+    @JsonProperty("REPINJ_EXCLUSIONCAUSE")
+    @Nullable
+    @ODataField(odataName = "REPINJ_EXCLUSIONCAUSE")
+    private String rEPINJ_EXCLUSIONCAUSE;
+    /**
+     * Use with available fluent helpers to apply the <b>REPINJ_EXCLUSIONCAUSE</b> field to query operations.
+     * 
+     */
+    public final static REPORT_INJ2Field<String> REPINJEXCLUSIONCAUSE = new REPORT_INJ2Field<String>("REPINJ_EXCLUSIONCAUSE");
+    /**
      * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>REPINJ_ROL_NAM</b></p>
      * 
      * @return
@@ -487,6 +504,54 @@ public class REPORT_INJ2
      * 
      */
     public final static REPORT_INJ2Field<String> REPINJINJURED = new REPORT_INJ2Field<String>("REPINJ_INJURED");
+    /**
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>REPINJ_GENDER</b></p>
+     * 
+     * @return
+     *     The rEPINJ_GENDER contained in this entity.
+     */
+    @SerializedName("REPINJ_GENDER")
+    @JsonProperty("REPINJ_GENDER")
+    @Nullable
+    @ODataField(odataName = "REPINJ_GENDER")
+    private String rEPINJ_GENDER;
+    /**
+     * Use with available fluent helpers to apply the <b>REPINJ_GENDER</b> field to query operations.
+     * 
+     */
+    public final static REPORT_INJ2Field<String> REPINJGENDER = new REPORT_INJ2Field<String>("REPINJ_GENDER");
+    /**
+     * Constraints: Not nullable, Maximum length: 5 <p>Original property name from the Odata EDM: <b>REPINJ_NATIO</b></p>
+     * 
+     * @return
+     *     The rEPINJ_NATIO contained in this entity.
+     */
+    @SerializedName("REPINJ_NATIO")
+    @JsonProperty("REPINJ_NATIO")
+    @Nullable
+    @ODataField(odataName = "REPINJ_NATIO")
+    private String rEPINJ_NATIO;
+    /**
+     * Use with available fluent helpers to apply the <b>REPINJ_NATIO</b> field to query operations.
+     * 
+     */
+    public final static REPORT_INJ2Field<String> REPINJNATIO = new REPORT_INJ2Field<String>("REPINJ_NATIO");
+    /**
+     * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>REPINJ_AGE</b></p>
+     * 
+     * @return
+     *     The rEPINJ_AGE contained in this entity.
+     */
+    @SerializedName("REPINJ_AGE")
+    @JsonProperty("REPINJ_AGE")
+    @Nullable
+    @ODataField(odataName = "REPINJ_AGE")
+    private String rEPINJ_AGE;
+    /**
+     * Use with available fluent helpers to apply the <b>REPINJ_AGE</b> field to query operations.
+     * 
+     */
+    public final static REPORT_INJ2Field<String> REPINJAGE = new REPORT_INJ2Field<String>("REPINJ_AGE");
     /**
      * Constraints: Not nullable, Maximum length: 500 <p>Original property name from the Odata EDM: <b>REPINJ_CONSDESC</b></p>
      * 
@@ -615,6 +680,191 @@ public class REPORT_INJ2
      * 
      */
     public final static REPORT_INJ2Field<String> REPINJSITETYPE = new REPORT_INJ2Field<String>("REPINJ_SITETYPE");
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>REPINJ_RLDATE</b></p>
+     * 
+     * @return
+     *     The rEPINJ_RLDATE contained in this entity.
+     */
+    @SerializedName("REPINJ_RLDATE")
+    @JsonProperty("REPINJ_RLDATE")
+    @Nullable
+    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeSerializer.class)
+    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeDeserializer.class)
+    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeAdapter.class)
+    @ODataField(odataName = "REPINJ_RLDATE", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeCalendarConverter.class)
+    private LocalDateTime rEPINJ_RLDATE;
+    /**
+     * Use with available fluent helpers to apply the <b>REPINJ_RLDATE</b> field to query operations.
+     * 
+     */
+    public final static REPORT_INJ2Field<LocalDateTime> REPINJRLDATE = new REPORT_INJ2Field<LocalDateTime>("REPINJ_RLDATE");
+    /**
+     * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>REPINJ_REPGDA</b></p>
+     * 
+     * @return
+     *     The rEPINJ_REPGDA contained in this entity.
+     */
+    @SerializedName("REPINJ_REPGDA")
+    @JsonProperty("REPINJ_REPGDA")
+    @Nullable
+    @ODataField(odataName = "REPINJ_REPGDA")
+    private String rEPINJ_REPGDA;
+    /**
+     * Use with available fluent helpers to apply the <b>REPINJ_REPGDA</b> field to query operations.
+     * 
+     */
+    public final static REPORT_INJ2Field<String> REPINJREPGDA = new REPORT_INJ2Field<String>("REPINJ_REPGDA");
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>REPINJ_GDATYPE</b></p>
+     * 
+     * @return
+     *     The rEPINJ_GDATYPE contained in this entity.
+     */
+    @SerializedName("REPINJ_GDATYPE")
+    @JsonProperty("REPINJ_GDATYPE")
+    @Nullable
+    @ODataField(odataName = "REPINJ_GDATYPE")
+    private String rEPINJ_GDATYPE;
+    /**
+     * Use with available fluent helpers to apply the <b>REPINJ_GDATYPE</b> field to query operations.
+     * 
+     */
+    public final static REPORT_INJ2Field<String> REPINJGDATYPE = new REPORT_INJ2Field<String>("REPINJ_GDATYPE");
+    /**
+     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>REPINJ_NREPGDA</b></p>
+     * 
+     * @return
+     *     The rEPINJ_NREPGDA contained in this entity.
+     */
+    @SerializedName("REPINJ_NREPGDA")
+    @JsonProperty("REPINJ_NREPGDA")
+    @Nullable
+    @ODataField(odataName = "REPINJ_NREPGDA")
+    private String rEPINJ_NREPGDA;
+    /**
+     * Use with available fluent helpers to apply the <b>REPINJ_NREPGDA</b> field to query operations.
+     * 
+     */
+    public final static REPORT_INJ2Field<String> REPINJNREPGDA = new REPORT_INJ2Field<String>("REPINJ_NREPGDA");
+    /**
+     * Constraints: Not nullable, Maximum length: 100 <p>Original property name from the Odata EDM: <b>REPINJ_COORDINATORE</b></p>
+     * 
+     * @return
+     *     The rEPINJ_COORDINATORE contained in this entity.
+     */
+    @SerializedName("REPINJ_COORDINATORE")
+    @JsonProperty("REPINJ_COORDINATORE")
+    @Nullable
+    @ODataField(odataName = "REPINJ_COORDINATORE")
+    private String rEPINJ_COORDINATORE;
+    /**
+     * Use with available fluent helpers to apply the <b>REPINJ_COORDINATORE</b> field to query operations.
+     * 
+     */
+    public final static REPORT_INJ2Field<String> REPINJCOORDINATORE = new REPORT_INJ2Field<String>("REPINJ_COORDINATORE");
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>REPINJ_TOTALACT</b></p>
+     * 
+     * @return
+     *     The rEPINJ_TOTALACT contained in this entity.
+     */
+    @SerializedName("REPINJ_TOTALACT")
+    @JsonProperty("REPINJ_TOTALACT")
+    @Nullable
+    @ODataField(odataName = "REPINJ_TOTALACT")
+    private Integer rEPINJ_TOTALACT;
+    /**
+     * Use with available fluent helpers to apply the <b>REPINJ_TOTALACT</b> field to query operations.
+     * 
+     */
+    public final static REPORT_INJ2Field<Integer> REPINJTOTALACT = new REPORT_INJ2Field<Integer>("REPINJ_TOTALACT");
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>REPINJ_COMPLETEDACT</b></p>
+     * 
+     * @return
+     *     The rEPINJ_COMPLETEDACT contained in this entity.
+     */
+    @SerializedName("REPINJ_COMPLETEDACT")
+    @JsonProperty("REPINJ_COMPLETEDACT")
+    @Nullable
+    @ODataField(odataName = "REPINJ_COMPLETEDACT")
+    private Integer rEPINJ_COMPLETEDACT;
+    /**
+     * Use with available fluent helpers to apply the <b>REPINJ_COMPLETEDACT</b> field to query operations.
+     * 
+     */
+    public final static REPORT_INJ2Field<Integer> REPINJCOMPLETEDACT = new REPORT_INJ2Field<Integer>("REPINJ_COMPLETEDACT");
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>REPINJ_CURRENTACT</b></p>
+     * 
+     * @return
+     *     The rEPINJ_CURRENTACT contained in this entity.
+     */
+    @SerializedName("REPINJ_CURRENTACT")
+    @JsonProperty("REPINJ_CURRENTACT")
+    @Nullable
+    @ODataField(odataName = "REPINJ_CURRENTACT")
+    private Integer rEPINJ_CURRENTACT;
+    /**
+     * Use with available fluent helpers to apply the <b>REPINJ_CURRENTACT</b> field to query operations.
+     * 
+     */
+    public final static REPORT_INJ2Field<Integer> REPINJCURRENTACT = new REPORT_INJ2Field<Integer>("REPINJ_CURRENTACT");
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>REPINJ_EXPIREDACT</b></p>
+     * 
+     * @return
+     *     The rEPINJ_EXPIREDACT contained in this entity.
+     */
+    @SerializedName("REPINJ_EXPIREDACT")
+    @JsonProperty("REPINJ_EXPIREDACT")
+    @Nullable
+    @ODataField(odataName = "REPINJ_EXPIREDACT")
+    private Integer rEPINJ_EXPIREDACT;
+    /**
+     * Use with available fluent helpers to apply the <b>REPINJ_EXPIREDACT</b> field to query operations.
+     * 
+     */
+    public final static REPORT_INJ2Field<Integer> REPINJEXPIREDACT = new REPORT_INJ2Field<Integer>("REPINJ_EXPIREDACT");
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>REPINJ_INJDATESYSTEM</b></p>
+     * 
+     * @return
+     *     The rEPINJ_INJDATESYSTEM contained in this entity.
+     */
+    @SerializedName("REPINJ_INJDATESYSTEM")
+    @JsonProperty("REPINJ_INJDATESYSTEM")
+    @Nullable
+    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeSerializer.class)
+    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeDeserializer.class)
+    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeAdapter.class)
+    @ODataField(odataName = "REPINJ_INJDATESYSTEM", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeCalendarConverter.class)
+    private LocalDateTime rEPINJ_INJDATESYSTEM;
+    /**
+     * Use with available fluent helpers to apply the <b>REPINJ_INJDATESYSTEM</b> field to query operations.
+     * 
+     */
+    public final static REPORT_INJ2Field<LocalDateTime> REPINJINJDATESYSTEM = new REPORT_INJ2Field<LocalDateTime>("REPINJ_INJDATESYSTEM");
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>REPINJ_INJDATEREGISTER</b></p>
+     * 
+     * @return
+     *     The rEPINJ_INJDATEREGISTER contained in this entity.
+     */
+    @SerializedName("REPINJ_INJDATEREGISTER")
+    @JsonProperty("REPINJ_INJDATEREGISTER")
+    @Nullable
+    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
+    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
+    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
+    @ODataField(odataName = "REPINJ_INJDATEREGISTER", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
+    private ZonedDateTime rEPINJ_INJDATEREGISTER;
+    /**
+     * Use with available fluent helpers to apply the <b>REPINJ_INJDATEREGISTER</b> field to query operations.
+     * 
+     */
+    public final static REPORT_INJ2Field<ZonedDateTime> REPINJINJDATEREGISTER = new REPORT_INJ2Field<ZonedDateTime>("REPINJ_INJDATEREGISTER");
 
     /**
      * {@inheritDoc}
@@ -913,6 +1163,19 @@ public class REPORT_INJ2
     }
 
     /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>REPINJ_EXCLUSIONCAUSE</b></p>
+     * 
+     * @param rEPINJ_EXCLUSIONCAUSE
+     *     The rEPINJ_EXCLUSIONCAUSE to set.
+     */
+    public void setREPINJ_EXCLUSIONCAUSE(
+        @Nullable
+        final String rEPINJ_EXCLUSIONCAUSE) {
+        rememberChangedField("REPINJ_EXCLUSIONCAUSE", this.rEPINJ_EXCLUSIONCAUSE);
+        this.rEPINJ_EXCLUSIONCAUSE = rEPINJ_EXCLUSIONCAUSE;
+    }
+
+    /**
      * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>REPINJ_ROL_NAM</b></p>
      * 
      * @param rEPINJ_ROL_NAM
@@ -949,6 +1212,45 @@ public class REPORT_INJ2
         final String rEPINJ_INJURED) {
         rememberChangedField("REPINJ_INJURED", this.rEPINJ_INJURED);
         this.rEPINJ_INJURED = rEPINJ_INJURED;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>REPINJ_GENDER</b></p>
+     * 
+     * @param rEPINJ_GENDER
+     *     The rEPINJ_GENDER to set.
+     */
+    public void setREPINJ_GENDER(
+        @Nullable
+        final String rEPINJ_GENDER) {
+        rememberChangedField("REPINJ_GENDER", this.rEPINJ_GENDER);
+        this.rEPINJ_GENDER = rEPINJ_GENDER;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 5 <p>Original property name from the Odata EDM: <b>REPINJ_NATIO</b></p>
+     * 
+     * @param rEPINJ_NATIO
+     *     The rEPINJ_NATIO to set.
+     */
+    public void setREPINJ_NATIO(
+        @Nullable
+        final String rEPINJ_NATIO) {
+        rememberChangedField("REPINJ_NATIO", this.rEPINJ_NATIO);
+        this.rEPINJ_NATIO = rEPINJ_NATIO;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>REPINJ_AGE</b></p>
+     * 
+     * @param rEPINJ_AGE
+     *     The rEPINJ_AGE to set.
+     */
+    public void setREPINJ_AGE(
+        @Nullable
+        final String rEPINJ_AGE) {
+        rememberChangedField("REPINJ_AGE", this.rEPINJ_AGE);
+        this.rEPINJ_AGE = rEPINJ_AGE;
     }
 
     /**
@@ -1055,6 +1357,149 @@ public class REPORT_INJ2
         this.rEPINJ_SITETYPE = rEPINJ_SITETYPE;
     }
 
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>REPINJ_RLDATE</b></p>
+     * 
+     * @param rEPINJ_RLDATE
+     *     The rEPINJ_RLDATE to set.
+     */
+    public void setREPINJ_RLDATE(
+        @Nullable
+        final LocalDateTime rEPINJ_RLDATE) {
+        rememberChangedField("REPINJ_RLDATE", this.rEPINJ_RLDATE);
+        this.rEPINJ_RLDATE = rEPINJ_RLDATE;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>REPINJ_REPGDA</b></p>
+     * 
+     * @param rEPINJ_REPGDA
+     *     The rEPINJ_REPGDA to set.
+     */
+    public void setREPINJ_REPGDA(
+        @Nullable
+        final String rEPINJ_REPGDA) {
+        rememberChangedField("REPINJ_REPGDA", this.rEPINJ_REPGDA);
+        this.rEPINJ_REPGDA = rEPINJ_REPGDA;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>REPINJ_GDATYPE</b></p>
+     * 
+     * @param rEPINJ_GDATYPE
+     *     The rEPINJ_GDATYPE to set.
+     */
+    public void setREPINJ_GDATYPE(
+        @Nullable
+        final String rEPINJ_GDATYPE) {
+        rememberChangedField("REPINJ_GDATYPE", this.rEPINJ_GDATYPE);
+        this.rEPINJ_GDATYPE = rEPINJ_GDATYPE;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>REPINJ_NREPGDA</b></p>
+     * 
+     * @param rEPINJ_NREPGDA
+     *     The rEPINJ_NREPGDA to set.
+     */
+    public void setREPINJ_NREPGDA(
+        @Nullable
+        final String rEPINJ_NREPGDA) {
+        rememberChangedField("REPINJ_NREPGDA", this.rEPINJ_NREPGDA);
+        this.rEPINJ_NREPGDA = rEPINJ_NREPGDA;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 100 <p>Original property name from the Odata EDM: <b>REPINJ_COORDINATORE</b></p>
+     * 
+     * @param rEPINJ_COORDINATORE
+     *     The rEPINJ_COORDINATORE to set.
+     */
+    public void setREPINJ_COORDINATORE(
+        @Nullable
+        final String rEPINJ_COORDINATORE) {
+        rememberChangedField("REPINJ_COORDINATORE", this.rEPINJ_COORDINATORE);
+        this.rEPINJ_COORDINATORE = rEPINJ_COORDINATORE;
+    }
+
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>REPINJ_TOTALACT</b></p>
+     * 
+     * @param rEPINJ_TOTALACT
+     *     The rEPINJ_TOTALACT to set.
+     */
+    public void setREPINJ_TOTALACT(
+        @Nullable
+        final Integer rEPINJ_TOTALACT) {
+        rememberChangedField("REPINJ_TOTALACT", this.rEPINJ_TOTALACT);
+        this.rEPINJ_TOTALACT = rEPINJ_TOTALACT;
+    }
+
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>REPINJ_COMPLETEDACT</b></p>
+     * 
+     * @param rEPINJ_COMPLETEDACT
+     *     The rEPINJ_COMPLETEDACT to set.
+     */
+    public void setREPINJ_COMPLETEDACT(
+        @Nullable
+        final Integer rEPINJ_COMPLETEDACT) {
+        rememberChangedField("REPINJ_COMPLETEDACT", this.rEPINJ_COMPLETEDACT);
+        this.rEPINJ_COMPLETEDACT = rEPINJ_COMPLETEDACT;
+    }
+
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>REPINJ_CURRENTACT</b></p>
+     * 
+     * @param rEPINJ_CURRENTACT
+     *     The rEPINJ_CURRENTACT to set.
+     */
+    public void setREPINJ_CURRENTACT(
+        @Nullable
+        final Integer rEPINJ_CURRENTACT) {
+        rememberChangedField("REPINJ_CURRENTACT", this.rEPINJ_CURRENTACT);
+        this.rEPINJ_CURRENTACT = rEPINJ_CURRENTACT;
+    }
+
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>REPINJ_EXPIREDACT</b></p>
+     * 
+     * @param rEPINJ_EXPIREDACT
+     *     The rEPINJ_EXPIREDACT to set.
+     */
+    public void setREPINJ_EXPIREDACT(
+        @Nullable
+        final Integer rEPINJ_EXPIREDACT) {
+        rememberChangedField("REPINJ_EXPIREDACT", this.rEPINJ_EXPIREDACT);
+        this.rEPINJ_EXPIREDACT = rEPINJ_EXPIREDACT;
+    }
+
+    /**
+     * Constraints: none<p>Original property name from the Odata EDM: <b>REPINJ_INJDATESYSTEM</b></p>
+     * 
+     * @param rEPINJ_INJDATESYSTEM
+     *     The rEPINJ_INJDATESYSTEM to set.
+     */
+    public void setREPINJ_INJDATESYSTEM(
+        @Nullable
+        final LocalDateTime rEPINJ_INJDATESYSTEM) {
+        rememberChangedField("REPINJ_INJDATESYSTEM", this.rEPINJ_INJDATESYSTEM);
+        this.rEPINJ_INJDATESYSTEM = rEPINJ_INJDATESYSTEM;
+    }
+
+    /**
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>REPINJ_INJDATEREGISTER</b></p>
+     * 
+     * @param rEPINJ_INJDATEREGISTER
+     *     The rEPINJ_INJDATEREGISTER to set.
+     */
+    public void setREPINJ_INJDATEREGISTER(
+        @Nullable
+        final ZonedDateTime rEPINJ_INJDATEREGISTER) {
+        rememberChangedField("REPINJ_INJDATEREGISTER", this.rEPINJ_INJDATEREGISTER);
+        this.rEPINJ_INJDATEREGISTER = rEPINJ_INJDATEREGISTER;
+    }
+
     @Override
     protected String getEntityCollection() {
         return "REPORT_INJ2";
@@ -1095,9 +1540,13 @@ public class REPORT_INJ2
         values.put("REPINJ_IMP_NR", getREPINJ_IMP_NR());
         values.put("REPINJ_KONT", getREPINJ_KONT());
         values.put("REPINJ_EVDESC", getREPINJ_EVDESC());
+        values.put("REPINJ_EXCLUSIONCAUSE", getREPINJ_EXCLUSIONCAUSE());
         values.put("REPINJ_ROL_NAM", getREPINJ_ROL_NAM());
         values.put("REPINJ_ROL_SUR", getREPINJ_ROL_SUR());
         values.put("REPINJ_INJURED", getREPINJ_INJURED());
+        values.put("REPINJ_GENDER", getREPINJ_GENDER());
+        values.put("REPINJ_NATIO", getREPINJ_NATIO());
+        values.put("REPINJ_AGE", getREPINJ_AGE());
         values.put("REPINJ_CONSDESC", getREPINJ_CONSDESC());
         values.put("REPINJ_WORKPLACE", getREPINJ_WORKPLACE());
         values.put("REPINJ_SITE1", getREPINJ_SITE1());
@@ -1106,6 +1555,17 @@ public class REPORT_INJ2
         values.put("REPINJ_ABS_DAYS", getREPINJ_ABS_DAYS());
         values.put("REPINJ_COMMACC", getREPINJ_COMMACC());
         values.put("REPINJ_SITETYPE", getREPINJ_SITETYPE());
+        values.put("REPINJ_RLDATE", getREPINJ_RLDATE());
+        values.put("REPINJ_REPGDA", getREPINJ_REPGDA());
+        values.put("REPINJ_GDATYPE", getREPINJ_GDATYPE());
+        values.put("REPINJ_NREPGDA", getREPINJ_NREPGDA());
+        values.put("REPINJ_COORDINATORE", getREPINJ_COORDINATORE());
+        values.put("REPINJ_TOTALACT", getREPINJ_TOTALACT());
+        values.put("REPINJ_COMPLETEDACT", getREPINJ_COMPLETEDACT());
+        values.put("REPINJ_CURRENTACT", getREPINJ_CURRENTACT());
+        values.put("REPINJ_EXPIREDACT", getREPINJ_EXPIREDACT());
+        values.put("REPINJ_INJDATESYSTEM", getREPINJ_INJDATESYSTEM());
+        values.put("REPINJ_INJDATEREGISTER", getREPINJ_INJDATEREGISTER());
         return values;
     }
 
@@ -1246,6 +1706,12 @@ public class REPORT_INJ2
                     setREPINJ_EVDESC(((String) value));
                 }
             }
+            if (values.containsKey("REPINJ_EXCLUSIONCAUSE")) {
+                final Object value = values.remove("REPINJ_EXCLUSIONCAUSE");
+                if ((value == null)||(!value.equals(getREPINJ_EXCLUSIONCAUSE()))) {
+                    setREPINJ_EXCLUSIONCAUSE(((String) value));
+                }
+            }
             if (values.containsKey("REPINJ_ROL_NAM")) {
                 final Object value = values.remove("REPINJ_ROL_NAM");
                 if ((value == null)||(!value.equals(getREPINJ_ROL_NAM()))) {
@@ -1262,6 +1728,24 @@ public class REPORT_INJ2
                 final Object value = values.remove("REPINJ_INJURED");
                 if ((value == null)||(!value.equals(getREPINJ_INJURED()))) {
                     setREPINJ_INJURED(((String) value));
+                }
+            }
+            if (values.containsKey("REPINJ_GENDER")) {
+                final Object value = values.remove("REPINJ_GENDER");
+                if ((value == null)||(!value.equals(getREPINJ_GENDER()))) {
+                    setREPINJ_GENDER(((String) value));
+                }
+            }
+            if (values.containsKey("REPINJ_NATIO")) {
+                final Object value = values.remove("REPINJ_NATIO");
+                if ((value == null)||(!value.equals(getREPINJ_NATIO()))) {
+                    setREPINJ_NATIO(((String) value));
+                }
+            }
+            if (values.containsKey("REPINJ_AGE")) {
+                final Object value = values.remove("REPINJ_AGE");
+                if ((value == null)||(!value.equals(getREPINJ_AGE()))) {
+                    setREPINJ_AGE(((String) value));
                 }
             }
             if (values.containsKey("REPINJ_CONSDESC")) {
@@ -1310,6 +1794,72 @@ public class REPORT_INJ2
                 final Object value = values.remove("REPINJ_SITETYPE");
                 if ((value == null)||(!value.equals(getREPINJ_SITETYPE()))) {
                     setREPINJ_SITETYPE(((String) value));
+                }
+            }
+            if (values.containsKey("REPINJ_RLDATE")) {
+                final Object value = values.remove("REPINJ_RLDATE");
+                if ((value == null)||(!value.equals(getREPINJ_RLDATE()))) {
+                    setREPINJ_RLDATE(((LocalDateTime) value));
+                }
+            }
+            if (values.containsKey("REPINJ_REPGDA")) {
+                final Object value = values.remove("REPINJ_REPGDA");
+                if ((value == null)||(!value.equals(getREPINJ_REPGDA()))) {
+                    setREPINJ_REPGDA(((String) value));
+                }
+            }
+            if (values.containsKey("REPINJ_GDATYPE")) {
+                final Object value = values.remove("REPINJ_GDATYPE");
+                if ((value == null)||(!value.equals(getREPINJ_GDATYPE()))) {
+                    setREPINJ_GDATYPE(((String) value));
+                }
+            }
+            if (values.containsKey("REPINJ_NREPGDA")) {
+                final Object value = values.remove("REPINJ_NREPGDA");
+                if ((value == null)||(!value.equals(getREPINJ_NREPGDA()))) {
+                    setREPINJ_NREPGDA(((String) value));
+                }
+            }
+            if (values.containsKey("REPINJ_COORDINATORE")) {
+                final Object value = values.remove("REPINJ_COORDINATORE");
+                if ((value == null)||(!value.equals(getREPINJ_COORDINATORE()))) {
+                    setREPINJ_COORDINATORE(((String) value));
+                }
+            }
+            if (values.containsKey("REPINJ_TOTALACT")) {
+                final Object value = values.remove("REPINJ_TOTALACT");
+                if ((value == null)||(!value.equals(getREPINJ_TOTALACT()))) {
+                    setREPINJ_TOTALACT(((Integer) value));
+                }
+            }
+            if (values.containsKey("REPINJ_COMPLETEDACT")) {
+                final Object value = values.remove("REPINJ_COMPLETEDACT");
+                if ((value == null)||(!value.equals(getREPINJ_COMPLETEDACT()))) {
+                    setREPINJ_COMPLETEDACT(((Integer) value));
+                }
+            }
+            if (values.containsKey("REPINJ_CURRENTACT")) {
+                final Object value = values.remove("REPINJ_CURRENTACT");
+                if ((value == null)||(!value.equals(getREPINJ_CURRENTACT()))) {
+                    setREPINJ_CURRENTACT(((Integer) value));
+                }
+            }
+            if (values.containsKey("REPINJ_EXPIREDACT")) {
+                final Object value = values.remove("REPINJ_EXPIREDACT");
+                if ((value == null)||(!value.equals(getREPINJ_EXPIREDACT()))) {
+                    setREPINJ_EXPIREDACT(((Integer) value));
+                }
+            }
+            if (values.containsKey("REPINJ_INJDATESYSTEM")) {
+                final Object value = values.remove("REPINJ_INJDATESYSTEM");
+                if ((value == null)||(!value.equals(getREPINJ_INJDATESYSTEM()))) {
+                    setREPINJ_INJDATESYSTEM(((LocalDateTime) value));
+                }
+            }
+            if (values.containsKey("REPINJ_INJDATEREGISTER")) {
+                final Object value = values.remove("REPINJ_INJDATEREGISTER");
+                if ((value == null)||(!value.equals(getREPINJ_INJDATEREGISTER()))) {
+                    setREPINJ_INJDATEREGISTER(((ZonedDateTime) value));
                 }
             }
         }

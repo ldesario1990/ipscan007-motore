@@ -12,66 +12,90 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.inject.Named;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINOByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINOCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINODeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINOFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINOUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICESByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICESCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICESDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICESFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICESUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATEByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATECreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATEDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATEFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATEUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZCALINKByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZCALINKCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZCALINKDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZCALINKFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZCALINKUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZIONIByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZIONICreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZIONIDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZIONIFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZIONIUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT;
 import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXTByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXTCreateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXTDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXTFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXTUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE;
-import vdm.namespaces.inipdaidanearmissinfortuni.CAUSEByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CAUSECreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CAUSEDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CAUSEFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CAUSEUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Absences;
+import vdm.namespaces.inipdaidanearmissinfortuni.AbsencesByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AbsencesCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AbsencesDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AbsencesFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AbsencesUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisysByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisysCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisysDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisysFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisysUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelogByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelogCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelogDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelogFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelogUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfoByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfoCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfoDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfoFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfoUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Accidents;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentsByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentsCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentsDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentsFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentsUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Actions;
+import vdm.namespaces.inipdaidanearmissinfortuni.ActionsByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.ActionsCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.ActionsDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.ActionsFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.ActionsUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident;
+import vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accidentByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accidentCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accidentDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accidentFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accidentUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Attachments;
+import vdm.namespaces.inipdaidanearmissinfortuni.AttachmentsByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AttachmentsCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AttachmentsDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AttachmentsFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AttachmentsUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT;
 import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXTByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXTCreateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXTDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXTFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXTUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Causes;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLinkByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLinkCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLinkDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLinkFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLinkUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraph;
 import vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraphByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraphCreateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraphDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraphFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraphUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.Command_State;
-import vdm.namespaces.inipdaidanearmissinfortuni.Command_StateByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.Command_StateCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.Command_StateDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.Command_StateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.Command_StateUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Codelists;
+import vdm.namespaces.inipdaidanearmissinfortuni.CodelistsByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CodelistsCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CodelistsDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CodelistsFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CodelistsUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityGraph;
 import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityGraphByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityGraphCreateFluentHelper;
@@ -84,129 +108,48 @@ import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityPerAnnoGraphCreateF
 import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityPerAnnoGraphDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityPerAnnoGraphFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityPerAnnoGraphUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraphByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraphCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraphDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraphFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraphUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraphByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraphCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraphDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraphFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraphUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.DOC;
-import vdm.namespaces.inipdaidanearmissinfortuni.DOCByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.DOCCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.DOCDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.DOCFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.DOCUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HEADER;
-import vdm.namespaces.inipdaidanearmissinfortuni.HEADERByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HEADERCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HEADERDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HEADERFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HEADERUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj;
+import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInjByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInjCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInjDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInjFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInjUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENT;
 import vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENTByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENTCreateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENTDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENTFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENTUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS;
-import vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISSByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISSCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISSDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISSFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISSUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABSByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABSCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABSDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABSFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABSUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARSByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARSCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARSDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARSFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARSUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATIONByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATIONCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATIONDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATIONFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATIONUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILSByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILSCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILSDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILSFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILSUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADERByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADERCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADERDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADERFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADERUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIESByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIESCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIESDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIESFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIESUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOGByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOGCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOGDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOGFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOGUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.INJ_List;
 import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ListByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ListCreateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ListDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ListFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ListUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLESByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLESCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLESDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLESFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLESUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINEByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINECreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINEDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINEFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINEUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.LOG;
-import vdm.namespaces.inipdaidanearmissinfortuni.LOGByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.LOGCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.LOGDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.LOGFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.LOGUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Injuries;
+import vdm.namespaces.inipdaidanearmissinfortuni.InjuriesByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InjuriesCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InjuriesDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InjuriesFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InjuriesUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeopleByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeopleCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeopleDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeopleFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeopleUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichlesByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichlesCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichlesDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichlesFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichlesUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI;
 import vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPIByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPICreateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPIDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPIFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPIUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.NM_ListByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.NM_ListParametersByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.NM_ListParametersFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB;
-import vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TABByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TABCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TABDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TABFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TABUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND;
-import vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMANDByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMANDCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMANDDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMANDFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMANDUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_AZIONI;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_AZIONIByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_AZIONICreateFluentHelper;
@@ -237,36 +180,24 @@ import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ_MINMAXCreateFluentHe
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ_MINMAXDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ_MINMAXFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ_MINMAXUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM;
-import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NMByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NMCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NMDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NMFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NMUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES;
-import vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTESByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTESCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTESDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTESFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTESUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno;
-import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea;
+import vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkareaByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkareaCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkareaDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkareaFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkareaUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys;
+import vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisysByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisysCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisysDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisysFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisysUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInj;
 import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInjByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInjCreateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInjDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInjFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInjUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA;
-import vdm.namespaces.inipdaidanearmissinfortuni.WORKAREAByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.WORKAREACreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.WORKAREADeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.WORKAREAFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.WORKAREAUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.batch.DefaultInIPDAIDANearmissInfortuniServiceBatch;
 
 
@@ -322,194 +253,14 @@ public class DefaultInIPDAIDANearmissInfortuniService
 
     @Override
     @Nonnull
-    public AIDA_BOLLETTINOFluentHelper getAllAIDA_BOLLETTINO() {
-        return new AIDA_BOLLETTINOFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public AIDA_BOLLETTINOByKeyFluentHelper getAIDA_BOLLETTINOByKey(final String sEGNALAZIONE) {
-        return new AIDA_BOLLETTINOByKeyFluentHelper(servicePath, sEGNALAZIONE);
-    }
-
-    @Override
-    @Nonnull
-    public AIDA_BOLLETTINOCreateFluentHelper createAIDA_BOLLETTINO(
-        @Nonnull
-        final AIDA_BOLLETTINO aIDA_BOLLETTINO) {
-        return new AIDA_BOLLETTINOCreateFluentHelper(servicePath, aIDA_BOLLETTINO);
-    }
-
-    @Override
-    @Nonnull
-    public AIDA_BOLLETTINOUpdateFluentHelper updateAIDA_BOLLETTINO(
-        @Nonnull
-        final AIDA_BOLLETTINO aIDA_BOLLETTINO) {
-        return new AIDA_BOLLETTINOUpdateFluentHelper(servicePath, aIDA_BOLLETTINO);
-    }
-
-    @Override
-    @Nonnull
-    public AIDA_BOLLETTINODeleteFluentHelper deleteAIDA_BOLLETTINO(
-        @Nonnull
-        final AIDA_BOLLETTINO aIDA_BOLLETTINO) {
-        return new AIDA_BOLLETTINODeleteFluentHelper(servicePath, aIDA_BOLLETTINO);
-    }
-
-    @Override
-    @Nonnull
-    public AIDA_INF_EXT_SERVICESFluentHelper getAllAIDA_INF_EXT_SERVICES() {
-        return new AIDA_INF_EXT_SERVICESFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public AIDA_INF_EXT_SERVICESByKeyFluentHelper getAIDA_INF_EXT_SERVICESByKey(final String idinf, final String idreq, final String idwork) {
-        return new AIDA_INF_EXT_SERVICESByKeyFluentHelper(servicePath, idinf, idreq, idwork);
-    }
-
-    @Override
-    @Nonnull
-    public AIDA_INF_EXT_SERVICESCreateFluentHelper createAIDA_INF_EXT_SERVICES(
-        @Nonnull
-        final AIDA_INF_EXT_SERVICES aIDA_INF_EXT_SERVICES) {
-        return new AIDA_INF_EXT_SERVICESCreateFluentHelper(servicePath, aIDA_INF_EXT_SERVICES);
-    }
-
-    @Override
-    @Nonnull
-    public AIDA_INF_EXT_SERVICESUpdateFluentHelper updateAIDA_INF_EXT_SERVICES(
-        @Nonnull
-        final AIDA_INF_EXT_SERVICES aIDA_INF_EXT_SERVICES) {
-        return new AIDA_INF_EXT_SERVICESUpdateFluentHelper(servicePath, aIDA_INF_EXT_SERVICES);
-    }
-
-    @Override
-    @Nonnull
-    public AIDA_INF_EXT_SERVICESDeleteFluentHelper deleteAIDA_INF_EXT_SERVICES(
-        @Nonnull
-        final AIDA_INF_EXT_SERVICES aIDA_INF_EXT_SERVICES) {
-        return new AIDA_INF_EXT_SERVICESDeleteFluentHelper(servicePath, aIDA_INF_EXT_SERVICES);
-    }
-
-    @Override
-    @Nonnull
-    public AIDA_SCOPESTATEFluentHelper getAllAIDA_SCOPESTATE() {
-        return new AIDA_SCOPESTATEFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public AIDA_SCOPESTATEByKeyFluentHelper getAIDA_SCOPESTATEByKey(final String gROUP_P, final String sCOPE, final String sTATUS) {
-        return new AIDA_SCOPESTATEByKeyFluentHelper(servicePath, gROUP_P, sCOPE, sTATUS);
-    }
-
-    @Override
-    @Nonnull
-    public AIDA_SCOPESTATECreateFluentHelper createAIDA_SCOPESTATE(
-        @Nonnull
-        final AIDA_SCOPESTATE aIDA_SCOPESTATE) {
-        return new AIDA_SCOPESTATECreateFluentHelper(servicePath, aIDA_SCOPESTATE);
-    }
-
-    @Override
-    @Nonnull
-    public AIDA_SCOPESTATEUpdateFluentHelper updateAIDA_SCOPESTATE(
-        @Nonnull
-        final AIDA_SCOPESTATE aIDA_SCOPESTATE) {
-        return new AIDA_SCOPESTATEUpdateFluentHelper(servicePath, aIDA_SCOPESTATE);
-    }
-
-    @Override
-    @Nonnull
-    public AIDA_SCOPESTATEDeleteFluentHelper deleteAIDA_SCOPESTATE(
-        @Nonnull
-        final AIDA_SCOPESTATE aIDA_SCOPESTATE) {
-        return new AIDA_SCOPESTATEDeleteFluentHelper(servicePath, aIDA_SCOPESTATE);
-    }
-
-    @Override
-    @Nonnull
-    public AZCALINKFluentHelper getAllAZCALINK() {
-        return new AZCALINKFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public AZCALINKByKeyFluentHelper getAZCALINKByKey(final UUID idcausa, final UUID idazione) {
-        return new AZCALINKByKeyFluentHelper(servicePath, idcausa, idazione);
-    }
-
-    @Override
-    @Nonnull
-    public AZCALINKCreateFluentHelper createAZCALINK(
-        @Nonnull
-        final AZCALINK aZCALINK) {
-        return new AZCALINKCreateFluentHelper(servicePath, aZCALINK);
-    }
-
-    @Override
-    @Nonnull
-    public AZCALINKUpdateFluentHelper updateAZCALINK(
-        @Nonnull
-        final AZCALINK aZCALINK) {
-        return new AZCALINKUpdateFluentHelper(servicePath, aZCALINK);
-    }
-
-    @Override
-    @Nonnull
-    public AZCALINKDeleteFluentHelper deleteAZCALINK(
-        @Nonnull
-        final AZCALINK aZCALINK) {
-        return new AZCALINKDeleteFluentHelper(servicePath, aZCALINK);
-    }
-
-    @Override
-    @Nonnull
-    public AZIONIFluentHelper getAllAZIONI() {
-        return new AZIONIFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public AZIONIByKeyFluentHelper getAZIONIByKey(final UUID idNm, final UUID idaction, final String sEGN_TYPE) {
-        return new AZIONIByKeyFluentHelper(servicePath, idNm, idaction, sEGN_TYPE);
-    }
-
-    @Override
-    @Nonnull
-    public AZIONICreateFluentHelper createAZIONI(
-        @Nonnull
-        final AZIONI aZIONI) {
-        return new AZIONICreateFluentHelper(servicePath, aZIONI);
-    }
-
-    @Override
-    @Nonnull
-    public AZIONIUpdateFluentHelper updateAZIONI(
-        @Nonnull
-        final AZIONI aZIONI) {
-        return new AZIONIUpdateFluentHelper(servicePath, aZIONI);
-    }
-
-    @Override
-    @Nonnull
-    public AZIONIDeleteFluentHelper deleteAZIONI(
-        @Nonnull
-        final AZIONI aZIONI) {
-        return new AZIONIDeleteFluentHelper(servicePath, aZIONI);
-    }
-
-    @Override
-    @Nonnull
     public AZIONI_TEXTFluentHelper getAllAZIONI_TEXT() {
         return new AZIONI_TEXTFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public AZIONI_TEXTByKeyFluentHelper getAZIONI_TEXTByKey(final UUID idNm, final UUID idaction, final String sEGN_TYPE) {
-        return new AZIONI_TEXTByKeyFluentHelper(servicePath, idNm, idaction, sEGN_TYPE);
+    public AZIONI_TEXTByKeyFluentHelper getAZIONI_TEXTByKey(final UUID idnm, final UUID idaction, final String segn_type) {
+        return new AZIONI_TEXTByKeyFluentHelper(servicePath, idnm, idaction, segn_type);
     }
 
     @Override
@@ -538,38 +289,290 @@ public class DefaultInIPDAIDANearmissInfortuniService
 
     @Override
     @Nonnull
-    public CAUSEFluentHelper getAllCAUSE() {
-        return new CAUSEFluentHelper(servicePath);
+    public AbsencesFluentHelper getAllAbsences() {
+        return new AbsencesFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public CAUSEByKeyFluentHelper getCAUSEByKey(final UUID idNm, final UUID idcausa, final String sEGN_TYPE) {
-        return new CAUSEByKeyFluentHelper(servicePath, idNm, idcausa, sEGN_TYPE);
+    public AbsencesByKeyFluentHelper getAbsencesByKey(final UUID idinf, final UUID idcert) {
+        return new AbsencesByKeyFluentHelper(servicePath, idinf, idcert);
     }
 
     @Override
     @Nonnull
-    public CAUSECreateFluentHelper createCAUSE(
+    public AbsencesCreateFluentHelper createAbsences(
         @Nonnull
-        final CAUSE cAUSE) {
-        return new CAUSECreateFluentHelper(servicePath, cAUSE);
+        final Absences absences) {
+        return new AbsencesCreateFluentHelper(servicePath, absences);
     }
 
     @Override
     @Nonnull
-    public CAUSEUpdateFluentHelper updateCAUSE(
+    public AbsencesUpdateFluentHelper updateAbsences(
         @Nonnull
-        final CAUSE cAUSE) {
-        return new CAUSEUpdateFluentHelper(servicePath, cAUSE);
+        final Absences absences) {
+        return new AbsencesUpdateFluentHelper(servicePath, absences);
     }
 
     @Override
     @Nonnull
-    public CAUSEDeleteFluentHelper deleteCAUSE(
+    public AbsencesDeleteFluentHelper deleteAbsences(
         @Nonnull
-        final CAUSE cAUSE) {
-        return new CAUSEDeleteFluentHelper(servicePath, cAUSE);
+        final Absences absences) {
+        return new AbsencesDeleteFluentHelper(servicePath, absences);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentAnalisysFluentHelper getAllAccidentAnalisys() {
+        return new AccidentAnalisysFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentAnalisysByKeyFluentHelper getAccidentAnalisysByKey(final UUID idinf, final UUID idgda) {
+        return new AccidentAnalisysByKeyFluentHelper(servicePath, idinf, idgda);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentAnalisysCreateFluentHelper createAccidentAnalisys(
+        @Nonnull
+        final AccidentAnalisys accidentAnalisys) {
+        return new AccidentAnalisysCreateFluentHelper(servicePath, accidentAnalisys);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentAnalisysUpdateFluentHelper updateAccidentAnalisys(
+        @Nonnull
+        final AccidentAnalisys accidentAnalisys) {
+        return new AccidentAnalisysUpdateFluentHelper(servicePath, accidentAnalisys);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentAnalisysDeleteFluentHelper deleteAccidentAnalisys(
+        @Nonnull
+        final AccidentAnalisys accidentAnalisys) {
+        return new AccidentAnalisysDeleteFluentHelper(servicePath, accidentAnalisys);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentChangelogFluentHelper getAllAccidentChangelog() {
+        return new AccidentChangelogFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentChangelogByKeyFluentHelper getAccidentChangelogByKey(final UUID idinf, final UUID idlog) {
+        return new AccidentChangelogByKeyFluentHelper(servicePath, idinf, idlog);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentChangelogCreateFluentHelper createAccidentChangelog(
+        @Nonnull
+        final AccidentChangelog accidentChangelog) {
+        return new AccidentChangelogCreateFluentHelper(servicePath, accidentChangelog);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentChangelogUpdateFluentHelper updateAccidentChangelog(
+        @Nonnull
+        final AccidentChangelog accidentChangelog) {
+        return new AccidentChangelogUpdateFluentHelper(servicePath, accidentChangelog);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentChangelogDeleteFluentHelper deleteAccidentChangelog(
+        @Nonnull
+        final AccidentChangelog accidentChangelog) {
+        return new AccidentChangelogDeleteFluentHelper(servicePath, accidentChangelog);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentWorkInfoFluentHelper getAllAccidentWorkInfo() {
+        return new AccidentWorkInfoFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentWorkInfoByKeyFluentHelper getAccidentWorkInfoByKey(final String idinf, final String idreq, final String idwork) {
+        return new AccidentWorkInfoByKeyFluentHelper(servicePath, idinf, idreq, idwork);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentWorkInfoCreateFluentHelper createAccidentWorkInfo(
+        @Nonnull
+        final AccidentWorkInfo accidentWorkInfo) {
+        return new AccidentWorkInfoCreateFluentHelper(servicePath, accidentWorkInfo);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentWorkInfoUpdateFluentHelper updateAccidentWorkInfo(
+        @Nonnull
+        final AccidentWorkInfo accidentWorkInfo) {
+        return new AccidentWorkInfoUpdateFluentHelper(servicePath, accidentWorkInfo);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentWorkInfoDeleteFluentHelper deleteAccidentWorkInfo(
+        @Nonnull
+        final AccidentWorkInfo accidentWorkInfo) {
+        return new AccidentWorkInfoDeleteFluentHelper(servicePath, accidentWorkInfo);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentsFluentHelper getAllAccidents() {
+        return new AccidentsFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentsByKeyFluentHelper getAccidentsByKey(final UUID id) {
+        return new AccidentsByKeyFluentHelper(servicePath, id);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentsCreateFluentHelper createAccidents(
+        @Nonnull
+        final Accidents accidents) {
+        return new AccidentsCreateFluentHelper(servicePath, accidents);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentsUpdateFluentHelper updateAccidents(
+        @Nonnull
+        final Accidents accidents) {
+        return new AccidentsUpdateFluentHelper(servicePath, accidents);
+    }
+
+    @Override
+    @Nonnull
+    public AccidentsDeleteFluentHelper deleteAccidents(
+        @Nonnull
+        final Accidents accidents) {
+        return new AccidentsDeleteFluentHelper(servicePath, accidents);
+    }
+
+    @Override
+    @Nonnull
+    public ActionsFluentHelper getAllActions() {
+        return new ActionsFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public ActionsByKeyFluentHelper getActionsByKey(final UUID idnm, final UUID idaction, final String segn_type) {
+        return new ActionsByKeyFluentHelper(servicePath, idnm, idaction, segn_type);
+    }
+
+    @Override
+    @Nonnull
+    public ActionsCreateFluentHelper createActions(
+        @Nonnull
+        final Actions actions) {
+        return new ActionsCreateFluentHelper(servicePath, actions);
+    }
+
+    @Override
+    @Nonnull
+    public ActionsUpdateFluentHelper updateActions(
+        @Nonnull
+        final Actions actions) {
+        return new ActionsUpdateFluentHelper(servicePath, actions);
+    }
+
+    @Override
+    @Nonnull
+    public ActionsDeleteFluentHelper deleteActions(
+        @Nonnull
+        final Actions actions) {
+        return new ActionsDeleteFluentHelper(servicePath, actions);
+    }
+
+    @Override
+    @Nonnull
+    public Annex3_accidentFluentHelper getAllAnnex3_accident() {
+        return new Annex3_accidentFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public Annex3_accidentByKeyFluentHelper getAnnex3_accidentByKey(final String idIncident) {
+        return new Annex3_accidentByKeyFluentHelper(servicePath, idIncident);
+    }
+
+    @Override
+    @Nonnull
+    public Annex3_accidentCreateFluentHelper createAnnex3_accident(
+        @Nonnull
+        final Annex3_accident annex3_accident) {
+        return new Annex3_accidentCreateFluentHelper(servicePath, annex3_accident);
+    }
+
+    @Override
+    @Nonnull
+    public Annex3_accidentUpdateFluentHelper updateAnnex3_accident(
+        @Nonnull
+        final Annex3_accident annex3_accident) {
+        return new Annex3_accidentUpdateFluentHelper(servicePath, annex3_accident);
+    }
+
+    @Override
+    @Nonnull
+    public Annex3_accidentDeleteFluentHelper deleteAnnex3_accident(
+        @Nonnull
+        final Annex3_accident annex3_accident) {
+        return new Annex3_accidentDeleteFluentHelper(servicePath, annex3_accident);
+    }
+
+    @Override
+    @Nonnull
+    public AttachmentsFluentHelper getAllAttachments() {
+        return new AttachmentsFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public AttachmentsByKeyFluentHelper getAttachmentsByKey(final UUID id_ref, final UUID id_doc, final String ref_num) {
+        return new AttachmentsByKeyFluentHelper(servicePath, id_ref, id_doc, ref_num);
+    }
+
+    @Override
+    @Nonnull
+    public AttachmentsCreateFluentHelper createAttachments(
+        @Nonnull
+        final Attachments attachments) {
+        return new AttachmentsCreateFluentHelper(servicePath, attachments);
+    }
+
+    @Override
+    @Nonnull
+    public AttachmentsUpdateFluentHelper updateAttachments(
+        @Nonnull
+        final Attachments attachments) {
+        return new AttachmentsUpdateFluentHelper(servicePath, attachments);
+    }
+
+    @Override
+    @Nonnull
+    public AttachmentsDeleteFluentHelper deleteAttachments(
+        @Nonnull
+        final Attachments attachments) {
+        return new AttachmentsDeleteFluentHelper(servicePath, attachments);
     }
 
     @Override
@@ -580,8 +583,8 @@ public class DefaultInIPDAIDANearmissInfortuniService
 
     @Override
     @Nonnull
-    public CAUSE_TEXTByKeyFluentHelper getCAUSE_TEXTByKey(final UUID idNm, final UUID idcausa) {
-        return new CAUSE_TEXTByKeyFluentHelper(servicePath, idNm, idcausa);
+    public CAUSE_TEXTByKeyFluentHelper getCAUSE_TEXTByKey(final UUID idnm, final UUID idcausa) {
+        return new CAUSE_TEXTByKeyFluentHelper(servicePath, idnm, idcausa);
     }
 
     @Override
@@ -610,14 +613,86 @@ public class DefaultInIPDAIDANearmissInfortuniService
 
     @Override
     @Nonnull
+    public CausesFluentHelper getAllCauses() {
+        return new CausesFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public CausesByKeyFluentHelper getCausesByKey(final UUID idnm, final UUID idcausa, final String segn_type) {
+        return new CausesByKeyFluentHelper(servicePath, idnm, idcausa, segn_type);
+    }
+
+    @Override
+    @Nonnull
+    public CausesCreateFluentHelper createCauses(
+        @Nonnull
+        final Causes causes) {
+        return new CausesCreateFluentHelper(servicePath, causes);
+    }
+
+    @Override
+    @Nonnull
+    public CausesUpdateFluentHelper updateCauses(
+        @Nonnull
+        final Causes causes) {
+        return new CausesUpdateFluentHelper(servicePath, causes);
+    }
+
+    @Override
+    @Nonnull
+    public CausesDeleteFluentHelper deleteCauses(
+        @Nonnull
+        final Causes causes) {
+        return new CausesDeleteFluentHelper(servicePath, causes);
+    }
+
+    @Override
+    @Nonnull
+    public CausesActionLinkFluentHelper getAllCausesActionLink() {
+        return new CausesActionLinkFluentHelper(servicePath);
+    }
+
+    @Override
+    @Nonnull
+    public CausesActionLinkByKeyFluentHelper getCausesActionLinkByKey(final UUID idcausa, final UUID idazione) {
+        return new CausesActionLinkByKeyFluentHelper(servicePath, idcausa, idazione);
+    }
+
+    @Override
+    @Nonnull
+    public CausesActionLinkCreateFluentHelper createCausesActionLink(
+        @Nonnull
+        final CausesActionLink causesActionLink) {
+        return new CausesActionLinkCreateFluentHelper(servicePath, causesActionLink);
+    }
+
+    @Override
+    @Nonnull
+    public CausesActionLinkUpdateFluentHelper updateCausesActionLink(
+        @Nonnull
+        final CausesActionLink causesActionLink) {
+        return new CausesActionLinkUpdateFluentHelper(servicePath, causesActionLink);
+    }
+
+    @Override
+    @Nonnull
+    public CausesActionLinkDeleteFluentHelper deleteCausesActionLink(
+        @Nonnull
+        final CausesActionLink causesActionLink) {
+        return new CausesActionLinkDeleteFluentHelper(servicePath, causesActionLink);
+    }
+
+    @Override
+    @Nonnull
     public ChangeGravityGraphFluentHelper getAllChangeGravityGraph() {
         return new ChangeGravityGraphFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public ChangeGravityGraphByKeyFluentHelper getChangeGravityGraphByKey(final String gRAVITY, final String aREA, final String wHO, final String aNNOEV) {
-        return new ChangeGravityGraphByKeyFluentHelper(servicePath, gRAVITY, aREA, wHO, aNNOEV);
+    public ChangeGravityGraphByKeyFluentHelper getChangeGravityGraphByKey(final String gravity, final String area, final String who, final String annoev) {
+        return new ChangeGravityGraphByKeyFluentHelper(servicePath, gravity, area, who, annoev);
     }
 
     @Override
@@ -646,38 +721,38 @@ public class DefaultInIPDAIDANearmissInfortuniService
 
     @Override
     @Nonnull
-    public Command_StateFluentHelper getAllCommand_State() {
-        return new Command_StateFluentHelper(servicePath);
+    public CodelistsFluentHelper getAllCodelists() {
+        return new CodelistsFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public Command_StateByKeyFluentHelper getCommand_StateByKey(final String cOMANDO, final String sTATE, final String gROUP_P) {
-        return new Command_StateByKeyFluentHelper(servicePath, cOMANDO, sTATE, gROUP_P);
+    public CodelistsByKeyFluentHelper getCodelistsByKey(final String field_name, final String langu, final String valore, final String group_p, final String campo_up, final String valore_up) {
+        return new CodelistsByKeyFluentHelper(servicePath, field_name, langu, valore, group_p, campo_up, valore_up);
     }
 
     @Override
     @Nonnull
-    public Command_StateCreateFluentHelper createCommand_State(
+    public CodelistsCreateFluentHelper createCodelists(
         @Nonnull
-        final Command_State command_State) {
-        return new Command_StateCreateFluentHelper(servicePath, command_State);
+        final Codelists codelists) {
+        return new CodelistsCreateFluentHelper(servicePath, codelists);
     }
 
     @Override
     @Nonnull
-    public Command_StateUpdateFluentHelper updateCommand_State(
+    public CodelistsUpdateFluentHelper updateCodelists(
         @Nonnull
-        final Command_State command_State) {
-        return new Command_StateUpdateFluentHelper(servicePath, command_State);
+        final Codelists codelists) {
+        return new CodelistsUpdateFluentHelper(servicePath, codelists);
     }
 
     @Override
     @Nonnull
-    public Command_StateDeleteFluentHelper deleteCommand_State(
+    public CodelistsDeleteFluentHelper deleteCodelists(
         @Nonnull
-        final Command_State command_State) {
-        return new Command_StateDeleteFluentHelper(servicePath, command_State);
+        final Codelists codelists) {
+        return new CodelistsDeleteFluentHelper(servicePath, codelists);
     }
 
     @Override
@@ -688,8 +763,8 @@ public class DefaultInIPDAIDANearmissInfortuniService
 
     @Override
     @Nonnull
-    public CountGravityGraphByKeyFluentHelper getCountGravityGraphByKey(final String aREA, final String wHO, final String cASE_GRAVITY, final String aNNOEV) {
-        return new CountGravityGraphByKeyFluentHelper(servicePath, aREA, wHO, cASE_GRAVITY, aNNOEV);
+    public CountGravityGraphByKeyFluentHelper getCountGravityGraphByKey(final String area, final String who, final String cASE_GRAVITY, final String annoev) {
+        return new CountGravityGraphByKeyFluentHelper(servicePath, area, who, cASE_GRAVITY, annoev);
     }
 
     @Override
@@ -724,8 +799,8 @@ public class DefaultInIPDAIDANearmissInfortuniService
 
     @Override
     @Nonnull
-    public CountGravityPerAnnoGraphByKeyFluentHelper getCountGravityPerAnnoGraphByKey(final String aREA, final String wHO, final String aNNO) {
-        return new CountGravityPerAnnoGraphByKeyFluentHelper(servicePath, aREA, wHO, aNNO);
+    public CountGravityPerAnnoGraphByKeyFluentHelper getCountGravityPerAnnoGraphByKey(final String area, final String who, final String anno) {
+        return new CountGravityPerAnnoGraphByKeyFluentHelper(servicePath, area, who, anno);
     }
 
     @Override
@@ -754,146 +829,38 @@ public class DefaultInIPDAIDANearmissInfortuniService
 
     @Override
     @Nonnull
-    public CountNMGraphFluentHelper getAllCountNMGraph() {
-        return new CountNMGraphFluentHelper(servicePath);
+    public CountPerAreaMInjFluentHelper getAllCountPerAreaMInj() {
+        return new CountPerAreaMInjFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public CountNMGraphByKeyFluentHelper getCountNMGraphByKey(final String aNNOEV, final String rISK_CODE) {
-        return new CountNMGraphByKeyFluentHelper(servicePath, aNNOEV, rISK_CODE);
+    public CountPerAreaMInjByKeyFluentHelper getCountPerAreaMInjByKey(final String annoev) {
+        return new CountPerAreaMInjByKeyFluentHelper(servicePath, annoev);
     }
 
     @Override
     @Nonnull
-    public CountNMGraphCreateFluentHelper createCountNMGraph(
+    public CountPerAreaMInjCreateFluentHelper createCountPerAreaMInj(
         @Nonnull
-        final CountNMGraph countNMGraph) {
-        return new CountNMGraphCreateFluentHelper(servicePath, countNMGraph);
+        final CountPerAreaMInj countPerAreaMInj) {
+        return new CountPerAreaMInjCreateFluentHelper(servicePath, countPerAreaMInj);
     }
 
     @Override
     @Nonnull
-    public CountNMGraphUpdateFluentHelper updateCountNMGraph(
+    public CountPerAreaMInjUpdateFluentHelper updateCountPerAreaMInj(
         @Nonnull
-        final CountNMGraph countNMGraph) {
-        return new CountNMGraphUpdateFluentHelper(servicePath, countNMGraph);
+        final CountPerAreaMInj countPerAreaMInj) {
+        return new CountPerAreaMInjUpdateFluentHelper(servicePath, countPerAreaMInj);
     }
 
     @Override
     @Nonnull
-    public CountNMGraphDeleteFluentHelper deleteCountNMGraph(
+    public CountPerAreaMInjDeleteFluentHelper deleteCountPerAreaMInj(
         @Nonnull
-        final CountNMGraph countNMGraph) {
-        return new CountNMGraphDeleteFluentHelper(servicePath, countNMGraph);
-    }
-
-    @Override
-    @Nonnull
-    public CountPerAreaGraphFluentHelper getAllCountPerAreaGraph() {
-        return new CountPerAreaGraphFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public CountPerAreaGraphByKeyFluentHelper getCountPerAreaGraphByKey(final String aNNOEV, final String wA, final String tEXT, final String gROUP_P, final String lANGU) {
-        return new CountPerAreaGraphByKeyFluentHelper(servicePath, aNNOEV, wA, tEXT, gROUP_P, lANGU);
-    }
-
-    @Override
-    @Nonnull
-    public CountPerAreaGraphCreateFluentHelper createCountPerAreaGraph(
-        @Nonnull
-        final CountPerAreaGraph countPerAreaGraph) {
-        return new CountPerAreaGraphCreateFluentHelper(servicePath, countPerAreaGraph);
-    }
-
-    @Override
-    @Nonnull
-    public CountPerAreaGraphUpdateFluentHelper updateCountPerAreaGraph(
-        @Nonnull
-        final CountPerAreaGraph countPerAreaGraph) {
-        return new CountPerAreaGraphUpdateFluentHelper(servicePath, countPerAreaGraph);
-    }
-
-    @Override
-    @Nonnull
-    public CountPerAreaGraphDeleteFluentHelper deleteCountPerAreaGraph(
-        @Nonnull
-        final CountPerAreaGraph countPerAreaGraph) {
-        return new CountPerAreaGraphDeleteFluentHelper(servicePath, countPerAreaGraph);
-    }
-
-    @Override
-    @Nonnull
-    public DOCFluentHelper getAllDOC() {
-        return new DOCFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public DOCByKeyFluentHelper getDOCByKey(final UUID iD_REF, final UUID iD_DOC, final String rEF_NUM) {
-        return new DOCByKeyFluentHelper(servicePath, iD_REF, iD_DOC, rEF_NUM);
-    }
-
-    @Override
-    @Nonnull
-    public DOCCreateFluentHelper createDOC(
-        @Nonnull
-        final DOC dOC) {
-        return new DOCCreateFluentHelper(servicePath, dOC);
-    }
-
-    @Override
-    @Nonnull
-    public DOCUpdateFluentHelper updateDOC(
-        @Nonnull
-        final DOC dOC) {
-        return new DOCUpdateFluentHelper(servicePath, dOC);
-    }
-
-    @Override
-    @Nonnull
-    public DOCDeleteFluentHelper deleteDOC(
-        @Nonnull
-        final DOC dOC) {
-        return new DOCDeleteFluentHelper(servicePath, dOC);
-    }
-
-    @Override
-    @Nonnull
-    public HEADERFluentHelper getAllHEADER() {
-        return new HEADERFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public HEADERByKeyFluentHelper getHEADERByKey(final UUID id) {
-        return new HEADERByKeyFluentHelper(servicePath, id);
-    }
-
-    @Override
-    @Nonnull
-    public HEADERCreateFluentHelper createHEADER(
-        @Nonnull
-        final HEADER hEADER) {
-        return new HEADERCreateFluentHelper(servicePath, hEADER);
-    }
-
-    @Override
-    @Nonnull
-    public HEADERUpdateFluentHelper updateHEADER(
-        @Nonnull
-        final HEADER hEADER) {
-        return new HEADERUpdateFluentHelper(servicePath, hEADER);
-    }
-
-    @Override
-    @Nonnull
-    public HEADERDeleteFluentHelper deleteHEADER(
-        @Nonnull
-        final HEADER hEADER) {
-        return new HEADERDeleteFluentHelper(servicePath, hEADER);
+        final CountPerAreaMInj countPerAreaMInj) {
+        return new CountPerAreaMInjDeleteFluentHelper(servicePath, countPerAreaMInj);
     }
 
     @Override
@@ -934,294 +901,6 @@ public class DefaultInIPDAIDANearmissInfortuniService
 
     @Override
     @Nonnull
-    public HS_NEARMISSFluentHelper getAllHS_NEARMISS() {
-        return new HS_NEARMISSFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public HS_NEARMISSByKeyFluentHelper getHS_NEARMISSByKey(final String idIncident) {
-        return new HS_NEARMISSByKeyFluentHelper(servicePath, idIncident);
-    }
-
-    @Override
-    @Nonnull
-    public HS_NEARMISSCreateFluentHelper createHS_NEARMISS(
-        @Nonnull
-        final HS_NEARMISS hS_NEARMISS) {
-        return new HS_NEARMISSCreateFluentHelper(servicePath, hS_NEARMISS);
-    }
-
-    @Override
-    @Nonnull
-    public HS_NEARMISSUpdateFluentHelper updateHS_NEARMISS(
-        @Nonnull
-        final HS_NEARMISS hS_NEARMISS) {
-        return new HS_NEARMISSUpdateFluentHelper(servicePath, hS_NEARMISS);
-    }
-
-    @Override
-    @Nonnull
-    public HS_NEARMISSDeleteFluentHelper deleteHS_NEARMISS(
-        @Nonnull
-        final HS_NEARMISS hS_NEARMISS) {
-        return new HS_NEARMISSDeleteFluentHelper(servicePath, hS_NEARMISS);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_ABSFluentHelper getAllINJ_ABS() {
-        return new INJ_ABSFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_ABSByKeyFluentHelper getINJ_ABSByKey(final UUID idinf, final UUID idcert) {
-        return new INJ_ABSByKeyFluentHelper(servicePath, idinf, idcert);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_ABSCreateFluentHelper createINJ_ABS(
-        @Nonnull
-        final INJ_ABS iNJ_ABS) {
-        return new INJ_ABSCreateFluentHelper(servicePath, iNJ_ABS);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_ABSUpdateFluentHelper updateINJ_ABS(
-        @Nonnull
-        final INJ_ABS iNJ_ABS) {
-        return new INJ_ABSUpdateFluentHelper(servicePath, iNJ_ABS);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_ABSDeleteFluentHelper deleteINJ_ABS(
-        @Nonnull
-        final INJ_ABS iNJ_ABS) {
-        return new INJ_ABSDeleteFluentHelper(servicePath, iNJ_ABS);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_CARSFluentHelper getAllINJ_CARS() {
-        return new INJ_CARSFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_CARSByKeyFluentHelper getINJ_CARSByKey(final UUID idinf, final UUID idcar) {
-        return new INJ_CARSByKeyFluentHelper(servicePath, idinf, idcar);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_CARSCreateFluentHelper createINJ_CARS(
-        @Nonnull
-        final INJ_CARS iNJ_CARS) {
-        return new INJ_CARSCreateFluentHelper(servicePath, iNJ_CARS);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_CARSUpdateFluentHelper updateINJ_CARS(
-        @Nonnull
-        final INJ_CARS iNJ_CARS) {
-        return new INJ_CARSUpdateFluentHelper(servicePath, iNJ_CARS);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_CARSDeleteFluentHelper deleteINJ_CARS(
-        @Nonnull
-        final INJ_CARS iNJ_CARS) {
-        return new INJ_CARSDeleteFluentHelper(servicePath, iNJ_CARS);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_CLASSIFICATIONFluentHelper getAllINJ_CLASSIFICATION() {
-        return new INJ_CLASSIFICATIONFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_CLASSIFICATIONByKeyFluentHelper getINJ_CLASSIFICATIONByKey(final Integer iDCASO, final String gROUP_P) {
-        return new INJ_CLASSIFICATIONByKeyFluentHelper(servicePath, iDCASO, gROUP_P);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_CLASSIFICATIONCreateFluentHelper createINJ_CLASSIFICATION(
-        @Nonnull
-        final INJ_CLASSIFICATION iNJ_CLASSIFICATION) {
-        return new INJ_CLASSIFICATIONCreateFluentHelper(servicePath, iNJ_CLASSIFICATION);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_CLASSIFICATIONUpdateFluentHelper updateINJ_CLASSIFICATION(
-        @Nonnull
-        final INJ_CLASSIFICATION iNJ_CLASSIFICATION) {
-        return new INJ_CLASSIFICATIONUpdateFluentHelper(servicePath, iNJ_CLASSIFICATION);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_CLASSIFICATIONDeleteFluentHelper deleteINJ_CLASSIFICATION(
-        @Nonnull
-        final INJ_CLASSIFICATION iNJ_CLASSIFICATION) {
-        return new INJ_CLASSIFICATIONDeleteFluentHelper(servicePath, iNJ_CLASSIFICATION);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_GDA_DETAILSFluentHelper getAllINJ_GDA_DETAILS() {
-        return new INJ_GDA_DETAILSFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_GDA_DETAILSByKeyFluentHelper getINJ_GDA_DETAILSByKey(final UUID idinf, final UUID idGda) {
-        return new INJ_GDA_DETAILSByKeyFluentHelper(servicePath, idinf, idGda);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_GDA_DETAILSCreateFluentHelper createINJ_GDA_DETAILS(
-        @Nonnull
-        final INJ_GDA_DETAILS iNJ_GDA_DETAILS) {
-        return new INJ_GDA_DETAILSCreateFluentHelper(servicePath, iNJ_GDA_DETAILS);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_GDA_DETAILSUpdateFluentHelper updateINJ_GDA_DETAILS(
-        @Nonnull
-        final INJ_GDA_DETAILS iNJ_GDA_DETAILS) {
-        return new INJ_GDA_DETAILSUpdateFluentHelper(servicePath, iNJ_GDA_DETAILS);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_GDA_DETAILSDeleteFluentHelper deleteINJ_GDA_DETAILS(
-        @Nonnull
-        final INJ_GDA_DETAILS iNJ_GDA_DETAILS) {
-        return new INJ_GDA_DETAILSDeleteFluentHelper(servicePath, iNJ_GDA_DETAILS);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_HEADERFluentHelper getAllINJ_HEADER() {
-        return new INJ_HEADERFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_HEADERByKeyFluentHelper getINJ_HEADERByKey(final UUID id) {
-        return new INJ_HEADERByKeyFluentHelper(servicePath, id);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_HEADERCreateFluentHelper createINJ_HEADER(
-        @Nonnull
-        final INJ_HEADER iNJ_HEADER) {
-        return new INJ_HEADERCreateFluentHelper(servicePath, iNJ_HEADER);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_HEADERUpdateFluentHelper updateINJ_HEADER(
-        @Nonnull
-        final INJ_HEADER iNJ_HEADER) {
-        return new INJ_HEADERUpdateFluentHelper(servicePath, iNJ_HEADER);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_HEADERDeleteFluentHelper deleteINJ_HEADER(
-        @Nonnull
-        final INJ_HEADER iNJ_HEADER) {
-        return new INJ_HEADERDeleteFluentHelper(servicePath, iNJ_HEADER);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_INJURIESFluentHelper getAllINJ_INJURIES() {
-        return new INJ_INJURIESFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_INJURIESByKeyFluentHelper getINJ_INJURIESByKey(final UUID idinf, final UUID idinj) {
-        return new INJ_INJURIESByKeyFluentHelper(servicePath, idinf, idinj);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_INJURIESCreateFluentHelper createINJ_INJURIES(
-        @Nonnull
-        final INJ_INJURIES iNJ_INJURIES) {
-        return new INJ_INJURIESCreateFluentHelper(servicePath, iNJ_INJURIES);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_INJURIESUpdateFluentHelper updateINJ_INJURIES(
-        @Nonnull
-        final INJ_INJURIES iNJ_INJURIES) {
-        return new INJ_INJURIESUpdateFluentHelper(servicePath, iNJ_INJURIES);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_INJURIESDeleteFluentHelper deleteINJ_INJURIES(
-        @Nonnull
-        final INJ_INJURIES iNJ_INJURIES) {
-        return new INJ_INJURIESDeleteFluentHelper(servicePath, iNJ_INJURIES);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_LOGFluentHelper getAllINJ_LOG() {
-        return new INJ_LOGFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_LOGByKeyFluentHelper getINJ_LOGByKey(final UUID idInj, final UUID idLog) {
-        return new INJ_LOGByKeyFluentHelper(servicePath, idInj, idLog);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_LOGCreateFluentHelper createINJ_LOG(
-        @Nonnull
-        final INJ_LOG iNJ_LOG) {
-        return new INJ_LOGCreateFluentHelper(servicePath, iNJ_LOG);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_LOGUpdateFluentHelper updateINJ_LOG(
-        @Nonnull
-        final INJ_LOG iNJ_LOG) {
-        return new INJ_LOGUpdateFluentHelper(servicePath, iNJ_LOG);
-    }
-
-    @Override
-    @Nonnull
-    public INJ_LOGDeleteFluentHelper deleteINJ_LOG(
-        @Nonnull
-        final INJ_LOG iNJ_LOG) {
-        return new INJ_LOGDeleteFluentHelper(servicePath, iNJ_LOG);
-    }
-
-    @Override
-    @Nonnull
     public INJ_ListFluentHelper getAllINJ_List() {
         return new INJ_ListFluentHelper(servicePath);
     }
@@ -1258,110 +937,110 @@ public class DefaultInIPDAIDANearmissInfortuniService
 
     @Override
     @Nonnull
-    public INJ_ROLESFluentHelper getAllINJ_ROLES() {
-        return new INJ_ROLESFluentHelper(servicePath);
+    public InjuriesFluentHelper getAllInjuries() {
+        return new InjuriesFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public INJ_ROLESByKeyFluentHelper getINJ_ROLESByKey(final UUID idinf, final UUID idrole) {
-        return new INJ_ROLESByKeyFluentHelper(servicePath, idinf, idrole);
+    public InjuriesByKeyFluentHelper getInjuriesByKey(final UUID idinf, final UUID idinj) {
+        return new InjuriesByKeyFluentHelper(servicePath, idinf, idinj);
     }
 
     @Override
     @Nonnull
-    public INJ_ROLESCreateFluentHelper createINJ_ROLES(
+    public InjuriesCreateFluentHelper createInjuries(
         @Nonnull
-        final INJ_ROLES iNJ_ROLES) {
-        return new INJ_ROLESCreateFluentHelper(servicePath, iNJ_ROLES);
+        final Injuries injuries) {
+        return new InjuriesCreateFluentHelper(servicePath, injuries);
     }
 
     @Override
     @Nonnull
-    public INJ_ROLESUpdateFluentHelper updateINJ_ROLES(
+    public InjuriesUpdateFluentHelper updateInjuries(
         @Nonnull
-        final INJ_ROLES iNJ_ROLES) {
-        return new INJ_ROLESUpdateFluentHelper(servicePath, iNJ_ROLES);
+        final Injuries injuries) {
+        return new InjuriesUpdateFluentHelper(servicePath, injuries);
     }
 
     @Override
     @Nonnull
-    public INJ_ROLESDeleteFluentHelper deleteINJ_ROLES(
+    public InjuriesDeleteFluentHelper deleteInjuries(
         @Nonnull
-        final INJ_ROLES iNJ_ROLES) {
-        return new INJ_ROLESDeleteFluentHelper(servicePath, iNJ_ROLES);
+        final Injuries injuries) {
+        return new InjuriesDeleteFluentHelper(servicePath, injuries);
     }
 
     @Override
     @Nonnull
-    public INJ_TIMELINEFluentHelper getAllINJ_TIMELINE() {
-        return new INJ_TIMELINEFluentHelper(servicePath);
+    public InvolvedPeopleFluentHelper getAllInvolvedPeople() {
+        return new InvolvedPeopleFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public INJ_TIMELINEByKeyFluentHelper getINJ_TIMELINEByKey(final UUID idinf, final UUID idTl) {
-        return new INJ_TIMELINEByKeyFluentHelper(servicePath, idinf, idTl);
+    public InvolvedPeopleByKeyFluentHelper getInvolvedPeopleByKey(final UUID idinf, final UUID idrole) {
+        return new InvolvedPeopleByKeyFluentHelper(servicePath, idinf, idrole);
     }
 
     @Override
     @Nonnull
-    public INJ_TIMELINECreateFluentHelper createINJ_TIMELINE(
+    public InvolvedPeopleCreateFluentHelper createInvolvedPeople(
         @Nonnull
-        final INJ_TIMELINE iNJ_TIMELINE) {
-        return new INJ_TIMELINECreateFluentHelper(servicePath, iNJ_TIMELINE);
+        final InvolvedPeople involvedPeople) {
+        return new InvolvedPeopleCreateFluentHelper(servicePath, involvedPeople);
     }
 
     @Override
     @Nonnull
-    public INJ_TIMELINEUpdateFluentHelper updateINJ_TIMELINE(
+    public InvolvedPeopleUpdateFluentHelper updateInvolvedPeople(
         @Nonnull
-        final INJ_TIMELINE iNJ_TIMELINE) {
-        return new INJ_TIMELINEUpdateFluentHelper(servicePath, iNJ_TIMELINE);
+        final InvolvedPeople involvedPeople) {
+        return new InvolvedPeopleUpdateFluentHelper(servicePath, involvedPeople);
     }
 
     @Override
     @Nonnull
-    public INJ_TIMELINEDeleteFluentHelper deleteINJ_TIMELINE(
+    public InvolvedPeopleDeleteFluentHelper deleteInvolvedPeople(
         @Nonnull
-        final INJ_TIMELINE iNJ_TIMELINE) {
-        return new INJ_TIMELINEDeleteFluentHelper(servicePath, iNJ_TIMELINE);
+        final InvolvedPeople involvedPeople) {
+        return new InvolvedPeopleDeleteFluentHelper(servicePath, involvedPeople);
     }
 
     @Override
     @Nonnull
-    public LOGFluentHelper getAllLOG() {
-        return new LOGFluentHelper(servicePath);
+    public InvolvedVeichlesFluentHelper getAllInvolvedVeichles() {
+        return new InvolvedVeichlesFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public LOGByKeyFluentHelper getLOGByKey(final UUID idNm, final UUID idLog) {
-        return new LOGByKeyFluentHelper(servicePath, idNm, idLog);
+    public InvolvedVeichlesByKeyFluentHelper getInvolvedVeichlesByKey(final UUID idinf, final UUID idcar) {
+        return new InvolvedVeichlesByKeyFluentHelper(servicePath, idinf, idcar);
     }
 
     @Override
     @Nonnull
-    public LOGCreateFluentHelper createLOG(
+    public InvolvedVeichlesCreateFluentHelper createInvolvedVeichles(
         @Nonnull
-        final LOG lOG) {
-        return new LOGCreateFluentHelper(servicePath, lOG);
+        final InvolvedVeichles involvedVeichles) {
+        return new InvolvedVeichlesCreateFluentHelper(servicePath, involvedVeichles);
     }
 
     @Override
     @Nonnull
-    public LOGUpdateFluentHelper updateLOG(
+    public InvolvedVeichlesUpdateFluentHelper updateInvolvedVeichles(
         @Nonnull
-        final LOG lOG) {
-        return new LOGUpdateFluentHelper(servicePath, lOG);
+        final InvolvedVeichles involvedVeichles) {
+        return new InvolvedVeichlesUpdateFluentHelper(servicePath, involvedVeichles);
     }
 
     @Override
     @Nonnull
-    public LOGDeleteFluentHelper deleteLOG(
+    public InvolvedVeichlesDeleteFluentHelper deleteInvolvedVeichles(
         @Nonnull
-        final LOG lOG) {
-        return new LOGDeleteFluentHelper(servicePath, lOG);
+        final InvolvedVeichles involvedVeichles) {
+        return new InvolvedVeichlesDeleteFluentHelper(servicePath, involvedVeichles);
     }
 
     @Override
@@ -1372,8 +1051,8 @@ public class DefaultInIPDAIDANearmissInfortuniService
 
     @Override
     @Nonnull
-    public NIGA_KPIByKeyFluentHelper getNIGA_KPIByKey(final String sEGNALAZIONE, final LocalDateTime bEGDAT, final LocalDateTime eNDDAT) {
-        return new NIGA_KPIByKeyFluentHelper(servicePath, sEGNALAZIONE, bEGDAT, eNDDAT);
+    public NIGA_KPIByKeyFluentHelper getNIGA_KPIByKey(final String segnalazione, final LocalDateTime begdat, final LocalDateTime enddat) {
+        return new NIGA_KPIByKeyFluentHelper(servicePath, segnalazione, begdat, enddat);
     }
 
     @Override
@@ -1398,78 +1077,6 @@ public class DefaultInIPDAIDANearmissInfortuniService
         @Nonnull
         final NIGA_KPI nIGA_KPI) {
         return new NIGA_KPIDeleteFluentHelper(servicePath, nIGA_KPI);
-    }
-
-    @Override
-    @Nonnull
-    public PARAMETRIC_TABFluentHelper getAllPARAMETRIC_TAB() {
-        return new PARAMETRIC_TABFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public PARAMETRIC_TABByKeyFluentHelper getPARAMETRIC_TABByKey(final String fIELD_NAME, final String lANGU, final String vALORE, final String gROUP_P, final String cAMPO_UP, final String vALORE_UP) {
-        return new PARAMETRIC_TABByKeyFluentHelper(servicePath, fIELD_NAME, lANGU, vALORE, gROUP_P, cAMPO_UP, vALORE_UP);
-    }
-
-    @Override
-    @Nonnull
-    public PARAMETRIC_TABCreateFluentHelper createPARAMETRIC_TAB(
-        @Nonnull
-        final PARAMETRIC_TAB pARAMETRIC_TAB) {
-        return new PARAMETRIC_TABCreateFluentHelper(servicePath, pARAMETRIC_TAB);
-    }
-
-    @Override
-    @Nonnull
-    public PARAMETRIC_TABUpdateFluentHelper updatePARAMETRIC_TAB(
-        @Nonnull
-        final PARAMETRIC_TAB pARAMETRIC_TAB) {
-        return new PARAMETRIC_TABUpdateFluentHelper(servicePath, pARAMETRIC_TAB);
-    }
-
-    @Override
-    @Nonnull
-    public PARAMETRIC_TABDeleteFluentHelper deletePARAMETRIC_TAB(
-        @Nonnull
-        final PARAMETRIC_TAB pARAMETRIC_TAB) {
-        return new PARAMETRIC_TABDeleteFluentHelper(servicePath, pARAMETRIC_TAB);
-    }
-
-    @Override
-    @Nonnull
-    public PAR_COMMANDFluentHelper getAllPAR_COMMAND() {
-        return new PAR_COMMANDFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public PAR_COMMANDByKeyFluentHelper getPAR_COMMANDByKey(final String cOMANDO, final String sTATE, final String gROUP_P) {
-        return new PAR_COMMANDByKeyFluentHelper(servicePath, cOMANDO, sTATE, gROUP_P);
-    }
-
-    @Override
-    @Nonnull
-    public PAR_COMMANDCreateFluentHelper createPAR_COMMAND(
-        @Nonnull
-        final PAR_COMMAND pAR_COMMAND) {
-        return new PAR_COMMANDCreateFluentHelper(servicePath, pAR_COMMAND);
-    }
-
-    @Override
-    @Nonnull
-    public PAR_COMMANDUpdateFluentHelper updatePAR_COMMAND(
-        @Nonnull
-        final PAR_COMMAND pAR_COMMAND) {
-        return new PAR_COMMANDUpdateFluentHelper(servicePath, pAR_COMMAND);
-    }
-
-    @Override
-    @Nonnull
-    public PAR_COMMANDDeleteFluentHelper deletePAR_COMMAND(
-        @Nonnull
-        final PAR_COMMAND pAR_COMMAND) {
-        return new PAR_COMMANDDeleteFluentHelper(servicePath, pAR_COMMAND);
     }
 
     @Override
@@ -1654,110 +1261,74 @@ public class DefaultInIPDAIDANearmissInfortuniService
 
     @Override
     @Nonnull
-    public REPORT_NMFluentHelper getAllREPORT_NM() {
-        return new REPORT_NMFluentHelper(servicePath);
+    public SafetyWorkareaFluentHelper getAllSafetyWorkarea() {
+        return new SafetyWorkareaFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public REPORT_NMByKeyFluentHelper getREPORT_NMByKey(final String rEPNM_SEGNALAZIONE) {
-        return new REPORT_NMByKeyFluentHelper(servicePath, rEPNM_SEGNALAZIONE);
+    public SafetyWorkareaByKeyFluentHelper getSafetyWorkareaByKey(final String wa, final String group_p, final String langu, final String level, final String node_up) {
+        return new SafetyWorkareaByKeyFluentHelper(servicePath, wa, group_p, langu, level, node_up);
     }
 
     @Override
     @Nonnull
-    public REPORT_NMCreateFluentHelper createREPORT_NM(
+    public SafetyWorkareaCreateFluentHelper createSafetyWorkarea(
         @Nonnull
-        final REPORT_NM rEPORT_NM) {
-        return new REPORT_NMCreateFluentHelper(servicePath, rEPORT_NM);
+        final SafetyWorkarea safetyWorkarea) {
+        return new SafetyWorkareaCreateFluentHelper(servicePath, safetyWorkarea);
     }
 
     @Override
     @Nonnull
-    public REPORT_NMUpdateFluentHelper updateREPORT_NM(
+    public SafetyWorkareaUpdateFluentHelper updateSafetyWorkarea(
         @Nonnull
-        final REPORT_NM rEPORT_NM) {
-        return new REPORT_NMUpdateFluentHelper(servicePath, rEPORT_NM);
+        final SafetyWorkarea safetyWorkarea) {
+        return new SafetyWorkareaUpdateFluentHelper(servicePath, safetyWorkarea);
     }
 
     @Override
     @Nonnull
-    public REPORT_NMDeleteFluentHelper deleteREPORT_NM(
+    public SafetyWorkareaDeleteFluentHelper deleteSafetyWorkarea(
         @Nonnull
-        final REPORT_NM rEPORT_NM) {
-        return new REPORT_NMDeleteFluentHelper(servicePath, rEPORT_NM);
+        final SafetyWorkarea safetyWorkarea) {
+        return new SafetyWorkareaDeleteFluentHelper(servicePath, safetyWorkarea);
     }
 
     @Override
     @Nonnull
-    public ROLES_ATTRIBUTESFluentHelper getAllROLES_ATTRIBUTES() {
-        return new ROLES_ATTRIBUTESFluentHelper(servicePath);
+    public TimelineAnalisysFluentHelper getAllTimelineAnalisys() {
+        return new TimelineAnalisysFluentHelper(servicePath);
     }
 
     @Override
     @Nonnull
-    public ROLES_ATTRIBUTESByKeyFluentHelper getROLES_ATTRIBUTESByKey(final String uSER, final String aTTRIBUTE_NAME, final String aTTRIBUTE_VALUE) {
-        return new ROLES_ATTRIBUTESByKeyFluentHelper(servicePath, uSER, aTTRIBUTE_NAME, aTTRIBUTE_VALUE);
+    public TimelineAnalisysByKeyFluentHelper getTimelineAnalisysByKey(final UUID idgda, final UUID idtl) {
+        return new TimelineAnalisysByKeyFluentHelper(servicePath, idgda, idtl);
     }
 
     @Override
     @Nonnull
-    public ROLES_ATTRIBUTESCreateFluentHelper createROLES_ATTRIBUTES(
+    public TimelineAnalisysCreateFluentHelper createTimelineAnalisys(
         @Nonnull
-        final ROLES_ATTRIBUTES rOLES_ATTRIBUTES) {
-        return new ROLES_ATTRIBUTESCreateFluentHelper(servicePath, rOLES_ATTRIBUTES);
+        final TimelineAnalisys timelineAnalisys) {
+        return new TimelineAnalisysCreateFluentHelper(servicePath, timelineAnalisys);
     }
 
     @Override
     @Nonnull
-    public ROLES_ATTRIBUTESUpdateFluentHelper updateROLES_ATTRIBUTES(
+    public TimelineAnalisysUpdateFluentHelper updateTimelineAnalisys(
         @Nonnull
-        final ROLES_ATTRIBUTES rOLES_ATTRIBUTES) {
-        return new ROLES_ATTRIBUTESUpdateFluentHelper(servicePath, rOLES_ATTRIBUTES);
+        final TimelineAnalisys timelineAnalisys) {
+        return new TimelineAnalisysUpdateFluentHelper(servicePath, timelineAnalisys);
     }
 
     @Override
     @Nonnull
-    public ROLES_ATTRIBUTESDeleteFluentHelper deleteROLES_ATTRIBUTES(
+    public TimelineAnalisysDeleteFluentHelper deleteTimelineAnalisys(
         @Nonnull
-        final ROLES_ATTRIBUTES rOLES_ATTRIBUTES) {
-        return new ROLES_ATTRIBUTESDeleteFluentHelper(servicePath, rOLES_ATTRIBUTES);
-    }
-
-    @Override
-    @Nonnull
-    public ViewPerAnnoFluentHelper getAllViewPerAnno() {
-        return new ViewPerAnnoFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public ViewPerAnnoByKeyFluentHelper getViewPerAnnoByKey(final String aNNOEV) {
-        return new ViewPerAnnoByKeyFluentHelper(servicePath, aNNOEV);
-    }
-
-    @Override
-    @Nonnull
-    public ViewPerAnnoCreateFluentHelper createViewPerAnno(
-        @Nonnull
-        final ViewPerAnno viewPerAnno) {
-        return new ViewPerAnnoCreateFluentHelper(servicePath, viewPerAnno);
-    }
-
-    @Override
-    @Nonnull
-    public ViewPerAnnoUpdateFluentHelper updateViewPerAnno(
-        @Nonnull
-        final ViewPerAnno viewPerAnno) {
-        return new ViewPerAnnoUpdateFluentHelper(servicePath, viewPerAnno);
-    }
-
-    @Override
-    @Nonnull
-    public ViewPerAnnoDeleteFluentHelper deleteViewPerAnno(
-        @Nonnull
-        final ViewPerAnno viewPerAnno) {
-        return new ViewPerAnnoDeleteFluentHelper(servicePath, viewPerAnno);
+        final TimelineAnalisys timelineAnalisys) {
+        return new TimelineAnalisysDeleteFluentHelper(servicePath, timelineAnalisys);
     }
 
     @Override
@@ -1768,8 +1339,8 @@ public class DefaultInIPDAIDANearmissInfortuniService
 
     @Override
     @Nonnull
-    public ViewPerAnnoInjByKeyFluentHelper getViewPerAnnoInjByKey(final String aNNOEV) {
-        return new ViewPerAnnoInjByKeyFluentHelper(servicePath, aNNOEV);
+    public ViewPerAnnoInjByKeyFluentHelper getViewPerAnnoInjByKey(final String annoev) {
+        return new ViewPerAnnoInjByKeyFluentHelper(servicePath, annoev);
     }
 
     @Override
@@ -1794,60 +1365,6 @@ public class DefaultInIPDAIDANearmissInfortuniService
         @Nonnull
         final ViewPerAnnoInj viewPerAnnoInj) {
         return new ViewPerAnnoInjDeleteFluentHelper(servicePath, viewPerAnnoInj);
-    }
-
-    @Override
-    @Nonnull
-    public WORKAREAFluentHelper getAllWORKAREA() {
-        return new WORKAREAFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public WORKAREAByKeyFluentHelper getWORKAREAByKey(final String wA, final String gROUP_P, final String lANGU, final String lEVEL, final String nODE_UP) {
-        return new WORKAREAByKeyFluentHelper(servicePath, wA, gROUP_P, lANGU, lEVEL, nODE_UP);
-    }
-
-    @Override
-    @Nonnull
-    public WORKAREACreateFluentHelper createWORKAREA(
-        @Nonnull
-        final WORKAREA wORKAREA) {
-        return new WORKAREACreateFluentHelper(servicePath, wORKAREA);
-    }
-
-    @Override
-    @Nonnull
-    public WORKAREAUpdateFluentHelper updateWORKAREA(
-        @Nonnull
-        final WORKAREA wORKAREA) {
-        return new WORKAREAUpdateFluentHelper(servicePath, wORKAREA);
-    }
-
-    @Override
-    @Nonnull
-    public WORKAREADeleteFluentHelper deleteWORKAREA(
-        @Nonnull
-        final WORKAREA wORKAREA) {
-        return new WORKAREADeleteFluentHelper(servicePath, wORKAREA);
-    }
-
-    @Override
-    @Nonnull
-    public NM_ListParametersFluentHelper getAllNM_ListParameters() {
-        return new NM_ListParametersFluentHelper(servicePath);
-    }
-
-    @Override
-    @Nonnull
-    public NM_ListParametersByKeyFluentHelper getNM_ListParametersByKey(final String langu) {
-        return new NM_ListParametersByKeyFluentHelper(servicePath, langu);
-    }
-
-    @Override
-    @Nonnull
-    public NM_ListByKeyFluentHelper getNM_ListByKey(final UUID id, final String input_lang) {
-        return new NM_ListByKeyFluentHelper(servicePath, id, input_lang);
     }
 
 }

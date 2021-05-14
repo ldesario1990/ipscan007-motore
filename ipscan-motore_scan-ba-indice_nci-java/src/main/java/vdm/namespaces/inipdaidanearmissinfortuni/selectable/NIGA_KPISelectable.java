@@ -23,7 +23,7 @@ import vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI;
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI#STATUS STATUS}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI#GRAVITY GRAVITY}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI#WHO WHO}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI#NOTREC NOTREC}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI#NOT_REC NOT_REC}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI#RISK RISK}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI#BEGDAT BEGDAT}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI#ENDDAT ENDDAT}</li>

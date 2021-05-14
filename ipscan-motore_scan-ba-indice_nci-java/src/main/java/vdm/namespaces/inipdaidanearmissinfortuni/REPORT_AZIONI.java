@@ -140,7 +140,7 @@ public class REPORT_AZIONI
      */
     public final static REPORT_AZIONIField<String> REPAZCODTYPE = new REPORT_AZIONIField<String>("REPAZ_COD_TYPE");
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>REPAZ_CRNAM</b></p>
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>REPAZ_CRNAM</b></p>
      * 
      * @return
      *     The rEPAZ_CRNAM contained in this entity.
@@ -513,7 +513,7 @@ public class REPORT_AZIONI
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>REPAZ_CRNAM</b></p>
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>REPAZ_CRNAM</b></p>
      * 
      * @param rEPAZ_CRNAM
      *     The rEPAZ_CRNAM to set.

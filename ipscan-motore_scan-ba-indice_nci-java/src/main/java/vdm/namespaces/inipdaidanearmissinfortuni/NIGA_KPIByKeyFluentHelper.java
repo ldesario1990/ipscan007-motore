@@ -31,20 +31,20 @@ public class NIGA_KPIByKeyFluentHelper
      * 
      * @param servicePath
      *     Service path to be used to fetch a single {@code NIGA_KPI}
-     * @param eNDDAT
+     * @param segnalazione
      *     
-     * @param sEGNALAZIONE
+     * @param begdat
      *     
-     * @param bEGDAT
+     * @param enddat
      *     
      */
     public NIGA_KPIByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String sEGNALAZIONE, final LocalDateTime bEGDAT, final LocalDateTime eNDDAT) {
+        final String servicePath, final String segnalazione, final LocalDateTime begdat, final LocalDateTime enddat) {
         super(servicePath);
-        this.key.put("SEGNALAZIONE", sEGNALAZIONE);
-        this.key.put("BEGDAT", bEGDAT);
-        this.key.put("ENDDAT", eNDDAT);
+        this.key.put("segnalazione", segnalazione);
+        this.key.put("begdat", begdat);
+        this.key.put("enddat", enddat);
     }
 
     @Override

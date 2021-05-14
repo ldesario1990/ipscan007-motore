@@ -527,7 +527,7 @@ public class HS_ACCIDENT
      */
     public final static HS_ACCIDENTField<String> INCIDENT_CATEGORY = new HS_ACCIDENTField<String>("incidentCategory");
     /**
-     * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>accidentSeverity</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>accidentSeverity</b></p>
      * 
      * @return
      *     The accidentSeverity contained in this entity.
@@ -1148,7 +1148,7 @@ public class HS_ACCIDENT
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>accidentSeverity</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>accidentSeverity</b></p>
      * 
      * @param accidentSeverity
      *     The accidentSeverity to set.

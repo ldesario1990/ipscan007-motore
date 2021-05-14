@@ -28,25 +28,25 @@ public class CountGravityGraphByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.CountGravityGraph CountGravityGraph} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
-     * @param aREA
+     * @param area
      *     
      * @param cASE_GRAVITY
      *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code CountGravityGraph}
-     * @param aNNOEV
+     * @param annoev
      *     
-     * @param wHO
+     * @param who
      *     
      */
     public CountGravityGraphByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String aREA, final String wHO, final String cASE_GRAVITY, final String aNNOEV) {
+        final String servicePath, final String area, final String who, final String cASE_GRAVITY, final String annoev) {
         super(servicePath);
-        this.key.put("AREA", aREA);
-        this.key.put("WHO", wHO);
+        this.key.put("area", area);
+        this.key.put("who", who);
         this.key.put("CASE_GRAVITY", cASE_GRAVITY);
-        this.key.put("ANNOEV", aNNOEV);
+        this.key.put("annoev", annoev);
     }
 
     @Override

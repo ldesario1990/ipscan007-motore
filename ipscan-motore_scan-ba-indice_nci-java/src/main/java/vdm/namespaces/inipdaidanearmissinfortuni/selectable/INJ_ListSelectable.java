@@ -25,10 +25,12 @@ import vdm.namespaces.inipdaidanearmissinfortuni.INJ_List;
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_List#BUKRS BUKRS}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_List#AREA AREA}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_List#ZONA ZONA}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_List#UNOP UNOP}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_List#NOTREC NOTREC}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_List#PRIMAPROGN PRIMAPROGN}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_List#DECLASS DECLASS}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_List#REJINAIL REJINAIL}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_List#C_A_U_S_E1 C_A_U_S_E1}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_List#REPINJSTATUS REPINJSTATUS}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_List#REPINJWHO REPINJWHO}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_List#REPINJGRAVITY REPINJGRAVITY}</li>

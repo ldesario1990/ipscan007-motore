@@ -74,177 +74,177 @@ public class NIGA_KPI
     }
     ;
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>SEGNALAZIONE</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>segnalazione</b></p>
      * 
      * @return
-     *     The sEGNALAZIONE contained in this entity.
+     *     The segnalazione contained in this entity.
      */
     @Key
-    @SerializedName("SEGNALAZIONE")
-    @JsonProperty("SEGNALAZIONE")
+    @SerializedName("segnalazione")
+    @JsonProperty("segnalazione")
     @Nullable
-    @ODataField(odataName = "SEGNALAZIONE")
-    private String sEGNALAZIONE;
+    @ODataField(odataName = "segnalazione")
+    private String segnalazione;
     /**
-     * Use with available fluent helpers to apply the <b>SEGNALAZIONE</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>segnalazione</b> field to query operations.
      * 
      */
-    public final static NIGA_KPIField<String> SEGNALAZIONE = new NIGA_KPIField<String>("SEGNALAZIONE");
+    public final static NIGA_KPIField<String> SEGNALAZIONE = new NIGA_KPIField<String>("segnalazione");
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>EVDAT</b></p>
+     * Constraints: none<p>Original property name from the Odata EDM: <b>evdat</b></p>
      * 
      * @return
-     *     The eVDAT contained in this entity.
+     *     The evdat contained in this entity.
      */
-    @SerializedName("EVDAT")
-    @JsonProperty("EVDAT")
+    @SerializedName("evdat")
+    @JsonProperty("evdat")
     @Nullable
     @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeSerializer.class)
     @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeDeserializer.class)
     @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeAdapter.class)
-    @ODataField(odataName = "EVDAT", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeCalendarConverter.class)
-    private LocalDateTime eVDAT;
+    @ODataField(odataName = "evdat", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeCalendarConverter.class)
+    private LocalDateTime evdat;
     /**
-     * Use with available fluent helpers to apply the <b>EVDAT</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>evdat</b> field to query operations.
      * 
      */
-    public final static NIGA_KPIField<LocalDateTime> EVDAT = new NIGA_KPIField<LocalDateTime>("EVDAT");
+    public final static NIGA_KPIField<LocalDateTime> EVDAT = new NIGA_KPIField<LocalDateTime>("evdat");
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>ZONA</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>zona</b></p>
      * 
      * @return
-     *     The zONA contained in this entity.
+     *     The zona contained in this entity.
      */
-    @SerializedName("ZONA")
-    @JsonProperty("ZONA")
+    @SerializedName("zona")
+    @JsonProperty("zona")
     @Nullable
-    @ODataField(odataName = "ZONA")
-    private String zONA;
+    @ODataField(odataName = "zona")
+    private String zona;
     /**
-     * Use with available fluent helpers to apply the <b>ZONA</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>zona</b> field to query operations.
      * 
      */
-    public final static NIGA_KPIField<String> ZONA = new NIGA_KPIField<String>("ZONA");
+    public final static NIGA_KPIField<String> ZONA = new NIGA_KPIField<String>("zona");
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>STATUS</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>status</b></p>
      * 
      * @return
-     *     The sTATUS contained in this entity.
+     *     The status contained in this entity.
      */
-    @SerializedName("STATUS")
-    @JsonProperty("STATUS")
+    @SerializedName("status")
+    @JsonProperty("status")
     @Nullable
-    @ODataField(odataName = "STATUS")
-    private String sTATUS;
+    @ODataField(odataName = "status")
+    private String status;
     /**
-     * Use with available fluent helpers to apply the <b>STATUS</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>status</b> field to query operations.
      * 
      */
-    public final static NIGA_KPIField<String> STATUS = new NIGA_KPIField<String>("STATUS");
+    public final static NIGA_KPIField<String> STATUS = new NIGA_KPIField<String>("status");
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>GRAVITY</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>gravity</b></p>
      * 
      * @return
-     *     The gRAVITY contained in this entity.
+     *     The gravity contained in this entity.
      */
-    @SerializedName("GRAVITY")
-    @JsonProperty("GRAVITY")
+    @SerializedName("gravity")
+    @JsonProperty("gravity")
     @Nullable
-    @ODataField(odataName = "GRAVITY")
-    private String gRAVITY;
+    @ODataField(odataName = "gravity")
+    private String gravity;
     /**
-     * Use with available fluent helpers to apply the <b>GRAVITY</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>gravity</b> field to query operations.
      * 
      */
-    public final static NIGA_KPIField<String> GRAVITY = new NIGA_KPIField<String>("GRAVITY");
+    public final static NIGA_KPIField<String> GRAVITY = new NIGA_KPIField<String>("gravity");
     /**
-     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>WHO</b></p>
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>who</b></p>
      * 
      * @return
-     *     The wHO contained in this entity.
+     *     The who contained in this entity.
      */
-    @SerializedName("WHO")
-    @JsonProperty("WHO")
+    @SerializedName("who")
+    @JsonProperty("who")
     @Nullable
-    @ODataField(odataName = "WHO")
-    private String wHO;
+    @ODataField(odataName = "who")
+    private String who;
     /**
-     * Use with available fluent helpers to apply the <b>WHO</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>who</b> field to query operations.
      * 
      */
-    public final static NIGA_KPIField<String> WHO = new NIGA_KPIField<String>("WHO");
+    public final static NIGA_KPIField<String> WHO = new NIGA_KPIField<String>("who");
     /**
-     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>NOT_REC</b></p>
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>not_rec</b></p>
      * 
      * @return
-     *     The nOT_REC contained in this entity.
+     *     The not_rec contained in this entity.
      */
-    @SerializedName("NOT_REC")
-    @JsonProperty("NOT_REC")
+    @SerializedName("not_rec")
+    @JsonProperty("not_rec")
     @Nullable
-    @ODataField(odataName = "NOT_REC")
-    private String nOT_REC;
+    @ODataField(odataName = "not_rec")
+    private String not_rec;
     /**
-     * Use with available fluent helpers to apply the <b>NOT_REC</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>not_rec</b> field to query operations.
      * 
      */
-    public final static NIGA_KPIField<String> NOTREC = new NIGA_KPIField<String>("NOT_REC");
+    public final static NIGA_KPIField<String> NOT_REC = new NIGA_KPIField<String>("not_rec");
     /**
-     * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>RISK</b></p>
+     * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>risk</b></p>
      * 
      * @return
-     *     The rISK contained in this entity.
+     *     The risk contained in this entity.
      */
-    @SerializedName("RISK")
-    @JsonProperty("RISK")
+    @SerializedName("risk")
+    @JsonProperty("risk")
     @Nullable
-    @ODataField(odataName = "RISK")
-    private String rISK;
+    @ODataField(odataName = "risk")
+    private String risk;
     /**
-     * Use with available fluent helpers to apply the <b>RISK</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>risk</b> field to query operations.
      * 
      */
-    public final static NIGA_KPIField<String> RISK = new NIGA_KPIField<String>("RISK");
+    public final static NIGA_KPIField<String> RISK = new NIGA_KPIField<String>("risk");
     /**
-     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>BEGDAT</b></p>
+     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>begdat</b></p>
      * 
      * @return
-     *     The bEGDAT contained in this entity.
+     *     The begdat contained in this entity.
      */
     @Key
-    @SerializedName("BEGDAT")
-    @JsonProperty("BEGDAT")
+    @SerializedName("begdat")
+    @JsonProperty("begdat")
     @Nullable
     @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeSerializer.class)
     @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeDeserializer.class)
     @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeAdapter.class)
-    @ODataField(odataName = "BEGDAT", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeCalendarConverter.class)
-    private LocalDateTime bEGDAT;
+    @ODataField(odataName = "begdat", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeCalendarConverter.class)
+    private LocalDateTime begdat;
     /**
-     * Use with available fluent helpers to apply the <b>BEGDAT</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>begdat</b> field to query operations.
      * 
      */
-    public final static NIGA_KPIField<LocalDateTime> BEGDAT = new NIGA_KPIField<LocalDateTime>("BEGDAT");
+    public final static NIGA_KPIField<LocalDateTime> BEGDAT = new NIGA_KPIField<LocalDateTime>("begdat");
     /**
-     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>ENDDAT</b></p>
+     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>enddat</b></p>
      * 
      * @return
-     *     The eNDDAT contained in this entity.
+     *     The enddat contained in this entity.
      */
     @Key
-    @SerializedName("ENDDAT")
-    @JsonProperty("ENDDAT")
+    @SerializedName("enddat")
+    @JsonProperty("enddat")
     @Nullable
     @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeSerializer.class)
     @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeDeserializer.class)
     @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeAdapter.class)
-    @ODataField(odataName = "ENDDAT", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeCalendarConverter.class)
-    private LocalDateTime eNDDAT;
+    @ODataField(odataName = "enddat", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeCalendarConverter.class)
+    private LocalDateTime enddat;
     /**
-     * Use with available fluent helpers to apply the <b>ENDDAT</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>enddat</b> field to query operations.
      * 
      */
-    public final static NIGA_KPIField<LocalDateTime> ENDDAT = new NIGA_KPIField<LocalDateTime>("ENDDAT");
+    public final static NIGA_KPIField<LocalDateTime> ENDDAT = new NIGA_KPIField<LocalDateTime>("enddat");
     /**
      * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>modifiedAt</b></p>
      * 
@@ -276,133 +276,133 @@ public class NIGA_KPI
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>SEGNALAZIONE</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>segnalazione</b></p>
      * 
-     * @param sEGNALAZIONE
-     *     The sEGNALAZIONE to set.
+     * @param segnalazione
+     *     The segnalazione to set.
      */
-    public void setSEGNALAZIONE(
+    public void setSegnalazione(
         @Nullable
-        final String sEGNALAZIONE) {
-        rememberChangedField("SEGNALAZIONE", this.sEGNALAZIONE);
-        this.sEGNALAZIONE = sEGNALAZIONE;
+        final String segnalazione) {
+        rememberChangedField("segnalazione", this.segnalazione);
+        this.segnalazione = segnalazione;
     }
 
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>EVDAT</b></p>
+     * Constraints: none<p>Original property name from the Odata EDM: <b>evdat</b></p>
      * 
-     * @param eVDAT
-     *     The eVDAT to set.
+     * @param evdat
+     *     The evdat to set.
      */
-    public void setEVDAT(
+    public void setEvdat(
         @Nullable
-        final LocalDateTime eVDAT) {
-        rememberChangedField("EVDAT", this.eVDAT);
-        this.eVDAT = eVDAT;
+        final LocalDateTime evdat) {
+        rememberChangedField("evdat", this.evdat);
+        this.evdat = evdat;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>ZONA</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>zona</b></p>
      * 
-     * @param zONA
-     *     The zONA to set.
+     * @param zona
+     *     The zona to set.
      */
-    public void setZONA(
+    public void setZona(
         @Nullable
-        final String zONA) {
-        rememberChangedField("ZONA", this.zONA);
-        this.zONA = zONA;
+        final String zona) {
+        rememberChangedField("zona", this.zona);
+        this.zona = zona;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>STATUS</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>status</b></p>
      * 
-     * @param sTATUS
-     *     The sTATUS to set.
+     * @param status
+     *     The status to set.
      */
-    public void setSTATUS(
+    public void setStatus(
         @Nullable
-        final String sTATUS) {
-        rememberChangedField("STATUS", this.sTATUS);
-        this.sTATUS = sTATUS;
+        final String status) {
+        rememberChangedField("status", this.status);
+        this.status = status;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>GRAVITY</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>gravity</b></p>
      * 
-     * @param gRAVITY
-     *     The gRAVITY to set.
+     * @param gravity
+     *     The gravity to set.
      */
-    public void setGRAVITY(
+    public void setGravity(
         @Nullable
-        final String gRAVITY) {
-        rememberChangedField("GRAVITY", this.gRAVITY);
-        this.gRAVITY = gRAVITY;
+        final String gravity) {
+        rememberChangedField("gravity", this.gravity);
+        this.gravity = gravity;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>WHO</b></p>
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>who</b></p>
      * 
-     * @param wHO
-     *     The wHO to set.
+     * @param who
+     *     The who to set.
      */
-    public void setWHO(
+    public void setWho(
         @Nullable
-        final String wHO) {
-        rememberChangedField("WHO", this.wHO);
-        this.wHO = wHO;
+        final String who) {
+        rememberChangedField("who", this.who);
+        this.who = who;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>NOT_REC</b></p>
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>not_rec</b></p>
      * 
-     * @param nOT_REC
-     *     The nOT_REC to set.
+     * @param not_rec
+     *     The not_rec to set.
      */
-    public void setNOT_REC(
+    public void setNot_rec(
         @Nullable
-        final String nOT_REC) {
-        rememberChangedField("NOT_REC", this.nOT_REC);
-        this.nOT_REC = nOT_REC;
+        final String not_rec) {
+        rememberChangedField("not_rec", this.not_rec);
+        this.not_rec = not_rec;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>RISK</b></p>
+     * Constraints: Not nullable, Maximum length: 3 <p>Original property name from the Odata EDM: <b>risk</b></p>
      * 
-     * @param rISK
-     *     The rISK to set.
+     * @param risk
+     *     The risk to set.
      */
-    public void setRISK(
+    public void setRisk(
         @Nullable
-        final String rISK) {
-        rememberChangedField("RISK", this.rISK);
-        this.rISK = rISK;
+        final String risk) {
+        rememberChangedField("risk", this.risk);
+        this.risk = risk;
     }
 
     /**
-     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>BEGDAT</b></p>
+     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>begdat</b></p>
      * 
-     * @param bEGDAT
-     *     The bEGDAT to set.
+     * @param begdat
+     *     The begdat to set.
      */
-    public void setBEGDAT(
+    public void setBegdat(
         @Nullable
-        final LocalDateTime bEGDAT) {
-        rememberChangedField("BEGDAT", this.bEGDAT);
-        this.bEGDAT = bEGDAT;
+        final LocalDateTime begdat) {
+        rememberChangedField("begdat", this.begdat);
+        this.begdat = begdat;
     }
 
     /**
-     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>ENDDAT</b></p>
+     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>enddat</b></p>
      * 
-     * @param eNDDAT
-     *     The eNDDAT to set.
+     * @param enddat
+     *     The enddat to set.
      */
-    public void setENDDAT(
+    public void setEnddat(
         @Nullable
-        final LocalDateTime eNDDAT) {
-        rememberChangedField("ENDDAT", this.eNDDAT);
-        this.eNDDAT = eNDDAT;
+        final LocalDateTime enddat) {
+        rememberChangedField("enddat", this.enddat);
+        this.enddat = enddat;
     }
 
     /**
@@ -427,9 +427,9 @@ public class NIGA_KPI
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
-        result.put("SEGNALAZIONE", getSEGNALAZIONE());
-        result.put("BEGDAT", getBEGDAT());
-        result.put("ENDDAT", getENDDAT());
+        result.put("segnalazione", getSegnalazione());
+        result.put("begdat", getBegdat());
+        result.put("enddat", getEnddat());
         return result;
     }
 
@@ -437,16 +437,16 @@ public class NIGA_KPI
     @Override
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
-        values.put("SEGNALAZIONE", getSEGNALAZIONE());
-        values.put("EVDAT", getEVDAT());
-        values.put("ZONA", getZONA());
-        values.put("STATUS", getSTATUS());
-        values.put("GRAVITY", getGRAVITY());
-        values.put("WHO", getWHO());
-        values.put("NOT_REC", getNOT_REC());
-        values.put("RISK", getRISK());
-        values.put("BEGDAT", getBEGDAT());
-        values.put("ENDDAT", getENDDAT());
+        values.put("segnalazione", getSegnalazione());
+        values.put("evdat", getEvdat());
+        values.put("zona", getZona());
+        values.put("status", getStatus());
+        values.put("gravity", getGravity());
+        values.put("who", getWho());
+        values.put("not_rec", getNot_rec());
+        values.put("risk", getRisk());
+        values.put("begdat", getBegdat());
+        values.put("enddat", getEnddat());
         values.put("modifiedAt", getModifiedAt());
         return values;
     }
@@ -456,64 +456,64 @@ public class NIGA_KPI
         final Map<String, Object> values = Maps.newHashMap(inputValues);
         // simple properties
         {
-            if (values.containsKey("SEGNALAZIONE")) {
-                final Object value = values.remove("SEGNALAZIONE");
-                if ((value == null)||(!value.equals(getSEGNALAZIONE()))) {
-                    setSEGNALAZIONE(((String) value));
+            if (values.containsKey("segnalazione")) {
+                final Object value = values.remove("segnalazione");
+                if ((value == null)||(!value.equals(getSegnalazione()))) {
+                    setSegnalazione(((String) value));
                 }
             }
-            if (values.containsKey("EVDAT")) {
-                final Object value = values.remove("EVDAT");
-                if ((value == null)||(!value.equals(getEVDAT()))) {
-                    setEVDAT(((LocalDateTime) value));
+            if (values.containsKey("evdat")) {
+                final Object value = values.remove("evdat");
+                if ((value == null)||(!value.equals(getEvdat()))) {
+                    setEvdat(((LocalDateTime) value));
                 }
             }
-            if (values.containsKey("ZONA")) {
-                final Object value = values.remove("ZONA");
-                if ((value == null)||(!value.equals(getZONA()))) {
-                    setZONA(((String) value));
+            if (values.containsKey("zona")) {
+                final Object value = values.remove("zona");
+                if ((value == null)||(!value.equals(getZona()))) {
+                    setZona(((String) value));
                 }
             }
-            if (values.containsKey("STATUS")) {
-                final Object value = values.remove("STATUS");
-                if ((value == null)||(!value.equals(getSTATUS()))) {
-                    setSTATUS(((String) value));
+            if (values.containsKey("status")) {
+                final Object value = values.remove("status");
+                if ((value == null)||(!value.equals(getStatus()))) {
+                    setStatus(((String) value));
                 }
             }
-            if (values.containsKey("GRAVITY")) {
-                final Object value = values.remove("GRAVITY");
-                if ((value == null)||(!value.equals(getGRAVITY()))) {
-                    setGRAVITY(((String) value));
+            if (values.containsKey("gravity")) {
+                final Object value = values.remove("gravity");
+                if ((value == null)||(!value.equals(getGravity()))) {
+                    setGravity(((String) value));
                 }
             }
-            if (values.containsKey("WHO")) {
-                final Object value = values.remove("WHO");
-                if ((value == null)||(!value.equals(getWHO()))) {
-                    setWHO(((String) value));
+            if (values.containsKey("who")) {
+                final Object value = values.remove("who");
+                if ((value == null)||(!value.equals(getWho()))) {
+                    setWho(((String) value));
                 }
             }
-            if (values.containsKey("NOT_REC")) {
-                final Object value = values.remove("NOT_REC");
-                if ((value == null)||(!value.equals(getNOT_REC()))) {
-                    setNOT_REC(((String) value));
+            if (values.containsKey("not_rec")) {
+                final Object value = values.remove("not_rec");
+                if ((value == null)||(!value.equals(getNot_rec()))) {
+                    setNot_rec(((String) value));
                 }
             }
-            if (values.containsKey("RISK")) {
-                final Object value = values.remove("RISK");
-                if ((value == null)||(!value.equals(getRISK()))) {
-                    setRISK(((String) value));
+            if (values.containsKey("risk")) {
+                final Object value = values.remove("risk");
+                if ((value == null)||(!value.equals(getRisk()))) {
+                    setRisk(((String) value));
                 }
             }
-            if (values.containsKey("BEGDAT")) {
-                final Object value = values.remove("BEGDAT");
-                if ((value == null)||(!value.equals(getBEGDAT()))) {
-                    setBEGDAT(((LocalDateTime) value));
+            if (values.containsKey("begdat")) {
+                final Object value = values.remove("begdat");
+                if ((value == null)||(!value.equals(getBegdat()))) {
+                    setBegdat(((LocalDateTime) value));
                 }
             }
-            if (values.containsKey("ENDDAT")) {
-                final Object value = values.remove("ENDDAT");
-                if ((value == null)||(!value.equals(getENDDAT()))) {
-                    setENDDAT(((LocalDateTime) value));
+            if (values.containsKey("enddat")) {
+                final Object value = values.remove("enddat");
+                if ((value == null)||(!value.equals(getEnddat()))) {
+                    setEnddat(((LocalDateTime) value));
                 }
             }
             if (values.containsKey("modifiedAt")) {

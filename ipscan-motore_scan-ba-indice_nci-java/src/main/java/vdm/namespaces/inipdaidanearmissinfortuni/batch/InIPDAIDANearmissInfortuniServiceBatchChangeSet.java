@@ -10,48 +10,37 @@ package vdm.namespaces.inipdaidanearmissinfortuni.batch;
 
 import javax.annotation.Nonnull;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.batch.FluentHelperBatchEndChangeSet;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI;
 import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT;
-import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE;
+import vdm.namespaces.inipdaidanearmissinfortuni.Absences;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo;
+import vdm.namespaces.inipdaidanearmissinfortuni.Accidents;
+import vdm.namespaces.inipdaidanearmissinfortuni.Actions;
+import vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident;
+import vdm.namespaces.inipdaidanearmissinfortuni.Attachments;
 import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT;
+import vdm.namespaces.inipdaidanearmissinfortuni.Causes;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink;
 import vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraph;
-import vdm.namespaces.inipdaidanearmissinfortuni.Command_State;
+import vdm.namespaces.inipdaidanearmissinfortuni.Codelists;
 import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityGraph;
 import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityPerAnnoGraph;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph;
-import vdm.namespaces.inipdaidanearmissinfortuni.DOC;
-import vdm.namespaces.inipdaidanearmissinfortuni.HEADER;
+import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj;
 import vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENT;
-import vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG;
 import vdm.namespaces.inipdaidanearmissinfortuni.INJ_List;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE;
-import vdm.namespaces.inipdaidanearmissinfortuni.LOG;
+import vdm.namespaces.inipdaidanearmissinfortuni.Injuries;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles;
 import vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI;
-import vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB;
-import vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_AZIONI;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_CODE;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ2;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ_MINMAX;
-import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM;
-import vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES;
-import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno;
+import vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea;
+import vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys;
 import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInj;
-import vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA;
 
 
 /**
@@ -62,201 +51,6 @@ public interface InIPDAIDANearmissInfortuniServiceBatchChangeSet
     extends FluentHelperBatchEndChangeSet<InIPDAIDANearmissInfortuniServiceBatch>
 {
 
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entity and save it to the S/4HANA system.
-     * 
-     * @param aIDA_BOLLETTINO
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createAIDA_BOLLETTINO(
-        @Nonnull
-        final AIDA_BOLLETTINO aIDA_BOLLETTINO);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entity and save it to the S/4HANA system.
-     * 
-     * @param aIDA_BOLLETTINO
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAIDA_BOLLETTINO(
-        @Nonnull
-        final AIDA_BOLLETTINO aIDA_BOLLETTINO);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entity in the S/4HANA system.
-     * 
-     * @param aIDA_BOLLETTINO
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAIDA_BOLLETTINO(
-        @Nonnull
-        final AIDA_BOLLETTINO aIDA_BOLLETTINO);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entity and save it to the S/4HANA system.
-     * 
-     * @param aIDA_INF_EXT_SERVICES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createAIDA_INF_EXT_SERVICES(
-        @Nonnull
-        final AIDA_INF_EXT_SERVICES aIDA_INF_EXT_SERVICES);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entity and save it to the S/4HANA system.
-     * 
-     * @param aIDA_INF_EXT_SERVICES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAIDA_INF_EXT_SERVICES(
-        @Nonnull
-        final AIDA_INF_EXT_SERVICES aIDA_INF_EXT_SERVICES);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entity in the S/4HANA system.
-     * 
-     * @param aIDA_INF_EXT_SERVICES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAIDA_INF_EXT_SERVICES(
-        @Nonnull
-        final AIDA_INF_EXT_SERVICES aIDA_INF_EXT_SERVICES);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entity and save it to the S/4HANA system.
-     * 
-     * @param aIDA_SCOPESTATE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createAIDA_SCOPESTATE(
-        @Nonnull
-        final AIDA_SCOPESTATE aIDA_SCOPESTATE);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entity and save it to the S/4HANA system.
-     * 
-     * @param aIDA_SCOPESTATE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAIDA_SCOPESTATE(
-        @Nonnull
-        final AIDA_SCOPESTATE aIDA_SCOPESTATE);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entity in the S/4HANA system.
-     * 
-     * @param aIDA_SCOPESTATE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAIDA_SCOPESTATE(
-        @Nonnull
-        final AIDA_SCOPESTATE aIDA_SCOPESTATE);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entity and save it to the S/4HANA system.
-     * 
-     * @param aZCALINK
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createAZCALINK(
-        @Nonnull
-        final AZCALINK aZCALINK);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entity and save it to the S/4HANA system.
-     * 
-     * @param aZCALINK
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAZCALINK(
-        @Nonnull
-        final AZCALINK aZCALINK);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entity in the S/4HANA system.
-     * 
-     * @param aZCALINK
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAZCALINK(
-        @Nonnull
-        final AZCALINK aZCALINK);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entity and save it to the S/4HANA system.
-     * 
-     * @param aZIONI
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createAZIONI(
-        @Nonnull
-        final AZIONI aZIONI);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entity and save it to the S/4HANA system.
-     * 
-     * @param aZIONI
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAZIONI(
-        @Nonnull
-        final AZIONI aZIONI);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entity in the S/4HANA system.
-     * 
-     * @param aZIONI
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAZIONI(
-        @Nonnull
-        final AZIONI aZIONI);
 
     /**
      * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT AZIONI_TEXT} entity and save it to the S/4HANA system.
@@ -298,43 +92,316 @@ public interface InIPDAIDANearmissInfortuniServiceBatchChangeSet
         final AZIONI_TEXT aZIONI_TEXT);
 
     /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entity and save it to the S/4HANA system.
      * 
-     * @param cAUSE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entity object that will be created in the S/4HANA system.
+     * @param absences
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entity object that will be created in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createCAUSE(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet createAbsences(
         @Nonnull
-        final CAUSE cAUSE);
+        final Absences absences);
 
     /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entity and save it to the S/4HANA system.
      * 
-     * @param cAUSE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entity object that will be updated in the S/4HANA system.
+     * @param absences
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entity object that will be updated in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateCAUSE(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAbsences(
         @Nonnull
-        final CAUSE cAUSE);
+        final Absences absences);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entity in the S/4HANA system.
      * 
-     * @param cAUSE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entity object that will be deleted in the S/4HANA system.
+     * @param absences
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entity object that will be deleted in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteCAUSE(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAbsences(
         @Nonnull
-        final CAUSE cAUSE);
+        final Absences absences);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entity and save it to the S/4HANA system.
+     * 
+     * @param accidentAnalisys
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet createAccidentAnalisys(
+        @Nonnull
+        final AccidentAnalisys accidentAnalisys);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entity and save it to the S/4HANA system.
+     * 
+     * @param accidentAnalisys
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAccidentAnalisys(
+        @Nonnull
+        final AccidentAnalisys accidentAnalisys);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entity in the S/4HANA system.
+     * 
+     * @param accidentAnalisys
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAccidentAnalisys(
+        @Nonnull
+        final AccidentAnalisys accidentAnalisys);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entity and save it to the S/4HANA system.
+     * 
+     * @param accidentChangelog
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet createAccidentChangelog(
+        @Nonnull
+        final AccidentChangelog accidentChangelog);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entity and save it to the S/4HANA system.
+     * 
+     * @param accidentChangelog
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAccidentChangelog(
+        @Nonnull
+        final AccidentChangelog accidentChangelog);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entity in the S/4HANA system.
+     * 
+     * @param accidentChangelog
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAccidentChangelog(
+        @Nonnull
+        final AccidentChangelog accidentChangelog);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entity and save it to the S/4HANA system.
+     * 
+     * @param accidentWorkInfo
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet createAccidentWorkInfo(
+        @Nonnull
+        final AccidentWorkInfo accidentWorkInfo);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entity and save it to the S/4HANA system.
+     * 
+     * @param accidentWorkInfo
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAccidentWorkInfo(
+        @Nonnull
+        final AccidentWorkInfo accidentWorkInfo);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entity in the S/4HANA system.
+     * 
+     * @param accidentWorkInfo
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAccidentWorkInfo(
+        @Nonnull
+        final AccidentWorkInfo accidentWorkInfo);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entity and save it to the S/4HANA system.
+     * 
+     * @param accidents
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet createAccidents(
+        @Nonnull
+        final Accidents accidents);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entity and save it to the S/4HANA system.
+     * 
+     * @param accidents
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAccidents(
+        @Nonnull
+        final Accidents accidents);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entity in the S/4HANA system.
+     * 
+     * @param accidents
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAccidents(
+        @Nonnull
+        final Accidents accidents);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entity and save it to the S/4HANA system.
+     * 
+     * @param actions
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet createActions(
+        @Nonnull
+        final Actions actions);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entity and save it to the S/4HANA system.
+     * 
+     * @param actions
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateActions(
+        @Nonnull
+        final Actions actions);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entity in the S/4HANA system.
+     * 
+     * @param actions
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteActions(
+        @Nonnull
+        final Actions actions);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entity and save it to the S/4HANA system.
+     * 
+     * @param annex3_accident
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet createAnnex3_accident(
+        @Nonnull
+        final Annex3_accident annex3_accident);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entity and save it to the S/4HANA system.
+     * 
+     * @param annex3_accident
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAnnex3_accident(
+        @Nonnull
+        final Annex3_accident annex3_accident);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entity in the S/4HANA system.
+     * 
+     * @param annex3_accident
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAnnex3_accident(
+        @Nonnull
+        final Annex3_accident annex3_accident);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entity and save it to the S/4HANA system.
+     * 
+     * @param attachments
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet createAttachments(
+        @Nonnull
+        final Attachments attachments);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entity and save it to the S/4HANA system.
+     * 
+     * @param attachments
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateAttachments(
+        @Nonnull
+        final Attachments attachments);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entity in the S/4HANA system.
+     * 
+     * @param attachments
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteAttachments(
+        @Nonnull
+        final Attachments attachments);
 
     /**
      * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT CAUSE_TEXT} entity and save it to the S/4HANA system.
@@ -376,6 +443,84 @@ public interface InIPDAIDANearmissInfortuniServiceBatchChangeSet
         final CAUSE_TEXT cAUSE_TEXT);
 
     /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entity and save it to the S/4HANA system.
+     * 
+     * @param causes
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet createCauses(
+        @Nonnull
+        final Causes causes);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entity and save it to the S/4HANA system.
+     * 
+     * @param causes
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateCauses(
+        @Nonnull
+        final Causes causes);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entity in the S/4HANA system.
+     * 
+     * @param causes
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteCauses(
+        @Nonnull
+        final Causes causes);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entity and save it to the S/4HANA system.
+     * 
+     * @param causesActionLink
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entity object that will be created in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet createCausesActionLink(
+        @Nonnull
+        final CausesActionLink causesActionLink);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entity and save it to the S/4HANA system.
+     * 
+     * @param causesActionLink
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateCausesActionLink(
+        @Nonnull
+        final CausesActionLink causesActionLink);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entity in the S/4HANA system.
+     * 
+     * @param causesActionLink
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
+     */
+    @Nonnull
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteCausesActionLink(
+        @Nonnull
+        final CausesActionLink causesActionLink);
+
+    /**
      * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraph ChangeGravityGraph} entity and save it to the S/4HANA system.
      * 
      * @param changeGravityGraph
@@ -415,43 +560,43 @@ public interface InIPDAIDANearmissInfortuniServiceBatchChangeSet
         final ChangeGravityGraph changeGravityGraph);
 
     /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entity and save it to the S/4HANA system.
      * 
-     * @param command_State
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entity object that will be created in the S/4HANA system.
+     * @param codelists
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entity object that will be created in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createCommand_State(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet createCodelists(
         @Nonnull
-        final Command_State command_State);
+        final Codelists codelists);
 
     /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entity and save it to the S/4HANA system.
      * 
-     * @param command_State
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entity object that will be updated in the S/4HANA system.
+     * @param codelists
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entity object that will be updated in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateCommand_State(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateCodelists(
         @Nonnull
-        final Command_State command_State);
+        final Codelists codelists);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entity in the S/4HANA system.
      * 
-     * @param command_State
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entity object that will be deleted in the S/4HANA system.
+     * @param codelists
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entity object that will be deleted in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteCommand_State(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteCodelists(
         @Nonnull
-        final Command_State command_State);
+        final Codelists codelists);
 
     /**
      * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CountGravityGraph CountGravityGraph} entity and save it to the S/4HANA system.
@@ -532,160 +677,43 @@ public interface InIPDAIDANearmissInfortuniServiceBatchChangeSet
         final CountGravityPerAnnoGraph countGravityPerAnnoGraph);
 
     /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entity and save it to the S/4HANA system.
      * 
-     * @param countNMGraph
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entity object that will be created in the S/4HANA system.
+     * @param countPerAreaMInj
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entity object that will be created in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createCountNMGraph(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet createCountPerAreaMInj(
         @Nonnull
-        final CountNMGraph countNMGraph);
+        final CountPerAreaMInj countPerAreaMInj);
 
     /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entity and save it to the S/4HANA system.
      * 
-     * @param countNMGraph
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entity object that will be updated in the S/4HANA system.
+     * @param countPerAreaMInj
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entity object that will be updated in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateCountNMGraph(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateCountPerAreaMInj(
         @Nonnull
-        final CountNMGraph countNMGraph);
+        final CountPerAreaMInj countPerAreaMInj);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entity in the S/4HANA system.
      * 
-     * @param countNMGraph
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entity object that will be deleted in the S/4HANA system.
+     * @param countPerAreaMInj
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entity object that will be deleted in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteCountNMGraph(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteCountPerAreaMInj(
         @Nonnull
-        final CountNMGraph countNMGraph);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entity and save it to the S/4HANA system.
-     * 
-     * @param countPerAreaGraph
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createCountPerAreaGraph(
-        @Nonnull
-        final CountPerAreaGraph countPerAreaGraph);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entity and save it to the S/4HANA system.
-     * 
-     * @param countPerAreaGraph
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateCountPerAreaGraph(
-        @Nonnull
-        final CountPerAreaGraph countPerAreaGraph);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entity in the S/4HANA system.
-     * 
-     * @param countPerAreaGraph
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteCountPerAreaGraph(
-        @Nonnull
-        final CountPerAreaGraph countPerAreaGraph);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entity and save it to the S/4HANA system.
-     * 
-     * @param dOC
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createDOC(
-        @Nonnull
-        final DOC dOC);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entity and save it to the S/4HANA system.
-     * 
-     * @param dOC
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateDOC(
-        @Nonnull
-        final DOC dOC);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entity in the S/4HANA system.
-     * 
-     * @param dOC
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteDOC(
-        @Nonnull
-        final DOC dOC);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entity and save it to the S/4HANA system.
-     * 
-     * @param hEADER
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createHEADER(
-        @Nonnull
-        final HEADER hEADER);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entity and save it to the S/4HANA system.
-     * 
-     * @param hEADER
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateHEADER(
-        @Nonnull
-        final HEADER hEADER);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entity in the S/4HANA system.
-     * 
-     * @param hEADER
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteHEADER(
-        @Nonnull
-        final HEADER hEADER);
+        final CountPerAreaMInj countPerAreaMInj);
 
     /**
      * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENT HS_ACCIDENT} entity and save it to the S/4HANA system.
@@ -727,318 +755,6 @@ public interface InIPDAIDANearmissInfortuniServiceBatchChangeSet
         final HS_ACCIDENT hS_ACCIDENT);
 
     /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entity and save it to the S/4HANA system.
-     * 
-     * @param hS_NEARMISS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createHS_NEARMISS(
-        @Nonnull
-        final HS_NEARMISS hS_NEARMISS);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entity and save it to the S/4HANA system.
-     * 
-     * @param hS_NEARMISS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateHS_NEARMISS(
-        @Nonnull
-        final HS_NEARMISS hS_NEARMISS);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entity in the S/4HANA system.
-     * 
-     * @param hS_NEARMISS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteHS_NEARMISS(
-        @Nonnull
-        final HS_NEARMISS hS_NEARMISS);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_ABS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_ABS(
-        @Nonnull
-        final INJ_ABS iNJ_ABS);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_ABS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_ABS(
-        @Nonnull
-        final INJ_ABS iNJ_ABS);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entity in the S/4HANA system.
-     * 
-     * @param iNJ_ABS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_ABS(
-        @Nonnull
-        final INJ_ABS iNJ_ABS);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_CARS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_CARS(
-        @Nonnull
-        final INJ_CARS iNJ_CARS);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_CARS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_CARS(
-        @Nonnull
-        final INJ_CARS iNJ_CARS);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entity in the S/4HANA system.
-     * 
-     * @param iNJ_CARS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_CARS(
-        @Nonnull
-        final INJ_CARS iNJ_CARS);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_CLASSIFICATION
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_CLASSIFICATION(
-        @Nonnull
-        final INJ_CLASSIFICATION iNJ_CLASSIFICATION);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_CLASSIFICATION
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_CLASSIFICATION(
-        @Nonnull
-        final INJ_CLASSIFICATION iNJ_CLASSIFICATION);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entity in the S/4HANA system.
-     * 
-     * @param iNJ_CLASSIFICATION
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_CLASSIFICATION(
-        @Nonnull
-        final INJ_CLASSIFICATION iNJ_CLASSIFICATION);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_GDA_DETAILS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_GDA_DETAILS(
-        @Nonnull
-        final INJ_GDA_DETAILS iNJ_GDA_DETAILS);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_GDA_DETAILS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_GDA_DETAILS(
-        @Nonnull
-        final INJ_GDA_DETAILS iNJ_GDA_DETAILS);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entity in the S/4HANA system.
-     * 
-     * @param iNJ_GDA_DETAILS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_GDA_DETAILS(
-        @Nonnull
-        final INJ_GDA_DETAILS iNJ_GDA_DETAILS);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_HEADER
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_HEADER(
-        @Nonnull
-        final INJ_HEADER iNJ_HEADER);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_HEADER
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_HEADER(
-        @Nonnull
-        final INJ_HEADER iNJ_HEADER);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entity in the S/4HANA system.
-     * 
-     * @param iNJ_HEADER
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_HEADER(
-        @Nonnull
-        final INJ_HEADER iNJ_HEADER);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_INJURIES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_INJURIES(
-        @Nonnull
-        final INJ_INJURIES iNJ_INJURIES);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_INJURIES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_INJURIES(
-        @Nonnull
-        final INJ_INJURIES iNJ_INJURIES);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entity in the S/4HANA system.
-     * 
-     * @param iNJ_INJURIES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_INJURIES(
-        @Nonnull
-        final INJ_INJURIES iNJ_INJURIES);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_LOG
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_LOG(
-        @Nonnull
-        final INJ_LOG iNJ_LOG);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_LOG
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_LOG(
-        @Nonnull
-        final INJ_LOG iNJ_LOG);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entity in the S/4HANA system.
-     * 
-     * @param iNJ_LOG
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_LOG(
-        @Nonnull
-        final INJ_LOG iNJ_LOG);
-
-    /**
      * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_List INJ_List} entity and save it to the S/4HANA system.
      * 
      * @param iNJ_List
@@ -1078,121 +794,121 @@ public interface InIPDAIDANearmissInfortuniServiceBatchChangeSet
         final INJ_List iNJ_List);
 
     /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entity and save it to the S/4HANA system.
      * 
-     * @param iNJ_ROLES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entity object that will be created in the S/4HANA system.
+     * @param injuries
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entity object that will be created in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_ROLES(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet createInjuries(
         @Nonnull
-        final INJ_ROLES iNJ_ROLES);
+        final Injuries injuries);
 
     /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entity and save it to the S/4HANA system.
      * 
-     * @param iNJ_ROLES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entity object that will be updated in the S/4HANA system.
+     * @param injuries
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entity object that will be updated in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_ROLES(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateInjuries(
         @Nonnull
-        final INJ_ROLES iNJ_ROLES);
+        final Injuries injuries);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entity in the S/4HANA system.
      * 
-     * @param iNJ_ROLES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entity object that will be deleted in the S/4HANA system.
+     * @param injuries
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entity object that will be deleted in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_ROLES(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteInjuries(
         @Nonnull
-        final INJ_ROLES iNJ_ROLES);
+        final Injuries injuries);
 
     /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entity and save it to the S/4HANA system.
      * 
-     * @param iNJ_TIMELINE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entity object that will be created in the S/4HANA system.
+     * @param involvedPeople
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entity object that will be created in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createINJ_TIMELINE(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet createInvolvedPeople(
         @Nonnull
-        final INJ_TIMELINE iNJ_TIMELINE);
+        final InvolvedPeople involvedPeople);
 
     /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entity and save it to the S/4HANA system.
      * 
-     * @param iNJ_TIMELINE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entity object that will be updated in the S/4HANA system.
+     * @param involvedPeople
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entity object that will be updated in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateINJ_TIMELINE(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateInvolvedPeople(
         @Nonnull
-        final INJ_TIMELINE iNJ_TIMELINE);
+        final InvolvedPeople involvedPeople);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entity in the S/4HANA system.
      * 
-     * @param iNJ_TIMELINE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entity object that will be deleted in the S/4HANA system.
+     * @param involvedPeople
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entity object that will be deleted in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteINJ_TIMELINE(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteInvolvedPeople(
         @Nonnull
-        final INJ_TIMELINE iNJ_TIMELINE);
+        final InvolvedPeople involvedPeople);
 
     /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entity and save it to the S/4HANA system.
      * 
-     * @param lOG
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entity object that will be created in the S/4HANA system.
+     * @param involvedVeichles
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entity object that will be created in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createLOG(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet createInvolvedVeichles(
         @Nonnull
-        final LOG lOG);
+        final InvolvedVeichles involvedVeichles);
 
     /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entity and save it to the S/4HANA system.
      * 
-     * @param lOG
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entity object that will be updated in the S/4HANA system.
+     * @param involvedVeichles
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entity object that will be updated in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateLOG(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateInvolvedVeichles(
         @Nonnull
-        final LOG lOG);
+        final InvolvedVeichles involvedVeichles);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entity in the S/4HANA system.
      * 
-     * @param lOG
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entity object that will be deleted in the S/4HANA system.
+     * @param involvedVeichles
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entity object that will be deleted in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteLOG(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteInvolvedVeichles(
         @Nonnull
-        final LOG lOG);
+        final InvolvedVeichles involvedVeichles);
 
     /**
      * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI NIGA_KPI} entity and save it to the S/4HANA system.
@@ -1232,84 +948,6 @@ public interface InIPDAIDANearmissInfortuniServiceBatchChangeSet
     InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteNIGA_KPI(
         @Nonnull
         final NIGA_KPI nIGA_KPI);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entity and save it to the S/4HANA system.
-     * 
-     * @param pARAMETRIC_TAB
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createPARAMETRIC_TAB(
-        @Nonnull
-        final PARAMETRIC_TAB pARAMETRIC_TAB);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entity and save it to the S/4HANA system.
-     * 
-     * @param pARAMETRIC_TAB
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updatePARAMETRIC_TAB(
-        @Nonnull
-        final PARAMETRIC_TAB pARAMETRIC_TAB);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entity in the S/4HANA system.
-     * 
-     * @param pARAMETRIC_TAB
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deletePARAMETRIC_TAB(
-        @Nonnull
-        final PARAMETRIC_TAB pARAMETRIC_TAB);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entity and save it to the S/4HANA system.
-     * 
-     * @param pAR_COMMAND
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createPAR_COMMAND(
-        @Nonnull
-        final PAR_COMMAND pAR_COMMAND);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entity and save it to the S/4HANA system.
-     * 
-     * @param pAR_COMMAND
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updatePAR_COMMAND(
-        @Nonnull
-        final PAR_COMMAND pAR_COMMAND);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entity in the S/4HANA system.
-     * 
-     * @param pAR_COMMAND
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deletePAR_COMMAND(
-        @Nonnull
-        final PAR_COMMAND pAR_COMMAND);
 
     /**
      * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_AZIONI REPORT_AZIONI} entity and save it to the S/4HANA system.
@@ -1507,121 +1145,82 @@ public interface InIPDAIDANearmissInfortuniServiceBatchChangeSet
         final REPORT_INJ_MINMAX rEPORT_INJ_MINMAX);
 
     /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entity and save it to the S/4HANA system.
      * 
-     * @param rEPORT_NM
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entity object that will be created in the S/4HANA system.
+     * @param safetyWorkarea
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entity object that will be created in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createREPORT_NM(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet createSafetyWorkarea(
         @Nonnull
-        final REPORT_NM rEPORT_NM);
+        final SafetyWorkarea safetyWorkarea);
 
     /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entity and save it to the S/4HANA system.
      * 
-     * @param rEPORT_NM
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entity object that will be updated in the S/4HANA system.
+     * @param safetyWorkarea
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entity object that will be updated in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateREPORT_NM(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateSafetyWorkarea(
         @Nonnull
-        final REPORT_NM rEPORT_NM);
+        final SafetyWorkarea safetyWorkarea);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entity in the S/4HANA system.
      * 
-     * @param rEPORT_NM
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entity object that will be deleted in the S/4HANA system.
+     * @param safetyWorkarea
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entity object that will be deleted in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteREPORT_NM(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteSafetyWorkarea(
         @Nonnull
-        final REPORT_NM rEPORT_NM);
+        final SafetyWorkarea safetyWorkarea);
 
     /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entity and save it to the S/4HANA system.
      * 
-     * @param rOLES_ATTRIBUTES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entity object that will be created in the S/4HANA system.
+     * @param timelineAnalisys
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entity object that will be created in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createROLES_ATTRIBUTES(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet createTimelineAnalisys(
         @Nonnull
-        final ROLES_ATTRIBUTES rOLES_ATTRIBUTES);
+        final TimelineAnalisys timelineAnalisys);
 
     /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entity and save it to the S/4HANA system.
      * 
-     * @param rOLES_ATTRIBUTES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entity object that will be updated in the S/4HANA system.
+     * @param timelineAnalisys
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entity object that will be updated in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateROLES_ATTRIBUTES(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateTimelineAnalisys(
         @Nonnull
-        final ROLES_ATTRIBUTES rOLES_ATTRIBUTES);
+        final TimelineAnalisys timelineAnalisys);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entity in the S/4HANA system.
      * 
-     * @param rOLES_ATTRIBUTES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entity object that will be deleted in the S/4HANA system.
+     * @param timelineAnalisys
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entity object that will be deleted in the S/4HANA system.
      * @return
      *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
      */
     @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteROLES_ATTRIBUTES(
+    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteTimelineAnalisys(
         @Nonnull
-        final ROLES_ATTRIBUTES rOLES_ATTRIBUTES);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entity and save it to the S/4HANA system.
-     * 
-     * @param viewPerAnno
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createViewPerAnno(
-        @Nonnull
-        final ViewPerAnno viewPerAnno);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entity and save it to the S/4HANA system.
-     * 
-     * @param viewPerAnno
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateViewPerAnno(
-        @Nonnull
-        final ViewPerAnno viewPerAnno);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entity in the S/4HANA system.
-     * 
-     * @param viewPerAnno
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteViewPerAnno(
-        @Nonnull
-        final ViewPerAnno viewPerAnno);
+        final TimelineAnalisys timelineAnalisys);
 
     /**
      * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInj ViewPerAnnoInj} entity and save it to the S/4HANA system.
@@ -1661,44 +1260,5 @@ public interface InIPDAIDANearmissInfortuniServiceBatchChangeSet
     InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteViewPerAnnoInj(
         @Nonnull
         final ViewPerAnnoInj viewPerAnnoInj);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entity and save it to the S/4HANA system.
-     * 
-     * @param wORKAREA
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entity object that will be created in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet createWORKAREA(
-        @Nonnull
-        final WORKAREA wORKAREA);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entity and save it to the S/4HANA system.
-     * 
-     * @param wORKAREA
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet updateWORKAREA(
-        @Nonnull
-        final WORKAREA wORKAREA);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entity in the S/4HANA system.
-     * 
-     * @param wORKAREA
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     This fluent helper to continue adding operations to the change set. To finalize the current change set call {@link #endChangeSet endChangeSet} on the returned fluent helper object.
-     */
-    @Nonnull
-    InIPDAIDANearmissInfortuniServiceBatchChangeSet deleteWORKAREA(
-        @Nonnull
-        final WORKAREA wORKAREA);
 
 }

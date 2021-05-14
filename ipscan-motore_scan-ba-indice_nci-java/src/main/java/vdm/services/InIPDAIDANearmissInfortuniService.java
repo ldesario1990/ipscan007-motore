@@ -12,66 +12,90 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.batch.BatchService;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINOByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINOCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINODeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINOFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINOUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICESByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICESCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICESDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICESFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICESUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATEByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATECreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATEDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATEFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATEUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZCALINKByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZCALINKCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZCALINKDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZCALINKFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZCALINKUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZIONIByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZIONICreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZIONIDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZIONIFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.AZIONIUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT;
 import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXTByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXTCreateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXTDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXTFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXTUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE;
-import vdm.namespaces.inipdaidanearmissinfortuni.CAUSEByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CAUSECreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CAUSEDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CAUSEFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CAUSEUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Absences;
+import vdm.namespaces.inipdaidanearmissinfortuni.AbsencesByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AbsencesCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AbsencesDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AbsencesFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AbsencesUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisysByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisysCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisysDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisysFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisysUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelogByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelogCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelogDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelogFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelogUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfoByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfoCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfoDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfoFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfoUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Accidents;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentsByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentsCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentsDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentsFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AccidentsUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Actions;
+import vdm.namespaces.inipdaidanearmissinfortuni.ActionsByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.ActionsCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.ActionsDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.ActionsFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.ActionsUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident;
+import vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accidentByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accidentCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accidentDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accidentFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accidentUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Attachments;
+import vdm.namespaces.inipdaidanearmissinfortuni.AttachmentsByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AttachmentsCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AttachmentsDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AttachmentsFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.AttachmentsUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT;
 import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXTByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXTCreateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXTDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXTFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXTUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Causes;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLinkByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLinkCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLinkDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLinkFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLinkUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CausesUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraph;
 import vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraphByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraphCreateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraphDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraphFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraphUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.Command_State;
-import vdm.namespaces.inipdaidanearmissinfortuni.Command_StateByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.Command_StateCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.Command_StateDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.Command_StateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.Command_StateUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Codelists;
+import vdm.namespaces.inipdaidanearmissinfortuni.CodelistsByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CodelistsCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CodelistsDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CodelistsFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CodelistsUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityGraph;
 import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityGraphByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityGraphCreateFluentHelper;
@@ -84,129 +108,48 @@ import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityPerAnnoGraphCreateF
 import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityPerAnnoGraphDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityPerAnnoGraphFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.CountGravityPerAnnoGraphUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraphByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraphCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraphDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraphFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraphUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraphByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraphCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraphDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraphFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraphUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.DOC;
-import vdm.namespaces.inipdaidanearmissinfortuni.DOCByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.DOCCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.DOCDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.DOCFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.DOCUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HEADER;
-import vdm.namespaces.inipdaidanearmissinfortuni.HEADERByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HEADERCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HEADERDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HEADERFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HEADERUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj;
+import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInjByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInjCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInjDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInjFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInjUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENT;
 import vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENTByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENTCreateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENTDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENTFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENTUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS;
-import vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISSByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISSCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISSDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISSFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISSUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABSByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABSCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABSDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABSFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABSUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARSByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARSCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARSDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARSFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARSUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATIONByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATIONCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATIONDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATIONFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATIONUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILSByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILSCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILSDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILSFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILSUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADERByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADERCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADERDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADERFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADERUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIESByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIESCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIESDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIESFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIESUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOGByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOGCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOGDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOGFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOGUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.INJ_List;
 import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ListByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ListCreateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ListDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ListFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ListUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLESByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLESCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLESDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLESFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLESUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINEByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINECreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINEDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINEFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINEUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.LOG;
-import vdm.namespaces.inipdaidanearmissinfortuni.LOGByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.LOGCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.LOGDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.LOGFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.LOGUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.Injuries;
+import vdm.namespaces.inipdaidanearmissinfortuni.InjuriesByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InjuriesCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InjuriesDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InjuriesFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InjuriesUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeopleByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeopleCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeopleDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeopleFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeopleUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichlesByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichlesCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichlesDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichlesFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichlesUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI;
 import vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPIByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPICreateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPIDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPIFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPIUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.NM_ListByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.NM_ListParametersByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.NM_ListParametersFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB;
-import vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TABByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TABCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TABDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TABFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TABUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND;
-import vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMANDByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMANDCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMANDDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMANDFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMANDUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_AZIONI;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_AZIONIByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_AZIONICreateFluentHelper;
@@ -237,36 +180,24 @@ import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ_MINMAXCreateFluentHe
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ_MINMAXDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ_MINMAXFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_INJ_MINMAXUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM;
-import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NMByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NMCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NMDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NMFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NMUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES;
-import vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTESByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTESCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTESDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTESFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTESUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno;
-import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoCreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoDeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea;
+import vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkareaByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkareaCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkareaDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkareaFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkareaUpdateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys;
+import vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisysByKeyFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisysCreateFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisysDeleteFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisysFluentHelper;
+import vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisysUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInj;
 import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInjByKeyFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInjCreateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInjDeleteFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInjFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInjUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoUpdateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA;
-import vdm.namespaces.inipdaidanearmissinfortuni.WORKAREAByKeyFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.WORKAREACreateFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.WORKAREADeleteFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.WORKAREAFluentHelper;
-import vdm.namespaces.inipdaidanearmissinfortuni.WORKAREAUpdateFluentHelper;
 import vdm.namespaces.inipdaidanearmissinfortuni.batch.InIPDAIDANearmissInfortuniServiceBatch;
 
 
@@ -282,7 +213,7 @@ public interface InIPDAIDANearmissInfortuniService
      * If no other path was provided via the {@link #withServicePath(String)} method, this is the default service path used to access the endpoint.
      * 
      */
-    String DEFAULT_SERVICE_PATH = "/menearmissesV2";
+    String DEFAULT_SERVICE_PATH = "/v1/in_IPDAIDA_nearmiss_infortuni_new";
 
     /**
      * Overrides the default service path and returns a new service instance with the specified service path. Also adjusts the respective entity URLs.
@@ -298,315 +229,6 @@ public interface InIPDAIDANearmissInfortuniService
         final String servicePath);
 
     /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINOFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AIDA_BOLLETTINOFluentHelper getAllAIDA_BOLLETTINO();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entity using key fields.
-     * 
-     * @param sEGNALAZIONE
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINOByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AIDA_BOLLETTINOByKeyFluentHelper getAIDA_BOLLETTINOByKey(final String sEGNALAZIONE);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entity and save it to the S/4HANA system.
-     * 
-     * @param aIDA_BOLLETTINO
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINOCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AIDA_BOLLETTINOCreateFluentHelper createAIDA_BOLLETTINO(
-        @Nonnull
-        final AIDA_BOLLETTINO aIDA_BOLLETTINO);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entity and save it to the S/4HANA system.
-     * 
-     * @param aIDA_BOLLETTINO
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINOUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AIDA_BOLLETTINOUpdateFluentHelper updateAIDA_BOLLETTINO(
-        @Nonnull
-        final AIDA_BOLLETTINO aIDA_BOLLETTINO);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entity in the S/4HANA system.
-     * 
-     * @param aIDA_BOLLETTINO
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINO AIDA_BOLLETTINO} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_BOLLETTINODeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AIDA_BOLLETTINODeleteFluentHelper deleteAIDA_BOLLETTINO(
-        @Nonnull
-        final AIDA_BOLLETTINO aIDA_BOLLETTINO);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICESFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AIDA_INF_EXT_SERVICESFluentHelper getAllAIDA_INF_EXT_SERVICES();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entity using key fields.
-     * 
-     * @param idinf
-     *     
-     * @param idreq
-     *     
-     * @param idwork
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICESByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AIDA_INF_EXT_SERVICESByKeyFluentHelper getAIDA_INF_EXT_SERVICESByKey(final String idinf, final String idreq, final String idwork);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entity and save it to the S/4HANA system.
-     * 
-     * @param aIDA_INF_EXT_SERVICES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICESCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AIDA_INF_EXT_SERVICESCreateFluentHelper createAIDA_INF_EXT_SERVICES(
-        @Nonnull
-        final AIDA_INF_EXT_SERVICES aIDA_INF_EXT_SERVICES);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entity and save it to the S/4HANA system.
-     * 
-     * @param aIDA_INF_EXT_SERVICES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICESUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AIDA_INF_EXT_SERVICESUpdateFluentHelper updateAIDA_INF_EXT_SERVICES(
-        @Nonnull
-        final AIDA_INF_EXT_SERVICES aIDA_INF_EXT_SERVICES);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entity in the S/4HANA system.
-     * 
-     * @param aIDA_INF_EXT_SERVICES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICES AIDA_INF_EXT_SERVICES} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_INF_EXT_SERVICESDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AIDA_INF_EXT_SERVICESDeleteFluentHelper deleteAIDA_INF_EXT_SERVICES(
-        @Nonnull
-        final AIDA_INF_EXT_SERVICES aIDA_INF_EXT_SERVICES);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATEFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AIDA_SCOPESTATEFluentHelper getAllAIDA_SCOPESTATE();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entity using key fields.
-     * 
-     * @param gROUP_P
-     *     
-     * @param sCOPE
-     *     
-     * @param sTATUS
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATEByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AIDA_SCOPESTATEByKeyFluentHelper getAIDA_SCOPESTATEByKey(final String gROUP_P, final String sCOPE, final String sTATUS);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entity and save it to the S/4HANA system.
-     * 
-     * @param aIDA_SCOPESTATE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATECreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AIDA_SCOPESTATECreateFluentHelper createAIDA_SCOPESTATE(
-        @Nonnull
-        final AIDA_SCOPESTATE aIDA_SCOPESTATE);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entity and save it to the S/4HANA system.
-     * 
-     * @param aIDA_SCOPESTATE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATEUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AIDA_SCOPESTATEUpdateFluentHelper updateAIDA_SCOPESTATE(
-        @Nonnull
-        final AIDA_SCOPESTATE aIDA_SCOPESTATE);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entity in the S/4HANA system.
-     * 
-     * @param aIDA_SCOPESTATE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATE AIDA_SCOPESTATE} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AIDA_SCOPESTATEDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AIDA_SCOPESTATEDeleteFluentHelper deleteAIDA_SCOPESTATE(
-        @Nonnull
-        final AIDA_SCOPESTATE aIDA_SCOPESTATE);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINKFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AZCALINKFluentHelper getAllAZCALINK();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entity using key fields.
-     * 
-     * @param idazione
-     *     
-     * @param idcausa
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINKByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AZCALINKByKeyFluentHelper getAZCALINKByKey(final UUID idcausa, final UUID idazione);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entity and save it to the S/4HANA system.
-     * 
-     * @param aZCALINK
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINKCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AZCALINKCreateFluentHelper createAZCALINK(
-        @Nonnull
-        final AZCALINK aZCALINK);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entity and save it to the S/4HANA system.
-     * 
-     * @param aZCALINK
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINKUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AZCALINKUpdateFluentHelper updateAZCALINK(
-        @Nonnull
-        final AZCALINK aZCALINK);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entity in the S/4HANA system.
-     * 
-     * @param aZCALINK
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINK AZCALINK} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AZCALINKDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AZCALINKDeleteFluentHelper deleteAZCALINK(
-        @Nonnull
-        final AZCALINK aZCALINK);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONIFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AZIONIFluentHelper getAllAZIONI();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entity using key fields.
-     * 
-     * @param sEGN_TYPE
-     *     
-     * @param idNm
-     *     
-     * @param idaction
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONIByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AZIONIByKeyFluentHelper getAZIONIByKey(final UUID idNm, final UUID idaction, final String sEGN_TYPE);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entity and save it to the S/4HANA system.
-     * 
-     * @param aZIONI
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONICreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AZIONICreateFluentHelper createAZIONI(
-        @Nonnull
-        final AZIONI aZIONI);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entity and save it to the S/4HANA system.
-     * 
-     * @param aZIONI
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONIUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AZIONIUpdateFluentHelper updateAZIONI(
-        @Nonnull
-        final AZIONI aZIONI);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entity in the S/4HANA system.
-     * 
-     * @param aZIONI
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI AZIONI} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONIDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    AZIONIDeleteFluentHelper deleteAZIONI(
-        @Nonnull
-        final AZIONI aZIONI);
-
-    /**
      * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT AZIONI_TEXT} entities.
      * 
      * @return
@@ -618,17 +240,17 @@ public interface InIPDAIDANearmissInfortuniService
     /**
      * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT AZIONI_TEXT} entity using key fields.
      * 
-     * @param sEGN_TYPE
-     *     
-     * @param idNm
+     * @param idnm
      *     
      * @param idaction
+     *     
+     * @param segn_type
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT AZIONI_TEXT} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXTByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    AZIONI_TEXTByKeyFluentHelper getAZIONI_TEXTByKey(final UUID idNm, final UUID idaction, final String sEGN_TYPE);
+    AZIONI_TEXTByKeyFluentHelper getAZIONI_TEXTByKey(final UUID idnm, final UUID idaction, final String segn_type);
 
     /**
      * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AZIONI_TEXT AZIONI_TEXT} entity and save it to the S/4HANA system.
@@ -670,67 +292,494 @@ public interface InIPDAIDANearmissInfortuniService
         final AZIONI_TEXT aZIONI_TEXT);
 
     /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entities.
+     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entities.
      * 
      * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSEFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AbsencesFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CAUSEFluentHelper getAllCAUSE();
+    AbsencesFluentHelper getAllAbsences();
 
     /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entity using key fields.
+     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entity using key fields.
      * 
-     * @param sEGN_TYPE
+     * @param idinf
      *     
-     * @param idcausa
-     *     
-     * @param idNm
+     * @param idcert
      *     
      * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSEByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AbsencesByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CAUSEByKeyFluentHelper getCAUSEByKey(final UUID idNm, final UUID idcausa, final String sEGN_TYPE);
+    AbsencesByKeyFluentHelper getAbsencesByKey(final UUID idinf, final UUID idcert);
 
     /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entity and save it to the S/4HANA system.
      * 
-     * @param cAUSE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entity object that will be created in the S/4HANA system.
+     * @param absences
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entity object that will be created in the S/4HANA system.
      * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSECreateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AbsencesCreateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CAUSECreateFluentHelper createCAUSE(
+    AbsencesCreateFluentHelper createAbsences(
         @Nonnull
-        final CAUSE cAUSE);
+        final Absences absences);
 
     /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entity and save it to the S/4HANA system.
      * 
-     * @param cAUSE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entity object that will be updated in the S/4HANA system.
+     * @param absences
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entity object that will be updated in the S/4HANA system.
      * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSEUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AbsencesUpdateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CAUSEUpdateFluentHelper updateCAUSE(
+    AbsencesUpdateFluentHelper updateAbsences(
         @Nonnull
-        final CAUSE cAUSE);
+        final Absences absences);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entity in the S/4HANA system.
      * 
-     * @param cAUSE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entity object that will be deleted in the S/4HANA system.
+     * @param absences
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entity object that will be deleted in the S/4HANA system.
      * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE CAUSE} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSEDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Absences Absences} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AbsencesDeleteFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CAUSEDeleteFluentHelper deleteCAUSE(
+    AbsencesDeleteFluentHelper deleteAbsences(
         @Nonnull
-        final CAUSE cAUSE);
+        final Absences absences);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisysFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentAnalisysFluentHelper getAllAccidentAnalisys();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entity using key fields.
+     * 
+     * @param idinf
+     *     
+     * @param idgda
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisysByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentAnalisysByKeyFluentHelper getAccidentAnalisysByKey(final UUID idinf, final UUID idgda);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entity and save it to the S/4HANA system.
+     * 
+     * @param accidentAnalisys
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisysCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentAnalisysCreateFluentHelper createAccidentAnalisys(
+        @Nonnull
+        final AccidentAnalisys accidentAnalisys);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entity and save it to the S/4HANA system.
+     * 
+     * @param accidentAnalisys
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisysUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentAnalisysUpdateFluentHelper updateAccidentAnalisys(
+        @Nonnull
+        final AccidentAnalisys accidentAnalisys);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entity in the S/4HANA system.
+     * 
+     * @param accidentAnalisys
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisys AccidentAnalisys} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentAnalisysDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentAnalisysDeleteFluentHelper deleteAccidentAnalisys(
+        @Nonnull
+        final AccidentAnalisys accidentAnalisys);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelogFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentChangelogFluentHelper getAllAccidentChangelog();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entity using key fields.
+     * 
+     * @param idinf
+     *     
+     * @param idlog
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelogByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentChangelogByKeyFluentHelper getAccidentChangelogByKey(final UUID idinf, final UUID idlog);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entity and save it to the S/4HANA system.
+     * 
+     * @param accidentChangelog
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelogCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentChangelogCreateFluentHelper createAccidentChangelog(
+        @Nonnull
+        final AccidentChangelog accidentChangelog);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entity and save it to the S/4HANA system.
+     * 
+     * @param accidentChangelog
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelogUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentChangelogUpdateFluentHelper updateAccidentChangelog(
+        @Nonnull
+        final AccidentChangelog accidentChangelog);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entity in the S/4HANA system.
+     * 
+     * @param accidentChangelog
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelog AccidentChangelog} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentChangelogDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentChangelogDeleteFluentHelper deleteAccidentChangelog(
+        @Nonnull
+        final AccidentChangelog accidentChangelog);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfoFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentWorkInfoFluentHelper getAllAccidentWorkInfo();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entity using key fields.
+     * 
+     * @param idinf
+     *     
+     * @param idreq
+     *     
+     * @param idwork
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfoByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentWorkInfoByKeyFluentHelper getAccidentWorkInfoByKey(final String idinf, final String idreq, final String idwork);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entity and save it to the S/4HANA system.
+     * 
+     * @param accidentWorkInfo
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfoCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentWorkInfoCreateFluentHelper createAccidentWorkInfo(
+        @Nonnull
+        final AccidentWorkInfo accidentWorkInfo);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entity and save it to the S/4HANA system.
+     * 
+     * @param accidentWorkInfo
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfoUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentWorkInfoUpdateFluentHelper updateAccidentWorkInfo(
+        @Nonnull
+        final AccidentWorkInfo accidentWorkInfo);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entity in the S/4HANA system.
+     * 
+     * @param accidentWorkInfo
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfo AccidentWorkInfo} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentWorkInfoDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentWorkInfoDeleteFluentHelper deleteAccidentWorkInfo(
+        @Nonnull
+        final AccidentWorkInfo accidentWorkInfo);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentsFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentsFluentHelper getAllAccidents();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entity using key fields.
+     * 
+     * @param id
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentsByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentsByKeyFluentHelper getAccidentsByKey(final UUID id);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entity and save it to the S/4HANA system.
+     * 
+     * @param accidents
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentsCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentsCreateFluentHelper createAccidents(
+        @Nonnull
+        final Accidents accidents);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entity and save it to the S/4HANA system.
+     * 
+     * @param accidents
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentsUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentsUpdateFluentHelper updateAccidents(
+        @Nonnull
+        final Accidents accidents);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entity in the S/4HANA system.
+     * 
+     * @param accidents
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Accidents Accidents} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AccidentsDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AccidentsDeleteFluentHelper deleteAccidents(
+        @Nonnull
+        final Accidents accidents);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.ActionsFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ActionsFluentHelper getAllActions();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entity using key fields.
+     * 
+     * @param idnm
+     *     
+     * @param idaction
+     *     
+     * @param segn_type
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.ActionsByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ActionsByKeyFluentHelper getActionsByKey(final UUID idnm, final UUID idaction, final String segn_type);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entity and save it to the S/4HANA system.
+     * 
+     * @param actions
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.ActionsCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ActionsCreateFluentHelper createActions(
+        @Nonnull
+        final Actions actions);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entity and save it to the S/4HANA system.
+     * 
+     * @param actions
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.ActionsUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ActionsUpdateFluentHelper updateActions(
+        @Nonnull
+        final Actions actions);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entity in the S/4HANA system.
+     * 
+     * @param actions
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Actions Actions} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.ActionsDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    ActionsDeleteFluentHelper deleteActions(
+        @Nonnull
+        final Actions actions);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accidentFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Annex3_accidentFluentHelper getAllAnnex3_accident();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entity using key fields.
+     * 
+     * @param idIncident
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accidentByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Annex3_accidentByKeyFluentHelper getAnnex3_accidentByKey(final String idIncident);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entity and save it to the S/4HANA system.
+     * 
+     * @param annex3_accident
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accidentCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Annex3_accidentCreateFluentHelper createAnnex3_accident(
+        @Nonnull
+        final Annex3_accident annex3_accident);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entity and save it to the S/4HANA system.
+     * 
+     * @param annex3_accident
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accidentUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Annex3_accidentUpdateFluentHelper updateAnnex3_accident(
+        @Nonnull
+        final Annex3_accident annex3_accident);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entity in the S/4HANA system.
+     * 
+     * @param annex3_accident
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accident Annex3_accident} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.Annex3_accidentDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    Annex3_accidentDeleteFluentHelper deleteAnnex3_accident(
+        @Nonnull
+        final Annex3_accident annex3_accident);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AttachmentsFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AttachmentsFluentHelper getAllAttachments();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entity using key fields.
+     * 
+     * @param ref_num
+     *     
+     * @param id_ref
+     *     
+     * @param id_doc
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AttachmentsByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AttachmentsByKeyFluentHelper getAttachmentsByKey(final UUID id_ref, final UUID id_doc, final String ref_num);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entity and save it to the S/4HANA system.
+     * 
+     * @param attachments
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AttachmentsCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AttachmentsCreateFluentHelper createAttachments(
+        @Nonnull
+        final Attachments attachments);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entity and save it to the S/4HANA system.
+     * 
+     * @param attachments
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AttachmentsUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AttachmentsUpdateFluentHelper updateAttachments(
+        @Nonnull
+        final Attachments attachments);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entity in the S/4HANA system.
+     * 
+     * @param attachments
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Attachments Attachments} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.AttachmentsDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    AttachmentsDeleteFluentHelper deleteAttachments(
+        @Nonnull
+        final Attachments attachments);
 
     /**
      * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT CAUSE_TEXT} entities.
@@ -746,13 +795,13 @@ public interface InIPDAIDANearmissInfortuniService
      * 
      * @param idcausa
      *     
-     * @param idNm
+     * @param idnm
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT CAUSE_TEXT} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXTByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CAUSE_TEXTByKeyFluentHelper getCAUSE_TEXTByKey(final UUID idNm, final UUID idcausa);
+    CAUSE_TEXTByKeyFluentHelper getCAUSE_TEXTByKey(final UUID idnm, final UUID idcausa);
 
     /**
      * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT CAUSE_TEXT} entity and save it to the S/4HANA system.
@@ -794,6 +843,130 @@ public interface InIPDAIDANearmissInfortuniService
         final CAUSE_TEXT cAUSE_TEXT);
 
     /**
+     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    CausesFluentHelper getAllCauses();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entity using key fields.
+     * 
+     * @param idcausa
+     *     
+     * @param idnm
+     *     
+     * @param segn_type
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    CausesByKeyFluentHelper getCausesByKey(final UUID idnm, final UUID idcausa, final String segn_type);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entity and save it to the S/4HANA system.
+     * 
+     * @param causes
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    CausesCreateFluentHelper createCauses(
+        @Nonnull
+        final Causes causes);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entity and save it to the S/4HANA system.
+     * 
+     * @param causes
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    CausesUpdateFluentHelper updateCauses(
+        @Nonnull
+        final Causes causes);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entity in the S/4HANA system.
+     * 
+     * @param causes
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Causes Causes} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    CausesDeleteFluentHelper deleteCauses(
+        @Nonnull
+        final Causes causes);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLinkFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    CausesActionLinkFluentHelper getAllCausesActionLink();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entity using key fields.
+     * 
+     * @param idazione
+     *     
+     * @param idcausa
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLinkByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    CausesActionLinkByKeyFluentHelper getCausesActionLinkByKey(final UUID idcausa, final UUID idazione);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entity and save it to the S/4HANA system.
+     * 
+     * @param causesActionLink
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLinkCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    CausesActionLinkCreateFluentHelper createCausesActionLink(
+        @Nonnull
+        final CausesActionLink causesActionLink);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entity and save it to the S/4HANA system.
+     * 
+     * @param causesActionLink
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLinkUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    CausesActionLinkUpdateFluentHelper updateCausesActionLink(
+        @Nonnull
+        final CausesActionLink causesActionLink);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entity in the S/4HANA system.
+     * 
+     * @param causesActionLink
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLink CausesActionLink} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CausesActionLinkDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    CausesActionLinkDeleteFluentHelper deleteCausesActionLink(
+        @Nonnull
+        final CausesActionLink causesActionLink);
+
+    /**
      * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraph ChangeGravityGraph} entities.
      * 
      * @return
@@ -805,19 +978,19 @@ public interface InIPDAIDANearmissInfortuniService
     /**
      * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraph ChangeGravityGraph} entity using key fields.
      * 
-     * @param aREA
+     * @param area
      *     
-     * @param gRAVITY
+     * @param gravity
      *     
-     * @param aNNOEV
+     * @param annoev
      *     
-     * @param wHO
+     * @param who
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraph ChangeGravityGraph} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraphByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    ChangeGravityGraphByKeyFluentHelper getChangeGravityGraphByKey(final String gRAVITY, final String aREA, final String wHO, final String aNNOEV);
+    ChangeGravityGraphByKeyFluentHelper getChangeGravityGraphByKey(final String gravity, final String area, final String who, final String annoev);
 
     /**
      * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraph ChangeGravityGraph} entity and save it to the S/4HANA system.
@@ -859,67 +1032,73 @@ public interface InIPDAIDANearmissInfortuniService
         final ChangeGravityGraph changeGravityGraph);
 
     /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entities.
+     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entities.
      * 
      * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_StateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CodelistsFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Command_StateFluentHelper getAllCommand_State();
+    CodelistsFluentHelper getAllCodelists();
 
     /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entity using key fields.
+     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entity using key fields.
      * 
-     * @param gROUP_P
+     * @param campo_up
      *     
-     * @param cOMANDO
+     * @param valore
      *     
-     * @param sTATE
+     * @param valore_up
+     *     
+     * @param langu
+     *     
+     * @param group_p
+     *     
+     * @param field_name
      *     
      * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_StateByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CodelistsByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Command_StateByKeyFluentHelper getCommand_StateByKey(final String cOMANDO, final String sTATE, final String gROUP_P);
+    CodelistsByKeyFluentHelper getCodelistsByKey(final String field_name, final String langu, final String valore, final String group_p, final String campo_up, final String valore_up);
 
     /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entity and save it to the S/4HANA system.
      * 
-     * @param command_State
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entity object that will be created in the S/4HANA system.
+     * @param codelists
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entity object that will be created in the S/4HANA system.
      * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_StateCreateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CodelistsCreateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Command_StateCreateFluentHelper createCommand_State(
+    CodelistsCreateFluentHelper createCodelists(
         @Nonnull
-        final Command_State command_State);
+        final Codelists codelists);
 
     /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entity and save it to the S/4HANA system.
      * 
-     * @param command_State
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entity object that will be updated in the S/4HANA system.
+     * @param codelists
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entity object that will be updated in the S/4HANA system.
      * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_StateUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CodelistsUpdateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Command_StateUpdateFluentHelper updateCommand_State(
+    CodelistsUpdateFluentHelper updateCodelists(
         @Nonnull
-        final Command_State command_State);
+        final Codelists codelists);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entity in the S/4HANA system.
      * 
-     * @param command_State
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entity object that will be deleted in the S/4HANA system.
+     * @param codelists
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entity object that will be deleted in the S/4HANA system.
      * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_State Command_State} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.Command_StateDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Codelists Codelists} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CodelistsDeleteFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    Command_StateDeleteFluentHelper deleteCommand_State(
+    CodelistsDeleteFluentHelper deleteCodelists(
         @Nonnull
-        final Command_State command_State);
+        final Codelists codelists);
 
     /**
      * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.CountGravityGraph CountGravityGraph} entities.
@@ -933,19 +1112,19 @@ public interface InIPDAIDANearmissInfortuniService
     /**
      * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.CountGravityGraph CountGravityGraph} entity using key fields.
      * 
-     * @param aREA
+     * @param area
      *     
      * @param cASE_GRAVITY
      *     
-     * @param aNNOEV
+     * @param annoev
      *     
-     * @param wHO
+     * @param who
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.CountGravityGraph CountGravityGraph} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CountGravityGraphByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CountGravityGraphByKeyFluentHelper getCountGravityGraphByKey(final String aREA, final String wHO, final String cASE_GRAVITY, final String aNNOEV);
+    CountGravityGraphByKeyFluentHelper getCountGravityGraphByKey(final String area, final String who, final String cASE_GRAVITY, final String annoev);
 
     /**
      * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CountGravityGraph CountGravityGraph} entity and save it to the S/4HANA system.
@@ -998,17 +1177,17 @@ public interface InIPDAIDANearmissInfortuniService
     /**
      * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.CountGravityPerAnnoGraph CountGravityPerAnnoGraph} entity using key fields.
      * 
-     * @param aREA
+     * @param area
      *     
-     * @param aNNO
+     * @param anno
      *     
-     * @param wHO
+     * @param who
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.CountGravityPerAnnoGraph CountGravityPerAnnoGraph} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CountGravityPerAnnoGraphByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CountGravityPerAnnoGraphByKeyFluentHelper getCountGravityPerAnnoGraphByKey(final String aREA, final String wHO, final String aNNO);
+    CountGravityPerAnnoGraphByKeyFluentHelper getCountGravityPerAnnoGraphByKey(final String area, final String who, final String anno);
 
     /**
      * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CountGravityPerAnnoGraph CountGravityPerAnnoGraph} entity and save it to the S/4HANA system.
@@ -1050,254 +1229,63 @@ public interface InIPDAIDANearmissInfortuniService
         final CountGravityPerAnnoGraph countGravityPerAnnoGraph);
 
     /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entities.
+     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entities.
      * 
      * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraphFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInjFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CountNMGraphFluentHelper getAllCountNMGraph();
+    CountPerAreaMInjFluentHelper getAllCountPerAreaMInj();
 
     /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entity using key fields.
+     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entity using key fields.
      * 
-     * @param rISK_CODE
-     *     
-     * @param aNNOEV
+     * @param annoev
      *     
      * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraphByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInjByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CountNMGraphByKeyFluentHelper getCountNMGraphByKey(final String aNNOEV, final String rISK_CODE);
+    CountPerAreaMInjByKeyFluentHelper getCountPerAreaMInjByKey(final String annoev);
 
     /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entity and save it to the S/4HANA system.
      * 
-     * @param countNMGraph
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entity object that will be created in the S/4HANA system.
+     * @param countPerAreaMInj
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entity object that will be created in the S/4HANA system.
      * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraphCreateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInjCreateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CountNMGraphCreateFluentHelper createCountNMGraph(
+    CountPerAreaMInjCreateFluentHelper createCountPerAreaMInj(
         @Nonnull
-        final CountNMGraph countNMGraph);
+        final CountPerAreaMInj countPerAreaMInj);
 
     /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entity and save it to the S/4HANA system.
      * 
-     * @param countNMGraph
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entity object that will be updated in the S/4HANA system.
+     * @param countPerAreaMInj
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entity object that will be updated in the S/4HANA system.
      * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraphUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInjUpdateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CountNMGraphUpdateFluentHelper updateCountNMGraph(
+    CountPerAreaMInjUpdateFluentHelper updateCountPerAreaMInj(
         @Nonnull
-        final CountNMGraph countNMGraph);
+        final CountPerAreaMInj countPerAreaMInj);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entity in the S/4HANA system.
      * 
-     * @param countNMGraph
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entity object that will be deleted in the S/4HANA system.
+     * @param countPerAreaMInj
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entity object that will be deleted in the S/4HANA system.
      * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraph CountNMGraph} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CountNMGraphDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInj CountPerAreaMInj} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaMInjDeleteFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    CountNMGraphDeleteFluentHelper deleteCountNMGraph(
+    CountPerAreaMInjDeleteFluentHelper deleteCountPerAreaMInj(
         @Nonnull
-        final CountNMGraph countNMGraph);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraphFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    CountPerAreaGraphFluentHelper getAllCountPerAreaGraph();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entity using key fields.
-     * 
-     * @param gROUP_P
-     *     
-     * @param lANGU
-     *     
-     * @param tEXT
-     *     
-     * @param aNNOEV
-     *     
-     * @param wA
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraphByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    CountPerAreaGraphByKeyFluentHelper getCountPerAreaGraphByKey(final String aNNOEV, final String wA, final String tEXT, final String gROUP_P, final String lANGU);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entity and save it to the S/4HANA system.
-     * 
-     * @param countPerAreaGraph
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraphCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    CountPerAreaGraphCreateFluentHelper createCountPerAreaGraph(
-        @Nonnull
-        final CountPerAreaGraph countPerAreaGraph);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entity and save it to the S/4HANA system.
-     * 
-     * @param countPerAreaGraph
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraphUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    CountPerAreaGraphUpdateFluentHelper updateCountPerAreaGraph(
-        @Nonnull
-        final CountPerAreaGraph countPerAreaGraph);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entity in the S/4HANA system.
-     * 
-     * @param countPerAreaGraph
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraph CountPerAreaGraph} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.CountPerAreaGraphDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    CountPerAreaGraphDeleteFluentHelper deleteCountPerAreaGraph(
-        @Nonnull
-        final CountPerAreaGraph countPerAreaGraph);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.DOCFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    DOCFluentHelper getAllDOC();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entity using key fields.
-     * 
-     * @param rEF_NUM
-     *     
-     * @param iD_DOC
-     *     
-     * @param iD_REF
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.DOCByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    DOCByKeyFluentHelper getDOCByKey(final UUID iD_REF, final UUID iD_DOC, final String rEF_NUM);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entity and save it to the S/4HANA system.
-     * 
-     * @param dOC
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.DOCCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    DOCCreateFluentHelper createDOC(
-        @Nonnull
-        final DOC dOC);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entity and save it to the S/4HANA system.
-     * 
-     * @param dOC
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.DOCUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    DOCUpdateFluentHelper updateDOC(
-        @Nonnull
-        final DOC dOC);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entity in the S/4HANA system.
-     * 
-     * @param dOC
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.DOC DOC} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.DOCDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    DOCDeleteFluentHelper deleteDOC(
-        @Nonnull
-        final DOC dOC);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADERFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    HEADERFluentHelper getAllHEADER();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entity using key fields.
-     * 
-     * @param id
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADERByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    HEADERByKeyFluentHelper getHEADERByKey(final UUID id);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entity and save it to the S/4HANA system.
-     * 
-     * @param hEADER
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADERCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    HEADERCreateFluentHelper createHEADER(
-        @Nonnull
-        final HEADER hEADER);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entity and save it to the S/4HANA system.
-     * 
-     * @param hEADER
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADERUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    HEADERUpdateFluentHelper updateHEADER(
-        @Nonnull
-        final HEADER hEADER);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entity in the S/4HANA system.
-     * 
-     * @param hEADER
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADER HEADER} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.HEADERDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    HEADERDeleteFluentHelper deleteHEADER(
-        @Nonnull
-        final HEADER hEADER);
+        final CountPerAreaMInj countPerAreaMInj);
 
     /**
      * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_ACCIDENT HS_ACCIDENT} entities.
@@ -1359,490 +1347,6 @@ public interface InIPDAIDANearmissInfortuniService
         final HS_ACCIDENT hS_ACCIDENT);
 
     /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISSFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    HS_NEARMISSFluentHelper getAllHS_NEARMISS();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entity using key fields.
-     * 
-     * @param idIncident
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISSByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    HS_NEARMISSByKeyFluentHelper getHS_NEARMISSByKey(final String idIncident);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entity and save it to the S/4HANA system.
-     * 
-     * @param hS_NEARMISS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISSCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    HS_NEARMISSCreateFluentHelper createHS_NEARMISS(
-        @Nonnull
-        final HS_NEARMISS hS_NEARMISS);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entity and save it to the S/4HANA system.
-     * 
-     * @param hS_NEARMISS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISSUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    HS_NEARMISSUpdateFluentHelper updateHS_NEARMISS(
-        @Nonnull
-        final HS_NEARMISS hS_NEARMISS);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entity in the S/4HANA system.
-     * 
-     * @param hS_NEARMISS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISS HS_NEARMISS} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.HS_NEARMISSDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    HS_NEARMISSDeleteFluentHelper deleteHS_NEARMISS(
-        @Nonnull
-        final HS_NEARMISS hS_NEARMISS);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABSFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_ABSFluentHelper getAllINJ_ABS();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entity using key fields.
-     * 
-     * @param idinf
-     *     
-     * @param idcert
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABSByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_ABSByKeyFluentHelper getINJ_ABSByKey(final UUID idinf, final UUID idcert);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_ABS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABSCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_ABSCreateFluentHelper createINJ_ABS(
-        @Nonnull
-        final INJ_ABS iNJ_ABS);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_ABS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABSUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_ABSUpdateFluentHelper updateINJ_ABS(
-        @Nonnull
-        final INJ_ABS iNJ_ABS);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entity in the S/4HANA system.
-     * 
-     * @param iNJ_ABS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABS INJ_ABS} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ABSDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_ABSDeleteFluentHelper deleteINJ_ABS(
-        @Nonnull
-        final INJ_ABS iNJ_ABS);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARSFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_CARSFluentHelper getAllINJ_CARS();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entity using key fields.
-     * 
-     * @param idinf
-     *     
-     * @param idcar
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARSByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_CARSByKeyFluentHelper getINJ_CARSByKey(final UUID idinf, final UUID idcar);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_CARS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARSCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_CARSCreateFluentHelper createINJ_CARS(
-        @Nonnull
-        final INJ_CARS iNJ_CARS);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_CARS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARSUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_CARSUpdateFluentHelper updateINJ_CARS(
-        @Nonnull
-        final INJ_CARS iNJ_CARS);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entity in the S/4HANA system.
-     * 
-     * @param iNJ_CARS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARS INJ_CARS} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CARSDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_CARSDeleteFluentHelper deleteINJ_CARS(
-        @Nonnull
-        final INJ_CARS iNJ_CARS);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATIONFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_CLASSIFICATIONFluentHelper getAllINJ_CLASSIFICATION();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entity using key fields.
-     * 
-     * @param gROUP_P
-     *     
-     * @param iDCASO
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATIONByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_CLASSIFICATIONByKeyFluentHelper getINJ_CLASSIFICATIONByKey(final Integer iDCASO, final String gROUP_P);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_CLASSIFICATION
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATIONCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_CLASSIFICATIONCreateFluentHelper createINJ_CLASSIFICATION(
-        @Nonnull
-        final INJ_CLASSIFICATION iNJ_CLASSIFICATION);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_CLASSIFICATION
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATIONUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_CLASSIFICATIONUpdateFluentHelper updateINJ_CLASSIFICATION(
-        @Nonnull
-        final INJ_CLASSIFICATION iNJ_CLASSIFICATION);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entity in the S/4HANA system.
-     * 
-     * @param iNJ_CLASSIFICATION
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATION INJ_CLASSIFICATION} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_CLASSIFICATIONDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_CLASSIFICATIONDeleteFluentHelper deleteINJ_CLASSIFICATION(
-        @Nonnull
-        final INJ_CLASSIFICATION iNJ_CLASSIFICATION);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILSFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_GDA_DETAILSFluentHelper getAllINJ_GDA_DETAILS();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entity using key fields.
-     * 
-     * @param idinf
-     *     
-     * @param idGda
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILSByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_GDA_DETAILSByKeyFluentHelper getINJ_GDA_DETAILSByKey(final UUID idinf, final UUID idGda);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_GDA_DETAILS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILSCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_GDA_DETAILSCreateFluentHelper createINJ_GDA_DETAILS(
-        @Nonnull
-        final INJ_GDA_DETAILS iNJ_GDA_DETAILS);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_GDA_DETAILS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILSUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_GDA_DETAILSUpdateFluentHelper updateINJ_GDA_DETAILS(
-        @Nonnull
-        final INJ_GDA_DETAILS iNJ_GDA_DETAILS);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entity in the S/4HANA system.
-     * 
-     * @param iNJ_GDA_DETAILS
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILS INJ_GDA_DETAILS} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_GDA_DETAILSDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_GDA_DETAILSDeleteFluentHelper deleteINJ_GDA_DETAILS(
-        @Nonnull
-        final INJ_GDA_DETAILS iNJ_GDA_DETAILS);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADERFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_HEADERFluentHelper getAllINJ_HEADER();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entity using key fields.
-     * 
-     * @param id
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADERByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_HEADERByKeyFluentHelper getINJ_HEADERByKey(final UUID id);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_HEADER
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADERCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_HEADERCreateFluentHelper createINJ_HEADER(
-        @Nonnull
-        final INJ_HEADER iNJ_HEADER);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_HEADER
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADERUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_HEADERUpdateFluentHelper updateINJ_HEADER(
-        @Nonnull
-        final INJ_HEADER iNJ_HEADER);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entity in the S/4HANA system.
-     * 
-     * @param iNJ_HEADER
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADER INJ_HEADER} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_HEADERDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_HEADERDeleteFluentHelper deleteINJ_HEADER(
-        @Nonnull
-        final INJ_HEADER iNJ_HEADER);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIESFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_INJURIESFluentHelper getAllINJ_INJURIES();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entity using key fields.
-     * 
-     * @param idinf
-     *     
-     * @param idinj
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIESByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_INJURIESByKeyFluentHelper getINJ_INJURIESByKey(final UUID idinf, final UUID idinj);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_INJURIES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIESCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_INJURIESCreateFluentHelper createINJ_INJURIES(
-        @Nonnull
-        final INJ_INJURIES iNJ_INJURIES);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_INJURIES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIESUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_INJURIESUpdateFluentHelper updateINJ_INJURIES(
-        @Nonnull
-        final INJ_INJURIES iNJ_INJURIES);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entity in the S/4HANA system.
-     * 
-     * @param iNJ_INJURIES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIES INJ_INJURIES} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_INJURIESDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_INJURIESDeleteFluentHelper deleteINJ_INJURIES(
-        @Nonnull
-        final INJ_INJURIES iNJ_INJURIES);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOGFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_LOGFluentHelper getAllINJ_LOG();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entity using key fields.
-     * 
-     * @param idInj
-     *     
-     * @param idLog
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOGByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_LOGByKeyFluentHelper getINJ_LOGByKey(final UUID idInj, final UUID idLog);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_LOG
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOGCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_LOGCreateFluentHelper createINJ_LOG(
-        @Nonnull
-        final INJ_LOG iNJ_LOG);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entity and save it to the S/4HANA system.
-     * 
-     * @param iNJ_LOG
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOGUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_LOGUpdateFluentHelper updateINJ_LOG(
-        @Nonnull
-        final INJ_LOG iNJ_LOG);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entity in the S/4HANA system.
-     * 
-     * @param iNJ_LOG
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOG INJ_LOG} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_LOGDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    INJ_LOGDeleteFluentHelper deleteINJ_LOG(
-        @Nonnull
-        final INJ_LOG iNJ_LOG);
-
-    /**
      * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_List INJ_List} entities.
      * 
      * @return
@@ -1902,187 +1406,187 @@ public interface InIPDAIDANearmissInfortuniService
         final INJ_List iNJ_List);
 
     /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entities.
+     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entities.
      * 
      * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLESFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.InjuriesFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    INJ_ROLESFluentHelper getAllINJ_ROLES();
+    InjuriesFluentHelper getAllInjuries();
 
     /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entity using key fields.
+     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entity using key fields.
+     * 
+     * @param idinf
+     *     
+     * @param idinj
+     *     
+     * @return
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.InjuriesByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    InjuriesByKeyFluentHelper getInjuriesByKey(final UUID idinf, final UUID idinj);
+
+    /**
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entity and save it to the S/4HANA system.
+     * 
+     * @param injuries
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entity object that will be created in the S/4HANA system.
+     * @return
+     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.InjuriesCreateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    InjuriesCreateFluentHelper createInjuries(
+        @Nonnull
+        final Injuries injuries);
+
+    /**
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entity and save it to the S/4HANA system.
+     * 
+     * @param injuries
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entity object that will be updated in the S/4HANA system.
+     * @return
+     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.InjuriesUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    InjuriesUpdateFluentHelper updateInjuries(
+        @Nonnull
+        final Injuries injuries);
+
+    /**
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entity in the S/4HANA system.
+     * 
+     * @param injuries
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entity object that will be deleted in the S/4HANA system.
+     * @return
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.Injuries Injuries} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.InjuriesDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    InjuriesDeleteFluentHelper deleteInjuries(
+        @Nonnull
+        final Injuries injuries);
+
+    /**
+     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entities.
+     * 
+     * @return
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeopleFluentHelper#execute execute} method on the fluent helper object. 
+     */
+    @Nonnull
+    InvolvedPeopleFluentHelper getAllInvolvedPeople();
+
+    /**
+     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entity using key fields.
      * 
      * @param idinf
      *     
      * @param idrole
      *     
      * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLESByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeopleByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    INJ_ROLESByKeyFluentHelper getINJ_ROLESByKey(final UUID idinf, final UUID idrole);
+    InvolvedPeopleByKeyFluentHelper getInvolvedPeopleByKey(final UUID idinf, final UUID idrole);
 
     /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entity and save it to the S/4HANA system.
      * 
-     * @param iNJ_ROLES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entity object that will be created in the S/4HANA system.
+     * @param involvedPeople
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entity object that will be created in the S/4HANA system.
      * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLESCreateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeopleCreateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    INJ_ROLESCreateFluentHelper createINJ_ROLES(
+    InvolvedPeopleCreateFluentHelper createInvolvedPeople(
         @Nonnull
-        final INJ_ROLES iNJ_ROLES);
+        final InvolvedPeople involvedPeople);
 
     /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entity and save it to the S/4HANA system.
      * 
-     * @param iNJ_ROLES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entity object that will be updated in the S/4HANA system.
+     * @param involvedPeople
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entity object that will be updated in the S/4HANA system.
      * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLESUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeopleUpdateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    INJ_ROLESUpdateFluentHelper updateINJ_ROLES(
+    InvolvedPeopleUpdateFluentHelper updateInvolvedPeople(
         @Nonnull
-        final INJ_ROLES iNJ_ROLES);
+        final InvolvedPeople involvedPeople);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entity in the S/4HANA system.
      * 
-     * @param iNJ_ROLES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entity object that will be deleted in the S/4HANA system.
+     * @param involvedPeople
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entity object that will be deleted in the S/4HANA system.
      * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLES INJ_ROLES} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_ROLESDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeople InvolvedPeople} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedPeopleDeleteFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    INJ_ROLESDeleteFluentHelper deleteINJ_ROLES(
+    InvolvedPeopleDeleteFluentHelper deleteInvolvedPeople(
         @Nonnull
-        final INJ_ROLES iNJ_ROLES);
+        final InvolvedPeople involvedPeople);
 
     /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entities.
+     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entities.
      * 
      * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINEFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichlesFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    INJ_TIMELINEFluentHelper getAllINJ_TIMELINE();
+    InvolvedVeichlesFluentHelper getAllInvolvedVeichles();
 
     /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entity using key fields.
+     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entity using key fields.
      * 
      * @param idinf
      *     
-     * @param idTl
+     * @param idcar
      *     
      * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINEByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichlesByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    INJ_TIMELINEByKeyFluentHelper getINJ_TIMELINEByKey(final UUID idinf, final UUID idTl);
+    InvolvedVeichlesByKeyFluentHelper getInvolvedVeichlesByKey(final UUID idinf, final UUID idcar);
 
     /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entity and save it to the S/4HANA system.
      * 
-     * @param iNJ_TIMELINE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entity object that will be created in the S/4HANA system.
+     * @param involvedVeichles
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entity object that will be created in the S/4HANA system.
      * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINECreateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichlesCreateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    INJ_TIMELINECreateFluentHelper createINJ_TIMELINE(
+    InvolvedVeichlesCreateFluentHelper createInvolvedVeichles(
         @Nonnull
-        final INJ_TIMELINE iNJ_TIMELINE);
+        final InvolvedVeichles involvedVeichles);
 
     /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entity and save it to the S/4HANA system.
      * 
-     * @param iNJ_TIMELINE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entity object that will be updated in the S/4HANA system.
+     * @param involvedVeichles
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entity object that will be updated in the S/4HANA system.
      * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINEUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichlesUpdateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    INJ_TIMELINEUpdateFluentHelper updateINJ_TIMELINE(
+    InvolvedVeichlesUpdateFluentHelper updateInvolvedVeichles(
         @Nonnull
-        final INJ_TIMELINE iNJ_TIMELINE);
+        final InvolvedVeichles involvedVeichles);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entity in the S/4HANA system.
      * 
-     * @param iNJ_TIMELINE
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entity object that will be deleted in the S/4HANA system.
+     * @param involvedVeichles
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entity object that will be deleted in the S/4HANA system.
      * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINE INJ_TIMELINE} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.INJ_TIMELINEDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichles InvolvedVeichles} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.InvolvedVeichlesDeleteFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    INJ_TIMELINEDeleteFluentHelper deleteINJ_TIMELINE(
+    InvolvedVeichlesDeleteFluentHelper deleteInvolvedVeichles(
         @Nonnull
-        final INJ_TIMELINE iNJ_TIMELINE);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.LOGFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    LOGFluentHelper getAllLOG();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entity using key fields.
-     * 
-     * @param idNm
-     *     
-     * @param idLog
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.LOGByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    LOGByKeyFluentHelper getLOGByKey(final UUID idNm, final UUID idLog);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entity and save it to the S/4HANA system.
-     * 
-     * @param lOG
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.LOGCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    LOGCreateFluentHelper createLOG(
-        @Nonnull
-        final LOG lOG);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entity and save it to the S/4HANA system.
-     * 
-     * @param lOG
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.LOGUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    LOGUpdateFluentHelper updateLOG(
-        @Nonnull
-        final LOG lOG);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entity in the S/4HANA system.
-     * 
-     * @param lOG
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.LOG LOG} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.LOGDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    LOGDeleteFluentHelper deleteLOG(
-        @Nonnull
-        final LOG lOG);
+        final InvolvedVeichles involvedVeichles);
 
     /**
      * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI NIGA_KPI} entities.
@@ -2096,17 +1600,17 @@ public interface InIPDAIDANearmissInfortuniService
     /**
      * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI NIGA_KPI} entity using key fields.
      * 
-     * @param eNDDAT
+     * @param segnalazione
      *     
-     * @param sEGNALAZIONE
+     * @param begdat
      *     
-     * @param bEGDAT
+     * @param enddat
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI NIGA_KPI} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPIByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    NIGA_KPIByKeyFluentHelper getNIGA_KPIByKey(final String sEGNALAZIONE, final LocalDateTime bEGDAT, final LocalDateTime eNDDAT);
+    NIGA_KPIByKeyFluentHelper getNIGA_KPIByKey(final String segnalazione, final LocalDateTime begdat, final LocalDateTime enddat);
 
     /**
      * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.NIGA_KPI NIGA_KPI} entity and save it to the S/4HANA system.
@@ -2146,138 +1650,6 @@ public interface InIPDAIDANearmissInfortuniService
     NIGA_KPIDeleteFluentHelper deleteNIGA_KPI(
         @Nonnull
         final NIGA_KPI nIGA_KPI);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TABFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    PARAMETRIC_TABFluentHelper getAllPARAMETRIC_TAB();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entity using key fields.
-     * 
-     * @param gROUP_P
-     *     
-     * @param vALORE
-     *     
-     * @param lANGU
-     *     
-     * @param cAMPO_UP
-     *     
-     * @param fIELD_NAME
-     *     
-     * @param vALORE_UP
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TABByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    PARAMETRIC_TABByKeyFluentHelper getPARAMETRIC_TABByKey(final String fIELD_NAME, final String lANGU, final String vALORE, final String gROUP_P, final String cAMPO_UP, final String vALORE_UP);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entity and save it to the S/4HANA system.
-     * 
-     * @param pARAMETRIC_TAB
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TABCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    PARAMETRIC_TABCreateFluentHelper createPARAMETRIC_TAB(
-        @Nonnull
-        final PARAMETRIC_TAB pARAMETRIC_TAB);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entity and save it to the S/4HANA system.
-     * 
-     * @param pARAMETRIC_TAB
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TABUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    PARAMETRIC_TABUpdateFluentHelper updatePARAMETRIC_TAB(
-        @Nonnull
-        final PARAMETRIC_TAB pARAMETRIC_TAB);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entity in the S/4HANA system.
-     * 
-     * @param pARAMETRIC_TAB
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TAB PARAMETRIC_TAB} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.PARAMETRIC_TABDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    PARAMETRIC_TABDeleteFluentHelper deletePARAMETRIC_TAB(
-        @Nonnull
-        final PARAMETRIC_TAB pARAMETRIC_TAB);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMANDFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    PAR_COMMANDFluentHelper getAllPAR_COMMAND();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entity using key fields.
-     * 
-     * @param gROUP_P
-     *     
-     * @param cOMANDO
-     *     
-     * @param sTATE
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMANDByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    PAR_COMMANDByKeyFluentHelper getPAR_COMMANDByKey(final String cOMANDO, final String sTATE, final String gROUP_P);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entity and save it to the S/4HANA system.
-     * 
-     * @param pAR_COMMAND
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMANDCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    PAR_COMMANDCreateFluentHelper createPAR_COMMAND(
-        @Nonnull
-        final PAR_COMMAND pAR_COMMAND);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entity and save it to the S/4HANA system.
-     * 
-     * @param pAR_COMMAND
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMANDUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    PAR_COMMANDUpdateFluentHelper updatePAR_COMMAND(
-        @Nonnull
-        final PAR_COMMAND pAR_COMMAND);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entity in the S/4HANA system.
-     * 
-     * @param pAR_COMMAND
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMAND PAR_COMMAND} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.PAR_COMMANDDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    PAR_COMMANDDeleteFluentHelper deletePAR_COMMAND(
-        @Nonnull
-        final PAR_COMMAND pAR_COMMAND);
 
     /**
      * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_AZIONI REPORT_AZIONI} entities.
@@ -2581,185 +1953,132 @@ public interface InIPDAIDANearmissInfortuniService
         final REPORT_INJ_MINMAX rEPORT_INJ_MINMAX);
 
     /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entities.
+     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entities.
      * 
      * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NMFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkareaFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    REPORT_NMFluentHelper getAllREPORT_NM();
+    SafetyWorkareaFluentHelper getAllSafetyWorkarea();
 
     /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entity using key fields.
+     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entity using key fields.
      * 
-     * @param rEPNM_SEGNALAZIONE
+     * @param level
+     *     
+     * @param langu
+     *     
+     * @param wa
+     *     
+     * @param group_p
+     *     
+     * @param node_up
      *     
      * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NMByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkareaByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    REPORT_NMByKeyFluentHelper getREPORT_NMByKey(final String rEPNM_SEGNALAZIONE);
+    SafetyWorkareaByKeyFluentHelper getSafetyWorkareaByKey(final String wa, final String group_p, final String langu, final String level, final String node_up);
 
     /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entity and save it to the S/4HANA system.
      * 
-     * @param rEPORT_NM
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entity object that will be created in the S/4HANA system.
+     * @param safetyWorkarea
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entity object that will be created in the S/4HANA system.
      * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NMCreateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkareaCreateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    REPORT_NMCreateFluentHelper createREPORT_NM(
+    SafetyWorkareaCreateFluentHelper createSafetyWorkarea(
         @Nonnull
-        final REPORT_NM rEPORT_NM);
+        final SafetyWorkarea safetyWorkarea);
 
     /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entity and save it to the S/4HANA system.
      * 
-     * @param rEPORT_NM
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entity object that will be updated in the S/4HANA system.
+     * @param safetyWorkarea
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entity object that will be updated in the S/4HANA system.
      * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NMUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkareaUpdateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    REPORT_NMUpdateFluentHelper updateREPORT_NM(
+    SafetyWorkareaUpdateFluentHelper updateSafetyWorkarea(
         @Nonnull
-        final REPORT_NM rEPORT_NM);
+        final SafetyWorkarea safetyWorkarea);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entity in the S/4HANA system.
      * 
-     * @param rEPORT_NM
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entity object that will be deleted in the S/4HANA system.
+     * @param safetyWorkarea
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entity object that will be deleted in the S/4HANA system.
      * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NM REPORT_NM} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.REPORT_NMDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkarea SafetyWorkarea} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.SafetyWorkareaDeleteFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    REPORT_NMDeleteFluentHelper deleteREPORT_NM(
+    SafetyWorkareaDeleteFluentHelper deleteSafetyWorkarea(
         @Nonnull
-        final REPORT_NM rEPORT_NM);
+        final SafetyWorkarea safetyWorkarea);
 
     /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entities.
+     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entities.
      * 
      * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTESFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisysFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    ROLES_ATTRIBUTESFluentHelper getAllROLES_ATTRIBUTES();
+    TimelineAnalisysFluentHelper getAllTimelineAnalisys();
 
     /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entity using key fields.
+     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entity using key fields.
      * 
-     * @param aTTRIBUTE_NAME
+     * @param idtl
      *     
-     * @param aTTRIBUTE_VALUE
-     *     
-     * @param uSER
+     * @param idgda
      *     
      * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTESByKeyFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisysByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    ROLES_ATTRIBUTESByKeyFluentHelper getROLES_ATTRIBUTESByKey(final String uSER, final String aTTRIBUTE_NAME, final String aTTRIBUTE_VALUE);
+    TimelineAnalisysByKeyFluentHelper getTimelineAnalisysByKey(final UUID idgda, final UUID idtl);
 
     /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entity and save it to the S/4HANA system.
+     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entity and save it to the S/4HANA system.
      * 
-     * @param rOLES_ATTRIBUTES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entity object that will be created in the S/4HANA system.
+     * @param timelineAnalisys
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entity object that will be created in the S/4HANA system.
      * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTESCreateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisysCreateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    ROLES_ATTRIBUTESCreateFluentHelper createROLES_ATTRIBUTES(
+    TimelineAnalisysCreateFluentHelper createTimelineAnalisys(
         @Nonnull
-        final ROLES_ATTRIBUTES rOLES_ATTRIBUTES);
+        final TimelineAnalisys timelineAnalisys);
 
     /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entity and save it to the S/4HANA system.
+     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entity and save it to the S/4HANA system.
      * 
-     * @param rOLES_ATTRIBUTES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entity object that will be updated in the S/4HANA system.
+     * @param timelineAnalisys
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entity object that will be updated in the S/4HANA system.
      * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTESUpdateFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisysUpdateFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    ROLES_ATTRIBUTESUpdateFluentHelper updateROLES_ATTRIBUTES(
+    TimelineAnalisysUpdateFluentHelper updateTimelineAnalisys(
         @Nonnull
-        final ROLES_ATTRIBUTES rOLES_ATTRIBUTES);
+        final TimelineAnalisys timelineAnalisys);
 
     /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entity in the S/4HANA system.
+     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entity in the S/4HANA system.
      * 
-     * @param rOLES_ATTRIBUTES
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entity object that will be deleted in the S/4HANA system.
+     * @param timelineAnalisys
+     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entity object that will be deleted in the S/4HANA system.
      * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTES ROLES_ATTRIBUTES} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.ROLES_ATTRIBUTESDeleteFluentHelper#execute execute} method on the fluent helper object. 
+     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisys TimelineAnalisys} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.TimelineAnalisysDeleteFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    ROLES_ATTRIBUTESDeleteFluentHelper deleteROLES_ATTRIBUTES(
+    TimelineAnalisysDeleteFluentHelper deleteTimelineAnalisys(
         @Nonnull
-        final ROLES_ATTRIBUTES rOLES_ATTRIBUTES);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    ViewPerAnnoFluentHelper getAllViewPerAnno();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entity using key fields.
-     * 
-     * @param aNNOEV
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    ViewPerAnnoByKeyFluentHelper getViewPerAnnoByKey(final String aNNOEV);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entity and save it to the S/4HANA system.
-     * 
-     * @param viewPerAnno
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoCreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    ViewPerAnnoCreateFluentHelper createViewPerAnno(
-        @Nonnull
-        final ViewPerAnno viewPerAnno);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entity and save it to the S/4HANA system.
-     * 
-     * @param viewPerAnno
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    ViewPerAnnoUpdateFluentHelper updateViewPerAnno(
-        @Nonnull
-        final ViewPerAnno viewPerAnno);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entity in the S/4HANA system.
-     * 
-     * @param viewPerAnno
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnno ViewPerAnno} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoDeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    ViewPerAnnoDeleteFluentHelper deleteViewPerAnno(
-        @Nonnull
-        final ViewPerAnno viewPerAnno);
+        final TimelineAnalisys timelineAnalisys);
 
     /**
      * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInj ViewPerAnnoInj} entities.
@@ -2773,13 +2092,13 @@ public interface InIPDAIDANearmissInfortuniService
     /**
      * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInj ViewPerAnnoInj} entity using key fields.
      * 
-     * @param aNNOEV
+     * @param annoev
      *     
      * @return
      *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInj ViewPerAnnoInj} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInjByKeyFluentHelper#execute execute} method on the fluent helper object. 
      */
     @Nonnull
-    ViewPerAnnoInjByKeyFluentHelper getViewPerAnnoInjByKey(final String aNNOEV);
+    ViewPerAnnoInjByKeyFluentHelper getViewPerAnnoInjByKey(final String annoev);
 
     /**
      * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.ViewPerAnnoInj ViewPerAnnoInj} entity and save it to the S/4HANA system.
@@ -2819,105 +2138,5 @@ public interface InIPDAIDANearmissInfortuniService
     ViewPerAnnoInjDeleteFluentHelper deleteViewPerAnnoInj(
         @Nonnull
         final ViewPerAnnoInj viewPerAnnoInj);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREAFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    WORKAREAFluentHelper getAllWORKAREA();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entity using key fields.
-     * 
-     * @param gROUP_P
-     *     
-     * @param nODE_UP
-     *     
-     * @param lEVEL
-     *     
-     * @param lANGU
-     *     
-     * @param wA
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREAByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    WORKAREAByKeyFluentHelper getWORKAREAByKey(final String wA, final String gROUP_P, final String lANGU, final String lEVEL, final String nODE_UP);
-
-    /**
-     * Create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entity and save it to the S/4HANA system.
-     * 
-     * @param wORKAREA
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entity object that will be created in the S/4HANA system.
-     * @return
-     *     A fluent helper to create a new {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREACreateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    WORKAREACreateFluentHelper createWORKAREA(
-        @Nonnull
-        final WORKAREA wORKAREA);
-
-    /**
-     * Update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entity and save it to the S/4HANA system.
-     * 
-     * @param wORKAREA
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entity object that will be updated in the S/4HANA system.
-     * @return
-     *     A fluent helper to update an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREAUpdateFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    WORKAREAUpdateFluentHelper updateWORKAREA(
-        @Nonnull
-        final WORKAREA wORKAREA);
-
-    /**
-     * Deletes an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entity in the S/4HANA system.
-     * 
-     * @param wORKAREA
-     *     {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entity object that will be deleted in the S/4HANA system.
-     * @return
-     *     A fluent helper to delete an existing {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREA WORKAREA} entity. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.WORKAREADeleteFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    WORKAREADeleteFluentHelper deleteWORKAREA(
-        @Nonnull
-        final WORKAREA wORKAREA);
-
-    /**
-     * Fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.NM_ListParameters NM_ListParameters} entities.
-     * 
-     * @return
-     *     A fluent helper to fetch multiple {@link vdm.namespaces.inipdaidanearmissinfortuni.NM_ListParameters NM_ListParameters} entities. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.NM_ListParametersFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    NM_ListParametersFluentHelper getAllNM_ListParameters();
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.NM_ListParameters NM_ListParameters} entity using key fields.
-     * 
-     * @param langu
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.NM_ListParameters NM_ListParameters} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.NM_ListParametersByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    NM_ListParametersByKeyFluentHelper getNM_ListParametersByKey(final String langu);
-
-    /**
-     * Fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.NM_List NM_List} entity using key fields.
-     * 
-     * @param input_lang
-     *     
-     * @param id
-     *     
-     * @return
-     *     A fluent helper to fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.NM_List NM_List} entity using key fields. This fluent helper allows methods which modify the underlying query to be called before executing the query itself. To perform execution, call the {@link vdm.namespaces.inipdaidanearmissinfortuni.NM_ListByKeyFluentHelper#execute execute} method on the fluent helper object. 
-     */
-    @Nonnull
-    NM_ListByKeyFluentHelper getNM_ListByKey(final UUID id, final String input_lang);
 
 }

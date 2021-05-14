@@ -28,25 +28,25 @@ public class ChangeGravityGraphByKeyFluentHelper
     /**
      * Creates a fluent helper object that will fetch a single {@link vdm.namespaces.inipdaidanearmissinfortuni.ChangeGravityGraph ChangeGravityGraph} entity with the provided key field values. To perform execution, call the {@link #execute execute} method on the fluent helper object.
      * 
-     * @param aREA
+     * @param area
      *     
-     * @param gRAVITY
+     * @param gravity
      *     
      * @param servicePath
      *     Service path to be used to fetch a single {@code ChangeGravityGraph}
-     * @param aNNOEV
+     * @param annoev
      *     
-     * @param wHO
+     * @param who
      *     
      */
     public ChangeGravityGraphByKeyFluentHelper(
         @Nonnull
-        final String servicePath, final String gRAVITY, final String aREA, final String wHO, final String aNNOEV) {
+        final String servicePath, final String gravity, final String area, final String who, final String annoev) {
         super(servicePath);
-        this.key.put("GRAVITY", gRAVITY);
-        this.key.put("AREA", aREA);
-        this.key.put("WHO", wHO);
-        this.key.put("ANNOEV", aNNOEV);
+        this.key.put("gravity", gravity);
+        this.key.put("area", area);
+        this.key.put("who", who);
+        this.key.put("annoev", annoev);
     }
 
     @Override

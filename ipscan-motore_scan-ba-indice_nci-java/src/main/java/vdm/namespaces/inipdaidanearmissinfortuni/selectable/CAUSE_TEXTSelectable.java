@@ -17,28 +17,26 @@ import vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT;
  * 
  * <p>Available instances:
  * <ul>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#ID_NM ID_NM}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#IDNM IDNM}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#IDCAUSA IDCAUSA}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#SEGNALAZIONE SEGNALAZIONE}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#R_C_A1 R_C_A1}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#R_C_A2 R_C_A2}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#R_C_A3 R_C_A3}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#RCA1 RCA1}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#RCA2 RCA2}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#CREATED_AT CREATED_AT}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#CREATED_BY CREATED_BY}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#RCA3 RCA3}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#FIRSTCAUSE FIRSTCAUSE}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#AENAM AENAM}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#CRNAM CRNAM}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#AEDTM AEDTM}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#CRDAT CRDAT}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#DESCR DESCR}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#TICKETCMD TICKETCMD}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#TICKET_CMD TICKET_CMD}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#DELETED DELETED}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#SEGNTYPE SEGNTYPE}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#SEGN_TYPE SEGN_TYPE}</li>
  * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#CRITICAL CRITICAL}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#T_E_X_T_R_C_A1 T_E_X_T_R_C_A1}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#T_E_X_T_R_C_A2 T_E_X_T_R_C_A2}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#T_E_X_T_R_C_A3 T_E_X_T_R_C_A3}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#L_A_N_G_U_R_C_A1 L_A_N_G_U_R_C_A1}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#L_A_N_G_U_R_C_A2 L_A_N_G_U_R_C_A2}</li>
- * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#L_A_N_G_U_R_C_A3 L_A_N_G_U_R_C_A3}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#TEXT_RCA1 TEXT_RCA1}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#TEXT_RCA2 TEXT_RCA2}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#TEXT_RCA3 TEXT_RCA3}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#LANGU_RCA1 LANGU_RCA1}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#LANGU_RCA2 LANGU_RCA2}</li>
+ * <li>{@link vdm.namespaces.inipdaidanearmissinfortuni.CAUSE_TEXT#LANGU_RCA3 LANGU_RCA3}</li>
  * </ul>
  * 
  */

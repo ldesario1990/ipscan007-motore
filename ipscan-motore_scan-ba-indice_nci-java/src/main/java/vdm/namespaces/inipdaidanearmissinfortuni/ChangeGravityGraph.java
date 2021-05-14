@@ -86,73 +86,73 @@ public class ChangeGravityGraph
      */
     public final static ChangeGravityGraphField<String> CASEGRAVITY = new ChangeGravityGraphField<String>("CASE_GRAVITY");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>GRAVITY</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>gravity</b></p>
      * 
      * @return
-     *     The gRAVITY contained in this entity.
+     *     The gravity contained in this entity.
      */
     @Key
-    @SerializedName("GRAVITY")
-    @JsonProperty("GRAVITY")
+    @SerializedName("gravity")
+    @JsonProperty("gravity")
     @Nullable
-    @ODataField(odataName = "GRAVITY")
-    private String gRAVITY;
+    @ODataField(odataName = "gravity")
+    private String gravity;
     /**
-     * Use with available fluent helpers to apply the <b>GRAVITY</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>gravity</b> field to query operations.
      * 
      */
-    public final static ChangeGravityGraphField<String> GRAVITY = new ChangeGravityGraphField<String>("GRAVITY");
+    public final static ChangeGravityGraphField<String> GRAVITY = new ChangeGravityGraphField<String>("gravity");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>AREA</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>area</b></p>
      * 
      * @return
-     *     The aREA contained in this entity.
+     *     The area contained in this entity.
      */
     @Key
-    @SerializedName("AREA")
-    @JsonProperty("AREA")
+    @SerializedName("area")
+    @JsonProperty("area")
     @Nullable
-    @ODataField(odataName = "AREA")
-    private String aREA;
+    @ODataField(odataName = "area")
+    private String area;
     /**
-     * Use with available fluent helpers to apply the <b>AREA</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>area</b> field to query operations.
      * 
      */
-    public final static ChangeGravityGraphField<String> AREA = new ChangeGravityGraphField<String>("AREA");
+    public final static ChangeGravityGraphField<String> AREA = new ChangeGravityGraphField<String>("area");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>WHO</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>who</b></p>
      * 
      * @return
-     *     The wHO contained in this entity.
+     *     The who contained in this entity.
      */
     @Key
-    @SerializedName("WHO")
-    @JsonProperty("WHO")
+    @SerializedName("who")
+    @JsonProperty("who")
     @Nullable
-    @ODataField(odataName = "WHO")
-    private String wHO;
+    @ODataField(odataName = "who")
+    private String who;
     /**
-     * Use with available fluent helpers to apply the <b>WHO</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>who</b> field to query operations.
      * 
      */
-    public final static ChangeGravityGraphField<String> WHO = new ChangeGravityGraphField<String>("WHO");
+    public final static ChangeGravityGraphField<String> WHO = new ChangeGravityGraphField<String>("who");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>ANNOEV</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>annoev</b></p>
      * 
      * @return
-     *     The aNNOEV contained in this entity.
+     *     The annoev contained in this entity.
      */
     @Key
-    @SerializedName("ANNOEV")
-    @JsonProperty("ANNOEV")
+    @SerializedName("annoev")
+    @JsonProperty("annoev")
     @Nullable
-    @ODataField(odataName = "ANNOEV")
-    private String aNNOEV;
+    @ODataField(odataName = "annoev")
+    private String annoev;
     /**
-     * Use with available fluent helpers to apply the <b>ANNOEV</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>annoev</b> field to query operations.
      * 
      */
-    public final static ChangeGravityGraphField<String> ANNOEV = new ChangeGravityGraphField<String>("ANNOEV");
+    public final static ChangeGravityGraphField<String> ANNOEV = new ChangeGravityGraphField<String>("annoev");
 
     /**
      * {@inheritDoc}
@@ -178,55 +178,55 @@ public class ChangeGravityGraph
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>GRAVITY</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>gravity</b></p>
      * 
-     * @param gRAVITY
-     *     The gRAVITY to set.
+     * @param gravity
+     *     The gravity to set.
      */
-    public void setGRAVITY(
+    public void setGravity(
         @Nullable
-        final String gRAVITY) {
-        rememberChangedField("GRAVITY", this.gRAVITY);
-        this.gRAVITY = gRAVITY;
+        final String gravity) {
+        rememberChangedField("gravity", this.gravity);
+        this.gravity = gravity;
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>AREA</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>area</b></p>
      * 
-     * @param aREA
-     *     The aREA to set.
+     * @param area
+     *     The area to set.
      */
-    public void setAREA(
+    public void setArea(
         @Nullable
-        final String aREA) {
-        rememberChangedField("AREA", this.aREA);
-        this.aREA = aREA;
+        final String area) {
+        rememberChangedField("area", this.area);
+        this.area = area;
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>WHO</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>who</b></p>
      * 
-     * @param wHO
-     *     The wHO to set.
+     * @param who
+     *     The who to set.
      */
-    public void setWHO(
+    public void setWho(
         @Nullable
-        final String wHO) {
-        rememberChangedField("WHO", this.wHO);
-        this.wHO = wHO;
+        final String who) {
+        rememberChangedField("who", this.who);
+        this.who = who;
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>ANNOEV</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>annoev</b></p>
      * 
-     * @param aNNOEV
-     *     The aNNOEV to set.
+     * @param annoev
+     *     The annoev to set.
      */
-    public void setANNOEV(
+    public void setAnnoev(
         @Nullable
-        final String aNNOEV) {
-        rememberChangedField("ANNOEV", this.aNNOEV);
-        this.aNNOEV = aNNOEV;
+        final String annoev) {
+        rememberChangedField("annoev", this.annoev);
+        this.annoev = annoev;
     }
 
     @Override
@@ -238,10 +238,10 @@ public class ChangeGravityGraph
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
-        result.put("GRAVITY", getGRAVITY());
-        result.put("AREA", getAREA());
-        result.put("WHO", getWHO());
-        result.put("ANNOEV", getANNOEV());
+        result.put("gravity", getGravity());
+        result.put("area", getArea());
+        result.put("who", getWho());
+        result.put("annoev", getAnnoev());
         return result;
     }
 
@@ -250,10 +250,10 @@ public class ChangeGravityGraph
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
         values.put("CASE_GRAVITY", getCASE_GRAVITY());
-        values.put("GRAVITY", getGRAVITY());
-        values.put("AREA", getAREA());
-        values.put("WHO", getWHO());
-        values.put("ANNOEV", getANNOEV());
+        values.put("gravity", getGravity());
+        values.put("area", getArea());
+        values.put("who", getWho());
+        values.put("annoev", getAnnoev());
         return values;
     }
 
@@ -268,28 +268,28 @@ public class ChangeGravityGraph
                     setCASE_GRAVITY(((String) value));
                 }
             }
-            if (values.containsKey("GRAVITY")) {
-                final Object value = values.remove("GRAVITY");
-                if ((value == null)||(!value.equals(getGRAVITY()))) {
-                    setGRAVITY(((String) value));
+            if (values.containsKey("gravity")) {
+                final Object value = values.remove("gravity");
+                if ((value == null)||(!value.equals(getGravity()))) {
+                    setGravity(((String) value));
                 }
             }
-            if (values.containsKey("AREA")) {
-                final Object value = values.remove("AREA");
-                if ((value == null)||(!value.equals(getAREA()))) {
-                    setAREA(((String) value));
+            if (values.containsKey("area")) {
+                final Object value = values.remove("area");
+                if ((value == null)||(!value.equals(getArea()))) {
+                    setArea(((String) value));
                 }
             }
-            if (values.containsKey("WHO")) {
-                final Object value = values.remove("WHO");
-                if ((value == null)||(!value.equals(getWHO()))) {
-                    setWHO(((String) value));
+            if (values.containsKey("who")) {
+                final Object value = values.remove("who");
+                if ((value == null)||(!value.equals(getWho()))) {
+                    setWho(((String) value));
                 }
             }
-            if (values.containsKey("ANNOEV")) {
-                final Object value = values.remove("ANNOEV");
-                if ((value == null)||(!value.equals(getANNOEV()))) {
-                    setANNOEV(((String) value));
+            if (values.containsKey("annoev")) {
+                final Object value = values.remove("annoev");
+                if ((value == null)||(!value.equals(getAnnoev()))) {
+                    setAnnoev(((String) value));
                 }
             }
         }

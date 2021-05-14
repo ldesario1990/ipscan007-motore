@@ -189,21 +189,37 @@ public class INJ_List
      */
     public final static INJ_ListField<String> AREA = new INJ_ListField<String>("AREA");
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>ZONA</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>zona</b></p>
      * 
      * @return
-     *     The zONA contained in this entity.
+     *     The zona contained in this entity.
      */
-    @SerializedName("ZONA")
-    @JsonProperty("ZONA")
+    @SerializedName("zona")
+    @JsonProperty("zona")
     @Nullable
-    @ODataField(odataName = "ZONA")
-    private String zONA;
+    @ODataField(odataName = "zona")
+    private String zona;
     /**
-     * Use with available fluent helpers to apply the <b>ZONA</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>zona</b> field to query operations.
      * 
      */
-    public final static INJ_ListField<String> ZONA = new INJ_ListField<String>("ZONA");
+    public final static INJ_ListField<String> ZONA = new INJ_ListField<String>("zona");
+    /**
+     * Constraints: Not nullable, Maximum length: 6 <p>Original property name from the Odata EDM: <b>UNOP</b></p>
+     * 
+     * @return
+     *     The uNOP contained in this entity.
+     */
+    @SerializedName("UNOP")
+    @JsonProperty("UNOP")
+    @Nullable
+    @ODataField(odataName = "UNOP")
+    private String uNOP;
+    /**
+     * Use with available fluent helpers to apply the <b>UNOP</b> field to query operations.
+     * 
+     */
+    public final static INJ_ListField<String> UNOP = new INJ_ListField<String>("UNOP");
     /**
      * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>NOT_REC</b></p>
      * 
@@ -268,6 +284,22 @@ public class INJ_List
      * 
      */
     public final static INJ_ListField<String> REJINAIL = new INJ_ListField<String>("REJ_INAIL");
+    /**
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>CAUSE1</b></p>
+     * 
+     * @return
+     *     The cAUSE1 contained in this entity.
+     */
+    @SerializedName("CAUSE1")
+    @JsonProperty("CAUSE1")
+    @Nullable
+    @ODataField(odataName = "CAUSE1")
+    private String cAUSE1;
+    /**
+     * Use with available fluent helpers to apply the <b>CAUSE1</b> field to query operations.
+     * 
+     */
+    public final static INJ_ListField<String> C_A_U_S_E1 = new INJ_ListField<String>("CAUSE1");
     /**
      * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>REPINJ_STATUS</b></p>
      * 
@@ -675,16 +707,29 @@ public class INJ_List
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>ZONA</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>zona</b></p>
      * 
-     * @param zONA
-     *     The zONA to set.
+     * @param zona
+     *     The zona to set.
      */
-    public void setZONA(
+    public void setZona(
         @Nullable
-        final String zONA) {
-        rememberChangedField("ZONA", this.zONA);
-        this.zONA = zONA;
+        final String zona) {
+        rememberChangedField("zona", this.zona);
+        this.zona = zona;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 6 <p>Original property name from the Odata EDM: <b>UNOP</b></p>
+     * 
+     * @param uNOP
+     *     The uNOP to set.
+     */
+    public void setUNOP(
+        @Nullable
+        final String uNOP) {
+        rememberChangedField("UNOP", this.uNOP);
+        this.uNOP = uNOP;
     }
 
     /**
@@ -737,6 +782,19 @@ public class INJ_List
         final String rEJ_INAIL) {
         rememberChangedField("REJ_INAIL", this.rEJ_INAIL);
         this.rEJ_INAIL = rEJ_INAIL;
+    }
+
+    /**
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>CAUSE1</b></p>
+     * 
+     * @param cAUSE1
+     *     The cAUSE1 to set.
+     */
+    public void setCAUSE1(
+        @Nullable
+        final String cAUSE1) {
+        rememberChangedField("CAUSE1", this.cAUSE1);
+        this.cAUSE1 = cAUSE1;
     }
 
     /**
@@ -1010,11 +1068,13 @@ public class INJ_List
         values.put("GRAVITY", getGRAVITY());
         values.put("BUKRS", getBUKRS());
         values.put("AREA", getAREA());
-        values.put("ZONA", getZONA());
+        values.put("zona", getZona());
+        values.put("UNOP", getUNOP());
         values.put("NOT_REC", getNOT_REC());
         values.put("PRIMAPROGN", getPRIMAPROGN());
         values.put("DECLASS", getDECLASS());
         values.put("REJ_INAIL", getREJ_INAIL());
+        values.put("CAUSE1", getCAUSE1());
         values.put("REPINJ_STATUS", getREPINJ_STATUS());
         values.put("REPINJ_WHO", getREPINJ_WHO());
         values.put("REPINJ_GRAVITY", getREPINJ_GRAVITY());
@@ -1084,10 +1144,16 @@ public class INJ_List
                     setAREA(((String) value));
                 }
             }
-            if (values.containsKey("ZONA")) {
-                final Object value = values.remove("ZONA");
-                if ((value == null)||(!value.equals(getZONA()))) {
-                    setZONA(((String) value));
+            if (values.containsKey("zona")) {
+                final Object value = values.remove("zona");
+                if ((value == null)||(!value.equals(getZona()))) {
+                    setZona(((String) value));
+                }
+            }
+            if (values.containsKey("UNOP")) {
+                final Object value = values.remove("UNOP");
+                if ((value == null)||(!value.equals(getUNOP()))) {
+                    setUNOP(((String) value));
                 }
             }
             if (values.containsKey("NOT_REC")) {
@@ -1112,6 +1178,12 @@ public class INJ_List
                 final Object value = values.remove("REJ_INAIL");
                 if ((value == null)||(!value.equals(getREJ_INAIL()))) {
                     setREJ_INAIL(((String) value));
+                }
+            }
+            if (values.containsKey("CAUSE1")) {
+                final Object value = values.remove("CAUSE1");
+                if ((value == null)||(!value.equals(getCAUSE1()))) {
+                    setCAUSE1(((String) value));
                 }
             }
             if (values.containsKey("REPINJ_STATUS")) {

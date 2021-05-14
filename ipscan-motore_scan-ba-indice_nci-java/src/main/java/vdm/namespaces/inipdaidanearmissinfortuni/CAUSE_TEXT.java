@@ -8,7 +8,7 @@
 
 package vdm.namespaces.inipdaidanearmissinfortuni;
 
-import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -74,22 +74,22 @@ public class CAUSE_TEXT
     }
     ;
     /**
-     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idNm</b></p>
+     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idnm</b></p>
      * 
      * @return
-     *     The idNm contained in this entity.
+     *     The idnm contained in this entity.
      */
     @Key
-    @SerializedName("idNm")
-    @JsonProperty("idNm")
+    @SerializedName("idnm")
+    @JsonProperty("idnm")
     @Nullable
-    @ODataField(odataName = "idNm")
-    private UUID idNm;
+    @ODataField(odataName = "idnm")
+    private UUID idnm;
     /**
-     * Use with available fluent helpers to apply the <b>idNm</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>idnm</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<UUID> ID_NM = new CAUSE_TEXTField<UUID>("idNm");
+    public final static CAUSE_TEXTField<UUID> IDNM = new CAUSE_TEXTField<UUID>("idnm");
     /**
      * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idcausa</b></p>
      * 
@@ -108,331 +108,296 @@ public class CAUSE_TEXT
      */
     public final static CAUSE_TEXTField<UUID> IDCAUSA = new CAUSE_TEXTField<UUID>("idcausa");
     /**
-     * Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>SEGNALAZIONE</b></p>
+     * Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>segnalazione</b></p>
      * 
      * @return
-     *     The sEGNALAZIONE contained in this entity.
+     *     The segnalazione contained in this entity.
      */
-    @SerializedName("SEGNALAZIONE")
-    @JsonProperty("SEGNALAZIONE")
+    @SerializedName("segnalazione")
+    @JsonProperty("segnalazione")
     @Nullable
-    @ODataField(odataName = "SEGNALAZIONE")
-    private String sEGNALAZIONE;
+    @ODataField(odataName = "segnalazione")
+    private String segnalazione;
     /**
-     * Use with available fluent helpers to apply the <b>SEGNALAZIONE</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>segnalazione</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<String> SEGNALAZIONE = new CAUSE_TEXTField<String>("SEGNALAZIONE");
+    public final static CAUSE_TEXTField<String> SEGNALAZIONE = new CAUSE_TEXTField<String>("segnalazione");
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>RCA1</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>rca1</b></p>
      * 
      * @return
-     *     The rCA1 contained in this entity.
+     *     The rca1 contained in this entity.
      */
-    @SerializedName("RCA1")
-    @JsonProperty("RCA1")
+    @SerializedName("rca1")
+    @JsonProperty("rca1")
     @Nullable
-    @ODataField(odataName = "RCA1")
-    private String rCA1;
+    @ODataField(odataName = "rca1")
+    private String rca1;
     /**
-     * Use with available fluent helpers to apply the <b>RCA1</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>rca1</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<String> R_C_A1 = new CAUSE_TEXTField<String>("RCA1");
+    public final static CAUSE_TEXTField<String> RCA1 = new CAUSE_TEXTField<String>("rca1");
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>RCA2</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>rca2</b></p>
      * 
      * @return
-     *     The rCA2 contained in this entity.
+     *     The rca2 contained in this entity.
      */
-    @SerializedName("RCA2")
-    @JsonProperty("RCA2")
+    @SerializedName("rca2")
+    @JsonProperty("rca2")
     @Nullable
-    @ODataField(odataName = "RCA2")
-    private String rCA2;
+    @ODataField(odataName = "rca2")
+    private String rca2;
     /**
-     * Use with available fluent helpers to apply the <b>RCA2</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>rca2</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<String> R_C_A2 = new CAUSE_TEXTField<String>("RCA2");
+    public final static CAUSE_TEXTField<String> RCA2 = new CAUSE_TEXTField<String>("rca2");
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>RCA3</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
      * @return
-     *     The rCA3 contained in this entity.
+     *     The createdAt contained in this entity.
      */
-    @SerializedName("RCA3")
-    @JsonProperty("RCA3")
+    @SerializedName("createdAt")
+    @JsonProperty("createdAt")
     @Nullable
-    @ODataField(odataName = "RCA3")
-    private String rCA3;
+    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeSerializer.class)
+    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonZonedDateTimeDeserializer.class)
+    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeAdapter.class)
+    @ODataField(odataName = "createdAt", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.ZonedDateTimeCalendarConverter.class)
+    private ZonedDateTime createdAt;
     /**
-     * Use with available fluent helpers to apply the <b>RCA3</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>createdAt</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<String> R_C_A3 = new CAUSE_TEXTField<String>("RCA3");
+    public final static CAUSE_TEXTField<ZonedDateTime> CREATED_AT = new CAUSE_TEXTField<ZonedDateTime>("createdAt");
     /**
-     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>FIRSTCAUSE</b></p>
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>createdBy</b></p>
      * 
      * @return
-     *     The fIRSTCAUSE contained in this entity.
+     *     The createdBy contained in this entity.
      */
-    @SerializedName("FIRSTCAUSE")
-    @JsonProperty("FIRSTCAUSE")
+    @SerializedName("createdBy")
+    @JsonProperty("createdBy")
     @Nullable
-    @ODataField(odataName = "FIRSTCAUSE")
-    private String fIRSTCAUSE;
+    @ODataField(odataName = "createdBy")
+    private String createdBy;
     /**
-     * Use with available fluent helpers to apply the <b>FIRSTCAUSE</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>createdBy</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<String> FIRSTCAUSE = new CAUSE_TEXTField<String>("FIRSTCAUSE");
+    public final static CAUSE_TEXTField<String> CREATED_BY = new CAUSE_TEXTField<String>("createdBy");
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>AENAM</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>rca3</b></p>
      * 
      * @return
-     *     The aENAM contained in this entity.
+     *     The rca3 contained in this entity.
      */
-    @SerializedName("AENAM")
-    @JsonProperty("AENAM")
+    @SerializedName("rca3")
+    @JsonProperty("rca3")
     @Nullable
-    @ODataField(odataName = "AENAM")
-    private String aENAM;
+    @ODataField(odataName = "rca3")
+    private String rca3;
     /**
-     * Use with available fluent helpers to apply the <b>AENAM</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>rca3</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<String> AENAM = new CAUSE_TEXTField<String>("AENAM");
+    public final static CAUSE_TEXTField<String> RCA3 = new CAUSE_TEXTField<String>("rca3");
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>CRNAM</b></p>
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>firstcause</b></p>
      * 
      * @return
-     *     The cRNAM contained in this entity.
+     *     The firstcause contained in this entity.
      */
-    @SerializedName("CRNAM")
-    @JsonProperty("CRNAM")
+    @SerializedName("firstcause")
+    @JsonProperty("firstcause")
     @Nullable
-    @ODataField(odataName = "CRNAM")
-    private String cRNAM;
+    @ODataField(odataName = "firstcause")
+    private String firstcause;
     /**
-     * Use with available fluent helpers to apply the <b>CRNAM</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>firstcause</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<String> CRNAM = new CAUSE_TEXTField<String>("CRNAM");
+    public final static CAUSE_TEXTField<String> FIRSTCAUSE = new CAUSE_TEXTField<String>("firstcause");
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>AEDTM</b></p>
+     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>descr</b></p>
      * 
      * @return
-     *     The aEDTM contained in this entity.
+     *     The descr contained in this entity.
      */
-    @SerializedName("AEDTM")
-    @JsonProperty("AEDTM")
+    @SerializedName("descr")
+    @JsonProperty("descr")
     @Nullable
-    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeSerializer.class)
-    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeDeserializer.class)
-    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeAdapter.class)
-    @ODataField(odataName = "AEDTM", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeCalendarConverter.class)
-    private LocalDateTime aEDTM;
+    @ODataField(odataName = "descr")
+    private String descr;
     /**
-     * Use with available fluent helpers to apply the <b>AEDTM</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>descr</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<LocalDateTime> AEDTM = new CAUSE_TEXTField<LocalDateTime>("AEDTM");
+    public final static CAUSE_TEXTField<String> DESCR = new CAUSE_TEXTField<String>("descr");
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>CRDAT</b></p>
+     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>ticket_cmd</b></p>
      * 
      * @return
-     *     The cRDAT contained in this entity.
+     *     The ticket_cmd contained in this entity.
      */
-    @SerializedName("CRDAT")
-    @JsonProperty("CRDAT")
+    @SerializedName("ticket_cmd")
+    @JsonProperty("ticket_cmd")
     @Nullable
-    @JsonSerialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeSerializer.class)
-    @JsonDeserialize(using = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.JacksonLocalDateTimeDeserializer.class)
-    @JsonAdapter(com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeAdapter.class)
-    @ODataField(odataName = "CRDAT", converter = com.sap.cloud.sdk.s4hana.datamodel.odata.adapter.LocalDateTimeCalendarConverter.class)
-    private LocalDateTime cRDAT;
+    @ODataField(odataName = "ticket_cmd")
+    private String ticket_cmd;
     /**
-     * Use with available fluent helpers to apply the <b>CRDAT</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>ticket_cmd</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<LocalDateTime> CRDAT = new CAUSE_TEXTField<LocalDateTime>("CRDAT");
+    public final static CAUSE_TEXTField<String> TICKET_CMD = new CAUSE_TEXTField<String>("ticket_cmd");
     /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>DESCR</b></p>
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>deleted</b></p>
      * 
      * @return
-     *     The dESCR contained in this entity.
+     *     The deleted contained in this entity.
      */
-    @SerializedName("DESCR")
-    @JsonProperty("DESCR")
+    @SerializedName("deleted")
+    @JsonProperty("deleted")
     @Nullable
-    @ODataField(odataName = "DESCR")
-    private String dESCR;
+    @ODataField(odataName = "deleted")
+    private String deleted;
     /**
-     * Use with available fluent helpers to apply the <b>DESCR</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>deleted</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<String> DESCR = new CAUSE_TEXTField<String>("DESCR");
+    public final static CAUSE_TEXTField<String> DELETED = new CAUSE_TEXTField<String>("deleted");
     /**
-     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>TICKET_CMD</b></p>
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>segn_type</b></p>
      * 
      * @return
-     *     The tICKET_CMD contained in this entity.
+     *     The segn_type contained in this entity.
      */
-    @SerializedName("TICKET_CMD")
-    @JsonProperty("TICKET_CMD")
+    @SerializedName("segn_type")
+    @JsonProperty("segn_type")
     @Nullable
-    @ODataField(odataName = "TICKET_CMD")
-    private String tICKET_CMD;
+    @ODataField(odataName = "segn_type")
+    private String segn_type;
     /**
-     * Use with available fluent helpers to apply the <b>TICKET_CMD</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>segn_type</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<String> TICKETCMD = new CAUSE_TEXTField<String>("TICKET_CMD");
+    public final static CAUSE_TEXTField<String> SEGN_TYPE = new CAUSE_TEXTField<String>("segn_type");
     /**
-     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>DELETED</b></p>
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>critical</b></p>
      * 
      * @return
-     *     The dELETED contained in this entity.
+     *     The critical contained in this entity.
      */
-    @SerializedName("DELETED")
-    @JsonProperty("DELETED")
+    @SerializedName("critical")
+    @JsonProperty("critical")
     @Nullable
-    @ODataField(odataName = "DELETED")
-    private String dELETED;
+    @ODataField(odataName = "critical")
+    private String critical;
     /**
-     * Use with available fluent helpers to apply the <b>DELETED</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>critical</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<String> DELETED = new CAUSE_TEXTField<String>("DELETED");
+    public final static CAUSE_TEXTField<String> CRITICAL = new CAUSE_TEXTField<String>("critical");
     /**
-     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>SEGN_TYPE</b></p>
+     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>text_rca1</b></p>
      * 
      * @return
-     *     The sEGN_TYPE contained in this entity.
+     *     The text_rca1 contained in this entity.
      */
-    @SerializedName("SEGN_TYPE")
-    @JsonProperty("SEGN_TYPE")
+    @SerializedName("text_rca1")
+    @JsonProperty("text_rca1")
     @Nullable
-    @ODataField(odataName = "SEGN_TYPE")
-    private String sEGN_TYPE;
+    @ODataField(odataName = "text_rca1")
+    private String text_rca1;
     /**
-     * Use with available fluent helpers to apply the <b>SEGN_TYPE</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>text_rca1</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<String> SEGNTYPE = new CAUSE_TEXTField<String>("SEGN_TYPE");
+    public final static CAUSE_TEXTField<String> TEXT_RCA1 = new CAUSE_TEXTField<String>("text_rca1");
     /**
-     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>CRITICAL</b></p>
+     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>text_rca2</b></p>
      * 
      * @return
-     *     The cRITICAL contained in this entity.
+     *     The text_rca2 contained in this entity.
      */
-    @SerializedName("CRITICAL")
-    @JsonProperty("CRITICAL")
+    @SerializedName("text_rca2")
+    @JsonProperty("text_rca2")
     @Nullable
-    @ODataField(odataName = "CRITICAL")
-    private String cRITICAL;
+    @ODataField(odataName = "text_rca2")
+    private String text_rca2;
     /**
-     * Use with available fluent helpers to apply the <b>CRITICAL</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>text_rca2</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<String> CRITICAL = new CAUSE_TEXTField<String>("CRITICAL");
+    public final static CAUSE_TEXTField<String> TEXT_RCA2 = new CAUSE_TEXTField<String>("text_rca2");
     /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>TEXT_RCA1</b></p>
+     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>text_rca3</b></p>
      * 
      * @return
-     *     The tEXT_RCA1 contained in this entity.
+     *     The text_rca3 contained in this entity.
      */
-    @SerializedName("TEXT_RCA1")
-    @JsonProperty("TEXT_RCA1")
+    @SerializedName("text_rca3")
+    @JsonProperty("text_rca3")
     @Nullable
-    @ODataField(odataName = "TEXT_RCA1")
-    private String tEXT_RCA1;
+    @ODataField(odataName = "text_rca3")
+    private String text_rca3;
     /**
-     * Use with available fluent helpers to apply the <b>TEXT_RCA1</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>text_rca3</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<String> T_E_X_T_R_C_A1 = new CAUSE_TEXTField<String>("TEXT_RCA1");
+    public final static CAUSE_TEXTField<String> TEXT_RCA3 = new CAUSE_TEXTField<String>("text_rca3");
     /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>TEXT_RCA2</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>langu_rca1</b></p>
      * 
      * @return
-     *     The tEXT_RCA2 contained in this entity.
+     *     The langu_rca1 contained in this entity.
      */
-    @SerializedName("TEXT_RCA2")
-    @JsonProperty("TEXT_RCA2")
+    @SerializedName("langu_rca1")
+    @JsonProperty("langu_rca1")
     @Nullable
-    @ODataField(odataName = "TEXT_RCA2")
-    private String tEXT_RCA2;
+    @ODataField(odataName = "langu_rca1")
+    private String langu_rca1;
     /**
-     * Use with available fluent helpers to apply the <b>TEXT_RCA2</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>langu_rca1</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<String> T_E_X_T_R_C_A2 = new CAUSE_TEXTField<String>("TEXT_RCA2");
+    public final static CAUSE_TEXTField<String> LANGU_RCA1 = new CAUSE_TEXTField<String>("langu_rca1");
     /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>TEXT_RCA3</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>langu_rca2</b></p>
      * 
      * @return
-     *     The tEXT_RCA3 contained in this entity.
+     *     The langu_rca2 contained in this entity.
      */
-    @SerializedName("TEXT_RCA3")
-    @JsonProperty("TEXT_RCA3")
+    @SerializedName("langu_rca2")
+    @JsonProperty("langu_rca2")
     @Nullable
-    @ODataField(odataName = "TEXT_RCA3")
-    private String tEXT_RCA3;
+    @ODataField(odataName = "langu_rca2")
+    private String langu_rca2;
     /**
-     * Use with available fluent helpers to apply the <b>TEXT_RCA3</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>langu_rca2</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<String> T_E_X_T_R_C_A3 = new CAUSE_TEXTField<String>("TEXT_RCA3");
+    public final static CAUSE_TEXTField<String> LANGU_RCA2 = new CAUSE_TEXTField<String>("langu_rca2");
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>LANGU_RCA1</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>langu_rca3</b></p>
      * 
      * @return
-     *     The lANGU_RCA1 contained in this entity.
+     *     The langu_rca3 contained in this entity.
      */
-    @SerializedName("LANGU_RCA1")
-    @JsonProperty("LANGU_RCA1")
+    @SerializedName("langu_rca3")
+    @JsonProperty("langu_rca3")
     @Nullable
-    @ODataField(odataName = "LANGU_RCA1")
-    private String lANGU_RCA1;
+    @ODataField(odataName = "langu_rca3")
+    private String langu_rca3;
     /**
-     * Use with available fluent helpers to apply the <b>LANGU_RCA1</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>langu_rca3</b> field to query operations.
      * 
      */
-    public final static CAUSE_TEXTField<String> L_A_N_G_U_R_C_A1 = new CAUSE_TEXTField<String>("LANGU_RCA1");
-    /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>LANGU_RCA2</b></p>
-     * 
-     * @return
-     *     The lANGU_RCA2 contained in this entity.
-     */
-    @SerializedName("LANGU_RCA2")
-    @JsonProperty("LANGU_RCA2")
-    @Nullable
-    @ODataField(odataName = "LANGU_RCA2")
-    private String lANGU_RCA2;
-    /**
-     * Use with available fluent helpers to apply the <b>LANGU_RCA2</b> field to query operations.
-     * 
-     */
-    public final static CAUSE_TEXTField<String> L_A_N_G_U_R_C_A2 = new CAUSE_TEXTField<String>("LANGU_RCA2");
-    /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>LANGU_RCA3</b></p>
-     * 
-     * @return
-     *     The lANGU_RCA3 contained in this entity.
-     */
-    @SerializedName("LANGU_RCA3")
-    @JsonProperty("LANGU_RCA3")
-    @Nullable
-    @ODataField(odataName = "LANGU_RCA3")
-    private String lANGU_RCA3;
-    /**
-     * Use with available fluent helpers to apply the <b>LANGU_RCA3</b> field to query operations.
-     * 
-     */
-    public final static CAUSE_TEXTField<String> L_A_N_G_U_R_C_A3 = new CAUSE_TEXTField<String>("LANGU_RCA3");
+    public final static CAUSE_TEXTField<String> LANGU_RCA3 = new CAUSE_TEXTField<String>("langu_rca3");
 
     /**
      * {@inheritDoc}
@@ -445,16 +410,16 @@ public class CAUSE_TEXT
     }
 
     /**
-     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idNm</b></p>
+     * (Key Field) Constraints: Not nullable<p>Original property name from the Odata EDM: <b>idnm</b></p>
      * 
-     * @param idNm
-     *     The idNm to set.
+     * @param idnm
+     *     The idnm to set.
      */
-    public void setIdNm(
+    public void setIdnm(
         @Nullable
-        final UUID idNm) {
-        rememberChangedField("idNm", this.idNm);
-        this.idNm = idNm;
+        final UUID idnm) {
+        rememberChangedField("idnm", this.idnm);
+        this.idnm = idnm;
     }
 
     /**
@@ -471,263 +436,237 @@ public class CAUSE_TEXT
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>SEGNALAZIONE</b></p>
+     * Constraints: Not nullable, Maximum length: 11 <p>Original property name from the Odata EDM: <b>segnalazione</b></p>
      * 
-     * @param sEGNALAZIONE
-     *     The sEGNALAZIONE to set.
+     * @param segnalazione
+     *     The segnalazione to set.
      */
-    public void setSEGNALAZIONE(
+    public void setSegnalazione(
         @Nullable
-        final String sEGNALAZIONE) {
-        rememberChangedField("SEGNALAZIONE", this.sEGNALAZIONE);
-        this.sEGNALAZIONE = sEGNALAZIONE;
+        final String segnalazione) {
+        rememberChangedField("segnalazione", this.segnalazione);
+        this.segnalazione = segnalazione;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>RCA1</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>rca1</b></p>
      * 
-     * @param rCA1
-     *     The rCA1 to set.
+     * @param rca1
+     *     The rca1 to set.
      */
-    public void setRCA1(
+    public void setRca1(
         @Nullable
-        final String rCA1) {
-        rememberChangedField("RCA1", this.rCA1);
-        this.rCA1 = rCA1;
+        final String rca1) {
+        rememberChangedField("rca1", this.rca1);
+        this.rca1 = rca1;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>RCA2</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>rca2</b></p>
      * 
-     * @param rCA2
-     *     The rCA2 to set.
+     * @param rca2
+     *     The rca2 to set.
      */
-    public void setRCA2(
+    public void setRca2(
         @Nullable
-        final String rCA2) {
-        rememberChangedField("RCA2", this.rCA2);
-        this.rCA2 = rCA2;
+        final String rca2) {
+        rememberChangedField("rca2", this.rca2);
+        this.rca2 = rca2;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>RCA3</b></p>
+     * Constraints: Not nullable, Precision: 7 <p>Original property name from the Odata EDM: <b>createdAt</b></p>
      * 
-     * @param rCA3
-     *     The rCA3 to set.
+     * @param createdAt
+     *     The createdAt to set.
      */
-    public void setRCA3(
+    public void setCreatedAt(
         @Nullable
-        final String rCA3) {
-        rememberChangedField("RCA3", this.rCA3);
-        this.rCA3 = rCA3;
+        final ZonedDateTime createdAt) {
+        rememberChangedField("createdAt", this.createdAt);
+        this.createdAt = createdAt;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>FIRSTCAUSE</b></p>
+     * Constraints: Not nullable, Maximum length: 255 <p>Original property name from the Odata EDM: <b>createdBy</b></p>
      * 
-     * @param fIRSTCAUSE
-     *     The fIRSTCAUSE to set.
+     * @param createdBy
+     *     The createdBy to set.
      */
-    public void setFIRSTCAUSE(
+    public void setCreatedBy(
         @Nullable
-        final String fIRSTCAUSE) {
-        rememberChangedField("FIRSTCAUSE", this.fIRSTCAUSE);
-        this.fIRSTCAUSE = fIRSTCAUSE;
+        final String createdBy) {
+        rememberChangedField("createdBy", this.createdBy);
+        this.createdBy = createdBy;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>AENAM</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>rca3</b></p>
      * 
-     * @param aENAM
-     *     The aENAM to set.
+     * @param rca3
+     *     The rca3 to set.
      */
-    public void setAENAM(
+    public void setRca3(
         @Nullable
-        final String aENAM) {
-        rememberChangedField("AENAM", this.aENAM);
-        this.aENAM = aENAM;
+        final String rca3) {
+        rememberChangedField("rca3", this.rca3);
+        this.rca3 = rca3;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>CRNAM</b></p>
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>firstcause</b></p>
      * 
-     * @param cRNAM
-     *     The cRNAM to set.
+     * @param firstcause
+     *     The firstcause to set.
      */
-    public void setCRNAM(
+    public void setFirstcause(
         @Nullable
-        final String cRNAM) {
-        rememberChangedField("CRNAM", this.cRNAM);
-        this.cRNAM = cRNAM;
+        final String firstcause) {
+        rememberChangedField("firstcause", this.firstcause);
+        this.firstcause = firstcause;
     }
 
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>AEDTM</b></p>
+     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>descr</b></p>
      * 
-     * @param aEDTM
-     *     The aEDTM to set.
+     * @param descr
+     *     The descr to set.
      */
-    public void setAEDTM(
+    public void setDescr(
         @Nullable
-        final LocalDateTime aEDTM) {
-        rememberChangedField("AEDTM", this.aEDTM);
-        this.aEDTM = aEDTM;
+        final String descr) {
+        rememberChangedField("descr", this.descr);
+        this.descr = descr;
     }
 
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>CRDAT</b></p>
+     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>ticket_cmd</b></p>
      * 
-     * @param cRDAT
-     *     The cRDAT to set.
+     * @param ticket_cmd
+     *     The ticket_cmd to set.
      */
-    public void setCRDAT(
+    public void setTicket_cmd(
         @Nullable
-        final LocalDateTime cRDAT) {
-        rememberChangedField("CRDAT", this.cRDAT);
-        this.cRDAT = cRDAT;
+        final String ticket_cmd) {
+        rememberChangedField("ticket_cmd", this.ticket_cmd);
+        this.ticket_cmd = ticket_cmd;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>DESCR</b></p>
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>deleted</b></p>
      * 
-     * @param dESCR
-     *     The dESCR to set.
+     * @param deleted
+     *     The deleted to set.
      */
-    public void setDESCR(
+    public void setDeleted(
         @Nullable
-        final String dESCR) {
-        rememberChangedField("DESCR", this.dESCR);
-        this.dESCR = dESCR;
+        final String deleted) {
+        rememberChangedField("deleted", this.deleted);
+        this.deleted = deleted;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>TICKET_CMD</b></p>
+     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>segn_type</b></p>
      * 
-     * @param tICKET_CMD
-     *     The tICKET_CMD to set.
+     * @param segn_type
+     *     The segn_type to set.
      */
-    public void setTICKET_CMD(
+    public void setSegn_type(
         @Nullable
-        final String tICKET_CMD) {
-        rememberChangedField("TICKET_CMD", this.tICKET_CMD);
-        this.tICKET_CMD = tICKET_CMD;
+        final String segn_type) {
+        rememberChangedField("segn_type", this.segn_type);
+        this.segn_type = segn_type;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>DELETED</b></p>
+     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>critical</b></p>
      * 
-     * @param dELETED
-     *     The dELETED to set.
+     * @param critical
+     *     The critical to set.
      */
-    public void setDELETED(
+    public void setCritical(
         @Nullable
-        final String dELETED) {
-        rememberChangedField("DELETED", this.dELETED);
-        this.dELETED = dELETED;
+        final String critical) {
+        rememberChangedField("critical", this.critical);
+        this.critical = critical;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 2 <p>Original property name from the Odata EDM: <b>SEGN_TYPE</b></p>
+     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>text_rca1</b></p>
      * 
-     * @param sEGN_TYPE
-     *     The sEGN_TYPE to set.
+     * @param text_rca1
+     *     The text_rca1 to set.
      */
-    public void setSEGN_TYPE(
+    public void setText_rca1(
         @Nullable
-        final String sEGN_TYPE) {
-        rememberChangedField("SEGN_TYPE", this.sEGN_TYPE);
-        this.sEGN_TYPE = sEGN_TYPE;
+        final String text_rca1) {
+        rememberChangedField("text_rca1", this.text_rca1);
+        this.text_rca1 = text_rca1;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>CRITICAL</b></p>
+     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>text_rca2</b></p>
      * 
-     * @param cRITICAL
-     *     The cRITICAL to set.
+     * @param text_rca2
+     *     The text_rca2 to set.
      */
-    public void setCRITICAL(
+    public void setText_rca2(
         @Nullable
-        final String cRITICAL) {
-        rememberChangedField("CRITICAL", this.cRITICAL);
-        this.cRITICAL = cRITICAL;
+        final String text_rca2) {
+        rememberChangedField("text_rca2", this.text_rca2);
+        this.text_rca2 = text_rca2;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>TEXT_RCA1</b></p>
+     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>text_rca3</b></p>
      * 
-     * @param tEXT_RCA1
-     *     The tEXT_RCA1 to set.
+     * @param text_rca3
+     *     The text_rca3 to set.
      */
-    public void setTEXT_RCA1(
+    public void setText_rca3(
         @Nullable
-        final String tEXT_RCA1) {
-        rememberChangedField("TEXT_RCA1", this.tEXT_RCA1);
-        this.tEXT_RCA1 = tEXT_RCA1;
+        final String text_rca3) {
+        rememberChangedField("text_rca3", this.text_rca3);
+        this.text_rca3 = text_rca3;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>TEXT_RCA2</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>langu_rca1</b></p>
      * 
-     * @param tEXT_RCA2
-     *     The tEXT_RCA2 to set.
+     * @param langu_rca1
+     *     The langu_rca1 to set.
      */
-    public void setTEXT_RCA2(
+    public void setLangu_rca1(
         @Nullable
-        final String tEXT_RCA2) {
-        rememberChangedField("TEXT_RCA2", this.tEXT_RCA2);
-        this.tEXT_RCA2 = tEXT_RCA2;
+        final String langu_rca1) {
+        rememberChangedField("langu_rca1", this.langu_rca1);
+        this.langu_rca1 = langu_rca1;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 1000 <p>Original property name from the Odata EDM: <b>TEXT_RCA3</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>langu_rca2</b></p>
      * 
-     * @param tEXT_RCA3
-     *     The tEXT_RCA3 to set.
+     * @param langu_rca2
+     *     The langu_rca2 to set.
      */
-    public void setTEXT_RCA3(
+    public void setLangu_rca2(
         @Nullable
-        final String tEXT_RCA3) {
-        rememberChangedField("TEXT_RCA3", this.tEXT_RCA3);
-        this.tEXT_RCA3 = tEXT_RCA3;
+        final String langu_rca2) {
+        rememberChangedField("langu_rca2", this.langu_rca2);
+        this.langu_rca2 = langu_rca2;
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>LANGU_RCA1</b></p>
+     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>langu_rca3</b></p>
      * 
-     * @param lANGU_RCA1
-     *     The lANGU_RCA1 to set.
+     * @param langu_rca3
+     *     The langu_rca3 to set.
      */
-    public void setLANGU_RCA1(
+    public void setLangu_rca3(
         @Nullable
-        final String lANGU_RCA1) {
-        rememberChangedField("LANGU_RCA1", this.lANGU_RCA1);
-        this.lANGU_RCA1 = lANGU_RCA1;
-    }
-
-    /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>LANGU_RCA2</b></p>
-     * 
-     * @param lANGU_RCA2
-     *     The lANGU_RCA2 to set.
-     */
-    public void setLANGU_RCA2(
-        @Nullable
-        final String lANGU_RCA2) {
-        rememberChangedField("LANGU_RCA2", this.lANGU_RCA2);
-        this.lANGU_RCA2 = lANGU_RCA2;
-    }
-
-    /**
-     * Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>LANGU_RCA3</b></p>
-     * 
-     * @param lANGU_RCA3
-     *     The lANGU_RCA3 to set.
-     */
-    public void setLANGU_RCA3(
-        @Nullable
-        final String lANGU_RCA3) {
-        rememberChangedField("LANGU_RCA3", this.lANGU_RCA3);
-        this.lANGU_RCA3 = lANGU_RCA3;
+        final String langu_rca3) {
+        rememberChangedField("langu_rca3", this.langu_rca3);
+        this.langu_rca3 = langu_rca3;
     }
 
     @Override
@@ -739,7 +678,7 @@ public class CAUSE_TEXT
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
-        result.put("idNm", getIdNm());
+        result.put("idnm", getIdnm());
         result.put("idcausa", getIdcausa());
         return result;
     }
@@ -748,28 +687,26 @@ public class CAUSE_TEXT
     @Override
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
-        values.put("idNm", getIdNm());
+        values.put("idnm", getIdnm());
         values.put("idcausa", getIdcausa());
-        values.put("SEGNALAZIONE", getSEGNALAZIONE());
-        values.put("RCA1", getRCA1());
-        values.put("RCA2", getRCA2());
-        values.put("RCA3", getRCA3());
-        values.put("FIRSTCAUSE", getFIRSTCAUSE());
-        values.put("AENAM", getAENAM());
-        values.put("CRNAM", getCRNAM());
-        values.put("AEDTM", getAEDTM());
-        values.put("CRDAT", getCRDAT());
-        values.put("DESCR", getDESCR());
-        values.put("TICKET_CMD", getTICKET_CMD());
-        values.put("DELETED", getDELETED());
-        values.put("SEGN_TYPE", getSEGN_TYPE());
-        values.put("CRITICAL", getCRITICAL());
-        values.put("TEXT_RCA1", getTEXT_RCA1());
-        values.put("TEXT_RCA2", getTEXT_RCA2());
-        values.put("TEXT_RCA3", getTEXT_RCA3());
-        values.put("LANGU_RCA1", getLANGU_RCA1());
-        values.put("LANGU_RCA2", getLANGU_RCA2());
-        values.put("LANGU_RCA3", getLANGU_RCA3());
+        values.put("segnalazione", getSegnalazione());
+        values.put("rca1", getRca1());
+        values.put("rca2", getRca2());
+        values.put("createdAt", getCreatedAt());
+        values.put("createdBy", getCreatedBy());
+        values.put("rca3", getRca3());
+        values.put("firstcause", getFirstcause());
+        values.put("descr", getDescr());
+        values.put("ticket_cmd", getTicket_cmd());
+        values.put("deleted", getDeleted());
+        values.put("segn_type", getSegn_type());
+        values.put("critical", getCritical());
+        values.put("text_rca1", getText_rca1());
+        values.put("text_rca2", getText_rca2());
+        values.put("text_rca3", getText_rca3());
+        values.put("langu_rca1", getLangu_rca1());
+        values.put("langu_rca2", getLangu_rca2());
+        values.put("langu_rca3", getLangu_rca3());
         return values;
     }
 
@@ -778,10 +715,10 @@ public class CAUSE_TEXT
         final Map<String, Object> values = Maps.newHashMap(inputValues);
         // simple properties
         {
-            if (values.containsKey("idNm")) {
-                final Object value = values.remove("idNm");
-                if ((value == null)||(!value.equals(getIdNm()))) {
-                    setIdNm(((UUID) value));
+            if (values.containsKey("idnm")) {
+                final Object value = values.remove("idnm");
+                if ((value == null)||(!value.equals(getIdnm()))) {
+                    setIdnm(((UUID) value));
                 }
             }
             if (values.containsKey("idcausa")) {
@@ -790,124 +727,112 @@ public class CAUSE_TEXT
                     setIdcausa(((UUID) value));
                 }
             }
-            if (values.containsKey("SEGNALAZIONE")) {
-                final Object value = values.remove("SEGNALAZIONE");
-                if ((value == null)||(!value.equals(getSEGNALAZIONE()))) {
-                    setSEGNALAZIONE(((String) value));
+            if (values.containsKey("segnalazione")) {
+                final Object value = values.remove("segnalazione");
+                if ((value == null)||(!value.equals(getSegnalazione()))) {
+                    setSegnalazione(((String) value));
                 }
             }
-            if (values.containsKey("RCA1")) {
-                final Object value = values.remove("RCA1");
-                if ((value == null)||(!value.equals(getRCA1()))) {
-                    setRCA1(((String) value));
+            if (values.containsKey("rca1")) {
+                final Object value = values.remove("rca1");
+                if ((value == null)||(!value.equals(getRca1()))) {
+                    setRca1(((String) value));
                 }
             }
-            if (values.containsKey("RCA2")) {
-                final Object value = values.remove("RCA2");
-                if ((value == null)||(!value.equals(getRCA2()))) {
-                    setRCA2(((String) value));
+            if (values.containsKey("rca2")) {
+                final Object value = values.remove("rca2");
+                if ((value == null)||(!value.equals(getRca2()))) {
+                    setRca2(((String) value));
                 }
             }
-            if (values.containsKey("RCA3")) {
-                final Object value = values.remove("RCA3");
-                if ((value == null)||(!value.equals(getRCA3()))) {
-                    setRCA3(((String) value));
+            if (values.containsKey("createdAt")) {
+                final Object value = values.remove("createdAt");
+                if ((value == null)||(!value.equals(getCreatedAt()))) {
+                    setCreatedAt(((ZonedDateTime) value));
                 }
             }
-            if (values.containsKey("FIRSTCAUSE")) {
-                final Object value = values.remove("FIRSTCAUSE");
-                if ((value == null)||(!value.equals(getFIRSTCAUSE()))) {
-                    setFIRSTCAUSE(((String) value));
+            if (values.containsKey("createdBy")) {
+                final Object value = values.remove("createdBy");
+                if ((value == null)||(!value.equals(getCreatedBy()))) {
+                    setCreatedBy(((String) value));
                 }
             }
-            if (values.containsKey("AENAM")) {
-                final Object value = values.remove("AENAM");
-                if ((value == null)||(!value.equals(getAENAM()))) {
-                    setAENAM(((String) value));
+            if (values.containsKey("rca3")) {
+                final Object value = values.remove("rca3");
+                if ((value == null)||(!value.equals(getRca3()))) {
+                    setRca3(((String) value));
                 }
             }
-            if (values.containsKey("CRNAM")) {
-                final Object value = values.remove("CRNAM");
-                if ((value == null)||(!value.equals(getCRNAM()))) {
-                    setCRNAM(((String) value));
+            if (values.containsKey("firstcause")) {
+                final Object value = values.remove("firstcause");
+                if ((value == null)||(!value.equals(getFirstcause()))) {
+                    setFirstcause(((String) value));
                 }
             }
-            if (values.containsKey("AEDTM")) {
-                final Object value = values.remove("AEDTM");
-                if ((value == null)||(!value.equals(getAEDTM()))) {
-                    setAEDTM(((LocalDateTime) value));
+            if (values.containsKey("descr")) {
+                final Object value = values.remove("descr");
+                if ((value == null)||(!value.equals(getDescr()))) {
+                    setDescr(((String) value));
                 }
             }
-            if (values.containsKey("CRDAT")) {
-                final Object value = values.remove("CRDAT");
-                if ((value == null)||(!value.equals(getCRDAT()))) {
-                    setCRDAT(((LocalDateTime) value));
+            if (values.containsKey("ticket_cmd")) {
+                final Object value = values.remove("ticket_cmd");
+                if ((value == null)||(!value.equals(getTicket_cmd()))) {
+                    setTicket_cmd(((String) value));
                 }
             }
-            if (values.containsKey("DESCR")) {
-                final Object value = values.remove("DESCR");
-                if ((value == null)||(!value.equals(getDESCR()))) {
-                    setDESCR(((String) value));
+            if (values.containsKey("deleted")) {
+                final Object value = values.remove("deleted");
+                if ((value == null)||(!value.equals(getDeleted()))) {
+                    setDeleted(((String) value));
                 }
             }
-            if (values.containsKey("TICKET_CMD")) {
-                final Object value = values.remove("TICKET_CMD");
-                if ((value == null)||(!value.equals(getTICKET_CMD()))) {
-                    setTICKET_CMD(((String) value));
+            if (values.containsKey("segn_type")) {
+                final Object value = values.remove("segn_type");
+                if ((value == null)||(!value.equals(getSegn_type()))) {
+                    setSegn_type(((String) value));
                 }
             }
-            if (values.containsKey("DELETED")) {
-                final Object value = values.remove("DELETED");
-                if ((value == null)||(!value.equals(getDELETED()))) {
-                    setDELETED(((String) value));
+            if (values.containsKey("critical")) {
+                final Object value = values.remove("critical");
+                if ((value == null)||(!value.equals(getCritical()))) {
+                    setCritical(((String) value));
                 }
             }
-            if (values.containsKey("SEGN_TYPE")) {
-                final Object value = values.remove("SEGN_TYPE");
-                if ((value == null)||(!value.equals(getSEGN_TYPE()))) {
-                    setSEGN_TYPE(((String) value));
+            if (values.containsKey("text_rca1")) {
+                final Object value = values.remove("text_rca1");
+                if ((value == null)||(!value.equals(getText_rca1()))) {
+                    setText_rca1(((String) value));
                 }
             }
-            if (values.containsKey("CRITICAL")) {
-                final Object value = values.remove("CRITICAL");
-                if ((value == null)||(!value.equals(getCRITICAL()))) {
-                    setCRITICAL(((String) value));
+            if (values.containsKey("text_rca2")) {
+                final Object value = values.remove("text_rca2");
+                if ((value == null)||(!value.equals(getText_rca2()))) {
+                    setText_rca2(((String) value));
                 }
             }
-            if (values.containsKey("TEXT_RCA1")) {
-                final Object value = values.remove("TEXT_RCA1");
-                if ((value == null)||(!value.equals(getTEXT_RCA1()))) {
-                    setTEXT_RCA1(((String) value));
+            if (values.containsKey("text_rca3")) {
+                final Object value = values.remove("text_rca3");
+                if ((value == null)||(!value.equals(getText_rca3()))) {
+                    setText_rca3(((String) value));
                 }
             }
-            if (values.containsKey("TEXT_RCA2")) {
-                final Object value = values.remove("TEXT_RCA2");
-                if ((value == null)||(!value.equals(getTEXT_RCA2()))) {
-                    setTEXT_RCA2(((String) value));
+            if (values.containsKey("langu_rca1")) {
+                final Object value = values.remove("langu_rca1");
+                if ((value == null)||(!value.equals(getLangu_rca1()))) {
+                    setLangu_rca1(((String) value));
                 }
             }
-            if (values.containsKey("TEXT_RCA3")) {
-                final Object value = values.remove("TEXT_RCA3");
-                if ((value == null)||(!value.equals(getTEXT_RCA3()))) {
-                    setTEXT_RCA3(((String) value));
+            if (values.containsKey("langu_rca2")) {
+                final Object value = values.remove("langu_rca2");
+                if ((value == null)||(!value.equals(getLangu_rca2()))) {
+                    setLangu_rca2(((String) value));
                 }
             }
-            if (values.containsKey("LANGU_RCA1")) {
-                final Object value = values.remove("LANGU_RCA1");
-                if ((value == null)||(!value.equals(getLANGU_RCA1()))) {
-                    setLANGU_RCA1(((String) value));
-                }
-            }
-            if (values.containsKey("LANGU_RCA2")) {
-                final Object value = values.remove("LANGU_RCA2");
-                if ((value == null)||(!value.equals(getLANGU_RCA2()))) {
-                    setLANGU_RCA2(((String) value));
-                }
-            }
-            if (values.containsKey("LANGU_RCA3")) {
-                final Object value = values.remove("LANGU_RCA3");
-                if ((value == null)||(!value.equals(getLANGU_RCA3()))) {
-                    setLANGU_RCA3(((String) value));
+            if (values.containsKey("langu_rca3")) {
+                final Object value = values.remove("langu_rca3");
+                if ((value == null)||(!value.equals(getLangu_rca3()))) {
+                    setLangu_rca3(((String) value));
                 }
             }
         }

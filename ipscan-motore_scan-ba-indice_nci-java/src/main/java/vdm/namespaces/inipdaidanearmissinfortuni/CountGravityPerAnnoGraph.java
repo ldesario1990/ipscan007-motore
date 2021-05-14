@@ -70,56 +70,56 @@ public class CountGravityPerAnnoGraph
     }
     ;
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>AREA</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>area</b></p>
      * 
      * @return
-     *     The aREA contained in this entity.
+     *     The area contained in this entity.
      */
     @Key
-    @SerializedName("AREA")
-    @JsonProperty("AREA")
+    @SerializedName("area")
+    @JsonProperty("area")
     @Nullable
-    @ODataField(odataName = "AREA")
-    private String aREA;
+    @ODataField(odataName = "area")
+    private String area;
     /**
-     * Use with available fluent helpers to apply the <b>AREA</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>area</b> field to query operations.
      * 
      */
-    public final static CountGravityPerAnnoGraphField<String> AREA = new CountGravityPerAnnoGraphField<String>("AREA");
+    public final static CountGravityPerAnnoGraphField<String> AREA = new CountGravityPerAnnoGraphField<String>("area");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>WHO</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>who</b></p>
      * 
      * @return
-     *     The wHO contained in this entity.
+     *     The who contained in this entity.
      */
     @Key
-    @SerializedName("WHO")
-    @JsonProperty("WHO")
+    @SerializedName("who")
+    @JsonProperty("who")
     @Nullable
-    @ODataField(odataName = "WHO")
-    private String wHO;
+    @ODataField(odataName = "who")
+    private String who;
     /**
-     * Use with available fluent helpers to apply the <b>WHO</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>who</b> field to query operations.
      * 
      */
-    public final static CountGravityPerAnnoGraphField<String> WHO = new CountGravityPerAnnoGraphField<String>("WHO");
+    public final static CountGravityPerAnnoGraphField<String> WHO = new CountGravityPerAnnoGraphField<String>("who");
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>ANNO</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>anno</b></p>
      * 
      * @return
-     *     The aNNO contained in this entity.
+     *     The anno contained in this entity.
      */
     @Key
-    @SerializedName("ANNO")
-    @JsonProperty("ANNO")
+    @SerializedName("anno")
+    @JsonProperty("anno")
     @Nullable
-    @ODataField(odataName = "ANNO")
-    private String aNNO;
+    @ODataField(odataName = "anno")
+    private String anno;
     /**
-     * Use with available fluent helpers to apply the <b>ANNO</b> field to query operations.
+     * Use with available fluent helpers to apply the <b>anno</b> field to query operations.
      * 
      */
-    public final static CountGravityPerAnnoGraphField<String> ANNO = new CountGravityPerAnnoGraphField<String>("ANNO");
+    public final static CountGravityPerAnnoGraphField<String> ANNO = new CountGravityPerAnnoGraphField<String>("anno");
     /**
      * Constraints: none<p>Original property name from the Odata EDM: <b>TOT</b></p>
      * 
@@ -148,42 +148,42 @@ public class CountGravityPerAnnoGraph
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>AREA</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>area</b></p>
      * 
-     * @param aREA
-     *     The aREA to set.
+     * @param area
+     *     The area to set.
      */
-    public void setAREA(
+    public void setArea(
         @Nullable
-        final String aREA) {
-        rememberChangedField("AREA", this.aREA);
-        this.aREA = aREA;
+        final String area) {
+        rememberChangedField("area", this.area);
+        this.area = area;
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>WHO</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 1 <p>Original property name from the Odata EDM: <b>who</b></p>
      * 
-     * @param wHO
-     *     The wHO to set.
+     * @param who
+     *     The who to set.
      */
-    public void setWHO(
+    public void setWho(
         @Nullable
-        final String wHO) {
-        rememberChangedField("WHO", this.wHO);
-        this.wHO = wHO;
+        final String who) {
+        rememberChangedField("who", this.who);
+        this.who = who;
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>ANNO</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 4 <p>Original property name from the Odata EDM: <b>anno</b></p>
      * 
-     * @param aNNO
-     *     The aNNO to set.
+     * @param anno
+     *     The anno to set.
      */
-    public void setANNO(
+    public void setAnno(
         @Nullable
-        final String aNNO) {
-        rememberChangedField("ANNO", this.aNNO);
-        this.aNNO = aNNO;
+        final String anno) {
+        rememberChangedField("anno", this.anno);
+        this.anno = anno;
     }
 
     /**
@@ -208,9 +208,9 @@ public class CountGravityPerAnnoGraph
     @Override
     protected Map<String, Object> getKey() {
         final Map<String, Object> result = Maps.newHashMap();
-        result.put("AREA", getAREA());
-        result.put("WHO", getWHO());
-        result.put("ANNO", getANNO());
+        result.put("area", getArea());
+        result.put("who", getWho());
+        result.put("anno", getAnno());
         return result;
     }
 
@@ -218,9 +218,9 @@ public class CountGravityPerAnnoGraph
     @Override
     protected Map<String, Object> toMapOfFields() {
         final Map<String, Object> values = super.toMapOfFields();
-        values.put("AREA", getAREA());
-        values.put("WHO", getWHO());
-        values.put("ANNO", getANNO());
+        values.put("area", getArea());
+        values.put("who", getWho());
+        values.put("anno", getAnno());
         values.put("TOT", getTOT());
         return values;
     }
@@ -230,22 +230,22 @@ public class CountGravityPerAnnoGraph
         final Map<String, Object> values = Maps.newHashMap(inputValues);
         // simple properties
         {
-            if (values.containsKey("AREA")) {
-                final Object value = values.remove("AREA");
-                if ((value == null)||(!value.equals(getAREA()))) {
-                    setAREA(((String) value));
+            if (values.containsKey("area")) {
+                final Object value = values.remove("area");
+                if ((value == null)||(!value.equals(getArea()))) {
+                    setArea(((String) value));
                 }
             }
-            if (values.containsKey("WHO")) {
-                final Object value = values.remove("WHO");
-                if ((value == null)||(!value.equals(getWHO()))) {
-                    setWHO(((String) value));
+            if (values.containsKey("who")) {
+                final Object value = values.remove("who");
+                if ((value == null)||(!value.equals(getWho()))) {
+                    setWho(((String) value));
                 }
             }
-            if (values.containsKey("ANNO")) {
-                final Object value = values.remove("ANNO");
-                if ((value == null)||(!value.equals(getANNO()))) {
-                    setANNO(((String) value));
+            if (values.containsKey("anno")) {
+                final Object value = values.remove("anno");
+                if ((value == null)||(!value.equals(getAnno()))) {
+                    setAnno(((String) value));
                 }
             }
             if (values.containsKey("TOT")) {

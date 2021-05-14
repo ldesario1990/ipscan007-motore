@@ -432,12 +432,16 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		String giorno	= String.valueOf( String.format("%02d", LocalDate.now().getDayOfMonth()) );
 		String sOggi 	= anno + mese + giorno;
 		
-		//Estraggo i controllori disponibili e assegnabili tramite dispatching automatico		
+		//Estraggo i controllori disponibili (non di Sede Centrale) e assegnabili tramite dispatching automatico
 		try {            
 			listaControlloriOut = servizioCantieri.getAllControllori().select()
 				.filter( Controllori.STATO_CONTROLLORE.eq("DI") )
                 .filter( Controllori.FLAG_DISPATCHING.eq("X") )
                 .filter( Controllori.COMPANY_CODE.eq(country))
+                .filter( Controllori.PROFILO.ne("IPSCAN_RespSedeCentrale_RC") )
+				.filter( Controllori.PROFILO.ne("IPSCAN_VisualizzatoreCentrale_RC") )
+				.filter( Controllori.PROFILO.ne("IPSCAN_UtenteCentrale_RC") )
+				.filter( Controllori.PROFILO.ne("IPSCAN_VisualizzatoreArea_RC") )
 				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
            
           
