@@ -303,7 +303,7 @@ public class Persone
      */
     public final static PersoneField<String> CF_DIPENDENTE = new PersoneField<String>("cf_dipendente");
     /**
-     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>tesserino_aziendale</b></p>
+     * Constraints: Not nullable, Maximum length: 80 <p>Original property name from the Odata EDM: <b>tesserino_aziendale</b></p>
      * 
      * @return
      *     The tesserino_aziendale contained in this entity.
@@ -399,7 +399,7 @@ public class Persone
      */
     public final static PersoneField<String> POSIZIONE_CASSA_EDILE = new PersoneField<String>("posizione_cassa_edile");
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>attestazione</b></p>
+     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>attestazione</b></p>
      * 
      * @return
      *     The attestazione contained in this entity.
@@ -960,7 +960,7 @@ public class Persone
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>tesserino_aziendale</b></p>
+     * Constraints: Not nullable, Maximum length: 80 <p>Original property name from the Odata EDM: <b>tesserino_aziendale</b></p>
      * 
      * @param tesserino_aziendale
      *     The tesserino_aziendale to set.
@@ -1038,7 +1038,7 @@ public class Persone
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>attestazione</b></p>
+     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>attestazione</b></p>
      * 
      * @param attestazione
      *     The attestazione to set.

@@ -1390,11 +1390,11 @@
         },
         "nome": {
           "type": "cds.String",
-          "length": 20
+          "length": 50
         },
         "cognome": {
           "type": "cds.String",
-          "length": 20
+          "length": 50
         },
         "email": {
           "type": "cds.String",
@@ -1406,7 +1406,7 @@
         },
         "tipologia_utente": {
           "type": "cds.String",
-          "length": 30
+          "length": 50
         },
         "divisione": {
           "type": "cds.String",
@@ -2733,7 +2733,7 @@
         },
         "tesserino_aziendale": {
           "type": "cds.String",
-          "length": 20
+          "length": 80
         },
         "sede_inps_sigla": {
           "type": "cds.String",
@@ -2757,7 +2757,7 @@
         },
         "attestazione": {
           "type": "cds.String",
-          "length": 30
+          "length": 200
         },
         "idoneita": {
           "type": "cds.String",
@@ -3127,7 +3127,7 @@
         },
         "attestazione": {
           "type": "cds.String",
-          "length": 30
+          "length": 200
         },
         "idoneita": {
           "type": "cds.String",
@@ -4821,15 +4821,15 @@
         },
         "nome": {
           "type": "cds.String",
-          "length": 20
+          "length": 50
         },
         "cognome": {
           "type": "cds.String",
-          "length": 20
+          "length": 50
         },
         "tipologia_utente": {
           "type": "cds.String",
-          "length": 30
+          "length": 50
         },
         "divisione": {
           "type": "cds.String",
@@ -4930,7 +4930,7 @@
         "tipologia_utente": {
           "key": true,
           "type": "cds.String",
-          "length": 30
+          "length": 50
         }
       }
     },
@@ -5108,7 +5108,7 @@
         },
         "tesserino_aziendale": {
           "type": "cds.String",
-          "length": 20
+          "length": 80
         },
         "sede_inps_sigla": {
           "type": "cds.String",
@@ -5132,7 +5132,7 @@
         },
         "attestazione": {
           "type": "cds.String",
-          "length": 30
+          "length": 200
         },
         "idoneita": {
           "type": "cds.String",
@@ -5265,7 +5265,7 @@
         },
         "attestazione": {
           "type": "cds.String",
-          "length": 30
+          "length": 200
         },
         "idoneita": {
           "type": "cds.String",

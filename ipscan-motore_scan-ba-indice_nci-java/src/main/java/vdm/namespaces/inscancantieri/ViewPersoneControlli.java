@@ -313,7 +313,7 @@ public class ViewPersoneControlli
      */
     public final static ViewPersoneControlliField<String> POSIZIONE_CASSA_EDILE = new ViewPersoneControlliField<String>("posizione_cassa_edile");
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>attestazione</b></p>
+     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>attestazione</b></p>
      * 
      * @return
      *     The attestazione contained in this entity.
@@ -823,7 +823,7 @@ public class ViewPersoneControlli
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>attestazione</b></p>
+     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>attestazione</b></p>
      * 
      * @param attestazione
      *     The attestazione to set.

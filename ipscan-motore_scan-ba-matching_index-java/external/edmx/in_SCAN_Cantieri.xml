@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
     <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
         <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
@@ -710,11 +711,11 @@
                 <Property Name="user" Type="Edm.String" MaxLength="12" Nullable="false"/>
                 <Property Name="inizio_val" Type="Edm.String" MaxLength="8"/>
                 <Property Name="fine_val" Type="Edm.String" MaxLength="8"/>
-                <Property Name="nome" Type="Edm.String" MaxLength="20"/>
-                <Property Name="cognome" Type="Edm.String" MaxLength="20"/>
+                <Property Name="nome" Type="Edm.String" MaxLength="50"/>
+                <Property Name="cognome" Type="Edm.String" MaxLength="50"/>
                 <Property Name="email" Type="Edm.String" MaxLength="100"/>
                 <Property Name="ruolo" Type="Edm.String" MaxLength="50"/>
-                <Property Name="tipologia_utente" Type="Edm.String" MaxLength="30"/>
+                <Property Name="tipologia_utente" Type="Edm.String" MaxLength="50"/>
                 <Property Name="divisione" Type="Edm.String" MaxLength="10"/>
                 <Property Name="area_operativa" Type="Edm.String" MaxLength="4"/>
                 <Property Name="zona" Type="Edm.String" MaxLength="3"/>
@@ -1143,13 +1144,13 @@
                 <Property Name="stato" Type="Edm.String" MaxLength="2"/>
                 <Property Name="cittadinanza" Type="Edm.String" MaxLength="30"/>
                 <Property Name="cf_dipendente" Type="Edm.String" MaxLength="16"/>
-                <Property Name="tesserino_aziendale" Type="Edm.String" MaxLength="20"/>
+                <Property Name="tesserino_aziendale" Type="Edm.String" MaxLength="80"/>
                 <Property Name="sede_inps_sigla" Type="Edm.String" MaxLength="10"/>
                 <Property Name="sede_inps_desc" Type="Edm.String" MaxLength="50"/>
                 <Property Name="posizione_inps" Type="Edm.String" MaxLength="50"/>
                 <Property Name="posizione_inail" Type="Edm.String" MaxLength="50"/>
                 <Property Name="posizione_cassa_edile" Type="Edm.String" MaxLength="50"/>
-                <Property Name="attestazione" Type="Edm.String" MaxLength="30"/>
+                <Property Name="attestazione" Type="Edm.String" MaxLength="200"/>
                 <Property Name="idoneita" Type="Edm.String" MaxLength="30"/>
                 <Property Name="ruolo" Type="Edm.String" MaxLength="30"/>
                 <Property Name="ragione_sociale_distaccante" Type="Edm.String" MaxLength="50"/>
@@ -1250,7 +1251,7 @@
                 <Property Name="posizione_inps" Type="Edm.String" MaxLength="50"/>
                 <Property Name="posizione_inail" Type="Edm.String" MaxLength="50"/>
                 <Property Name="posizione_cassa_edile" Type="Edm.String" MaxLength="50"/>
-                <Property Name="attestazione" Type="Edm.String" MaxLength="30"/>
+                <Property Name="attestazione" Type="Edm.String" MaxLength="200"/>
                 <Property Name="idoneita" Type="Edm.String" MaxLength="30"/>
                 <Property Name="ruolo" Type="Edm.String" MaxLength="30"/>
                 <Property Name="ragione_sociale_distaccante" Type="Edm.String" MaxLength="50"/>
@@ -1806,9 +1807,9 @@
                 <Property Name="user" Type="Edm.String" MaxLength="12" Nullable="false"/>
                 <Property Name="inizio_val" Type="Edm.String" MaxLength="8"/>
                 <Property Name="fine_val" Type="Edm.String" MaxLength="8"/>
-                <Property Name="nome" Type="Edm.String" MaxLength="20"/>
-                <Property Name="cognome" Type="Edm.String" MaxLength="20"/>
-                <Property Name="tipologia_utente" Type="Edm.String" MaxLength="30"/>
+                <Property Name="nome" Type="Edm.String" MaxLength="50"/>
+                <Property Name="cognome" Type="Edm.String" MaxLength="50"/>
+                <Property Name="tipologia_utente" Type="Edm.String" MaxLength="50"/>
                 <Property Name="divisione" Type="Edm.String" MaxLength="10"/>
                 <Property Name="area_operativa" Type="Edm.String" MaxLength="4"/>
                 <Property Name="zona" Type="Edm.String" MaxLength="3"/>
@@ -1848,7 +1849,7 @@
                 <Key>
                     <PropertyRef Name="tipologia_utente"/>
                 </Key>
-                <Property Name="tipologia_utente" Type="Edm.String" MaxLength="30" Nullable="false"/>
+                <Property Name="tipologia_utente" Type="Edm.String" MaxLength="50" Nullable="false"/>
             </EntityType>
             <EntityType Name="viewMatchUnita">
                 <Key>
@@ -1921,13 +1922,13 @@
                 <Property Name="stato" Type="Edm.String" MaxLength="2"/>
                 <Property Name="cittadinanza" Type="Edm.String" MaxLength="30"/>
                 <Property Name="cf_dipendente" Type="Edm.String" MaxLength="16"/>
-                <Property Name="tesserino_aziendale" Type="Edm.String" MaxLength="20"/>
+                <Property Name="tesserino_aziendale" Type="Edm.String" MaxLength="80"/>
                 <Property Name="sede_inps_sigla" Type="Edm.String" MaxLength="10"/>
                 <Property Name="sede_inps_desc" Type="Edm.String" MaxLength="50"/>
                 <Property Name="posizione_inps" Type="Edm.String" MaxLength="50"/>
                 <Property Name="posizione_inail" Type="Edm.String" MaxLength="50"/>
                 <Property Name="posizione_cassa_edile" Type="Edm.String" MaxLength="50"/>
-                <Property Name="attestazione" Type="Edm.String" MaxLength="30"/>
+                <Property Name="attestazione" Type="Edm.String" MaxLength="200"/>
                 <Property Name="idoneita" Type="Edm.String" MaxLength="30"/>
                 <Property Name="ruolo" Type="Edm.String" MaxLength="30"/>
                 <Property Name="ragione_sociale_distaccante" Type="Edm.String" MaxLength="50"/>
@@ -1965,7 +1966,7 @@
                 <Property Name="posizione_inps" Type="Edm.String" MaxLength="50"/>
                 <Property Name="posizione_inail" Type="Edm.String" MaxLength="50"/>
                 <Property Name="posizione_cassa_edile" Type="Edm.String" MaxLength="50"/>
-                <Property Name="attestazione" Type="Edm.String" MaxLength="30"/>
+                <Property Name="attestazione" Type="Edm.String" MaxLength="200"/>
                 <Property Name="idoneita" Type="Edm.String" MaxLength="30"/>
                 <Property Name="ruolo" Type="Edm.String" MaxLength="30"/>
                 <Property Name="ragione_sociale_distaccante" Type="Edm.String" MaxLength="50"/>
@@ -2933,6 +2934,9 @@
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
             </Annotations>
             <Annotations Target="CatalogServiceCCA.EntityContainer/Controllori" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.ChangeTracking">
+                    <Record Type="Capabilities.ChangeTrackingType"/>
+                </Annotation>
                 <Annotation Term="Capabilities.DeleteRestrictions">
                     <Record Type="Capabilities.DeleteRestrictionsType">
                         <PropertyValue Property="Deletable" Bool="true"/>
@@ -4851,6 +4855,9 @@
                 </Annotation>
             </Annotations>
             <Annotations Target="CatalogServiceCCA.EntityContainer/viewMatchingIndex" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.ChangeTracking">
+                    <Record Type="Capabilities.ChangeTrackingType"/>
+                </Annotation>
                 <Annotation Term="Capabilities.DeleteRestrictions">
                     <Record Type="Capabilities.DeleteRestrictionsType">
                         <PropertyValue Property="Deletable" Bool="true"/>

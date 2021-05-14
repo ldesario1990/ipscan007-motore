@@ -70,7 +70,7 @@ public class ViewMatchTipologiaUtente
     }
     ;
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>tipologia_utente</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>tipologia_utente</b></p>
      * 
      * @return
      *     The tipologia_utente contained in this entity.
@@ -98,7 +98,7 @@ public class ViewMatchTipologiaUtente
     }
 
     /**
-     * (Key Field) Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>tipologia_utente</b></p>
+     * (Key Field) Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>tipologia_utente</b></p>
      * 
      * @param tipologia_utente
      *     The tipologia_utente to set.

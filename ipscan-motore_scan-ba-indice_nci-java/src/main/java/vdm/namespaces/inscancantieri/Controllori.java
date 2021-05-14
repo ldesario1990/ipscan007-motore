@@ -209,7 +209,7 @@ public class Controllori
      */
     public final static ControlloriField<String> FINE_VAL = new ControlloriField<String>("fine_val");
     /**
-     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>nome</b></p>
+     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>nome</b></p>
      * 
      * @return
      *     The nome contained in this entity.
@@ -225,7 +225,7 @@ public class Controllori
      */
     public final static ControlloriField<String> NOME = new ControlloriField<String>("nome");
     /**
-     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>cognome</b></p>
+     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>cognome</b></p>
      * 
      * @return
      *     The cognome contained in this entity.
@@ -273,7 +273,7 @@ public class Controllori
      */
     public final static ControlloriField<String> RUOLO = new ControlloriField<String>("ruolo");
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>tipologia_utente</b></p>
+     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>tipologia_utente</b></p>
      * 
      * @return
      *     The tipologia_utente contained in this entity.
@@ -836,7 +836,7 @@ public class Controllori
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>nome</b></p>
+     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>nome</b></p>
      * 
      * @param nome
      *     The nome to set.
@@ -849,7 +849,7 @@ public class Controllori
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 20 <p>Original property name from the Odata EDM: <b>cognome</b></p>
+     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>cognome</b></p>
      * 
      * @param cognome
      *     The cognome to set.
@@ -888,7 +888,7 @@ public class Controllori
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 30 <p>Original property name from the Odata EDM: <b>tipologia_utente</b></p>
+     * Constraints: Not nullable, Maximum length: 50 <p>Original property name from the Odata EDM: <b>tipologia_utente</b></p>
      * 
      * @param tipologia_utente
      *     The tipologia_utente to set.
