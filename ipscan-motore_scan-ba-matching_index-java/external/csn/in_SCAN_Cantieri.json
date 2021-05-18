@@ -2342,7 +2342,7 @@
         },
         "nota_step3": {
           "type": "cds.String",
-          "length": 200
+          "length": 5000
         },
         "lcl": {
           "type": "cds.String",

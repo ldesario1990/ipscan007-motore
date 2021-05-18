@@ -1013,7 +1013,7 @@
                 <Property Name="tipo_lavoro" Type="Edm.String" MaxLength="100"/>
                 <Property Name="tipo_tensione" Type="Edm.String" MaxLength="50"/>
                 <Property Name="n_pdl" Type="Edm.String" MaxLength="50"/>
-                <Property Name="nota_step3" Type="Edm.String" MaxLength="200"/>
+                <Property Name="nota_step3" Type="Edm.String" MaxLength="5000"/>
                 <Property Name="lcl" Type="Edm.String" MaxLength="25"/>
             </EntityType>
             <EntityType Name="PJE_Anagrafiche">

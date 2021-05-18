@@ -2,7 +2,7 @@ ID: IPSCAN-MOTORE_SCAN-BA
 _schema-version: 3.2.0
 parameters:
   enable-parallel-deployments: true
-version: 1.0.1
+version: 1.0.2
 modules:
   - name: ipscan-motore_scan-ba-srv
     type: java

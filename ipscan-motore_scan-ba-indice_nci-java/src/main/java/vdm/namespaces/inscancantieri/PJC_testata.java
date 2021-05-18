@@ -339,7 +339,7 @@ public class PJC_testata
      */
     public final static PJC_testataField<String> N_PDL = new PJC_testataField<String>("n_pdl");
     /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>nota_step3</b></p>
+     * Constraints: Not nullable, Maximum length: 5000 <p>Original property name from the Odata EDM: <b>nota_step3</b></p>
      * 
      * @return
      *     The nota_step3 contained in this entity.
@@ -590,7 +590,7 @@ public class PJC_testata
     }
 
     /**
-     * Constraints: Not nullable, Maximum length: 200 <p>Original property name from the Odata EDM: <b>nota_step3</b></p>
+     * Constraints: Not nullable, Maximum length: 5000 <p>Original property name from the Odata EDM: <b>nota_step3</b></p>
      * 
      * @param nota_step3
      *     The nota_step3 to set.
