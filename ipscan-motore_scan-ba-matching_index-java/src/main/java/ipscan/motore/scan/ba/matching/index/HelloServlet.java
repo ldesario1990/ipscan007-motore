@@ -78,7 +78,7 @@ public class HelloServlet extends HttpServlet {
 			Context xmlContext = (Context) ctx.lookup("java:comp/env");
 			DataSource ds = (DataSource) xmlContext.lookup("jdbc/DefaultDB");
 			Connection conn = ds.getConnection();
-			System.out.println("Connected to database");
+		
 			return conn;
 		} catch (NamingException ignorred) {
 			// could happen if HDB support is not enabled

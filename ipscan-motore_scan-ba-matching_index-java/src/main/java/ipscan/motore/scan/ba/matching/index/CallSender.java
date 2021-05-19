@@ -62,10 +62,10 @@ public class CallSender {
 			//Faccio partire la chiamata ed imposto la risposta
 			HttpResponse postResponse = httpClient.execute(postRequest);
 			//response.setStatus(postResponse.getStatusLine().getStatusCode(), postResponse.getStatusLine().getReasonPhrase());
-			System.out.println("OK: " + postResponse);
+		
 		} catch (Exception e) {
 		 	//response.setStatus(500, e.getMessage());
-		 	System.out.println("ERRORE");
+		 
 		}
 	}
 	

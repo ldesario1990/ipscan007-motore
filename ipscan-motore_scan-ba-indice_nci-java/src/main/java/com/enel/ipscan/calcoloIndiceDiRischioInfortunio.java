@@ -112,14 +112,12 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 			// Elenco dei proposti Enel --> to do mettere quelli non null
 			List<HS_ACCIDENT> listaprepostiEnel = servizioAida.getAllHS_ACCIDENT().select()
 					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneAida"));
-					// .execute(new ErpConfigContext("destinazioneAida"));
+		
 			// Elenco dei preposti Impresa --> to do mettere quelli non null
 			List<HS_ACCIDENT> listaprepostiImpresa = servizioAida.getAllHS_ACCIDENT().select()
 					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneAida"));
-					// .execute(new ErpConfigContext("destinazioneAida"));
+				
 			
-			System.out.println("$$ Lista preposti AIDA : E(" + listaprepostiEnel + ") I(" + listaprepostiImpresa + ")");
-
 			// faccio il match tra l'Id dei contratti restituiti da Contratti in smart
 			// controllo
 			// e gli id presenti su HS_ACCIDENT di Aida
@@ -127,20 +125,13 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 			Set<String> ContrattiId = listaImpreseAttive.stream().map(Contratti::getIdContratto)
 					.collect(Collectors.toSet());
 
-			System.out.println("$$ Contratti: " + ContrattiId + ";");
 
-			// List<HS_ACCIDENT> listOutputprepostiEnel = listaprepostiEnel.stream()
-			// 		.filter(e -> ContrattiId.contains(e.getIdContract())).collect(Collectors.toList());
-			// List<HS_ACCIDENT> listOutputprepostiEnel = listaprepostiEnel.stream()
-			// 		.filter(e -> e.getIdContract().eq("")).collect(Collectors.toList());
-			List<HS_ACCIDENT> listOutputprepostiEnel = listaprepostiEnel.stream()
-					.filter(e -> e.getIdContract().length() == 0 || e.getIdContract() == null).collect(Collectors.toList());
+		List<HS_ACCIDENT> listOutputprepostiEnel = listaprepostiEnel.stream()
+					.filter(e -> e.getIdContract() == null || e.getIdContract().length() == 0).collect(Collectors.toList());
 
 			List<HS_ACCIDENT> listOutputprepostiImpresa = listaprepostiImpresa.stream()
 					.filter(e -> ContrattiId.contains(e.getIdContract())).collect(Collectors.toList());
 
-			System.out.println("$$ Lista preposti AIDA Dopo Matching: E(" + listOutputprepostiEnel + ") I("
-					+ listOutputprepostiImpresa + ")");
 
 			// Dinstinct dei preposti Enel
 			Set<String> nameSet = new HashSet<>();
@@ -152,8 +143,7 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 			List<HS_ACCIDENT> PrepostiImpresaGrouped = listOutputprepostiImpresa.stream()
 					.filter(e -> nameSet1.add(e.getIdContractorWork_preposto())).collect(Collectors.toList());
 
-			System.out.println("$$ Lista preposti AIDA Dopo Distinct: E(" + PrepostiEnelGrouped + ") I("
-					+ PrepostiImpresaGrouped + ")");
+	
 
 			// Scritture a db per i preposti enel
 
@@ -179,12 +169,7 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 								.filter(HS_ACCIDENT.ID_CONTRACTOR_WORK_PREPOSTO
 										.eq(PrImprDinstinc.getIdContractorWork_preposto()))
 								.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneAida"));
-								// .select().execute(new ErpConfigContext("destinazioneAida"));
-						// sJobOutput += "Incidenti per preposto " +
-						// PrImprDinstinc.getIdContractorWork_preposto() + ": " + listaInfortuniPreposto
-						// + "; ";
-						System.out.println("%$% Infortuni recuperati per preposto "
-								+ PrImprDinstinc.getIdContractorWork_preposto() + ": " + listaInfortuniPreposto + ";");
+							
 						this.writeToDb(listaInfortuniPreposto, oggi, "I");
 					} catch (ODataException erroreLettura) {
 						erroreLettura.printStackTrace();
@@ -210,8 +195,7 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 
 		// Preparo l'header della chimata di aggiornamento dello stato del JOB
 		HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
-		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
-		HttpPut putRequest = new HttpPut(jobToUpdate);
+	    HttpPut putRequest = new HttpPut(jobToUpdate);
 		putRequest.addHeader("content-type", "application/json");
 		putRequest.setEntity(requestBodyToString);
 

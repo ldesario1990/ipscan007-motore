@@ -427,18 +427,7 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
 					});
 
 					// Calcolo il secondo coefficiente
-					System.out.println("Cantiere: " + listaCantieri.get(indexCantiere).getId_cantiere());
-					System.out.println("Coefficiente Correttivo(addendo 2): " + coeffCorrettivo2);
-					System.out.println("Presenza Rischio Elettrico(addendo 2): " + presenzaEL);
-					System.out.println("Coefficiente Correttivo Elettrico(addendo 2): " + coeffCorrettivoEL);
-					System.out.println("Indice Non Conformità Indice Elettrico(addendo 2): " + valoreNCIEL);
-					System.out.println("Presenza Rischio Altezza(addendo 2): " + presenzaHT);
-					System.out.println("Coefficiente Correttivo Altezza(addendo 2): " + coeffCorrettivoHT);
-					System.out.println("Indice Non Conformità Indice Altezza(addendo 2): " + valoreNCIHT);
-					System.out.println("Presenza Rischio Meccanico(addendo 2): " + presenzaMR);
-					System.out.println("Coefficiente Correttivo Meccanico(addendo 2): " + coeffCorrettivoMR);
-					System.out.println("Indice Non Conformità Indice Meccanico(addendo 2): " + valoreNCIMR);
-
+				
 					addendo2 = coeffCorrettivo * ((presenzaEL * coeffCorrettivoEL * valoreNCIEL)
 							+ (presenzaHT * coeffCorrettivoHT * valoreNCIHT) +
 							// (presenzaUTS * coeffCorrettivoUTS * valoreNCIUTS)
@@ -520,18 +509,7 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
 							+ (presenzaHT * coeffCorrettivoHT * valoreNCIHT) +
 							// (presenzaUTS * coeffCorrettivoUTS * valoreNCIUTS)
 							(presenzaMR * coeffCorrettivoMR * valoreNCIMR));
-					System.out.println("Cantiere: " + listaCantieri.get(indexCantiere).getId_cantiere());
-					System.out.println("Coefficiente Correttivo(addendo 4): " + coeffCorrettivo4);
-					System.out.println("Presenza Rischio Elettrico(addendo 4): " + presenzaEL);
-					System.out.println("Coefficiente Correttivo Elettrico(addendo 4): " + coeffCorrettivoEL);
-					System.out.println("Indice Non Conformità Indice Elettrico(addendo 4): " + valoreNCIEL);
-					System.out.println("Presenza Rischio Altezza(addendo 4): " + presenzaHT);
-					System.out.println("Coefficiente Correttivo Altezza(addendo 4): " + coeffCorrettivoHT);
-					System.out.println("Indice Non Conformità Indice Altezza(addendo 4): " + valoreNCIHT);
-					System.out.println("Presenza Rischio Meccanico(addendo 4): " + presenzaMR);
-					System.out.println("Coefficiente Correttivo Meccanico(addendo 4): " + coeffCorrettivoMR);
-					System.out.println("Indice Non Conformità Indice Meccanico(addendo 4): " + valoreNCIMR);
-
+		
 					if (String.valueOf(addendo4).length() > 10) {
 						cantiereDaModificare.setCoefficiente4(String.valueOf(addendo4).substring(0, 10));
 					} else {
@@ -583,10 +561,7 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
 					if (friMAX > 0) {
 						addendo5 = coeffCorrettivo * (friContractor / friMAX);
 					}
-					// System.out.println("Frequenza Infortuni Contractor(addendo 5): " + friContractor);
-					// System.out.println("Frequenza Infortuni Max(addendo 5): " + friMAX);
-					// System.out.println("Coeff Correttivo(addendo 5): " + coeffCorrettivo);
-
+				
 					if (String.valueOf(addendo5).length() > 10) {
 						cantiereDaModificare.setCoefficiente5(String.valueOf(addendo5).substring(0, 10));
 					} else {
@@ -678,10 +653,7 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
 					}
 
 					addendo7 = coeffCorrettivo * addendo7;
-					// System.out.println("Indice Prepostp(addendo 7): " + indicePreposto);
-					// System.out.println("Indice Max(addendo 7): " + indiceMax);
-					// System.out.println("Coeff Correttivo(addendo 7): " + coeffCorrettivo);
-
+				
 					if (String.valueOf(addendo7).length() > 10) {
 						cantiereDaModificare.setCoefficiente7(String.valueOf(addendo7).substring(0, 10));
 					} else {

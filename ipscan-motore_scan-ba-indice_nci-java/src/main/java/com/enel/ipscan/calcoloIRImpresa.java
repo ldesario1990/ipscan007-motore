@@ -559,10 +559,7 @@ public class calcoloIRImpresa extends HttpServlet {
 					if (friMAX > 0) {
 						addendo5 = coeffCorrettivo * (friContractor / friMAX);
 					}
-					// System.out.println("Frequenza Infortuni Contractor(addendo 5): " + friContractor);
-					// System.out.println("Frequenza Infortuni Max(addendo 5): " + friMAX);
-					// System.out.println("Coeff Correttivo(addendo 5): " + coeffCorrettivo);
-
+	
 					if (String.valueOf(addendo5).length() > 10) {
 						cantiereDaModificare.setCoefficiente5(String.valueOf(addendo5).substring(0, 10));
 					} else {
@@ -653,10 +650,7 @@ public class calcoloIRImpresa extends HttpServlet {
 					}
 
 					addendo7 = coeffCorrettivo * addendo7;
-					// System.out.println("Indice Prepostp(addendo 7): " + indicePreposto);
-					// System.out.println("Indice Max(addendo 7): " + indiceMax);
-					// System.out.println("Coeff Correttivo(addendo 7): " + coeffCorrettivo);
-
+				
 					if (String.valueOf(addendo7).length() > 10) {
 						cantiereDaModificare.setCoefficiente7(String.valueOf(addendo7).substring(0, 10));
 					} else {

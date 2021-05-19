@@ -43,8 +43,7 @@ public class DestSingleton {
         if (!mapErpHttpDestination.containsKey(destinationName)) {
             try {
                 mapErpHttpDestination.put(destinationName,
-                        new ErpConfigContext(destinationName));
-                System.out.println("class instanced");
+                        new ErpConfigContext(destinationName));               
             } 
             catch (DestinationAccessException errorForDestinationAccess) {
                 errorForDestinationAccess.printStackTrace();

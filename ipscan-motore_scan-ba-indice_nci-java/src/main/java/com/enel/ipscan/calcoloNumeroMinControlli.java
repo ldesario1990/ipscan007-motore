@@ -152,8 +152,7 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 				
 				final List<ViewPuntiConsuntivatiPerContratto> listaContratti = servizioContratti.getAllViewPuntiConsuntivatiPerContratto()
 					.filter(ViewPuntiConsuntivatiPerContratto.IMPRESA_ESECUTRICE_LAVORI.eq(datiCalcControlli.getImpresa_esecutrice_lavori()))
-					.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneContratti")); 
-					// .select().execute(new ErpConfigContext("destinazioneContratti")); 
+					.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore")); 
 		
 				
 					
@@ -204,8 +203,7 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 						// Per ogni contratto recupero tutti i gruppi merci associati
 						final List<ViewGruppoMerciPerContratto> listaGM = servizioContratti.getAllViewGruppoMerciPerContratto()
 							.filter(ViewGruppoMerciPerContratto.CONTRATTO.eq(contratto.getContratto()))
-							.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneContratti")); 
-							// .select().execute(new ErpConfigContext("destinazioneContratti")); 
+							.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore")); 
 		
 						
 							
@@ -250,7 +248,7 @@ public class calcoloNumeroMinControlli extends HttpServlet {
                             .filter(Controllo.CONTRATTO.eq(contratto.getContratto()))
                             .filter(Controllo.COMPANY_CODE.eq(country))
 							.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli")); 
-							// .select().execute(new ErpConfigContext("destinazioneControlli")); 
+					
 		
 						
 							
@@ -337,8 +335,7 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 		try {
 			listaImpreseEsecutriceLavori = datiCalcControlli.getAllDatiCalcControlli()
 					.filter(DatiCalcControlli.IMPRESA_ESECUTRICE_LAVORI.ne(""))
-					.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneContratti"));
-					// .select().execute(new ErpConfigContext("destinazioneContratti"));
+					.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
 		} catch (ODataException erroreLetturaServizio) {
 			// ----
 		}

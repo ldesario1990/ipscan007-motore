@@ -82,14 +82,13 @@ public class chiusuraCantieri extends HttpServlet {
 				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 				// .execute(new ErpConfigContext("destinazioneCantieri"));
 				
-			System.out.println("oggi is --> "+sOggi);
+			
 				
 			listaCantieri.forEach( cantiere -> {
 				
 				// Se il cantiere ha come data pianificata un valore minore o uguale ad oggi allora lo chiudo
 				// Non verranno chiusi cantieri pianificati nel futuro
-				System.out.println(Integer.parseInt(cantiere.getData_pianificata()) +" <= " + Integer.parseInt(sOggi) + " is ---> "+(Integer.parseInt(cantiere.getData_pianificata()) <= Integer.parseInt(sOggi)));
-				if ( Integer.parseInt(cantiere.getData_pianificata()) <= Integer.parseInt(sOggi) ) {
+			    if ( Integer.parseInt(cantiere.getData_pianificata()) <= Integer.parseInt(sOggi) ) {
 			
 					cantiere.setStato("CH");
 					

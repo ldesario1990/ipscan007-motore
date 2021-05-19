@@ -241,7 +241,7 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 					listaNumeroOperativiUO.forEach(riga -> {
 						//sommaOreLavorate = Float.valueOf(riga.getNumeroOperai()) * 8 * 20;
 						sommaOreLavorate = Float.valueOf(riga.getNumeroOperai()) * 8 * 20 * this.calcoloProfondita(); // qui
-						System.out.println("Profondità: " +this.calcoloProfondita());
+					
 					});
 
 				} catch (ODataException erroreLetturaOre) {
@@ -536,20 +536,9 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 								+ " -- " + erroreUpdate.getMessage() + "\n";
 					}
 				}
-				*/
-				
-				System.out.println("UO: " +unitaOperativa.getUnita_operativa());
-			    System.out.println("nInfortuniOP: " +nInfortuniOP);
-			    System.out.println("nInfortuniEL: " +nInfortuniEL);
-			    System.out.println("nInfortuniMR: " +nInfortuniMR);
-			    System.out.println("nInfortuniCA: " +nInfortuniCA);
-			    /*
-			    System.out.println("nInfortuniAT: " +nInfortuniAT);
-			    System.out.println("nInfortuniUR: " +nInfortuniUR);
-			    System.out.println("nInfortuniTA: " +nInfortuniTA);
-			    System.out.println("nInfortuniSC: " +nInfortuniSC);
-			    System.out.println("nInfortuniPR: " +nInfortuniPR);
-			    System.out.println("nInfortuniCG: " +nInfortuniCG);*/
+				*/	
+			
+		
 
 			});
 			
