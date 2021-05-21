@@ -446,7 +446,9 @@
           "length": 255
         },
         "matchingIndex": {
-          "type": "cds.DecimalFloat"
+          "type": "cds.Decimal",
+          "precision": 7,
+          "scale": 4
         }
       }
     },

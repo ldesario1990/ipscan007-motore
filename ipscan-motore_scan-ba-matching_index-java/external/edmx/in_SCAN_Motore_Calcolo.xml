@@ -195,7 +195,7 @@
                 <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
                 <Property Name="idCantiere" Type="Edm.String" MaxLength="40" Nullable="false"/>
                 <Property Name="idControllore" Type="Edm.String" MaxLength="12" Nullable="false"/>
-                <Property Name="matchingIndex" Type="Edm.Decimal" sap:variable-scale="true"/>
+                <Property Name="matchingIndex" Type="Edm.Decimal" Scale="4" Precision="7"/>
             </EntityType>
             <EntityType Name="nonConformitaPreposti">
                 <Key>

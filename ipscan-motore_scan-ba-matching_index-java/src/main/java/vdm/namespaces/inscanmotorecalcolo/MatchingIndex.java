@@ -195,7 +195,7 @@ public class MatchingIndex
      */
     public final static MatchingIndexField<String> ID_CONTROLLORE = new MatchingIndexField<String>("idControllore");
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>matchingIndex</b></p>
+     * Constraints: Not nullable, Precision: 7, Scale: 4 <p>Original property name from the Odata EDM: <b>matchingIndex</b></p>
      * 
      * @return
      *     The matchingIndex contained in this entity.
@@ -313,7 +313,7 @@ public class MatchingIndex
     }
 
     /**
-     * Constraints: none<p>Original property name from the Odata EDM: <b>matchingIndex</b></p>
+     * Constraints: Not nullable, Precision: 7, Scale: 4 <p>Original property name from the Odata EDM: <b>matchingIndex</b></p>
      * 
      * @param matchingIndex
      *     The matchingIndex to set.

@@ -14,6 +14,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.ArrayList;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.annotation.ServletSecurity;
@@ -116,9 +117,12 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 
 			// Recupero i coefficienti parametrici del Detection Rate
 
-			List<Coefficienti> listaCoefficienti = this._leggiTabellaCoefficientiDB(country);
+            List<Coefficienti> listaCoefficienti = this._leggiTabellaCoefficientiDB(country);
+        
 			float fDetectionRateRS = this._leggiCoefficiente(listaCoefficienti, "detectionRateRS", country);
+ 
 			float fDetectionRateContr = this._leggiCoefficiente(listaCoefficienti, "detectionRateContr", country);
+            
 
 			// Recupero tutti i controllori da esaminare
 
@@ -141,7 +145,6 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 					tPeriodiIndisponibilita, sOggi);
 
 			jsonOut.addProperty("Controllori", listaControllori.size());
-
 			// Recupero tutti i cantieri non chiusi di oggi
 
 			List<Cantiere> listaCantieri = servizioCantieri.getAllCantiere().select().filter(Cantiere.STATO.ne("CH"))
@@ -152,7 +155,7 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 					// .execute(new ErpConfigContext("destinazioneCantieri"));
 
-			jsonOut.addProperty("Cantieri", listaCantieri.size());
+            jsonOut.addProperty("Cantieri", listaCantieri.size());
 
 			for (int iCantieri = 0; iCantieri < listaCantieri.size(); iCantieri++) {
 
@@ -492,26 +495,29 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 									//+ (presenzaHT * fDetectionRateHT) + (presenzaUTS * fDetectionRateUTS)));
 									+ (presenzaHT * fDetectionRateHT) + (presenzaMR * fDetectionRateMR)));
 					float fNumeratoreFattoreMerito = 100 * (fContributoControllore + fContributoRischioSpecifico);
-					float fDenominatoreFattoreMerito = 1;
-
+                    float fDenominatoreFattoreMerito = 1;                    
+           
 					fMatchingIndex = indiceRischioCantiere
-							* (fNumeratoreFattoreMerito / (fDenominatoreFattoreMerito + 0f));
-
-					// output
+							* (fNumeratoreFattoreMerito / (fDenominatoreFattoreMerito + 0f));                
+                    
+                    String sMatchingIndex = String.valueOf(fMatchingIndex);
+                    sMatchingIndex = String.format("%.04f", fMatchingIndex);
+                    BigDecimal bdMatchingIndex = new BigDecimal (sMatchingIndex);
+                    bdMatchingIndex.setScale(4, RoundingMode.FLOOR);
 
 					objectOut.addProperty("IndiceDiRischioCantiere", indiceRischioCantiere);
 					objectOut.addProperty("ContributoControllore", fContributoControllore);
 					objectOut.addProperty("ContributoRischioSpecifico", fContributoRischioSpecifico);
-					objectOut.addProperty("NumeratoreFattoreMerito", fNumeratoreFattoreMerito);
-					
+                    objectOut.addProperty("NumeratoreFattoreMerito", fNumeratoreFattoreMerito);                    
+
 					// SALVO IL MATCHING INDEX A DB
 					MatchingIndex nuovoMatchingIndex = new MatchingIndex();
 					nuovoMatchingIndex.setIdCantiere(oCantiere.getId_cantiere());
 					nuovoMatchingIndex.setIdControllore(listaControllori.get(i).getUser());
-					// nuovoMatchingIndex.setMatchingIndex(String.valueOf(fMatchingIndex));
-                    nuovoMatchingIndex.setMatchingIndex(BigDecimal.valueOf(fMatchingIndex));
+				    nuovoMatchingIndex.setMatchingIndex(bdMatchingIndex);                   
                     nuovoMatchingIndex.setCompanyCode(country);
 					try {
+                        System.out.println("nuovoMatchingIndex" + nuovoMatchingIndex);
 						new DefaultInSCANMotoreCalcoloService().createMatchingIndex(nuovoMatchingIndex)
 								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
 								// .execute(new ErpConfigContext("destinazioneMotore"));
