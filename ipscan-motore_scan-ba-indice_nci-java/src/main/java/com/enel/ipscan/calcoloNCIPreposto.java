@@ -1,54 +1,49 @@
 package com.enel.ipscan;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
-import com.google.gson.Gson;
-
+import javax.servlet.ServletException;
+import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.annotation.ServletSecurity;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.ServletException;
-import javax.servlet.annotation.HttpConstraint;
-import javax.servlet.annotation.ServletSecurity;
 
-import org.apache.http.util.EntityUtils;
-import org.apache.http.client.methods.HttpGet;
 import org.apache.http.HttpEntity;
-import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
-import org.apache.http.entity.StringEntity;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPut;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.util.EntityUtils;
 
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
-
-// MICROSERVIZIO COEFFICIENTI CORRETTIVI
-import vdm.namespaces.inscanindicerischio.Coefficienti; 
-import vdm.services.DefaultInSCANIndiceRischioService;
-
-// MICROSERVIZIO CONTROLLI 
-import vdm.namespaces.inscancontrolli.Controllo; 
-import vdm.namespaces.inscancontrolli.Testata_Template; 
-import vdm.namespaces.inscancontrolli.Posizione_Template; 
-import vdm.services.DefaultInSCANControlliService;
-
-// MICROSERVIZIO DI SALVATAGGIO MOTORE DI CALCOLO - INDICI
-import vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti; 
-import vdm.services.DefaultInSCANMotoreCalcoloService;
-
 // MICROSERVIZIO CRUSCOTTO CANTIERI
-import vdm.namespaces.inscancantieri.ListaPreposti; 
+import vdm.namespaces.inscancantieri.ListaPreposti;
+// MICROSERVIZIO CONTROLLI
+import vdm.namespaces.inscancontrolli.Controllo;
+import vdm.namespaces.inscancontrolli.Posizione_Template;
+import vdm.namespaces.inscancontrolli.Testata_Template;
+// MICROSERVIZIO COEFFICIENTI CORRETTIVI
+import vdm.namespaces.inscanindicerischio.Coefficienti;
+// MICROSERVIZIO DI SALVATAGGIO MOTORE DI CALCOLO - INDICI
+import vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti;
 import vdm.services.DefaultInSCANCantieriService;
+import vdm.services.DefaultInSCANControlliService;
+import vdm.services.DefaultInSCANIndiceRischioService;
+import vdm.services.DefaultInSCANMotoreCalcoloService;
 
 @WebServlet("/calcoloNCIPreposto")
 @ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
@@ -96,7 +91,11 @@ public class calcoloNCIPreposto extends HttpServlet {
                     .getDestination("destinazioneMotore")
                     .asHttp()
                     .decorate(DefaultErpHttpDestination::new);
-                    
+        
+        final HttpDestination destinazioneCantieri = DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
 
 // ----- MAIN
 

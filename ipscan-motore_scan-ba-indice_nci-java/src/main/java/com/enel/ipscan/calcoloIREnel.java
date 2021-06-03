@@ -156,7 +156,7 @@ public class calcoloIREnel extends HttpServlet {
         
         final HttpDestination destinazioneSiteID = DestinationAccessor
 					.getDestination("destinazioneSiteID")
-					.asHttp()
+					.asHttp();
                     
 
 		HttpClient oHttpClientSiteID = HttpClientAccessor.getHttpClient(destinazioneSiteID);
