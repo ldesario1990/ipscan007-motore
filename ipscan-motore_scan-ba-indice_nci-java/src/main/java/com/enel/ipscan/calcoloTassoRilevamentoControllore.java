@@ -1,45 +1,42 @@
 package com.enel.ipscan;
 
-import com.enel.ipscan.utils.Utility;
+import java.io.IOException;
+import java.time.LocalDate;
 import java.util.List;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.annotation.ServletSecurity;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.ServletException;
-import java.io.IOException;
+
+import org.apache.http.HttpEntity;
+import org.apache.http.HttpResponse;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.util.EntityUtils;
+
+import com.enel.ipscan.utils.Utility;
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
-import java.time.LocalDate;
 
-import org.apache.http.util.EntityUtils;
-import org.apache.http.client.HttpClient;
-import org.apache.http.HttpResponse;
-import org.apache.http.client.methods.HttpGet;
-import org.apache.http.HttpEntity;
-
-import javax.servlet.annotation.HttpConstraint;
-import javax.servlet.annotation.ServletSecurity;
-
-import com.google.gson.JsonParser;
-import com.google.gson.JsonObject;
-
-// MICROSERVIZIO CONTROLLI 
-import vdm.namespaces.inscancontrolli.Controllo;
-import vdm.namespaces.inscancontrolli.ViewCalcolo_Globale_Nck;
-import vdm.namespaces.inscancontrolli.ViewCalcolo_Nck;
-import vdm.namespaces.inscancontrolli.ViewCalcolo_Globale_Nckh;
-import vdm.namespaces.inscancontrolli.ViewCalcolo_Nckh;
-import vdm.services.DefaultInSCANControlliService;
-
+import vdm.namespaces.inscancantieri.ControlloreRischioSpecifico;
 // MICROSERVIZIO CANTIERI
 import vdm.namespaces.inscancantieri.Controllori;
-import vdm.namespaces.inscancantieri.ControlloreRischioSpecifico;
+import vdm.namespaces.inscancontrolli.ViewCalcolo_Globale_Nck;
+import vdm.namespaces.inscancontrolli.ViewCalcolo_Globale_Nckh;
+import vdm.namespaces.inscancontrolli.ViewCalcolo_Nck;
+import vdm.namespaces.inscancontrolli.ViewCalcolo_Nckh;
 import vdm.services.DefaultInSCANCantieriService;
+import vdm.services.DefaultInSCANControlliService;
 
 @WebServlet("/calcoloTassoRilevamentoControllore")
 @ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))

@@ -1,50 +1,47 @@
 package com.enel.ipscan;
 
-import java.util.List;
-import java.util.ArrayList;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
 
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.annotation.ServletSecurity;
+import javax.servlet.ServletException;
 import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.annotation.ServletSecurity;
+import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.ServletException;
 
-import org.apache.http.entity.StringEntity;
-import org.apache.http.client.methods.HttpPut;
-import org.apache.http.util.EntityUtils;
-import org.apache.http.client.HttpClient;
-import org.apache.http.HttpResponse;
-import org.apache.http.client.methods.HttpGet;
 import org.apache.http.HttpEntity;
-
-import com.enel.ipscan.connection.DestSingleton;
-import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext; 
-import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
-import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
-import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+import org.apache.http.HttpResponse;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.client.methods.HttpPut;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.util.EntityUtils;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-
-// MICROSERVIZIO CONTROLLI
-import vdm.namespaces.inscancontrolli.UltimoStatoControllo;
-import vdm.namespaces.inscancontrolli.Controllo;
-import vdm.namespaces.inscancontrolli.StoricoStatiControllo;
-import vdm.services.DefaultInSCANControlliService;
-
-// MICROSERVIZIO COEFFICIENTI CORRETTIVI
-import vdm.namespaces.inscanindicerischio.Coefficienti; 
-import vdm.services.DefaultInSCANIndiceRischioService;
+import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
 // MICROSERVIZIO CANTIERI
 import vdm.namespaces.inscancantieri.Cantiere;
+import vdm.namespaces.inscancontrolli.Controllo;
+import vdm.namespaces.inscancontrolli.StoricoStatiControllo;
+// MICROSERVIZIO CONTROLLI
+import vdm.namespaces.inscancontrolli.UltimoStatoControllo;
+// MICROSERVIZIO COEFFICIENTI CORRETTIVI
+import vdm.namespaces.inscanindicerischio.Coefficienti;
 import vdm.services.DefaultInSCANCantieriService;
+import vdm.services.DefaultInSCANControlliService;
+import vdm.services.DefaultInSCANIndiceRischioService;
 
 @WebServlet("/controlliDaBloccare")
 @ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
@@ -206,9 +203,11 @@ public class controlliDaBloccare extends HttpServlet {
 					    
 					    // Se sono riuscito a cambiare lo stato del controllo allineo i contatori del cantiere di conseguenza
           
-					    final List<Cantiere> listaCantieri = servizioCantieri.getAllCantiere().select()
+                        final List<Cantiere> listaCantieri = servizioCantieri
+                            .withServicePath("/meworksitesV2")
+                            .getAllCantiere().select()
 					         .filter(Cantiere.ID_CANTIERE.eq( listaControlli.get(i).getId_cantiere() ))
-						     .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+						     .execute(destinazioneCantieri);
 						     //.execute(new ErpConfigContext("destinazioneCantieri"));
 						
 					   // Se ho estratto il cantiere corrispondente (al massimo 1 cantiere visto che ID è chiave, posizione 0)
@@ -223,7 +222,10 @@ public class controlliDaBloccare extends HttpServlet {
 						   
 						   // Modifico il cantiere a DB
 						   try {
-						   	new DefaultInSCANCantieriService().updateCantiere(listaCantieri.get(0)).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+                               new DefaultInSCANCantieriService()
+                               .withServicePath("/meworksitesV2")
+                               .updateCantiere(listaCantieri.get(0)).modifyingEntity()
+                               .execute(destinazioneCantieri);
 						   	// new DefaultInSCANCantieriService().updateCantiere(listaCantieri.get(0)).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 						   	sJobOutput += "Cantiere " + listaCantieri.get(0).getId_cantiere() + " allineato. \n";
 						   }
