@@ -1,27 +1,29 @@
 package com.enel.ipscan;
 
-import java.util.List;
-import java.util.ArrayList;
-import java.time.LocalDate;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.annotation.ServletSecurity;
+import javax.servlet.ServletException;
 import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.annotation.ServletSecurity;
+import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
-import javax.servlet.ServletException;
 
-import org.apache.http.client.HttpClient;
-import org.apache.http.HttpResponse;
-import org.apache.http.entity.StringEntity;
-import org.apache.http.client.methods.HttpPut;
-import org.apache.http.client.methods.HttpGet;
 import org.apache.http.HttpEntity;
+import org.apache.http.HttpResponse;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.client.methods.HttpPut;
+import org.apache.http.entity.StringEntity;
 import org.apache.http.util.EntityUtils;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
@@ -30,27 +32,22 @@ import com.sap.cloud.sdk.datamodel.odata.helper.Order;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
-
+import vdm.namespaces.inscancantieri.Attivita_Cantiere;
 // MICROSERVIZIO CANTIERI
 import vdm.namespaces.inscancantieri.Cantiere;
-import vdm.namespaces.inscancantieri.Attivita_Cantiere;
-import vdm.services.DefaultInSCANCantieriService;
-
-// MICROSERVIZIO MOTORE CALCOLO
-import vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti; 
-import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa; 
-import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa; 
-import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec; 
-import vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni; 
-import vdm.services.DefaultInSCANMotoreCalcoloService;
-	
-// MICROSERVIZIO COEFFICIENTI CORRETTIVI
-import vdm.namespaces.inscanindicerischio.Coefficienti; 
 import vdm.namespaces.inscanindicerischio.AttivitaRischio;
+// MICROSERVIZIO COEFFICIENTI CORRETTIVI
+import vdm.namespaces.inscanindicerischio.Coefficienti;
 import vdm.namespaces.inscanindicerischio.Impianto;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa;
+import vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni;
+// MICROSERVIZIO MOTORE CALCOLO
+import vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti;
+import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa;
+import vdm.services.DefaultInSCANCantieriService;
 import vdm.services.DefaultInSCANIndiceRischioService;
+import vdm.services.DefaultInSCANMotoreCalcoloService;
 
 @WebServlet("/calcoloIREnel")
 @ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
