@@ -72,6 +72,10 @@ public class calcoloNCI extends HttpServlet {
 
     // ----- DICHIARAZIONE DESTINATION
         
+        final HttpDestination companyLanguDestination = DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp();
+
         final HttpDestination destinazioneControlli = DestinationAccessor
 					.getDestination("destinazioneControlli")
 					.asHttp()
@@ -117,9 +121,9 @@ public class calcoloNCI extends HttpServlet {
 
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
-            //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
-		    HttpClient httpClientJob = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
-            HttpResponse httpresponse = httpClientJob.execute(httpget);
+            //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
             JsonParser parser = new JsonParser();

@@ -23,11 +23,11 @@ import org.apache.http.HttpResponse;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.client.methods.HttpPut;
 
-import com.enel.ipscan.connection.DestSingleton;
-import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;  
-import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -67,6 +67,37 @@ public class calcoloNCIPreposto extends HttpServlet {
 	
 	private String sJobOutput = "";
 
+    // ----- DICHIARAZIONE DESTINATION
+        
+        final HttpDestination companyLanguDestination = DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp();
+
+        final HttpDestination destinazioneControlli = DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+
+        final HttpDestination destinazioneMotoreDOM = DestinationAccessor
+                    .getDestination("destinazioneMotoreDOM")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+        
+        final HttpDestination destinazioneJobAsync = DestinationAccessor
+                    .getDestination("destinazioneJobAsync")
+                    .asHttp();
+        
+        final HttpDestination destinazioneCoefficienti = DestinationAccessor
+                    .getDestination("destinazioneCoefficienti")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+        
+        final HttpDestination destinazioneMotore = DestinationAccessor
+                    .getDestination("destinazioneMotore")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+                    
+
 // ----- MAIN
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -93,7 +124,8 @@ public class calcoloNCIPreposto extends HttpServlet {
 
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
-            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -112,30 +144,33 @@ public class calcoloNCIPreposto extends HttpServlet {
 			// Leggo i coefficienti correttivi
 
 			// Coefficiente irregolarità GRAVI
-			List<Coefficienti> listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
+			List<Coefficienti> listaCoefficienti = servizioCoefficientiCorrettivi
+            .withServicePath("/mesafwsfactorsV2").getAllCoefficienti()
             .filter(Coefficienti.ID_COEFF.eq("addendoParametroNCG")).select()
             .filter(Coefficienti.COMPANY_CODE.eq(country))
-            .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+            .execute(destinazioneCoefficienti);
 			// .filter(Coefficienti.ID_COEFF.eq("addendoParametroNCG")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 			listaCoefficienti.forEach( coefficiente -> {
 					paramG  = Float.valueOf(coefficiente.getValore().toString());
 				}
 			);
 			// Coefficiente irregolarità GRAVISSIME
-			listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
+			listaCoefficienti = servizioCoefficientiCorrettivi
+            .withServicePath("/mesafwsfactorsV2").getAllCoefficienti()
             .filter(Coefficienti.ID_COEFF.eq("addendParametroNCGG")).select()
             .filter(Coefficienti.COMPANY_CODE.eq(country))
-            .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+            .execute(destinazioneCoefficienti);
 			// .filter(Coefficienti.ID_COEFF.eq("addendParametroNCGG")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 			listaCoefficienti.forEach( coefficiente -> {
 					paramGG  = Float.valueOf(coefficiente.getValore().toString());
 				}
 			);
 			// Coefficiente irregolarità RILEVANTI
-			listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
+			listaCoefficienti = servizioCoefficientiCorrettivi
+            .withServicePath("/mesafwsfactorsV2").getAllCoefficienti()
             .filter(Coefficienti.ID_COEFF.eq("addendoParametroNCR")).select()
             .filter(Coefficienti.COMPANY_CODE.eq(country))
-            .execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+            .execute(destinazioneCoefficienti);
 			// .filter(Coefficienti.ID_COEFF.eq("addendoParametroNCR")).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 			listaCoefficienti.forEach( coefficiente -> {
 					paramGR  = Float.valueOf(coefficiente.getValore().toString());
@@ -151,9 +186,10 @@ public class calcoloNCIPreposto extends HttpServlet {
 			// Recupero tutti i preposti che hanno controlli leggendoli dai cantieri in stato PROPOSTO 
 			
 			// Leggo i preposti dalla view creata sul microservizio cantieri
-			final List<ListaPreposti> listaPreposti = servizioCantieri.getAllListaPreposti().select()
+			final List<ListaPreposti> listaPreposti = servizioCantieri
+                .withServicePath("/meworksitesV2").getAllListaPreposti().select()
 				.filter(ListaPreposti.MATRICOLA_PREPOSTO.ne(""))
-				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+				.execute(destinazioneCantieri);
 				// .execute(new ErpConfigContext("destinazioneCantieri"));
 			
 			// Per ogni preposto leggo i controlli autorizzati nei quali è coinvolto
@@ -178,11 +214,12 @@ public class calcoloNCIPreposto extends HttpServlet {
 				
 				try {
 					
-					final List<Controllo> listaControlli = servizioControlli.getAllControllo().select()
+					final List<Controllo> listaControlli = servizioControlli
+                        .withServicePath("/mesafcontrolsV2").getAllControllo().select()
                         .filter(Controllo.STATO_CONTROLLO.eq("AU"))
                         .filter(Controllo.COMPANY_CODE.eq(country))
 						.filter(Controllo.PREPOSTO.eq(listaPreposti.get(PrepostiIndex).getMatricola_preposto()))
-						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+						.execute(destinazioneControlli);
 						// .execute(new ErpConfigContext("destinazioneControlli"));
 				
 					// Per ogni controllo leggo l'associazione TESTATA_TEMPLATE che conserva il numero di non conformità
@@ -192,11 +229,12 @@ public class calcoloNCIPreposto extends HttpServlet {
 						
 						try {
 							
-							final List<Testata_Template> listaTestataTemplate = servizioControlli.getAllTestata_Template().select()
+							final List<Testata_Template> listaTestataTemplate = servizioControlli
+                            .withServicePath("/mesafcontrolsV2").getAllTestata_Template().select()
 							.filter(Testata_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
                             .filter(Testata_Template.CALCOLO_NC.eq("Y"))
                             .filter(Testata_Template.COMPANY_CODE.eq(country))
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+							.execute(destinazioneControlli);
 							// .execute(new ErpConfigContext("destinazioneControlli"));
 							
 							// Per ogni TESTATA_TEMPLATE SOMMO LE IRREGOLARITA'
@@ -210,12 +248,13 @@ public class calcoloNCIPreposto extends HttpServlet {
 								// SOMMO LE IRREGOLARITA' PER TUTTI I RISCHI
 								try{
 									final List<Posizione_Template> listaRisposteTOT = 
-										servizioControlli.getAllPosizione_Template().select()
+										servizioControlli
+                                        .withServicePath("/mesafcontrolsV2").getAllPosizione_Template().select()
 										.filter(Posizione_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
 										.filter(Posizione_Template.ID_TEMPLATE.eq(testataTemplate.getIdTemplate()))
                                         .filter(Posizione_Template.RISPOSTA.ne("na"))
                                         .filter(Posizione_Template.COMPANY_CODE.eq(country))
-										.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+										.execute(destinazioneControlli);
 										// .execute(new ErpConfigContext("destinazioneControlli"));
 										
 									totaleDomande += listaRisposteTOT.size();
@@ -233,13 +272,14 @@ public class calcoloNCIPreposto extends HttpServlet {
 									try{
 										
 										final List<Posizione_Template> listaRisposte = 
-										servizioControlli.getAllPosizione_Template().select()
+										servizioControlli
+                                        .withServicePath("/mesafcontrolsV2").getAllPosizione_Template().select()
 										.filter(Posizione_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
 										.filter(Posizione_Template.ID_TEMPLATE.eq(testataTemplate.getIdTemplate()))
 										.filter(Posizione_Template.RISPOSTA.ne("na"))
                                         .filter(Posizione_Template.TIPO_RISCHIO.eq(rischioSpecifico))
                                         .filter(Posizione_Template.COMPANY_CODE.eq(country))
-										.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+										.execute(destinazioneControlli);
 										// .execute(new ErpConfigContext("destinazioneControlli"));
 
 										// Sommo le irregolarità (somma parziale, viene poi spostata ndel sommatore per rischio specifico)
@@ -347,7 +387,9 @@ public class calcoloNCIPreposto extends HttpServlet {
 						nuovoNonConformitaPreposti.setNciUTS(String.valueOf(nciMR));
 					}
 
-					new DefaultInSCANMotoreCalcoloService().createNonConformitaPreposti(nuovoNonConformitaPreposti).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+                    new DefaultInSCANMotoreCalcoloService()
+                    .withServicePath("/mewskpiriskV2")
+                    .createNonConformitaPreposti(nuovoNonConformitaPreposti).execute(destinazioneMotore);
 					// new DefaultInSCANMotoreCalcoloService().createNonConformitaPreposti(nuovoNonConformitaPreposti).execute(new ErpConfigContext("destinazioneMotore"));
 					
 					sJobOutput += new Gson().toJson(nuovoNonConformitaPreposti) + "\n";
@@ -356,7 +398,9 @@ public class calcoloNCIPreposto extends HttpServlet {
 				catch (Exception e) {
 					try {
 						// Record per update
-						new DefaultInSCANMotoreCalcoloService().updateNonConformitaPreposti(nuovoNonConformitaPreposti).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+                        new DefaultInSCANMotoreCalcoloService()
+                        .withServicePath("/mewskpiriskV2")
+                        .updateNonConformitaPreposti(nuovoNonConformitaPreposti).modifyingEntity().execute(destinazioneMotoreDOM);
 						// new DefaultInSCANMotoreCalcoloService().updateNonConformitaPreposti(nuovoNonConformitaPreposti).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 					} 
 					catch (ODataException erroreOdata) {
@@ -383,7 +427,8 @@ public class calcoloNCIPreposto extends HttpServlet {
 		StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 			
 		// Preparo l'header della chimata di aggiornamento dello stato del JOB
-		HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		//HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		HttpClient httpClientJob = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
 		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 		HttpPut putRequest = new HttpPut(jobToUpdate);
 		putRequest.addHeader("content-type", "application/json");
@@ -392,7 +437,7 @@ public class calcoloNCIPreposto extends HttpServlet {
 		response.setStatus(202);
 			
 		// Cambio lo stato della schedulazione al termine del JOB
-		HttpResponse postResponse = httpClient.execute(putRequest);
+		HttpResponse postResponse = httpClientJob.execute(putRequest);
 			
 // --- --- --- --- FINE GESTIONE JOB ASINCRONO	
 	
