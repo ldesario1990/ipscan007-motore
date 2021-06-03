@@ -10,7 +10,7 @@
  <properties>
         <!-- Use the latest versions here.-->
         <!-- These are the latest versions at the time of this writing.-->
-        <com-sap-cloud-sdk.version>3.40.0</com-sap-cloud-sdk.version>
+        <com-sap-cloud-sdk.version>3.41.0</com-sap-cloud-sdk.version>
         <com-sap-cloud-servicesdk.version>1.40.6</com-sap-cloud-servicesdk.version>
     </properties>
 
