@@ -1,8 +1,8 @@
 {
   "definitions": {},
-  "$version": "1.0",
   "meta": {
-    "creator": "CDS Compiler v1.50.6",
-    "flavor": "inferred"
-  }
+    "creator": "CDS Compiler v1.26.2"
+  },
+  "$version": "1.0",
+  "@sql_mapping": "plain"
 }

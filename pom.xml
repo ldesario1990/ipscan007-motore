@@ -7,17 +7,31 @@
   <packaging>pom</packaging>
   <name>ipscan007-motore_scan-ba</name>
 
+ <properties>
+        <!-- Use the latest versions here.-->
+        <!-- These are the latest versions at the time of this writing.-->
+        <com-sap-cloud-sdk.version>3.40.0</com-sap-cloud-sdk.version>
+        <com-sap-cloud-servicesdk.version>1.40.6</com-sap-cloud-servicesdk.version>
+    </properties>
+
   <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>com.sap.cloud.servicesdk</groupId>
-        <artifactId>bom</artifactId>
-        <version>1.40.6</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
+	<dependencies>
+		<dependency>
+			<groupId>com.sap.cloud.sdk</groupId>
+			<artifactId>sdk-modules-bom</artifactId>
+			<version>${com-sap-cloud-sdk.version}</version>
+			<type>pom</type>
+			<scope>import</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.sap.cloud.servicesdk</groupId>
+			<artifactId>odata-v2-bom</artifactId>
+			<version>${com-sap-cloud-servicesdk.version}</version>
+			<type>pom</type>
+			<scope>import</scope>
+		</dependency>
+	</dependencies>
+</dependencyManagement>
 
   <modules>
     <module>srv</module>
@@ -32,7 +46,7 @@
         <version>3.0.0-M1</version>
         <executions>
           <execution>
-            <id>S/4HANA Cloud SDK Project Structure Checks</id>
+            <id>SAP Cloud SDK Project Structure Checks</id>
             <goals>
               <goal>enforce</goal>
             </goals>
