@@ -1,62 +1,48 @@
 package com.enel.ipscan;
 
 import java.io.IOException;
-import java.util.List;
 import java.util.ArrayList;
-import java.time.LocalDate;
-import com.google.gson.Gson;
+import java.util.List;
 
+import javax.servlet.ServletException;
+import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.annotation.ServletSecurity;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.ServletException;
 
-import org.apache.http.util.EntityUtils;
-import org.apache.http.client.methods.HttpGet;
 import org.apache.http.HttpEntity;
-import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
-import org.apache.http.entity.StringEntity;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPut;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.util.EntityUtils;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
-
-// MICROSERVIZIO CRUSCOTTO CANTIERI
-import vdm.namespaces.inscancantieri.FrequenzaIspezioniMG;
-import vdm.services.DefaultInSCANCantieriService;
-
-// MICROSERVIZIO CRUSCOTTO CONTROLLI
-import vdm.namespaces.inscancontrolli.Controllo;
-import vdm.services.DefaultInSCANControlliService;
-
-// MICROSERVIZIO CONTRATTI
-import vdm.namespaces.inscancontratti.ViewPuntiConsuntivatiPerContratto;
-import vdm.namespaces.inscancontratti.ContrattiGruppoMerci;
 import vdm.namespaces.inscancontratti.DatiCalcControlli;
 import vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto;
-import vdm.services.DefaultInSCANContrattiService;
-
+// MICROSERVIZIO CONTRATTI
+import vdm.namespaces.inscancontratti.ViewPuntiConsuntivatiPerContratto;
+// MICROSERVIZIO CRUSCOTTO CONTROLLI
+import vdm.namespaces.inscancontrolli.Controllo;
 // MICROSERVIZIO COEFFICIENTI CORRETTIVI
 import vdm.namespaces.inscanindicerischio.Coefficienti;
-import vdm.services.DefaultInSCANIndiceRischioService;
-
-// MICROSERVIZIO MOTORE DI CALCOLO
-import vdm.namespaces.inscanmotorecalcolo.CqiImpresa;
-import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli;
 import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire;
 import vdm.namespaces.inscanmotorecalcolo.SafetyIndex;
+import vdm.services.DefaultInSCANCantieriService;
+import vdm.services.DefaultInSCANContrattiService;
+import vdm.services.DefaultInSCANControlliService;
+import vdm.services.DefaultInSCANIndiceRischioService;
 import vdm.services.DefaultInSCANMotoreCalcoloService;
-
-import javax.servlet.annotation.HttpConstraint;
-import javax.servlet.annotation.ServletSecurity;
 
 @WebServlet("/calcoloNumeroMinControlli")
 @ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
