@@ -1,40 +1,38 @@
 package com.enel.ipscan;
 
-import java.util.List;
 import java.io.IOException;
+import java.util.List;
 
 import javax.servlet.ServletException;
+import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.annotation.ServletSecurity;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.annotation.HttpConstraint;
-import javax.servlet.annotation.ServletSecurity;
 
-import org.apache.http.util.EntityUtils;
-import org.apache.http.client.methods.HttpGet;
 import org.apache.http.HttpEntity;
-import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
-import org.apache.http.entity.StringEntity;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPut;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.util.EntityUtils;
 
-import com.enel.ipscan.connection.DestSingleton;
-import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext; 
-import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
-
-import com.google.gson.JsonParser;
-import com.google.gson.JsonObject;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
 // MICROSERVIZIO CONTROLLI
-import vdm.namespaces.inscancontrolli.SoggettiControllati; 
-import vdm.namespaces.inscancontrolli.ViewCalcoloCQIperContratto; 
-import vdm.services.DefaultInSCANControlliService;
-
+import vdm.namespaces.inscancontrolli.SoggettiControllati;
+import vdm.namespaces.inscancontrolli.ViewCalcoloCQIperContratto;
 // MICROSERVIZIO DI SALVATAGGIO MOTORE DI CALCOLO
-import vdm.namespaces.inscanmotorecalcolo.CqiImpresa; 
+import vdm.namespaces.inscanmotorecalcolo.CqiImpresa;
+import vdm.services.DefaultInSCANControlliService;
 import vdm.services.DefaultInSCANMotoreCalcoloService;
 
 @WebServlet("/calcoloCQI")
@@ -73,10 +71,17 @@ public class calcoloCQI extends HttpServlet {
 
 	// ----- LOGICA ESECUTIVA
 
+            final HttpDestination destinazioneControlli = DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+            
 			// Recupero i soggetti controlalti (IMPRESE)
-			final List<SoggettiControllati> listaSoggettiControllati = servizioControlli.getAllSoggettiControllati()
+            final List<SoggettiControllati> listaSoggettiControllati = servizioControlli
+                .withServicePath("/mesafcontrolsV2")
+                .getAllSoggettiControllati()
 				.filter(SoggettiControllati.SOGGETTO_CONTROLLO.ne(""))
-				.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli")); 
+				.select().execute(destinazioneControlli); 
 				
 		
 			// Per ogni soggetto controllato (IMRPESA)
@@ -88,10 +93,12 @@ public class calcoloCQI extends HttpServlet {
 	// ------ ESTRAZIONE
 					
 					final List<ViewCalcoloCQIperContratto> listaCalcoloCQI = 
-						servizioControlli.getAllViewCalcoloCQIperContratto()
+                        servizioControlli
+                        .withServicePath("/mesafcontrolsV2")
+                        .getAllViewCalcoloCQIperContratto()
 						.filter(ViewCalcoloCQIperContratto.SOGGETTO_CONTROLLO.eq(soggettoControllato.getSoggetto_controllo()))
-						.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
-						
+						//.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+						.select().execute(destinazioneControlli); 
 						
 					regolaritaCQITotale = 0; irregolaritaCQITotale = 0;
 					
@@ -121,7 +128,12 @@ public class calcoloCQI extends HttpServlet {
                              
                             try { 
                             HttpGet httpget = new HttpGet();
-                            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+
+                            final HttpDestination companyLanguDestination = DestinationAccessor
+                                    .getDestination("getCompanyLangu")
+                                    .asHttp();
+                            //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+                             HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
                             HttpResponse httpresponse = httpClient.execute(httpget);
                             HttpEntity entity = httpresponse.getEntity();
                             String sStringaEntity = EntityUtils.toString(entity);
@@ -143,13 +155,32 @@ public class calcoloCQI extends HttpServlet {
 							
 							// SALVATAGGIO
 							try {
-								new DefaultInSCANMotoreCalcoloService().createCqiImpresa(cqiImpresaContratto).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+
+                                final HttpDestination destinazioneMotoreDOM = DestinationAccessor
+                                                .getDestination("destinazioneMotoreDOM")
+                                                .asHttp()
+                                                .decorate(DefaultErpHttpDestination::new);
+
+                                new DefaultInSCANMotoreCalcoloService()
+                                .withServicePath("/mewskpiriskV2")
+                                .createCqiImpresa(cqiImpresaContratto)
+                                .execute(destinazioneMotoreDOM);
 								
 							}
 							// MODIFICA in caso di record esistente
 							catch (Exception e) {
 								try {
-									new DefaultInSCANMotoreCalcoloService().updateCqiImpresa(cqiImpresaContratto).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+
+                                    final HttpDestination destinazioneMotoreDOM = DestinationAccessor
+                                                .getDestination("destinazioneMotoreDOM")
+                                                .asHttp()
+                                                .decorate(DefaultErpHttpDestination::new);
+
+                                    new DefaultInSCANMotoreCalcoloService()
+                                        .withServicePath("/mewskpiriskV2")
+                                        .updateCqiImpresa(cqiImpresaContratto)
+                                        .modifyingEntity()
+                                        .execute(destinazioneMotoreDOM);
 								
 								}
 								catch (ODataException erroreOdata) { }
@@ -164,8 +195,15 @@ public class calcoloCQI extends HttpServlet {
                     CqiImpresa cqiImpresaTotale = new CqiImpresa();
                     
                     try {
+                    
+                    final HttpDestination companyLanguDestination = DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp();
+
+                    //Funzione per recuperare Country e Language------
                     HttpGet httpget = new HttpGet();
-                    HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+                    //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+                    HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
                     HttpResponse httpresponse = httpClient.execute(httpget);
                     HttpEntity entity = httpresponse.getEntity();
                     String sStringaEntity = EntityUtils.toString(entity);
@@ -187,12 +225,30 @@ public class calcoloCQI extends HttpServlet {
 					
 					// SALVATAGGIO
 					try {
-						new DefaultInSCANMotoreCalcoloService().createCqiImpresa(cqiImpresaTotale).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+
+                        final HttpDestination destinazioneMotoreDOM = DestinationAccessor
+                                                .getDestination("destinazioneMotoreDOM")
+                                                .asHttp()
+                                                .decorate(DefaultErpHttpDestination::new);
+
+                        new DefaultInSCANMotoreCalcoloService()
+                        .withServicePath("/mewskpiriskV2")
+                        .createCqiImpresa(cqiImpresaTotale)
+                        .execute(destinazioneMotoreDOM);
 						
 					}
 					// MODIFICA
 					catch (Exception e) {
-						new DefaultInSCANMotoreCalcoloService().updateCqiImpresa(cqiImpresaTotale).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+
+                        final HttpDestination destinazioneMotoreDOM = DestinationAccessor
+                                                .getDestination("destinazioneMotoreDOM")
+                                                .asHttp()
+                                                .decorate(DefaultErpHttpDestination::new);
+
+                        new DefaultInSCANMotoreCalcoloService()
+                        .withServicePath("/mewskpiriskV2")
+                        .updateCqiImpresa(cqiImpresaTotale).modifyingEntity()
+                        .execute(destinazioneMotoreDOM);
 						
 					}
 					
@@ -216,9 +272,14 @@ public class calcoloCQI extends HttpServlet {
 			requestBodyJSON.addProperty("message", sJobOutput );
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 			
-			// Preparo l'header della chimata di aggiornamento dello stato del JOB
-			HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
-			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+            // Preparo l'header della chimata di aggiornamento dello stato del JOB
+            final HttpDestination destinazioneJobAsync = DestinationAccessor
+                            .getDestination("destinazioneJobAsync")
+                            .asHttp();
+
+			//HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
+        
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");
 			putRequest.setEntity(requestBodyToString);
