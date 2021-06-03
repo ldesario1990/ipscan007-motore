@@ -155,7 +155,7 @@ public class calcoloIRImpresa extends HttpServlet {
         final HttpDestination destinazioneSiteID = DestinationAccessor
 					.getDestination("destinazioneSiteID")
 					.asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
+                    
 
 		HttpClient oHttpClientSiteID = HttpClientAccessor.getHttpClient(destinazioneSiteID);
 		//HttpClient oHttpClientSiteID = DestSingleton.getInstance().getHttpClient("destinazioneSiteID");
