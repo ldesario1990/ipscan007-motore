@@ -1,44 +1,41 @@
 package com.enel.ipscan;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.io.IOException;
-import com.google.gson.Gson;
 
+import javax.servlet.ServletException;
+import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.annotation.ServletSecurity;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.ServletException;
-import javax.servlet.annotation.HttpConstraint;
-import javax.servlet.annotation.ServletSecurity;
 
-import org.apache.http.util.EntityUtils;
-import org.apache.http.client.methods.HttpGet;
 import org.apache.http.HttpEntity;
-import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
-import org.apache.http.entity.StringEntity;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPut;
-
-import com.enel.ipscan.connection.DestSingleton;
-import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;  
-import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
-import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
-import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.util.EntityUtils;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
-// MICROSERVIZIO CONTROLLI 
-import vdm.namespaces.inscancontrolli.Controllo; 
-import vdm.namespaces.inscancontrolli.Testata_Template; 
-import vdm.namespaces.inscancontrolli.Posizione_Template; 
+// MICROSERVIZIO CONTROLLI
+import vdm.namespaces.inscancontrolli.Controllo;
 import vdm.namespaces.inscancontrolli.ListaUnitaOperative;
-import vdm.services.DefaultInSCANControlliService;
-
+import vdm.namespaces.inscancontrolli.Posizione_Template;
+import vdm.namespaces.inscancontrolli.Testata_Template;
 // MICROSERVIZIO DI SALVATAGGIO MOTORE DI CALCOLO - INDICI
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa;
+import vdm.services.DefaultInSCANControlliService;
 import vdm.services.DefaultInSCANMotoreCalcoloService;
 
 @WebServlet("/calcoloNCIUOR")
@@ -58,6 +55,32 @@ public class calcoloNCIUOR extends HttpServlet {
 	
 	private String sJobOutput = "";
 
+    // ----- DICHIARAZIONE DESTINATION
+        
+        final HttpDestination companyLanguDestination = DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp();
+
+        final HttpDestination destinazioneControlli = DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+
+        final HttpDestination destinazioneMotoreDOM = DestinationAccessor
+                    .getDestination("destinazioneMotoreDOM")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+        
+        final HttpDestination destinazioneJobAsync = DestinationAccessor
+                    .getDestination("destinazioneJobAsync")
+                    .asHttp();
+        
+        final HttpDestination destinazioneMotore = DestinationAccessor
+                    .getDestination("destinazioneMotore")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+        
+                    
 // ----- MAIN
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -85,7 +108,8 @@ public class calcoloNCIUOR extends HttpServlet {
 
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
-            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -100,8 +124,9 @@ public class calcoloNCIUOR extends HttpServlet {
 
 			// Recupero tutte le unità operative che hanno controlli
 			
-			final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli.getAllListaUnitaOperative()
-			.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+			final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli
+            .withServicePath("/mesafcontrolsV2").getAllListaUnitaOperative()
+			.select().execute(destinazioneControlli);
 			// .select().execute(new ErpConfigContext("destinazioneControlli"));
 			
 			// Per ogni unità operativa leggo i controlli autorizzati ENEL
@@ -120,12 +145,13 @@ public class calcoloNCIUOR extends HttpServlet {
 
 				try {
 					
-					final List<Controllo> listaControlli = servizioControlli.getAllControllo().select()
+					final List<Controllo> listaControlli = servizioControlli
+                        .withServicePath("/mesafcontrolsV2").getAllControllo().select()
 						.filter(Controllo.STATO_CONTROLLO.eq("AU"))
 						.filter(Controllo.TIPO.eq("E"))
                         .filter(Controllo.UNITA_OPERATIVA.eq(listaUnitaOperative.get(UOIndex).getUnita_operativa()))
                         .filter(Controllo.COMPANY_CODE.eq(country))
-						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+						.execute(destinazioneControlli);
 						// .execute(new ErpConfigContext("destinazioneControlli"));
 				
 					// Per ogni controllo leggo l'associazione TESTATA_TEMPLATE che conserva il numero di non conformità
@@ -135,11 +161,12 @@ public class calcoloNCIUOR extends HttpServlet {
 						
 						try {
 							
-							final List<Testata_Template> listaTestataTemplate = servizioControlli.getAllTestata_Template().select()
+							final List<Testata_Template> listaTestataTemplate = servizioControlli
+                            .withServicePath("/mesafcontrolsV2").getAllTestata_Template().select()
 							.filter(Testata_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
                             .filter(Testata_Template.CALCOLO_NC.eq("Y"))
                             .filter(Testata_Template.COMPANY_CODE.eq(country))
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+							.execute(destinazioneControlli);
 							// .execute(new ErpConfigContext("destinazioneControlli"));
 							
 							// Per ogni TESTATA_TEMPLATE SOMMO LE IRREGOLARITA'
@@ -154,12 +181,13 @@ public class calcoloNCIUOR extends HttpServlet {
 								
 								try{
 									final List<Posizione_Template> listaRisposteTOT = 
-										servizioControlli.getAllPosizione_Template().select()
+										servizioControlli
+                                        .withServicePath("/mesafcontrolsV2").getAllPosizione_Template().select()
 										.filter(Posizione_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
 										.filter(Posizione_Template.ID_TEMPLATE.eq(testataTemplate.getIdTemplate()))
                                         .filter(Posizione_Template.RISPOSTA.ne("na"))
                                         .filter(Posizione_Template.COMPANY_CODE.eq(country))
-										.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+										.execute(destinazioneControlli);
 										// .execute(new ErpConfigContext("destinazioneControlli"));
 										
 									totaleRisposte += listaRisposteTOT.size();
@@ -177,13 +205,14 @@ public class calcoloNCIUOR extends HttpServlet {
 									try{
 										
 										final List<Posizione_Template> listaRisposte = 
-										servizioControlli.getAllPosizione_Template().select()
+										servizioControlli
+                                        .withServicePath("/mesafcontrolsV2").getAllPosizione_Template().select()
 										.filter(Posizione_Template.ID_CONTROLLO.eq(controllo.getId_controllo()))
 										.filter(Posizione_Template.ID_TEMPLATE.eq(testataTemplate.getIdTemplate()))
 										.filter(Posizione_Template.RISPOSTA.ne("na"))
                                         .filter(Posizione_Template.TIPO_RISCHIO.eq(rischioSpecifico))
                                         .filter(Posizione_Template.COMPANY_CODE.eq(country))
-										.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+										.execute(destinazioneControlli);
 										// .execute(new ErpConfigContext("destinazioneControlli"));
 
 										// Sommo le irregolarità (somma parziale, viene poi spostata nel sommatore per rischio specifico)
@@ -302,14 +331,20 @@ public class calcoloNCIUOR extends HttpServlet {
 					try {
 						
 						// Nuovo inserimento
-						new DefaultInSCANMotoreCalcoloService().createNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));	
+						new DefaultInSCANMotoreCalcoloService()
+                            .withServicePath("/mewskpiriskV2")
+                            .createNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa)
+                            .execute(destinazioneMotoreDOM);	
 						// new DefaultInSCANMotoreCalcoloService().createNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).execute(new ErpConfigContext("destinazioneMotore"));	
 						sJobOutput += "Inserimento riuscito \n";
 						
 					}
 					catch (Exception e) {
 						try {
-							new DefaultInSCANMotoreCalcoloService().updateNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+							new DefaultInSCANMotoreCalcoloService()
+                            .withServicePath("/mewskpiriskV2")
+                            .updateNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).modifyingEntity()
+                            .execute(destinazioneMotoreDOM);
 							// new DefaultInSCANMotoreCalcoloService().updateNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 							sJobOutput += "Modifica riuscita \n";
 						} 
@@ -334,7 +369,8 @@ public class calcoloNCIUOR extends HttpServlet {
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 				
 			// Preparo l'header della chimata di aggiornamento dello stato del JOB
-			httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+			//HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		    HttpClient httpClientJob = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
 			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");
@@ -343,7 +379,7 @@ public class calcoloNCIUOR extends HttpServlet {
 			response.setStatus(202);
 				
 			// Cambio lo stato della schedulazione al termine del JOB
-			HttpResponse postResponse = httpClient.execute(putRequest);
+			HttpResponse postResponse = httpClientJob.execute(putRequest);
 			
 // --- --- --- --- FINE GESTIONE JOB ASINCRONO	
 			

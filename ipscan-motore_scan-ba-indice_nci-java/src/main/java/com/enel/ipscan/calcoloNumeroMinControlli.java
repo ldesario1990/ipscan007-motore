@@ -1,62 +1,48 @@
 package com.enel.ipscan;
 
 import java.io.IOException;
-import java.util.List;
 import java.util.ArrayList;
-import java.time.LocalDate;
-import com.google.gson.Gson;
+import java.util.List;
 
+import javax.servlet.ServletException;
+import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.annotation.ServletSecurity;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.ServletException;
 
-import org.apache.http.util.EntityUtils;
-import org.apache.http.client.methods.HttpGet;
 import org.apache.http.HttpEntity;
-import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
-import org.apache.http.entity.StringEntity;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPut;
-
-import com.enel.ipscan.connection.DestSingleton;
-import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
-import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
-import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
-import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.util.EntityUtils;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
-// MICROSERVIZIO CRUSCOTTO CANTIERI
-import vdm.namespaces.inscancantieri.FrequenzaIspezioniMG;
-import vdm.services.DefaultInSCANCantieriService;
-
-// MICROSERVIZIO CRUSCOTTO CONTROLLI
-import vdm.namespaces.inscancontrolli.Controllo;
-import vdm.services.DefaultInSCANControlliService;
-
-// MICROSERVIZIO CONTRATTI
-import vdm.namespaces.inscancontratti.ViewPuntiConsuntivatiPerContratto;
-import vdm.namespaces.inscancontratti.ContrattiGruppoMerci;
 import vdm.namespaces.inscancontratti.DatiCalcControlli;
 import vdm.namespaces.inscancontratti.ViewGruppoMerciPerContratto;
-import vdm.services.DefaultInSCANContrattiService;
-
+// MICROSERVIZIO CONTRATTI
+import vdm.namespaces.inscancontratti.ViewPuntiConsuntivatiPerContratto;
+// MICROSERVIZIO CRUSCOTTO CONTROLLI
+import vdm.namespaces.inscancontrolli.Controllo;
 // MICROSERVIZIO COEFFICIENTI CORRETTIVI
 import vdm.namespaces.inscanindicerischio.Coefficienti;
-import vdm.services.DefaultInSCANIndiceRischioService;
-
-// MICROSERVIZIO MOTORE DI CALCOLO
-import vdm.namespaces.inscanmotorecalcolo.CqiImpresa;
-import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlli;
 import vdm.namespaces.inscanmotorecalcolo.NumeroMinimoControlliDaEseguire;
 import vdm.namespaces.inscanmotorecalcolo.SafetyIndex;
+import vdm.services.DefaultInSCANCantieriService;
+import vdm.services.DefaultInSCANContrattiService;
+import vdm.services.DefaultInSCANControlliService;
+import vdm.services.DefaultInSCANIndiceRischioService;
 import vdm.services.DefaultInSCANMotoreCalcoloService;
-
-import javax.servlet.annotation.HttpConstraint;
-import javax.servlet.annotation.ServletSecurity;
 
 @WebServlet("/calcoloNumeroMinControlli")
 @ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
@@ -73,7 +59,37 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 	private float fCSI = 0f; // Contractor Safety Index
 	private float fVFCI = 0f; // Numero di controlli safety da effettuare
 
-	private String sJobOutput = "";
+    private String sJobOutput = "";
+    
+    // ----- DICHIARAZIONE DESTINATION
+        
+        final HttpDestination companyLanguDestination = DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp();
+
+        final HttpDestination destinazioneControlli = DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+
+        final HttpDestination destinazioneMotoreDOM = DestinationAccessor
+                    .getDestination("destinazioneMotoreDOM")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+        
+        final HttpDestination destinazioneCoefficienti = DestinationAccessor
+                    .getDestination("destinazioneCoefficienti")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+        
+        final HttpDestination destinazioneJobAsync = DestinationAccessor
+                    .getDestination("destinazioneJobAsync")
+                    .asHttp();
+        
+        final HttpDestination destinazioneMotore = DestinationAccessor
+                    .getDestination("destinazioneMotore")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
@@ -111,7 +127,8 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 		StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 
 		// Preparo l'header della chimata di aggiornamento dello stato del JOB
-		HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		//HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		HttpClient httpClientJob = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
 		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 		HttpPut putRequest = new HttpPut(jobToUpdate);
 		putRequest.addHeader("content-type", "application/json");
@@ -120,7 +137,7 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 		response.setStatus(202);
 
 		// Cambio lo stato della schedulazione al termine del JOB
-		HttpResponse postResponse = httpClient.execute(putRequest);
+		HttpResponse postResponse = httpClientJob.execute(putRequest);
 
 		// --- --- --- --- FINE GESTIONE JOB ASINCRONO
 
@@ -150,9 +167,11 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 			// Estraggo i punti consuntivati dell' impresa X prendendo tutti i suoi contratti
 			try {
 				
-				final List<ViewPuntiConsuntivatiPerContratto> listaContratti = servizioContratti.getAllViewPuntiConsuntivatiPerContratto()
+                final List<ViewPuntiConsuntivatiPerContratto> listaContratti = servizioContratti
+                    .withServicePath("/v1/in_SCAN_Solution_Contratti")
+                    .getAllViewPuntiConsuntivatiPerContratto()
 					.filter(ViewPuntiConsuntivatiPerContratto.IMPRESA_ESECUTRICE_LAVORI.eq(datiCalcControlli.getImpresa_esecutrice_lavori()))
-					.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore")); 
+					.select().execute(destinazioneMotore); 
 		
 				
 					
@@ -163,7 +182,8 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 
                         //Funzione per recuperare Country e Language------
                         HttpGet httpget = new HttpGet();
-                        HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+                        //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+                        HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
                         HttpResponse httpresponse = httpClient.execute(httpget);
                         HttpEntity entity = httpresponse.getEntity();
                         String sStringaEntity = EntityUtils.toString(entity);
@@ -201,9 +221,10 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 						final List<Coefficienti> listaCoefficienti = this.leggiTabellaCoefficientiDB(country);
 						
 						// Per ogni contratto recupero tutti i gruppi merci associati
-						final List<ViewGruppoMerciPerContratto> listaGM = servizioContratti.getAllViewGruppoMerciPerContratto()
+						final List<ViewGruppoMerciPerContratto> listaGM = servizioContratti
+                            .withServicePath("/v1/in_SCAN_Solution_Contratti").getAllViewGruppoMerciPerContratto()
 							.filter(ViewGruppoMerciPerContratto.CONTRATTO.eq(contratto.getContratto()))
-							.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore")); 
+							.select().execute(destinazioneMotore); 
 		
 						
 							
@@ -242,12 +263,13 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 						//totConsuntivi = Math.ceil(totConsuntivi);
 						VLCi = ((float)totConsuntivi);
 						// Recupero il numero di controlli autorizzati fatti a quell'impresa su quel contratto
-						final List<Controllo> listaControlli = servizioControlli.getAllControllo()
+						final List<Controllo> listaControlli = servizioControlli
+                            .withServicePath("/mesafcontrolsV2").getAllControllo()
 							.filter(Controllo.STATO_CONTROLLO.eq("AU"))
 							.filter(Controllo.SOGGETTO_CONTROLLO.eq(datiCalcControlli.getImpresa_esecutrice_lavori()))
                             .filter(Controllo.CONTRATTO.eq(contratto.getContratto()))
                             .filter(Controllo.COMPANY_CODE.eq(country))
-							.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli")); 
+							.select().execute(destinazioneControlli); 
 					
 		
 						
@@ -270,10 +292,12 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 			// STORY 485
 						
 						// Leggo il safety index del contractor (impresa)
-						final List<SafetyIndex> listaSafetyIndex = servizioMotoreCalcolo.getAllSafetyIndex()
+                        final List<SafetyIndex> listaSafetyIndex = servizioMotoreCalcolo
+                            .withServicePath("/mewskpiriskV2")
+                            .getAllSafetyIndex()
                             .filter(SafetyIndex.IMPRESA.eq(datiCalcControlli.getImpresa_esecutrice_lavori()))
                             .filter(SafetyIndex.COMPANY_CODE.eq(country))
-							.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM")); 
+							.select().execute(destinazioneMotoreDOM); 
 							// .select().execute(new ErpConfigContext("destinazioneMotore")); 
 		
 						
@@ -289,14 +313,20 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 						
 						try {
 							
-							new DefaultInSCANMotoreCalcoloService().createNumeroMinimoControlliDaEseguire(numeroMinimoControlli).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+                            new DefaultInSCANMotoreCalcoloService()
+                            .withServicePath("/mewskpiriskV2")
+                            .createNumeroMinimoControlliDaEseguire(numeroMinimoControlli)
+                            .execute(destinazioneMotoreDOM);
 							// new DefaultInSCANMotoreCalcoloService().createNumeroMinimoControlliDaEseguire(numeroMinimoControlli).execute(new ErpConfigContext("destinazioneMotore"));
 							
 						} 
 						catch (ODataException erroreCreazione) {
 							try {
 							
-								new DefaultInSCANMotoreCalcoloService().updateNumeroMinimoControlliDaEseguire(numeroMinimoControlli).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+                                new DefaultInSCANMotoreCalcoloService()
+                                .withServicePath("/mewskpiriskV2")
+                                .updateNumeroMinimoControlliDaEseguire(numeroMinimoControlli).modifyingEntity()
+                                .execute(destinazioneMotoreDOM);
 								// new DefaultInSCANMotoreCalcoloService().updateNumeroMinimoControlliDaEseguire(numeroMinimoControlli).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 							
 							}
@@ -333,9 +363,11 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 		List<DatiCalcControlli> listaImpreseEsecutriceLavori = new ArrayList<>();
 
 		try {
-			listaImpreseEsecutriceLavori = datiCalcControlli.getAllDatiCalcControlli()
+            listaImpreseEsecutriceLavori = datiCalcControlli
+                    .withServicePath("/v1/in_SCAN_Solution_Contratti")
+                    .getAllDatiCalcControlli()
 					.filter(DatiCalcControlli.IMPRESA_ESECUTRICE_LAVORI.ne(""))
-					.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+					.select().execute(destinazioneMotore);
 		} catch (ODataException erroreLetturaServizio) {
 			// ----
 		}
@@ -366,10 +398,11 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 
 		try {
 
-			listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
+			listaCoefficienti = servizioCoefficientiCorrettivi
+                    .withServicePath("/mesafwsfactorsV2").getAllCoefficienti()
                     .filter(Coefficienti.ID_TAB.eq("tab08"))
                     .filter(Coefficienti.COMPANY_CODE.eq(country))
-					.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+					.select().execute(destinazioneCoefficienti);
 					// ).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 
 		} catch (ODataException erroreLetturaServizio) {

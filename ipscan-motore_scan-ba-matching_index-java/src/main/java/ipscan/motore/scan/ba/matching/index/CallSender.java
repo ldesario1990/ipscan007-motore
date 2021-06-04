@@ -1,19 +1,16 @@
 package ipscan.motore.scan.ba.matching.index;
 
-import org.apache.http.client.HttpClient;
-import org.apache.http.HttpResponse;
-import org.apache.http.entity.StringEntity;
-import org.apache.http.client.methods.HttpPost;
-import ipscan.motore.scan.ba.matching.index.connection.DestSingleton;
-import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
-import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
-
-import com.google.gson.JsonObject;
-import com.google.gson.JsonArray;
-
 import java.io.UnsupportedEncodingException;
 
-import com.google.gson.Gson;
+import org.apache.http.HttpResponse;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.entity.StringEntity;
+
+import com.google.gson.JsonObject;
+import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
 
 public class CallSender {
 	
@@ -37,12 +34,17 @@ public class CallSender {
 	public static void sendNotifica (JsonObject jsonInput) {
 		//Preparo la chiamata alla servlet che gestisce l'invio
 	 	//Recupero l'uri su cui fare la post
-	 	String url = "/v1/in_SCAN_Solution_SendNotificaServlet";
-	 	
+         String url = "/v1/in_SCAN_Solution_SendNotificaServlet";
+         
+	 	final HttpDestination destinazioneMotore = DestinationAccessor
+                    .getDestination("destinazioneMotore")
+                    .asHttp();
+
 	 	//recupero il client e la destinazione
-		HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneMotore");
+		//HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneMotore");
 		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneCantieri"));
-		
+        HttpClient httpClient = HttpClientAccessor.getHttpClient(destinazioneMotore);
+        
 		//Converto il body nel formato corretto
 		StringEntity requestBodyToString = null;
 		try {

@@ -1,55 +1,53 @@
 package com.enel.ipscan;
 
-import java.util.List;
-import java.util.ArrayList;
-import java.time.LocalDate;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.annotation.ServletSecurity;
+import javax.servlet.ServletException;
 import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.annotation.ServletSecurity;
+import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
-import javax.servlet.ServletException;
 
-import org.apache.http.client.HttpClient;
-import org.apache.http.HttpResponse;
-import org.apache.http.entity.StringEntity;
-import org.apache.http.client.methods.HttpPut;
-import org.apache.http.client.methods.HttpGet;
 import org.apache.http.HttpEntity;
+import org.apache.http.HttpResponse;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.client.methods.HttpPut;
+import org.apache.http.entity.StringEntity;
 import org.apache.http.util.EntityUtils;
-
-import com.enel.ipscan.connection.DestSingleton;
-import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext; 
-import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.Order;
-import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
-import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
-import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
+// import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.Order;
+import com.sap.cloud.sdk.datamodel.odata.helper.Order;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
+import vdm.namespaces.inscancantieri.Attivita_Cantiere;
 // MICROSERVIZIO CANTIERI
 import vdm.namespaces.inscancantieri.Cantiere;
-import vdm.namespaces.inscancantieri.Attivita_Cantiere;
-import vdm.services.DefaultInSCANCantieriService;
-
-// MICROSERVIZIO MOTORE CALCOLO
-import vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti; 
-import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa; 
-import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa; 
-import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec; 
-import vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni; 
-import vdm.services.DefaultInSCANMotoreCalcoloService;
-	
-// MICROSERVIZIO COEFFICIENTI CORRETTIVI
-import vdm.namespaces.inscanindicerischio.Coefficienti; 
 import vdm.namespaces.inscanindicerischio.AttivitaRischio;
+// MICROSERVIZIO COEFFICIENTI CORRETTIVI
+import vdm.namespaces.inscanindicerischio.Coefficienti;
 import vdm.namespaces.inscanindicerischio.Impianto;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa;
+import vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni;
+// MICROSERVIZIO MOTORE CALCOLO
+import vdm.namespaces.inscanmotorecalcolo.NonConformitaPreposti;
+import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa;
+import vdm.services.DefaultInSCANCantieriService;
 import vdm.services.DefaultInSCANIndiceRischioService;
+import vdm.services.DefaultInSCANMotoreCalcoloService;
 
 @WebServlet("/calcoloIREnel")
 @ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
@@ -102,7 +100,38 @@ public class calcoloIREnel extends HttpServlet {
 	
 	// X
 	private float fDurataCantiere		= 0.00f;
-	
+    
+    // ----- DICHIARAZIONE DESTINATION
+        final HttpDestination companyLanguDestination = DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp();
+
+        final HttpDestination destinazioneMotoreDOM = DestinationAccessor
+                    .getDestination("destinazioneMotoreDOM")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+        
+        final HttpDestination destinazioneJobAsync = DestinationAccessor
+                    .getDestination("destinazioneJobAsync")
+                    .asHttp();
+        
+        final HttpDestination destinazioneCoefficienti = DestinationAccessor
+                    .getDestination("destinazioneCoefficienti")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+        
+        final HttpDestination destinazioneMotore = DestinationAccessor
+                    .getDestination("destinazioneMotore")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+        
+        final HttpDestination destinazioneCantieri = DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+
+        
+
 // ------------------------------------------------------------------------------------------------------------------------------	
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -124,8 +153,13 @@ public class calcoloIREnel extends HttpServlet {
 		DefaultInSCANCantieriService		servizioCantieri				= new DefaultInSCANCantieriService();
 		DefaultInSCANMotoreCalcoloService	servizioMotore					= new DefaultInSCANMotoreCalcoloService();
 		DefaultInSCANIndiceRischioService	servizioCoefficientiCorrettivi	= new DefaultInSCANIndiceRischioService();
-		
-		HttpClient oHttpClientSiteID = DestSingleton.getInstance().getHttpClient("destinazioneSiteID");
+        
+        final HttpDestination destinazioneSiteID = DestinationAccessor
+					.getDestination("destinazioneSiteID")
+					.asHttp();
+                    
+
+		HttpClient oHttpClientSiteID = HttpClientAccessor.getHttpClient(destinazioneSiteID);
 		// HttpClient oHttpClientSiteID = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneSiteID"));
 		
 		// Calcolo la data odierna
@@ -142,7 +176,8 @@ public class calcoloIREnel extends HttpServlet {
 
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
-            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -154,11 +189,13 @@ public class calcoloIREnel extends HttpServlet {
 
 			// Estraggo tutti i cantieri ENEL
 			
-			final List<Cantiere> listaCantieri = servizioCantieri.getAllCantiere().select()
+            final List<Cantiere> listaCantieri = servizioCantieri
+                .withServicePath("/meworksitesV2")
+                .getAllCantiere().select()
 				.filter(Cantiere.STATO.ne("CH"))
                 .filter(Cantiere.TIPO.eq("E"))
                 .filter(Cantiere.COMPANY_CODE.eq(country))
-				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+				.execute(destinazioneCantieri);
 				// .execute(new ErpConfigContext("destinazioneCantieri"));
 				
 			// Estraggo tutti i coefficienti dell'indice di rischio dal DB
@@ -229,10 +266,12 @@ public class calcoloIREnel extends HttpServlet {
 					
 					// Leggo l'indice di non conformità per l'unità operativa
 			
-					List<NonConformitaUnitaOperativa> listaNCIEnel = servizioMotore.getAllNonConformitaUnitaOperativa().select()
+                    List<NonConformitaUnitaOperativa> listaNCIEnel = servizioMotore
+                        .withServicePath("/mewskpiriskV2")
+                        .getAllNonConformitaUnitaOperativa().select()
                         .filter(NonConformitaUnitaOperativa.UNITA_OPERATIVA.eq( listaCantieri.get(indexCantiere).getUnita_operativa() ))
                         .filter(NonConformitaUnitaOperativa.COMPANY_CODE.eq(country))
-						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+						.execute(destinazioneMotoreDOM);
 						// .execute(new ErpConfigContext("destinazioneMotore"));
 					
 					listaNCIEnel.forEach( nciEnel -> {
@@ -256,11 +295,13 @@ public class calcoloIREnel extends HttpServlet {
 					
 					// Leggo il massimo NCI in tabella per l'unità operativa
 					
-					List<NonConformitaUnitaOperativa> listaNCIMaggiore = servizioMotore.getAllNonConformitaUnitaOperativa().top(1)
+                    List<NonConformitaUnitaOperativa> listaNCIMaggiore = servizioMotore
+                        .withServicePath("/mewskpiriskV2")
+                        .getAllNonConformitaUnitaOperativa().top(1)
 						.orderBy(NonConformitaUnitaOperativa.INDICE_NCI, Order.DESC)
                         .filter(NonConformitaUnitaOperativa.RISCHIO_SPECIFICO.eq( "TOTAL" ))
                         .filter(NonConformitaUnitaOperativa.COMPANY_CODE.eq(country))
-						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+						.execute(destinazioneMotoreDOM);
 						// .execute(new ErpConfigContext("destinazioneMotore"));
 					
 					listaNCIMaggiore.forEach( NCIMaggiore -> { nciMax  = Float.valueOf(NCIMaggiore.getIndiceNCI()); } );
@@ -310,17 +351,21 @@ public class calcoloIREnel extends HttpServlet {
 					// Tutte se il cantiere e proposto, solo quelle selezionate dal preposto se è da aperto in poi
 					List<Attivita_Cantiere> listaAttiviaCantiere = new ArrayList<>();
 					if ( listaCantieri.get(indexCantiere).getStato().equals("SC") ) {
-                        listaAttiviaCantiere = servizioCantieri.getAllAttivita_Cantiere().select()
+                        listaAttiviaCantiere = servizioCantieri
+                        .withServicePath("/meworksitesV2")
+                        .getAllAttivita_Cantiere().select()
                         .filter(Attivita_Cantiere.ID_CANTIERE.eq(listaCantieri.get(indexCantiere).getId_cantiere()))
                         .filter(Attivita_Cantiere.COMPANY_CODE.eq(country))
-						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+						.execute(destinazioneCantieri);
 						// .execute(new ErpConfigContext("destinazioneCantieri"));
 					}
 					else {
-						listaAttiviaCantiere = servizioCantieri.getAllAttivita_Cantiere().select().filter(Attivita_Cantiere.ID_CANTIERE.eq( listaCantieri.get(indexCantiere).getId_cantiere()) )
+                        listaAttiviaCantiere = servizioCantieri
+                        .withServicePath("/meworksitesV2")
+                        .getAllAttivita_Cantiere().select().filter(Attivita_Cantiere.ID_CANTIERE.eq( listaCantieri.get(indexCantiere).getId_cantiere()) )
                         .filter(Attivita_Cantiere.SELEZIONATO_PREPOSTO.eq("X"))
                         .filter(Attivita_Cantiere.COMPANY_CODE.eq(country))
-						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+						.execute(destinazioneCantieri);
 						// .execute(new ErpConfigContext("destinazioneCantieri"));
 					}
 					
@@ -330,10 +375,12 @@ public class calcoloIREnel extends HttpServlet {
 						try {
 							
 							List<AttivitaRischio> listaAttivitaRischio = 
-								servizioCoefficientiCorrettivi.getAllAttivitaRischio().select()
+                                servizioCoefficientiCorrettivi
+                                .withServicePath("/mesafwsfactorsV2")
+                                .getAllAttivitaRischio().select()
                                 .filter(AttivitaRischio.ID_ATTIVITA.eq(attivitaCantiere.getCodice_attivita()))
                                 .filter(AttivitaRischio.COMPANY_CODE.eq(country))
-								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+								.execute(destinazioneCoefficienti);
 								// .execute(new ErpConfigContext("destinazioneCoefficienti"));
 								
 							listaAttivitaRischio.forEach( attivitaRischio -> {
@@ -401,12 +448,14 @@ public class calcoloIREnel extends HttpServlet {
 							if ( sIR.equals("") ) {
 								
 								// Per ogni attività leggo l'impianto e trovo quello con rischio maggiore
-								List<Impianto> listaImpianti = servizioCoefficientiCorrettivi.getAllImpianto().select()
+                                List<Impianto> listaImpianti = servizioCoefficientiCorrettivi
+                                    .withServicePath("/mesafwsfactorsV2")
+                                    .getAllImpianto().select()
 									.filter(Impianto.TIPOLOGIA_IMPIANTO.eq(attivitaCantiere.getTipologiaImpianto()))
 									.filter(Impianto.SEZIONE.eq(attivitaCantiere.getSezione()))
                                     .filter(Impianto.PARTE.eq(attivitaCantiere.getParte()))
                                     .filter(Impianto.COMPANY_CODE.eq(country))
-									.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+									.execute(destinazioneCoefficienti);
 									// .execute(new ErpConfigContext("destinazioneCoefficienti"));
 									
 								listaImpianti.forEach( impianto -> {
@@ -464,10 +513,12 @@ public class calcoloIREnel extends HttpServlet {
 					
 					// Leggo l'indice di non conformità per il preposto Enel
 			
-					List<NonConformitaPreposti> listaNCIPreposti = servizioMotore.getAllNonConformitaPreposti().select()
+                    List<NonConformitaPreposti> listaNCIPreposti = servizioMotore
+                    .withServicePath("/mewskpiriskV2")
+                    .getAllNonConformitaPreposti().select()
                     .filter(NonConformitaPreposti.PREPOSTO.eq( listaCantieri.get(indexCantiere).getMatricola_preposto() ))
                     .filter(NonConformitaPreposti.COMPANY_CODE.eq(country))
-					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+					.execute(destinazioneMotoreDOM);
 					// .execute(new ErpConfigContext("destinazioneMotore"));
 					
 					listaNCIPreposti.forEach( nciPreposto -> { 
@@ -480,12 +531,14 @@ public class calcoloIREnel extends HttpServlet {
 					
 					// Leggo il massimo NCI in tabella assegnato ad un preposto ENEL oggi
 					
-					List<NonConformitaPreposti> listaNCIMaggioreCoeff3 = servizioMotore.getAllNonConformitaPreposti().top(1)
+                    List<NonConformitaPreposti> listaNCIMaggioreCoeff3 = servizioMotore
+                        .withServicePath("/mewskpiriskV2")
+                        .getAllNonConformitaPreposti().top(1)
 						.orderBy(NonConformitaPreposti.NCI_PREPOSTO, Order.DESC)
 						.filter(NonConformitaPreposti.TIPO.eq("E"))
                         .filter(NonConformitaPreposti.DATA.eq(oggi))
                         .filter(NonConformitaPreposti.COMPANY_CODE.eq(country))
-						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+						.execute(destinazioneMotoreDOM);
 						// .execute(new ErpConfigContext("destinazioneMotore"));
 						
 					listaNCIMaggioreCoeff3.forEach( NCIMaggiore -> { nciMax  = Float.valueOf(NCIMaggiore.getNciPreposto()); } );
@@ -541,21 +594,25 @@ public class calcoloIREnel extends HttpServlet {
 
 					// Recupero la frequenza degli infortuni dell' unità operativa
 			
-					List<FrequenzaInfortuniUnitaOperativa> listaFRI = servizioMotore.getAllFrequenzaInfortuniUnitaOperativa().select().top(1)
+                    List<FrequenzaInfortuniUnitaOperativa> listaFRI = servizioMotore
+                        .withServicePath("/mewskpiriskV2")
+                        .getAllFrequenzaInfortuniUnitaOperativa().select().top(1)
                         .filter(FrequenzaInfortuniUnitaOperativa.UNITA_OPERATIVA.eq( listaCantieri.get(indexCantiere).getUnita_operativa() ))
                         .filter(FrequenzaInfortuniUnitaOperativa.COMPANY_CODE.eq(country))
 						.orderBy(FrequenzaInfortuniUnitaOperativa.DATA, Order.DESC)
-						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+						.execute(destinazioneMotoreDOM);
 						// .execute(new ErpConfigContext("destinazioneMotore"));
 					
 					listaFRI.forEach( record -> { friEnel  = Float.valueOf(record.getValoreFRi()); });
 					
 					// Recupero la peggiore impresa della giornata
 			
-					listaFRI = servizioMotore.getAllFrequenzaInfortuniUnitaOperativa()
+                    listaFRI = servizioMotore
+                        .withServicePath("/mewskpiriskV2")
+                        .getAllFrequenzaInfortuniUnitaOperativa()
                         .filter(FrequenzaInfortuniUnitaOperativa.DATA.eq(oggi))
                         .filter(FrequenzaInfortuniUnitaOperativa.COMPANY_CODE.eq(country))
-						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+						.execute(destinazioneMotoreDOM);
 						// .execute(new ErpConfigContext("destinazioneMotore"));
 						
 					for (int i = 0; i < listaFRI.size(); i++){
@@ -628,19 +685,23 @@ public class calcoloIREnel extends HttpServlet {
 					
 					// Leggo l'indice di rischio infortuni del preposto
 			
-					List<IndiceRischioInfortuni> listaIndiceRischioInfortuni = servizioMotore.getAllIndiceRischioInfortuni().select()
+                    List<IndiceRischioInfortuni> listaIndiceRischioInfortuni = servizioMotore
+                    .withServicePath("/mewskpiriskV2")
+                    .getAllIndiceRischioInfortuni().select()
                     .filter(IndiceRischioInfortuni.SOGGETTO_CONTROLLO.eq( listaCantieri.get(indexCantiere).getMatricola_preposto().toUpperCase() ))
                     .filter(IndiceRischioInfortuni.COMPANY_CODE.eq(country))
-					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+					.execute(destinazioneMotoreDOM);
 					// .execute(new ErpConfigContext("destinazioneMotore"));
 					listaIndiceRischioInfortuni.forEach( item -> { indicePreposto  = Float.valueOf(item.getIndiceDiRischio()); });
 					
 					// Leggo il preposto col massimo indice di rischio infortuni
 			
-					List<IndiceRischioInfortuni> massimoIndiceRischioInfortuni = servizioMotore.getAllIndiceRischioInfortuni().select()
+					List<IndiceRischioInfortuni> massimoIndiceRischioInfortuni = servizioMotore
+                    .withServicePath("/mewskpiriskV2")
+                    .getAllIndiceRischioInfortuni().select()
                     .filter(IndiceRischioInfortuni.DATA.eq(oggi))
                     .filter(IndiceRischioInfortuni.COMPANY_CODE.eq(country))
-					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+					.execute(destinazioneMotoreDOM);
 					// .execute(new ErpConfigContext("destinazioneMotore"));
 					
 					massimoIndiceRischioInfortuni.forEach( item -> {
@@ -750,7 +811,11 @@ public class calcoloIREnel extends HttpServlet {
 					}
 					
 					// MODIFICA CANTIERE
-					new DefaultInSCANCantieriService().updateCantiere(cantiereDaModificare).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+                    new DefaultInSCANCantieriService()
+                    .withServicePath("/meworksitesV2")
+                    .updateCantiere(cantiereDaModificare)
+                    .modifyingEntity()
+                    .execute(destinazioneCantieri);
 					// new DefaultInSCANCantieriService().updateCantiere(cantiereDaModificare).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 					
 					sJobOutput += "IR: " + String.valueOf(indiceDiRischioFinale) + "\n";
@@ -773,8 +838,8 @@ public class calcoloIREnel extends HttpServlet {
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 			
 			// Preparo l'header della chimata di aggiornamento dello stato del JOB
-			httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
-			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+			//HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		    HttpClient httpClientJob = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");
 			putRequest.setEntity(requestBodyToString);
@@ -782,7 +847,7 @@ public class calcoloIREnel extends HttpServlet {
 			response.setStatus(202);
 			
 			// Cambio lo stato della schedulazione al termine del JOB
-			HttpResponse postResponse = httpClient.execute(putRequest);
+			HttpResponse postResponse = httpClientJob.execute(putRequest);
 			
 // --- --- --- --- FINE GESTIONE JOB ASINCRONO	
 			
@@ -807,7 +872,9 @@ public class calcoloIREnel extends HttpServlet {
 
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
-            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -824,12 +891,14 @@ public class calcoloIREnel extends HttpServlet {
 			String oggi 	= anno + mese + giorno;
 		
 			// Leggo la frequenza infortuni su rischio specifico dell' Unità Operativa
-			List<FrequenzaInfortuniUORischioSpec> listaFRiRischioSpecifico = servizioMotoreCalcolo.getAllFrequenzaInfortuniUORischioSpec()
+            List<FrequenzaInfortuniUORischioSpec> listaFRiRischioSpecifico = servizioMotoreCalcolo
+                .withServicePath("/mewskpiriskV2")
+                .getAllFrequenzaInfortuniUORischioSpec()
 				.filter(FrequenzaInfortuniUORischioSpec.UNITA_OPERATIVA.eq(unitOperativa))
 				.filter(FrequenzaInfortuniUORischioSpec.RISCHIO_SPECIFICO.eq(rischioSpecifico))
                 .filter(FrequenzaInfortuniUORischioSpec.DATA.eq(oggi))
                 .filter(FrequenzaInfortuniUORischioSpec.COMPANY_CODE.eq(country))
-				.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+				.select().execute(destinazioneMotoreDOM);
 				// .select().execute(new ErpConfigContext("destinazioneMotore"));
 				
 			for (i = 0; i < listaFRiRischioSpecifico.size(); i++  ) {
@@ -837,11 +906,13 @@ public class calcoloIREnel extends HttpServlet {
 			};
 
 			// Leggo il massimo degli infortuni su rischio specifico di oggi
-			List<FrequenzaInfortuniUORischioSpec> listaFRiRischioSpecifico2 = servizioMotoreCalcolo.getAllFrequenzaInfortuniUORischioSpec()
+            List<FrequenzaInfortuniUORischioSpec> listaFRiRischioSpecifico2 = servizioMotoreCalcolo
+                .withServicePath("/mewskpiriskV2")
+                .getAllFrequenzaInfortuniUORischioSpec()
 				.filter(FrequenzaInfortuniUORischioSpec.RISCHIO_SPECIFICO.eq(rischioSpecifico))
                 .filter(FrequenzaInfortuniUORischioSpec.DATA.eq(oggi))
                 .filter(FrequenzaInfortuniUORischioSpec.COMPANY_CODE.eq(country))
-				.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+				.select().execute(destinazioneMotoreDOM);
 				// .select().execute(new ErpConfigContext("destinazioneMotore"));
 			
 			for (i = 0; i < listaFRiRischioSpecifico2.size(); i++  ) {
@@ -883,7 +954,9 @@ public class calcoloIREnel extends HttpServlet {
 
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
-            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -892,7 +965,9 @@ public class calcoloIREnel extends HttpServlet {
             String country = oInfoResult.get("country").getAsString();
             //------------------------------------------------
 		
-			listaCoefficienti = servizioCoefficientiCorrettivi.getAllCoefficienti()
+            listaCoefficienti = servizioCoefficientiCorrettivi
+            .withServicePath("/mesafwsfactorsV2")
+            .getAllCoefficienti()
 			.filter(
 				Coefficienti.ID_COEFF.eq("Add1IndRischioE")
 				.or(Coefficienti.ID_COEFF.eq("Add2IndRischioE"))
@@ -916,7 +991,7 @@ public class calcoloIREnel extends HttpServlet {
 				.or(Coefficienti.ID_COEFF.eq("coeffDurataMax"))
             )
             .filter(Coefficienti.COMPANY_CODE.eq(country))
-			.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+			.select().execute(destinazioneCoefficienti);
 			// .select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 
 		}	

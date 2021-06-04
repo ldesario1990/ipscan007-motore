@@ -5,6 +5,7 @@
   "repository": "<Add your repository here>",
   "license": "UNLICENSED",
   "dependencies": {
+    "@sap/cds": "^3.34.2",
     "@sap/cds-dk": "^3.2.0",
     "@sap/hana-client": "^2.6.61"
   },

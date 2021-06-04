@@ -2,62 +2,48 @@ package com.enel.ipscan;
 
 import java.io.IOException;
 import java.time.LocalDate;
-import java.util.List;
+import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.Map;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-import java.util.Arrays;
-import java.util.ArrayList;
-import static java.util.Comparator.comparingInt;
-import static java.util.stream.Collectors.collectingAndThen;
-import static java.util.stream.Collectors.toCollection;
 
-import javax.servlet.http.HttpServlet;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.HttpConstraint;
 import javax.servlet.annotation.ServletSecurity;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 
-import org.apache.http.util.EntityUtils;
-import org.apache.http.client.methods.HttpGet;
 import org.apache.http.HttpEntity;
-import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
-import org.apache.http.entity.StringEntity;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPut;
-
-import com.enel.ipscan.connection.DestSingleton;
-import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
-import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
-import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
-import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.util.EntityUtils;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-
-// MICROSERVIZIO MOTORE CALCOLO
-import vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni;
-import vdm.services.DefaultInSCANMotoreCalcoloService;
-
-// MICROSERVIZIO INFORTUNI
-import vdm.namespaces.inscaninfortuni.ViewPrepostiConInfortuni;
-import vdm.namespaces.inscaninfortuni.ViewInfortuniPreposto;
-import vdm.services.DefaultInSCANInfortuniService;
+import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
 // MICROSERVIZIO DI AIDA
 import vdm.namespaces.inipdaidaaccidents.HS_ACCIDENT;
-import vdm.services.DefaultInIPDAIDAAccidentsService;
-
-// MICROSERVIZIO CANTIERI
-import vdm.services.DefaultInSCANCantieriService;
 import vdm.namespaces.inscancantieri.Persone;
-
 // MICROSERVIZIO CONTRATTI
 import vdm.namespaces.inscancontratti.Contratti;
+// MICROSERVIZIO MOTORE CALCOLO
+import vdm.namespaces.inscanmotorecalcolo.IndiceRischioInfortuni;
+import vdm.services.DefaultInIPDAIDAAccidentsService;
+// MICROSERVIZIO CANTIERI
+import vdm.services.DefaultInSCANCantieriService;
 import vdm.services.DefaultInSCANContrattiService;
+import vdm.services.DefaultInSCANMotoreCalcoloService;
 
 @WebServlet("/calcoloIndiceDiRischioInfortunio")
 @ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
@@ -68,6 +54,36 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 	private float fIndiceRischio = 0f;
 
 	private String sJobOutput = "";
+
+     // ----- DICHIARAZIONE DESTINATION
+        final HttpDestination companyLanguDestination = DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp();
+
+        final HttpDestination destinazioneAida = DestinationAccessor
+                    .getDestination("destinazioneAida")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+
+        final HttpDestination destinazioneMotoreDOM = DestinationAccessor
+                    .getDestination("destinazioneMotoreDOM")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+        
+        final HttpDestination destinazioneJobAsync = DestinationAccessor
+                    .getDestination("destinazioneJobAsync")
+                    .asHttp();
+        
+        final HttpDestination destinazioneMotore = DestinationAccessor
+                    .getDestination("destinazioneMotore")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+        
+         final HttpDestination destinazioneCantieri = DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
@@ -100,7 +116,8 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
-            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);          
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -110,12 +127,16 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
             //------------------------------------------------
 
 			// Elenco dei proposti Enel --> to do mettere quelli non null
-			List<HS_ACCIDENT> listaprepostiEnel = servizioAida.getAllHS_ACCIDENT().select()
-					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneAida"));
+            List<HS_ACCIDENT> listaprepostiEnel = servizioAida
+                    .withServicePath("/meaccidentsV2/v2/odata/v4/CatalogAccidents/")
+                    .getAllHS_ACCIDENT().select()
+					.execute(destinazioneAida);
 		
 			// Elenco dei preposti Impresa --> to do mettere quelli non null
-			List<HS_ACCIDENT> listaprepostiImpresa = servizioAida.getAllHS_ACCIDENT().select()
-					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneAida"));
+            List<HS_ACCIDENT> listaprepostiImpresa = servizioAida
+                    .withServicePath("/meaccidentsV2/v2/odata/v4/CatalogAccidents/")
+                    .getAllHS_ACCIDENT().select()
+					.execute(destinazioneAida);
 				
 			
 			// faccio il match tra l'Id dei contratti restituiti da Contratti in smart
@@ -150,9 +171,11 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 			for (HS_ACCIDENT PrEnelDinstinc : PrepostiEnelGrouped) {
 				if (PrEnelDinstinc.getIdEnelWork_Preposto() != null) {
 					try {
-						List<HS_ACCIDENT> listaInfortuniPreposto = servizioAida.getAllHS_ACCIDENT()
+                        List<HS_ACCIDENT> listaInfortuniPreposto = servizioAida
+                                .withServicePath("/meaccidentsV2/v2/odata/v4/CatalogAccidents/")
+                                .getAllHS_ACCIDENT()
 								.filter(HS_ACCIDENT.ID_ENEL_WORK_PREPOSTO.eq(PrEnelDinstinc.getIdEnelWork_Preposto()))
-								.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneAida"));
+								.select().execute(destinazioneAida);
 								// .select().execute(new ErpConfigContext("destinazioneAida"));
 						this.writeToDb(listaInfortuniPreposto, oggi, "E");
 					} catch (ODataException erroreLettura) {
@@ -165,10 +188,12 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 			for (HS_ACCIDENT PrImprDinstinc : PrepostiImpresaGrouped) {
 				if (PrImprDinstinc.getIdContractorWork_preposto() != null) {
 					try {
-						List<HS_ACCIDENT> listaInfortuniPreposto = servizioAida.getAllHS_ACCIDENT()
+                        List<HS_ACCIDENT> listaInfortuniPreposto = servizioAida
+                                .withServicePath("/meaccidentsV2/v2/odata/v4/CatalogAccidents/")
+                                .getAllHS_ACCIDENT()
 								.filter(HS_ACCIDENT.ID_CONTRACTOR_WORK_PREPOSTO
 										.eq(PrImprDinstinc.getIdContractorWork_preposto()))
-								.select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneAida"));
+								.select().execute(destinazioneAida);
 							
 						this.writeToDb(listaInfortuniPreposto, oggi, "I");
 					} catch (ODataException erroreLettura) {
@@ -194,7 +219,8 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 		StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 
 		// Preparo l'header della chimata di aggiornamento dello stato del JOB
-		HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		//HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		HttpClient httpClient = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
 	    HttpPut putRequest = new HttpPut(jobToUpdate);
 		putRequest.addHeader("content-type", "application/json");
 		putRequest.setEntity(requestBodyToString);
@@ -214,7 +240,8 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
          try {
         //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
-            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -277,13 +304,17 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 			frequenzaInfortuni.setIndiceDiRischio(String.valueOf(fIndiceRischio));
 
 			try {
-				new DefaultInSCANMotoreCalcoloService().createIndiceRischioInfortuni(frequenzaInfortuni)
-						.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+                new DefaultInSCANMotoreCalcoloService()
+                        .withServicePath("/mewskpiriskV2")
+                        .createIndiceRischioInfortuni(frequenzaInfortuni)
+						.execute(destinazioneMotoreDOM);
 						// .execute(new ErpConfigContext("destinazioneMotore"));
 			} catch (ODataException erroreCreazione) {
 				try {
-					new DefaultInSCANMotoreCalcoloService().updateIndiceRischioInfortuni(frequenzaInfortuni)
-							.modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+                    new DefaultInSCANMotoreCalcoloService()
+                            .withServicePath("/mewskpiriskV2")
+                            .updateIndiceRischioInfortuni(frequenzaInfortuni)
+							.modifyingEntity().execute(destinazioneMotoreDOM);
 							// .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 				} catch (ODataException erroreUpdate) {
 					// ---
@@ -306,8 +337,10 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 
 		try {
 
-			listaContratti = servizioContratti.getAllContratti().filter(Contratti.FLAG_ATTIVO.eq("X")).select()
-					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+            listaContratti = servizioContratti
+                    .withServicePath("/v1/in_SCAN_Solution_Contratti")
+                    .getAllContratti().filter(Contratti.FLAG_ATTIVO.eq("X")).select()
+					.execute(destinazioneMotore);
 					// .execute(new ErpConfigContext("destinazioneContratti"));
 
 		} catch (ODataException erroreLetturaServizio) {
@@ -333,7 +366,8 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 		try {
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
-            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);  
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -341,10 +375,12 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
             JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
             String country = oInfoResult.get("country").getAsString();
             //------------------------------------------------
-            listaPersone = servizioCantieri.getAllPersone().top(1)
+            listaPersone = servizioCantieri
+            .withServicePath("/meworksitesV2")
+            .getAllPersone().top(1)
             .filter(Persone.CF_DIPENDENTE.eq(cfPrep)).select()
             .filter(Persone.COMPANY_CODE.eq(country)).select()
-					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+					.execute(destinazioneCantieri);
 					// .execute(new ErpConfigContext("destinazioneCantieri"));
 		} catch (ODataException | IOException erroreLetturaServizio) {
 			// ---

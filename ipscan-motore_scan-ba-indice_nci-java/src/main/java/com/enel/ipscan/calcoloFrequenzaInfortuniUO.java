@@ -1,66 +1,55 @@
 package com.enel.ipscan;
 
-import java.util.List;
-import java.util.ArrayList;
 import java.io.IOException;
-import java.time.LocalDate;
 import java.math.BigDecimal;
-import java.util.Date;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
+import javax.servlet.ServletException;
+import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.annotation.ServletSecurity;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.ServletException;
-import javax.servlet.annotation.HttpConstraint;
-import javax.servlet.annotation.ServletSecurity;
 
-import com.enel.ipscan.connection.DestSingleton;
-import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext;
-import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import org.apache.http.HttpEntity;
+import org.apache.http.HttpResponse;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.client.methods.HttpPut;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.util.EntityUtils;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
-
-import org.apache.http.util.EntityUtils;
-import org.apache.http.client.methods.HttpGet;
-import org.apache.http.HttpEntity;
-import org.apache.http.client.HttpClient;
-import org.apache.http.HttpResponse;
-import org.apache.http.entity.StringEntity;
-import org.apache.http.client.methods.HttpPut;
-
-import com.google.gson.JsonParser;
-import com.google.gson.JsonObject;
-
-// MICROSERVIZIO CONTROLLI
-import vdm.namespaces.inscancontrolli.ListaUnitaOperative;
-import vdm.services.DefaultInSCANControlliService;
-
-// MICROSERVIZIO MOTORE DI CALCOLO
-import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa;
-import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec;
-import vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUO;
-import vdm.namespaces.inscanmotorecalcolo.OreLavorateUO;
-import vdm.services.DefaultInSCANMotoreCalcoloService;
-
-// MICROSERVIZIO INFORTUNI
-import vdm.namespaces.inscaninfortuni.Storico_Infortuni;
-import vdm.services.DefaultInSCANInfortuniService;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
 // MICROSERVIZIO DI AIDA
 import vdm.namespaces.inipdaidaaccidents.HS_ACCIDENT;
-import vdm.services.DefaultInIPDAIDAAccidentsService;
-
+// MICROSERVIZIO CONTROLLI
+import vdm.namespaces.inscancontrolli.ListaUnitaOperative;
 // MICROSERVIZIO COEFFICIENTI CORRETTIVI
 import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI;
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUORischioSpec;
+// MICROSERVIZIO MOTORE DI CALCOLO
+import vdm.namespaces.inscanmotorecalcolo.FrequenzaInfortuniUnitaOperativa;
+import vdm.namespaces.inscanmotorecalcolo.NumeroOperativiUO;
+import vdm.services.DefaultInIPDAIDAAccidentsService;
+import vdm.services.DefaultInSCANControlliService;
 import vdm.services.DefaultInSCANIndiceRischioService;
+import vdm.services.DefaultInSCANInfortuniService;
+import vdm.services.DefaultInSCANMotoreCalcoloService;
 
 @WebServlet("/calcoloFrequenzaInfortuniUO")
 @ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
 public class calcoloFrequenzaInfortuniUO extends HttpServlet {
-
+    
 	private static final long serialVersionUID = 1L;
 	private float sommaOreLavorate = 0f;
 	private int nInfortuniOP = 0;
@@ -74,7 +63,37 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 	private int nInfortuniSC = 0;
 	private int nInfortuniPR = 0;
 	private int nInfortuniCG = 0;*/
-	private String sJobOutput = "";
+    private String sJobOutput = "";
+    
+    // ----- DICHIARAZIONE DESTINATION
+        final HttpDestination companyLanguDestination = DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp();
+
+        final HttpDestination destinazioneControlli = DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+
+        final HttpDestination destinazioneAida = DestinationAccessor
+                    .getDestination("destinazioneAida")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+
+        final HttpDestination destinazioneMotoreDOM = DestinationAccessor
+                    .getDestination("destinazioneMotoreDOM")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+        
+        final HttpDestination destinazioneJobAsync = DestinationAccessor
+                    .getDestination("destinazioneJobAsync")
+                    .asHttp();
+        
+        final HttpDestination destinazioneCoefficienti = DestinationAccessor
+                    .getDestination("destinazioneCoefficienti")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
@@ -90,7 +109,7 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 		String sRunAt = this.getHeaderParam(request, "x-sap-run-at");
 
 		sJobOutput = "";
-
+        
 		// ----- DICHIARAZIONE DEI SERVIZI
 
 		// Dichiarazione del servizio CONTROLLI
@@ -113,7 +132,8 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
-            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -123,8 +143,10 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
             //------------------------------------------------
 
 			// Recupero le UNITA' OPERATIVE
-			final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli.getAllListaUnitaOperative().select()
-					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
+            final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli
+                    .withServicePath("/mesafcontrolsV2")
+                    .getAllListaUnitaOperative().select()
+					.execute(destinazioneControlli);
 					// .execute(new ErpConfigContext("destinazioneControlli"));
 
 			// Per ogni UNITà OPERATIVA
@@ -146,10 +168,12 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 				try {
 
 					// INFORTUNI PER UO
-					final List<HS_ACCIDENT> listaInfortuni = servizioAida.getAllHS_ACCIDENT()
+                    final List<HS_ACCIDENT> listaInfortuni = servizioAida
+                            .withServicePath("/meaccidentsV2/v2/odata/v4/CatalogAccidents/")
+                            .getAllHS_ACCIDENT()
 							.filter(HS_ACCIDENT.ORG_UNIT_CODE2.eq(unitaOperativa.getUnita_operativa()))
 							.filter(HS_ACCIDENT.INCIDENT_STATUS.eq("O")).select()
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneAida"));
+							.execute(destinazioneAida);
 							// .execute(new ErpConfigContext("destinazioneAida"));
 					listaInfortuni.forEach(infortunio -> {
 						nInfortuniOP++;
@@ -229,11 +253,12 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 					// posto delle "ore lavorate per UO"
 
 					// Recupero il numero di operativi di quella UO
-					List<NumeroOperativiUO> listaNumeroOperativiUO = new DefaultInSCANMotoreCalcoloService()
+                    List<NumeroOperativiUO> listaNumeroOperativiUO = new DefaultInSCANMotoreCalcoloService()
+                            .withServicePath("/mewskpiriskV2")
 							.getAllNumeroOperativiUO()
                             .filter(NumeroOperativiUO.UNITA_OPERATIVA.eq(unitaOperativa.getUnita_operativa())).select()
                             .filter(NumeroOperativiUO.COMPANY_CODE.eq(country)).select()
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+							.execute(destinazioneMotoreDOM);
 							// .execute(new ErpConfigContext("destinazioneMotore"));
 
 					// calcolo la consistenza - numero operativi * ore al giorno * 20 giorni
@@ -275,8 +300,10 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 				frequenzaInfortuni.setValoreFRi(FRiOP.toString());
 
 				try {
-					new DefaultInSCANMotoreCalcoloService().createFrequenzaInfortuniUnitaOperativa(frequenzaInfortuni)
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+                    new DefaultInSCANMotoreCalcoloService()
+                            .withServicePath("/mewskpiriskV2")
+                            .createFrequenzaInfortuniUnitaOperativa(frequenzaInfortuni)
+							.execute(destinazioneMotoreDOM);
 							// .execute(new ErpConfigContext("destinazioneMotore"));
 					sJobOutput += "Inserimento OK: " + frequenzaInfortuni.getUnitaOperativa() + "\n";
 				}
@@ -284,9 +311,10 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 				// MODIFICA
 				catch (ODataException erroreCreazione) {
 					try {
-						new DefaultInSCANMotoreCalcoloService()
+                        new DefaultInSCANMotoreCalcoloService()
+                                .withServicePath("/mewskpiriskV2")
 								.updateFrequenzaInfortuniUnitaOperativa(frequenzaInfortuni).modifyingEntity()
-								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+								.execute(destinazioneMotoreDOM);
 								// .execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "Modifica OK: " + frequenzaInfortuni.getUnitaOperativa() + "\n";
 					} catch (ODataException erroreUpdate) {
@@ -306,8 +334,10 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 				frequenzaInfortuniEL.setValoreFRi(FRiEL.toString());
 
 				try {
-					new DefaultInSCANMotoreCalcoloService().createFrequenzaInfortuniUORischioSpec(frequenzaInfortuniEL)
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+                    new DefaultInSCANMotoreCalcoloService()
+                            .withServicePath("/mewskpiriskV2")
+                            .createFrequenzaInfortuniUORischioSpec(frequenzaInfortuniEL)
+							.execute(destinazioneMotoreDOM);
 							// .execute(new ErpConfigContext("destinazioneMotore"));
 					sJobOutput += "Inserimento EL OK: " + frequenzaInfortuniEL.getUnitaOperativa() + "\n";
 				}
@@ -315,9 +345,10 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 				// MODIFICA
 				catch (ODataException erroreCreazione) {
 					try {
-						new DefaultInSCANMotoreCalcoloService()
+                        new DefaultInSCANMotoreCalcoloService()
+                                .withServicePath("/mewskpiriskV2")
 								.updateFrequenzaInfortuniUORischioSpec(frequenzaInfortuniEL).modifyingEntity()
-								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+								.execute(destinazioneMotoreDOM);
 								// .execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "Modifica EL OK: " + frequenzaInfortuniEL.getUnitaOperativa() + "\n";
 					} catch (ODataException erroreUpdate) {
@@ -335,17 +366,20 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 				frequenzaInfortuniMR.setRischioSpecifico("MR");
 				frequenzaInfortuniMR.setValoreFRi(FRiMR.toString());
 				try {
-					new DefaultInSCANMotoreCalcoloService().createFrequenzaInfortuniUORischioSpec(frequenzaInfortuniMR)
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+                    new DefaultInSCANMotoreCalcoloService()
+                            .withServicePath("/mewskpiriskV2")
+                            .createFrequenzaInfortuniUORischioSpec(frequenzaInfortuniMR)
+							.execute(destinazioneMotoreDOM);
 							// .execute(new ErpConfigContext("destinazioneMotore"));
 					sJobOutput += "Inserimento MR OK: " + frequenzaInfortuniMR.getUnitaOperativa() + "\n";
 				}
 				// MODIFICA
 				catch (ODataException erroreCreazione) {
 					try {
-						new DefaultInSCANMotoreCalcoloService()
+                        new DefaultInSCANMotoreCalcoloService()
+                                .withServicePath("/mewskpiriskV2")
 								.updateFrequenzaInfortuniUORischioSpec(frequenzaInfortuniMR).modifyingEntity()
-								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+								.execute(destinazioneMotoreDOM);
 								// .execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "Modifica MR OK: " + frequenzaInfortuniMR.getUnitaOperativa() + "\n";
 					} catch (ODataException erroreUpdate) {
@@ -366,8 +400,10 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 				frequenzaInfortuniCA.setValoreFRi(FRiCA.toString());
 
 				try {
-					new DefaultInSCANMotoreCalcoloService().createFrequenzaInfortuniUORischioSpec(frequenzaInfortuniCA)
-							.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+					new DefaultInSCANMotoreCalcoloService()
+                            .withServicePath("/mewskpiriskV2")
+                            .createFrequenzaInfortuniUORischioSpec(frequenzaInfortuniCA)
+							.execute(destinazioneMotoreDOM);
 							// .execute(new ErpConfigContext("destinazioneMotore"));
 					sJobOutput += "Inserimento CA OK: " + frequenzaInfortuniCA.getUnitaOperativa() + "\n";
 				}
@@ -376,8 +412,9 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 				catch (ODataException erroreCreazione) {
 					try {
 						new DefaultInSCANMotoreCalcoloService()
+                                .withServicePath("/mewskpiriskV2")
 								.updateFrequenzaInfortuniUORischioSpec(frequenzaInfortuniCA).modifyingEntity()
-								.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
+								.execute(destinazioneMotoreDOM);
 								// .execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "Modifica CA OK: " + frequenzaInfortuniCA.getUnitaOperativa() + "\n";
 					} catch (ODataException erroreUpdate) {
@@ -563,8 +600,8 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 		StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 
 		// Preparo l'header della chimata di aggiornamento dello stato del JOB
-		HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
-		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
+		//HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		HttpClient httpClient = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
 		HttpPut putRequest = new HttpPut(jobToUpdate);
 		putRequest.addHeader("content-type", "application/json");
 		putRequest.setEntity(requestBodyToString);
@@ -612,7 +649,8 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
-            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -621,10 +659,12 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
             String country = oInfoResult.get("country").getAsString();
             //------------------------------------------------
                 
-			listaFrequenzaCalcoloCSI = new DefaultInSCANIndiceRischioService().getAllFrequenzaCalcoloCSI()
+            listaFrequenzaCalcoloCSI = new DefaultInSCANIndiceRischioService()
+                    .withServicePath("/mesafwsfactorsV2")                    
+                    .getAllFrequenzaCalcoloCSI()
                     .filter(FrequenzaCalcoloCSI.ID_FREQUENZA.eq("inRis")).select()
                     .filter(FrequenzaCalcoloCSI.COMPANY_CODE.eq(country)).select()
-					.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCoefficienti"));
+					.execute(destinazioneCoefficienti);
                     // .execute(new ErpConfigContext("destinazioneCoefficienti"));
                     
         } catch (IOException e) {  }     

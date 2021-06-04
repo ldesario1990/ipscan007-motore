@@ -1,33 +1,32 @@
 package com.enel.ipscan;
 
-import java.util.List;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.List;
 
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.annotation.ServletSecurity;
+import javax.servlet.ServletException;
 import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.annotation.ServletSecurity;
+import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.ServletException;
 
-import org.apache.http.client.methods.HttpGet;
 import org.apache.http.HttpEntity;
-import org.apache.http.util.EntityUtils;
-import org.apache.http.client.HttpClient;
 import org.apache.http.HttpResponse;
-import org.apache.http.entity.StringEntity;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPut;
-
-import com.enel.ipscan.connection.DestSingleton;
-import com.sap.cloud.sdk.s4hana.connectivity.ErpConfigContext; 
-import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
-import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
-import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.util.EntityUtils;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
+import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
 // MICROSERVIZIO CANTIERI
 import vdm.namespaces.inscancantieri.Cantiere;
@@ -38,7 +37,20 @@ import vdm.services.DefaultInSCANCantieriService;
 public class chiusuraCantieri extends HttpServlet {
 	
 	private static final long serialVersionUID	= 1L;
-	private String sJobOutput					= "";
+    private String sJobOutput					= "";
+    
+    final HttpDestination destinazioneCantieri = DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new);
+        
+    final HttpDestination companyLanguDestination = DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp();
+
+    final HttpDestination destinazioneJobAsync = DestinationAccessor
+                    .getDestination("destinazioneJobAsync")
+                    .asHttp();
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
@@ -60,7 +72,8 @@ public class chiusuraCantieri extends HttpServlet {
 
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
-            HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -76,10 +89,12 @@ public class chiusuraCantieri extends HttpServlet {
 			String sOggi 	= anno + mese + giorno;
 			
 			// Estraggo tutti i cantieri da chiudere
-			final List<Cantiere> listaCantieri = servizioCantieri.getAllCantiere().select()
+            final List<Cantiere> listaCantieri = servizioCantieri
+                .withServicePath("/meworksitesV2")
+                .getAllCantiere().select()
                 .filter(Cantiere.STATO.ne("CH"))
                 .filter(Cantiere.COMPANY_CODE.eq(country))
-				.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+				.execute(destinazioneCantieri);
 				// .execute(new ErpConfigContext("destinazioneCantieri"));
 				
 			
@@ -94,7 +109,10 @@ public class chiusuraCantieri extends HttpServlet {
 					
 					// MODIFICO LO STATO DEL CANTIERE
 					try {
-						new DefaultInSCANCantieriService().updateCantiere(cantiere).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
+                        new DefaultInSCANCantieriService()
+                        .withServicePath("/meworksitesV2")
+                        .updateCantiere(cantiere).modifyingEntity()
+                        .execute(destinazioneCantieri);
 						// new DefaultInSCANCantieriService().updateCantiere(cantiere).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 						response.getWriter().write("Cantiere " + cantiere.getId_cantiere() + " chiuso. \n");
 					}
@@ -122,7 +140,8 @@ public class chiusuraCantieri extends HttpServlet {
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 			
 			// Preparo l'header della chimata di aggiornamento dello stato del JOB
-			httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+			//HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
+		    HttpClient httpClientJob = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
 			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");
@@ -131,7 +150,7 @@ public class chiusuraCantieri extends HttpServlet {
 			response.setStatus(202);
 			
 			// Cambio lo stato della schedulazione al termine del JOB
-			HttpResponse postResponse = httpClient.execute(putRequest);
+			HttpResponse postResponse = httpClientJob.execute(putRequest);
 			
 // --- --- --- --- FINE GESTIONE JOB ASINCRONO	
 			
