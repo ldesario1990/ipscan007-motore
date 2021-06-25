@@ -33,7 +33,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
-import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
 // import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.Order;
 import com.sap.cloud.sdk.datamodel.odata.helper.Order;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
@@ -81,14 +80,17 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
         
 
 		try {
-            final HttpDestination companyLanguDestination = DestinationAccessor
+            /*final HttpDestination companyLanguDestination = DestinationAccessor
                     .getDestination("getCompanyLangu")
-                    .asHttp();
+                    .asHttp();*/
 
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
             //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            //HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp());
 
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
@@ -109,17 +111,21 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
 			float fDetectionRateContr = this._leggiCoefficiente(listaCoefficienti, "detectionRateContr", country);
 
 			// Recupero tutti i controllori da esaminare
-            final HttpDestination httpDestination = DestinationAccessor
+            /*final HttpDestination httpDestination = DestinationAccessor
 					.getDestination("destinazioneCantieri")
 					.asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
+                    .decorate(DefaultErpHttpDestination::new);*/
 
 			// Controllori abilitati al dispatching automatico
             List<ViewMatchingIndex> listaControlloriTOT = servizioCantieri
                     .withServicePath("/meworksitesV2")
                     .getAllViewMatchingIndex()
 					.orderBy(ViewMatchingIndex.USER, Order.ASC).select()
-					.execute(httpDestination);
+					.execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+					//.execute(httpDestination);
 					// .execute(new ErpConfigContext("destinazioneCantieri"));
 
 			// Leggo tutte le indisponibilità
@@ -128,7 +134,11 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
                     .getAllPeriodiIndisponibilita()
                     .filter(PeriodiIndisponibilita.DELETED.ne("X"))
                     .filter(PeriodiIndisponibilita.COMPANY_CODE.eq(country))
-					.execute(httpDestination);
+					.execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+					//.execute(httpDestination);
 					// .execute(new ErpConfigContext("destinazioneCantieri"));
 
 			// Creo una lista con i soli controllori abilitati al dispactching che non si
@@ -145,7 +155,11 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
                     .getAllCantiere().select()
                     .filter(Cantiere.ID_CANTIERE.eq(sIdCantiere))
                     .filter(Cantiere.COMPANY_CODE.eq(country))
-                    .execute(httpDestination);
+                    .execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                    //.execute(httpDestination);
 					// .filter(Cantiere.ID_CANTIERE.eq(sIdCantiere)).execute(new ErpConfigContext("destinazioneCantieri"));
 
 			jsonOut.addProperty("Cantieri", sIdCantiere);
@@ -167,7 +181,11 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
                             .getAllAttivita_Cantiere().select()
                             .filter(Attivita_Cantiere.ID_CANTIERE.eq(oCantiere.getId_cantiere()))
                             .filter(Attivita_Cantiere.COMPANY_CODE.eq(country))
-							.execute(httpDestination);
+							.execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+							//.execute(httpDestination);
 							// .execute(new ErpConfigContext("destinazioneCantieri"));
 				} else {
                     listaAttiviaCantiere = servizioCantieri
@@ -176,7 +194,11 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
 							.filter(Attivita_Cantiere.ID_CANTIERE.eq(oCantiere.getId_cantiere()))
                             .filter(Attivita_Cantiere.SELEZIONATO_PREPOSTO.eq("X"))
                             .filter(Attivita_Cantiere.COMPANY_CODE.eq(country))
-							.execute(httpDestination);
+							.execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+							//.execute(httpDestination);
 							// .execute(new ErpConfigContext("destinazioneCantieri"));
 				}
 
@@ -190,10 +212,10 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
 
 				for (int iAttivita_Cantiere = 0; iAttivita_Cantiere < listaAttiviaCantiere.size(); iAttivita_Cantiere++) {
                     
-                    final HttpDestination destinazioneCoefficienti = DestinationAccessor
+                    /*final HttpDestination destinazioneCoefficienti = DestinationAccessor
                         .getDestination("destinazioneCoefficienti")
                         .asHttp()
-                        .decorate(DefaultErpHttpDestination::new);
+                        .decorate(DefaultErpHttpDestination::new);*/
 
                     List<AttivitaRischio> listaAttivitaRischio = servizioCoefficientiCorrettivi
                             .withServicePath("/mesafwsfactorsV2")
@@ -202,7 +224,11 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
 							.filter(AttivitaRischio.ID_ATTIVITA
                                     .eq(listaAttiviaCantiere.get(iAttivita_Cantiere).getCodice_attivita()))
                             .filter(AttivitaRischio.COMPANY_CODE.eq(country))        
-							.execute(destinazioneCoefficienti);
+							.execute(DestinationAccessor
+                        .getDestination("destinazioneCoefficienti")
+                        .asHttp()
+                        .decorate(DefaultErpHttpDestination::new));
+							//.execute(destinazioneCoefficienti);
 							// .execute(new ErpConfigContext("destinazioneCoefficienti"));
 
 					for (int iAttivitaRischio = 0; iAttivitaRischio < listaAttivitaRischio.size(); iAttivitaRischio++) {
@@ -256,10 +282,10 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
 
 		try {
 
-            final HttpDestination destinazioneCoefficienti = DestinationAccessor
+            /*final HttpDestination destinazioneCoefficienti = DestinationAccessor
                         .getDestination("destinazioneCoefficienti")
                         .asHttp()
-                        .decorate(DefaultErpHttpDestination::new);
+                        .decorate(DefaultErpHttpDestination::new);*/
 
             listaCoefficienti = servizioCoefficientiCorrettivi
                     .withServicePath("/mesafwsfactorsV2")
@@ -267,7 +293,11 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
 					.filter(Coefficienti.ID_COEFF.eq("detectionRateRS")
                             .or(Coefficienti.ID_COEFF.eq("detectionRateContr")))
                     .filter(Coefficienti.COMPANY_CODE.eq(country))        
-					.select().execute(destinazioneCoefficienti);
+					.select().execute(DestinationAccessor
+                        .getDestination("destinazioneCoefficienti")
+                        .asHttp()
+                        .decorate(DefaultErpHttpDestination::new));
+					//.select().execute(destinazioneCoefficienti);
 					// .select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 
 		} catch (ODataException erroreLetturaServizio) {
@@ -391,14 +421,17 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
                 
                 try {
 
-                     final HttpDestination companyLanguDestination = DestinationAccessor
+                    /*final HttpDestination companyLanguDestination = DestinationAccessor
                             .getDestination("getCompanyLangu")
-                            .asHttp();
+                            .asHttp();*/
 
                     //Funzione per recuperare Country e Language------
                     HttpGet httpget = new HttpGet();                        
                      //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-                    HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+                    //HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+                    HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor
+                            .getDestination("getCompanyLangu")
+                            .asHttp());
                     HttpResponse httpresponse = httpClient.execute(httpget);
                     HttpEntity entity = httpresponse.getEntity();
                     String sStringaEntity = EntityUtils.toString(entity);
@@ -495,28 +528,36 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
                     nuovoMatchingIndex.setCompanyCode(country);
 	
 					try {
-                        final HttpDestination destinazioneMotoreDOM = DestinationAccessor
+                        /*final HttpDestination destinazioneMotoreDOM = DestinationAccessor
                                                 .getDestination("destinazioneMotoreDOM")
                                                 .asHttp()
-                                                .decorate(DefaultErpHttpDestination::new);
+                                                .decorate(DefaultErpHttpDestination::new);*/
 
                         new DefaultInSCANMotoreCalcoloService()
                                 .withServicePath("/mewskpiriskV2")
                                 .createMatchingIndex(nuovoMatchingIndex)
-								.execute(destinazioneMotoreDOM);
+								.execute(DestinationAccessor
+                                                .getDestination("destinazioneMotoreDOM")
+                                                .asHttp()
+                                                .decorate(DefaultErpHttpDestination::new));
+								//.execute(destinazioneMotoreDOM);
 								// .execute(new ErpConfigContext("destinazioneMotore"));
 					} catch (ODataException e1) {
 						try {
-                            final HttpDestination destinazioneMotoreDOM = DestinationAccessor
+                            /*final HttpDestination destinazioneMotoreDOM = DestinationAccessor
                                                 .getDestination("destinazioneMotoreDOM")
                                                 .asHttp()
-                                                .decorate(DefaultErpHttpDestination::new);
+                                                .decorate(DefaultErpHttpDestination::new);*/
 
                             new DefaultInSCANMotoreCalcoloService()
                                     .withServicePath("/mewskpiriskV2")
                                     .updateMatchingIndex(nuovoMatchingIndex)
                                     .modifyingEntity()
-                                    .execute(destinazioneMotoreDOM);
+                                    .execute(DestinationAccessor
+                                                .getDestination("destinazioneMotoreDOM")
+                                                .asHttp()
+                                                .decorate(DefaultErpHttpDestination::new));
+                                    //.execute(destinazioneMotoreDOM);
 									// .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 						} catch (ODataException e2) {
 						}

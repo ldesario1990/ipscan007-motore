@@ -24,7 +24,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
-import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
@@ -39,18 +38,18 @@ public class chiusuraCantieri extends HttpServlet {
 	private static final long serialVersionUID	= 1L;
     private String sJobOutput					= "";
     
-    final HttpDestination destinazioneCantieri = DestinationAccessor
+    /*final HttpDestination destinazioneCantieri = DestinationAccessor
 					.getDestination("destinazioneCantieri")
 					.asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
+                    .decorate(DefaultErpHttpDestination::new);*/
         
-    final HttpDestination companyLanguDestination = DestinationAccessor
+    /*final HttpDestination companyLanguDestination = DestinationAccessor
                     .getDestination("getCompanyLangu")
-                    .asHttp();
+                    .asHttp();*/
 
-    final HttpDestination destinazioneJobAsync = DestinationAccessor
+    /*final HttpDestination destinazioneJobAsync = DestinationAccessor
                     .getDestination("destinazioneJobAsync")
-                    .asHttp();
+                    .asHttp();*/
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
@@ -73,7 +72,10 @@ public class chiusuraCantieri extends HttpServlet {
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
             //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            //HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp());
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -94,7 +96,11 @@ public class chiusuraCantieri extends HttpServlet {
                 .getAllCantiere().select()
                 .filter(Cantiere.STATO.ne("CH"))
                 .filter(Cantiere.COMPANY_CODE.eq(country))
-				.execute(destinazioneCantieri);
+				.execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+				//.execute(destinazioneCantieri);
 				// .execute(new ErpConfigContext("destinazioneCantieri"));
 				
 			
@@ -112,7 +118,11 @@ public class chiusuraCantieri extends HttpServlet {
                         new DefaultInSCANCantieriService()
                         .withServicePath("/meworksitesV2")
                         .updateCantiere(cantiere).modifyingEntity()
-                        .execute(destinazioneCantieri);
+                        .execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                        //.execute(destinazioneCantieri);
 						// new DefaultInSCANCantieriService().updateCantiere(cantiere).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 						response.getWriter().write("Cantiere " + cantiere.getId_cantiere() + " chiuso. \n");
 					}
@@ -141,7 +151,10 @@ public class chiusuraCantieri extends HttpServlet {
 			
 			// Preparo l'header della chimata di aggiornamento dello stato del JOB
 			//HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
-		    HttpClient httpClientJob = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
+		    //HttpClient httpClientJob = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
+		    HttpClient httpClientJob = HttpClientAccessor.getHttpClient(DestinationAccessor
+                    .getDestination("destinazioneJobAsync")
+                    .asHttp());
 			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");

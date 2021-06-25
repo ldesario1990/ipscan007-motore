@@ -25,7 +25,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
-import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
@@ -46,23 +45,23 @@ public class chiusuraControlli extends HttpServlet {
     private String sJobOutput					= "";
     
     // ----- DICHIARAZIONE DESTINATION
-        final HttpDestination companyLanguDestination = DestinationAccessor
+        /*final HttpDestination companyLanguDestination = DestinationAccessor
                     .getDestination("getCompanyLangu")
-                    .asHttp();
+                    .asHttp();*/
 
-        final HttpDestination destinazioneControlli = DestinationAccessor
+        /*final HttpDestination destinazioneControlli = DestinationAccessor
 					.getDestination("destinazioneControlli")
 					.asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
+                    .decorate(DefaultErpHttpDestination::new);*/
         
-         final HttpDestination destinazioneJobAsync = DestinationAccessor
+        /*final HttpDestination destinazioneJobAsync = DestinationAccessor
                     .getDestination("destinazioneJobAsync")
-                    .asHttp();
+                    .asHttp();*/
 
-        final HttpDestination destinazioneCantieri = DestinationAccessor
+        /*final HttpDestination destinazioneCantieri = DestinationAccessor
 					.getDestination("destinazioneCantieri")
 					.asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
+                    .decorate(DefaultErpHttpDestination::new);*/
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
@@ -109,7 +108,10 @@ public class chiusuraControlli extends HttpServlet {
 		
 		// Preparo l'header della chimata di aggiornamento dello stato del JOB
 		//HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
-		HttpClient httpClientJob = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
+		//HttpClient httpClientJob = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
+		HttpClient httpClientJob = HttpClientAccessor.getHttpClient(DestinationAccessor
+                    .getDestination("destinazioneJobAsync")
+                    .asHttp());
 		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 		HttpPut putRequest = new HttpPut(jobToUpdate);
 		putRequest.addHeader("content-type", "application/json");
@@ -149,7 +151,10 @@ public class chiusuraControlli extends HttpServlet {
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
             //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            //HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp());
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -164,7 +169,11 @@ public class chiusuraControlli extends HttpServlet {
                 .getAllControllori().select()
                 .filter(Controllori.STATO_CONTROLLORE.ne("DI"))
                 .filter(Controllori.COMPANY_CODE.eq(country))
-				.execute(destinazioneCantieri);
+				.execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+				//.execute(destinazioneCantieri);
 				// .execute(new ErpConfigContext("destinazioneCantieri"));
 			
 			for (int i = 0; i < listaControllori.size(); i++ ) {
@@ -201,7 +210,11 @@ public class chiusuraControlli extends HttpServlet {
                         new DefaultInSCANCantieriService()
                         .withServicePath("/meworksitesV2")
                         .updateControllori(listaControllori.get(i)).modifyingEntity()
-                        .execute(destinazioneCantieri);
+                        .execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                        //.execute(destinazioneCantieri);
 						// new DefaultInSCANCantieriService().updateControllori(listaControllori.get(i)).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 						sReturn += "Controllore " + listaControllori.get(i).getUser() + " ora disponibile. \n";
 					}
@@ -253,7 +266,10 @@ public class chiusuraControlli extends HttpServlet {
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
             //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            //HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp());
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -274,7 +290,11 @@ public class chiusuraControlli extends HttpServlet {
                 .filter(Controllo.STATO_CONTROLLO.eq("CP").or( Controllo.STATO_CONTROLLO.eq("AC") ).or( Controllo.STATO_CONTROLLO.eq("IC") ))
                 .filter(Controllo.COMPANY_CODE.eq(country))
                 .filter(Controllo.QCAN.ne("X"))
-				.execute(destinazioneControlli);
+				.execute(DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+				//.execute(destinazioneControlli);
 				// .execute(new ErpConfigContext("destinazioneCantieri"));
 			
 			// Cambio lo stato di tutti questi controlli rimasti pending in NE -> Non Effettuato
@@ -294,7 +314,11 @@ public class chiusuraControlli extends HttpServlet {
                     new DefaultInSCANControlliService()
                     .withServicePath("/mesafcontrolsV2")
                     .updateControllo(listaControlli.get(i)).modifyingEntity()
-                    .execute(destinazioneControlli);
+                    .execute(DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                    //.execute(destinazioneControlli);
 					// new DefaultInSCANControlliService().updateControllo(listaControlli.get(i)).modifyingEntity().execute(new ErpConfigContext("destinazioneControlli"));
 					sReturn += "Stato del controllo " + listaControlli.get(i).getId_controllo() + " modificato in Non effettuato. \n";
 					
@@ -315,7 +339,11 @@ public class chiusuraControlli extends HttpServlet {
                         new DefaultInSCANControlliService()
                         .withServicePath("/mesafcontrolsV2")
                         .createStoricoStatiControllo(nuovoStoricoControllo)
-                        .execute(destinazioneControlli);
+                        .execute(DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                        //.execute(destinazioneControlli);
 						// new DefaultInSCANControlliService().createStoricoStatiControllo(nuovoStoricoControllo).execute(new ErpConfigContext("destinazioneControlli"));
 						sReturn += "Storico del controllo " + listaControlli.get(i).getId_controllo() + " modificato correttamente. \n";
 						
@@ -331,7 +359,11 @@ public class chiusuraControlli extends HttpServlet {
                         .getAllCantiere().select()
                         .filter(Cantiere.ID_CANTIERE.eq( listaControlli.get(i).getId_cantiere() ))
                         .filter(Cantiere.COMPANY_CODE.eq(country))
-						.execute(destinazioneCantieri);
+						.execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+						//.execute(destinazioneCantieri);
 						// .execute(new ErpConfigContext("destinazioneCantieri"));
 						
 					// Se ho estratto il cantiere corrispondente (al massimo 1 cantiere visto che ID è chiave, posizione 0)
@@ -352,7 +384,11 @@ public class chiusuraControlli extends HttpServlet {
                             new DefaultInSCANCantieriService()
                             .withServicePath("/meworksitesV2")
                             .updateCantiere(listaCantieri.get(0)).modifyingEntity()
-                            .execute(destinazioneCantieri);
+                            .execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                            //.execute(destinazioneCantieri);
 							// new DefaultInSCANCantieriService().updateCantiere(listaCantieri.get(0)).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 							sReturn += "Cantiere " + listaCantieri.get(0).getId_cantiere() + " allineato. \n";
 						}

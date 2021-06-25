@@ -10,7 +10,6 @@ import org.apache.http.entity.StringEntity;
 import com.google.gson.JsonObject;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
-import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
 
 public class CallSender {
 	
@@ -36,14 +35,17 @@ public class CallSender {
 	 	//Recupero l'uri su cui fare la post
          String url = "/v1/in_SCAN_Solution_SendNotificaServlet";
          
-	 	final HttpDestination destinazioneMotore = DestinationAccessor
+	 	/*final HttpDestination destinazioneMotore = DestinationAccessor
                     .getDestination("destinazioneMotore")
-                    .asHttp();
+                    .asHttp();*/
 
 	 	//recupero il client e la destinazione
 		//HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneMotore");
 		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneCantieri"));
-        HttpClient httpClient = HttpClientAccessor.getHttpClient(destinazioneMotore);
+        //HttpClient httpClient = HttpClientAccessor.getHttpClient(destinazioneMotore);
+        HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor
+                    .getDestination("destinazioneMotore")
+                    .asHttp());
         
 		//Converto il body nel formato corretto
 		StringEntity requestBodyToString = null;

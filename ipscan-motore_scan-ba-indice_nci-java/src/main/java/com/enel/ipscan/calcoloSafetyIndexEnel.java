@@ -73,33 +73,33 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
     private String sJobOutput = "";
     
      // ----- DICHIARAZIONE DESTINATION
-        final HttpDestination companyLanguDestination = DestinationAccessor
+        /*final HttpDestination companyLanguDestination = DestinationAccessor
                     .getDestination("getCompanyLangu")
-                    .asHttp();
+                    .asHttp();*/
 
-        final HttpDestination destinazioneControlli = DestinationAccessor
+        /*final HttpDestination destinazioneControlli = DestinationAccessor
 					.getDestination("destinazioneControlli")
 					.asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
+                    .decorate(DefaultErpHttpDestination::new);*/
                     
-        final HttpDestination destinazioneMotoreDOM = DestinationAccessor
+        /*final HttpDestination destinazioneMotoreDOM = DestinationAccessor
                     .getDestination("destinazioneMotoreDOM")
                     .asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
+                    .decorate(DefaultErpHttpDestination::new);*/
         
-        final HttpDestination destinazioneJobAsync = DestinationAccessor
+        /*final HttpDestination destinazioneJobAsync = DestinationAccessor
                     .getDestination("destinazioneJobAsync")
-                    .asHttp();
+                    .asHttp();*/
         
-        final HttpDestination destinazioneCoefficienti = DestinationAccessor
+        /*final HttpDestination destinazioneCoefficienti = DestinationAccessor
                     .getDestination("destinazioneCoefficienti")
                     .asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
+                    .decorate(DefaultErpHttpDestination::new);*/
         
-        final HttpDestination destinazioneMotore = DestinationAccessor
+        /*final HttpDestination destinazioneMotore = DestinationAccessor
                     .getDestination("destinazioneMotore")
                     .asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
+                    .decorate(DefaultErpHttpDestination::new);*/
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
@@ -128,7 +128,10 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
             //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            //HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp());
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -154,7 +157,11 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
                 .getAllFrequenzaCalcoloCSI()
                 .filter( FrequenzaCalcoloCSI.ID_FREQUENZA.eq("idSIE") )
                 .filter( FrequenzaCalcoloCSI.COMPANY_CODE.eq(country) )
-				.select().execute(destinazioneCoefficienti);
+				.select().execute(DestinationAccessor
+                    .getDestination("destinazioneCoefficienti")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+				//.select().execute(destinazioneCoefficienti);
 				// .select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 			if ( listaFrequenzaCalcoloCSI.size() > 0 ) { frequenzaCalcoloCSI = listaFrequenzaCalcoloCSI.get(0);	};
 			
@@ -196,7 +203,11 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 			sJobOutput += "RECUPERO LE UNITA' OPERATIVE \n";
             final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli
             .withServicePath("/mesafcontrolsV2")
-            .getAllListaUnitaOperative().select().execute(destinazioneControlli);
+            .getAllListaUnitaOperative().select().execute(DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+            //.getAllListaUnitaOperative().select().execute(destinazioneControlli);
 			// final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli.getAllListaUnitaOperative().select().execute(new ErpConfigContext("destinazioneControlli"));
 			
 			for (i = 0; i < listaUnitaOperative.size(); i++  ) {
@@ -315,7 +326,11 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 						.filter(NonConformitaUnitaOperativa.UNITA_OPERATIVA.eq(listaUnitaOperative.get(i).getUnita_operativa()))
                         .filter(NonConformitaUnitaOperativa.RISCHIO_SPECIFICO.eq("TOTAL"))
                         .filter(NonConformitaUnitaOperativa.COMPANY_CODE.eq(country))
-						.select().execute(destinazioneMotoreDOM); 
+						.select().execute(DestinationAccessor
+                    .getDestination("destinazioneMotoreDOM")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new)); 
+						//.select().execute(destinazioneMotoreDOM); 
 						// .select().execute(new ErpConfigContext("destinazioneMotore")); 
 						
 					sJobOutput += "Estrazione NCI UO OK \n";
@@ -367,7 +382,11 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
                         new DefaultInSCANMotoreCalcoloService()
                         .withServicePath("/mewskpiriskV2")
                         .createSafetyIndexEnel(nuovoSafetyIndex)
-                        .execute(destinazioneMotoreDOM);
+                        .execute(DestinationAccessor
+                    .getDestination("destinazioneMotoreDOM")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                        //.execute(destinazioneMotoreDOM);
 						// new DefaultInSCANMotoreCalcoloService().createSafetyIndexEnel(nuovoSafetyIndex).execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "SALVATAGGIO OK \n";
 					} 
@@ -376,7 +395,11 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
                         new DefaultInSCANMotoreCalcoloService()
                         .withServicePath("/mewskpiriskV2")
                         .updateSafetyIndexEnel(nuovoSafetyIndex).modifyingEntity()
-                        .execute(destinazioneMotoreDOM);
+                        .execute(DestinationAccessor
+                    .getDestination("destinazioneMotoreDOM")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                        //.execute(destinazioneMotoreDOM);
 						// new DefaultInSCANMotoreCalcoloService().updateSafetyIndexEnel(nuovoSafetyIndex).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "MODIFICO OK \n";
 					}
@@ -403,7 +426,10 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 		
 		// Preparo l'header della chimata di aggiornamento dello stato del JOB
 		//HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
-		HttpClient httpClientJob = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
+		//HttpClient httpClientJob = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
+		HttpClient httpClientJob = HttpClientAccessor.getHttpClient(DestinationAccessor
+                    .getDestination("destinazioneJobAsync")
+                    .asHttp());
 		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 		HttpPut putRequest = new HttpPut(jobToUpdate);
 		putRequest.addHeader("content-type", "application/json");
@@ -440,7 +466,11 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 							.or(Coefficienti.ID_COEFF.eq("safetyIndexSignif"))
                             .or(Coefficienti.ID_COEFF.eq("safetyIndexSevero")))
                     .filter(Coefficienti.COMPANY_CODE.eq(country))        
-					.select().execute(destinazioneCoefficienti);
+					.select().execute(DestinationAccessor
+                    .getDestination("destinazioneCoefficienti")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+					//.select().execute(destinazioneCoefficienti);
 					// .select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 
 		} catch (ODataException erroreLetturaServizio) {
