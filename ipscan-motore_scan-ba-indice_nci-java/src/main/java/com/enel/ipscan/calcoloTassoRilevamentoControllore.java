@@ -24,7 +24,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
-import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
@@ -45,19 +44,19 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 	private static final long serialVersionUID = 1L;
     
     // ----- DICHIARAZIONE DESTINATION
-        final HttpDestination companyLanguDestination = DestinationAccessor
+        /*final HttpDestination companyLanguDestination = DestinationAccessor
                     .getDestination("getCompanyLangu")
-                    .asHttp();
+                    .asHttp();*/
 
-        final HttpDestination destinazioneControlli = DestinationAccessor
+        /*final HttpDestination destinazioneControlli = DestinationAccessor
 					.getDestination("destinazioneControlli")
 					.asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
+                    .decorate(DefaultErpHttpDestination::new);*/
 
-        final HttpDestination destinazioneCantieri = DestinationAccessor
+        /*final HttpDestination destinazioneCantieri = DestinationAccessor
 					.getDestination("destinazioneCantieri")
 					.asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
+                    .decorate(DefaultErpHttpDestination::new);*/
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
@@ -119,7 +118,10 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
             //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            //HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp());
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -134,7 +136,11 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
                   .getAllViewCalcolo_Globale_Nck().select()
 				  .filter(ViewCalcolo_Globale_Nck.ID_CONTROLLORE.eq(controllore))
 				  .filter(ViewCalcolo_Globale_Nck.ANNO.eq(sAnno))
-				  .execute(destinazioneControlli);
+				  .execute(DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+				  //.execute(destinazioneControlli);
 				  //.execute(new ErpConfigContext("destinazioneControlli"));
 				  
 			for (int i = 0; i < listaCalcolo_Globale_Nck.size(); i++ ) {
@@ -150,7 +156,11 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
                   .withServicePath("/mesafcontrolsV2").getAllViewCalcolo_Nck().select()
 			    .filter(ViewCalcolo_Nck.ID_CONTROLLORE.eq(controllore))
 			    .filter(ViewCalcolo_Nck.ANNO.eq(sAnno))
-			    .execute(destinazioneControlli);    
+			    .execute(DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));    
+			    //.execute(destinazioneControlli);    
 			    // .execute(new ErpConfigContext("destinazioneControlli"));     
 			    
 			for (int i = 0; i < listaCalcolo_Nck.size(); i++ ) {
@@ -189,7 +199,11 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
                 .withServicePath("/meworksitesV2")
                 .updateControllori(indiciNC)
                 .modifyingEntity()
-                .execute(destinazioneCantieri);
+                .execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                //.execute(destinazioneCantieri);
 				// new DefaultInSCANCantieriService().updateControllori(indiciNC).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 				sRisposta = "ok" ;
 			}
@@ -227,7 +241,10 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
             //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            //HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp());
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -242,7 +259,11 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			      .filter(ViewCalcolo_Globale_Nckh.ID_CONTROLLORE.eq(controllore))
 			      .filter(ViewCalcolo_Globale_Nckh.ANNO.eq(sAnno))
 			      .filter(ViewCalcolo_Globale_Nckh.ID_TIPOLOGIA_RISCHIO.eq("EL"))
-			      .execute(destinazioneControlli);
+			      .execute(DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+			      //.execute(destinazioneControlli);
 			      //.execute(new ErpConfigContext("destinazioneControlli"));
            
             for (int i = 0; i < listaCalcolo_Globale_Nckh.size(); i++ ) {
@@ -259,7 +280,11 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			    .filter(ViewCalcolo_Nckh.ID_CONTROLLORE.eq(controllore))
 			    .filter(ViewCalcolo_Nckh.ANNO.eq(sAnno))
                 .filter(ViewCalcolo_Nckh.ID_TIPOLOGIA_RISCHIO.eq("EL"))
-                .execute(destinazioneControlli);   
+                .execute(DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));   
+                //.execute(destinazioneControlli);   
 			    // .filter(ViewCalcolo_Nckh.ID_TIPOLOGIA_RISCHIO.eq("EL")).execute(new ErpConfigContext("destinazioneControlli"));     
 			    
 			for (int i = 0; i < listaCalcolo_Nckh_EL.size(); i++ ) {
@@ -294,7 +319,11 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			try {
 				new DefaultInSCANCantieriService()
                         .withServicePath("/meworksitesV2").createControlloreRischioSpecifico(indiciNCh_EL)
-                        .execute(destinazioneCantieri);
+                        .execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                        //.execute(destinazioneCantieri);
 				// new DefaultInSCANCantieriService().createControlloreRischioSpecifico(indiciNCh_EL).execute(new ErpConfigContext("destinazioneCantieri"));
 			}
 			catch (ODataException erroreUpdate) {
@@ -302,7 +331,11 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 				try {
 					new DefaultInSCANCantieriService()
                         .withServicePath("/meworksitesV2").updateControlloreRischioSpecifico(indiciNCh_EL).modifyingEntity()
-                        .execute(destinazioneCantieri);
+                        .execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                        //.execute(destinazioneCantieri);
 					// new DefaultInSCANCantieriService().updateControlloreRischioSpecifico(indiciNCh_EL).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 					sRisposta = "ok" ;
 				}
@@ -346,7 +379,10 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
             //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            //HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp());
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -362,7 +398,11 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			      .filter(ViewCalcolo_Globale_Nckh.ANNO.eq(sAnno))
 			      //.filter(ViewCalcolo_Globale_Nckh.ID_TIPOLOGIA_RISCHIO.eq("UTS"))
 			      .filter(ViewCalcolo_Globale_Nckh.ID_TIPOLOGIA_RISCHIO.eq("MR"))
-			      .execute(destinazioneControlli);
+			      .execute(DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+			      //.execute(destinazioneControlli);
 			      //.execute(new ErpConfigContext("destinazioneControlli"));
            
             
@@ -384,7 +424,11 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 				//.filter(ViewCalcolo_Nckh.ID_TIPOLOGIA_RISCHIO.eq("UTS"))
 				.filter(ViewCalcolo_Nckh.ID_TIPOLOGIA_RISCHIO.eq("MR"))
                 .filter(ViewCalcolo_Nckh.ANNO.eq(sAnno))
-                .execute(destinazioneControlli);   
+                .execute(DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));   
+                //.execute(destinazioneControlli);   
 			    // .filter(ViewCalcolo_Nckh.ANNO.eq(sAnno)).execute(new ErpConfigContext("destinazioneControlli"));     
 			    
 			//for (int i = 0; i < listaCalcolo_Nckh_UTS.size(); i++ ) {
@@ -436,7 +480,11 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 				//new DefaultInSCANCantieriService().createControlloreRischioSpecifico(indiciNCh_UTS).execute(new ErpConfigContext("destinazioneCantieri"));
 				new DefaultInSCANCantieriService()
                         .withServicePath("/meworksitesV2").createControlloreRischioSpecifico(indiciNCh_MR)
-                        .execute(destinazioneCantieri);
+                        .execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                        //.execute(destinazioneCantieri);
 				// new DefaultInSCANCantieriService().createControlloreRischioSpecifico(indiciNCh_MR).execute(new ErpConfigContext("destinazioneCantieri"));
 			}
 			catch (ODataException erroreUpdate) {
@@ -446,7 +494,11 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 					//new DefaultInSCANCantieriService().updateControlloreRischioSpecifico(indiciNCh_UTS).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 					new DefaultInSCANCantieriService()
                         .withServicePath("/meworksitesV2").updateControlloreRischioSpecifico(indiciNCh_MR).modifyingEntity()
-                        .execute(destinazioneCantieri);
+                        .execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                        //.execute(destinazioneCantieri);
 					// new DefaultInSCANCantieriService().updateControlloreRischioSpecifico(indiciNCh_MR).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 					sRisposta = "ok" ;
 				}
@@ -484,7 +536,10 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
             //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            //HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+            HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp());
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
@@ -500,7 +555,11 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			      .filter(ViewCalcolo_Globale_Nckh.ID_CONTROLLORE.eq(controllore))
 			      .filter(ViewCalcolo_Globale_Nckh.ANNO.eq(sAnno))
 			      .filter(ViewCalcolo_Globale_Nckh.ID_TIPOLOGIA_RISCHIO.eq("HT"))
-			      .execute(destinazioneControlli);
+			      .execute(DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+			      //.execute(destinazioneControlli);
 			      //.execute(new ErpConfigContext("destinazioneControlli"));
            
             for (int i = 0; i < listaCalcolo_Globale_Nckh.size(); i++ ) {
@@ -519,7 +578,11 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			    .filter(ViewCalcolo_Nckh.ID_CONTROLLORE.eq(controllore))
 			    .filter(ViewCalcolo_Nckh.ID_TIPOLOGIA_RISCHIO.eq("HT"))
 			    .filter(ViewCalcolo_Nckh.ANNO.eq(sAnno))
-			    .execute(destinazioneControlli);
+			    .execute(DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+			    //.execute(destinazioneControlli);
 			    // .execute(new ErpConfigContext("destinazioneControlli"));     
 			    
 			for (int i = 0; i < listaCalcolo_Nckh_HT.size(); i++ ) {
@@ -554,7 +617,11 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			try {
 				new DefaultInSCANCantieriService()
                         .withServicePath("/meworksitesV2").createControlloreRischioSpecifico(indiciNCh_HT)
-                        .execute(destinazioneCantieri);
+                        .execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                        //.execute(destinazioneCantieri);
 				// new DefaultInSCANCantieriService().createControlloreRischioSpecifico(indiciNCh_HT).execute(new ErpConfigContext("destinazioneCantieri"));
 			}
 			catch (ODataException erroreUpdate) {
@@ -562,7 +629,11 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 				try {
 					new DefaultInSCANCantieriService()
                             .withServicePath("/meworksitesV2").updateControlloreRischioSpecifico(indiciNCh_HT).modifyingEntity()
-                            .execute(destinazioneCantieri);
+                            .execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                            //.execute(destinazioneCantieri);
 					// new DefaultInSCANCantieriService().updateControlloreRischioSpecifico(indiciNCh_HT).modifyingEntity().execute(new ErpConfigContext("destinazioneCantieri"));
 					sRisposta = "ok" ;
 				}
