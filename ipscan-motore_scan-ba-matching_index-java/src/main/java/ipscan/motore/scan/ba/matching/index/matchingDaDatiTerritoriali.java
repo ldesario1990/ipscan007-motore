@@ -60,7 +60,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
-import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
 // import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.Order;
 import com.sap.cloud.sdk.datamodel.odata.helper.Order;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
@@ -119,13 +118,16 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
         
         //Funzione per recuperare Country e Language------
 
-        final HttpDestination companyLanguDestination = DestinationAccessor
+        /*final HttpDestination companyLanguDestination = DestinationAccessor
                     .getDestination("getCompanyLangu")
-                    .asHttp();
+                    .asHttp();*/
         
         HttpGet httpget = new HttpGet();                        
         //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-        HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+        //HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+        HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp());
         HttpResponse httpresponse = httpClient.execute(httpget);
         HttpEntity entity = httpresponse.getEntity();
         String sStringaEntity = EntityUtils.toString(entity);
@@ -254,15 +256,19 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 							try{                            
                                 oSpoolJob.addProperty("AVVIO SALVATAGGIO", "startSave");
                                 
-                                final HttpDestination destinazioneMotore = DestinationAccessor
+                                /*final HttpDestination destinazioneMotore = DestinationAccessor
                                             .getDestination("destinazioneMotore")
                                             .asHttp()
-                                            .decorate(DefaultErpHttpDestination::new);
+                                            .decorate(DefaultErpHttpDestination::new);*/
 
                                 new DefaultInSCANSolutionControlliService()
                                     .withServicePath("/v1/in_SCAN_Solution_Controlli")
                                     .createControlloDaPianificazione(controlloSolution)
-                                    .execute(destinazioneMotore);
+                                    .execute(DestinationAccessor
+                                            .getDestination("destinazioneMotore")
+                                            .asHttp()
+                                            .decorate(DefaultErpHttpDestination::new));
+                                    //.execute(destinazioneMotore);
 							
                                 oSpoolJob.addProperty(sIDControllo, "Creazione OK");
 								//oSpoolJob.addProperty(oDatiControllore.get("Profilo").toString(), "Profilo OK");
@@ -301,12 +307,15 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
 			
             // Preparo l'header della chimata di aggiornamento dello stato del JOB
-            final HttpDestination destinazioneJobAsync = DestinationAccessor
+            /*final HttpDestination destinazioneJobAsync = DestinationAccessor
                             .getDestination("destinazioneJobAsync")
-                            .asHttp();
+                            .asHttp();*/
 
 			//httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
-            HttpClient httpClientJob = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
+            //HttpClient httpClientJob = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
+            HttpClient httpClientJob = HttpClientAccessor.getHttpClient(DestinationAccessor
+                            .getDestination("destinazioneJobAsync")
+                            .asHttp());
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");
 			putRequest.setEntity(requestBodyToString);
@@ -340,10 +349,10 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		
 		try {
 
-             final HttpDestination httpDestination = DestinationAccessor
+            /*final HttpDestination httpDestination = DestinationAccessor
 					.getDestination("destinazioneCantieri")
 					.asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
+                    .decorate(DefaultErpHttpDestination::new);*/
 
 			// AREA valorizzata e ZONA valorizzata
 			if ( !sArea.equals("") && !sZona.equals("") ) {             
@@ -362,7 +371,11 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
                     .filter( Cantiere.DATA_PIANIFICATA.eq(sOggi) )
                     .filter( Cantiere.COMPANY_CODE.eq(country))
                     .orderBy(Cantiere.INDICE_RISCHIO, Order.DESC)
-					.execute(httpDestination);
+					.execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+					//.execute(httpDestination);
 					// .execute( new ErpConfigContext("destinazioneCantieri") );
 			}
 			
@@ -381,7 +394,11 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
                     .filter( Cantiere.DATA_PIANIFICATA.eq(sOggi) )
                     .filter( Cantiere.COMPANY_CODE.eq(country))
 					.orderBy(Cantiere.INDICE_RISCHIO, Order.DESC)
-                    .execute(httpDestination);
+                    .execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                    //.execute(httpDestination);
 					// .execute( new ErpConfigContext("destinazioneCantieri") );
 			}
 			
@@ -400,7 +417,11 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
                     .filter( Cantiere.DATA_PIANIFICATA.eq(sOggi) )
                     .filter( Cantiere.COMPANY_CODE.eq(country))
 					.orderBy(Cantiere.INDICE_RISCHIO, Order.DESC)
-					.execute(httpDestination);
+					.execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+					//.execute(httpDestination);
 					// .execute( new ErpConfigContext("destinazioneCantieri") );
 			}
 			
@@ -418,7 +439,11 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
                     .filter( Cantiere.DATA_PIANIFICATA.eq(sOggi) )
                     .filter( Cantiere.COMPANY_CODE.eq(country))
 					.orderBy(Cantiere.INDICE_RISCHIO, Order.DESC)
-                    .execute(httpDestination);
+                    .execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                    //.execute(httpDestination);
                     //.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 					// .execute( new ErpConfigContext("destinazioneCantieri") );
 			}
@@ -448,10 +473,10 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		//Estraggo i controllori disponibili (non di Sede Centrale) e assegnabili tramite dispatching automatico
 		try {         
             
-            final HttpDestination httpDestination = DestinationAccessor
+            /*final HttpDestination httpDestination = DestinationAccessor
 					.getDestination("destinazioneCantieri")
 					.asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
+                    .decorate(DefaultErpHttpDestination::new);*/
             
 
             listaControlloriOut = servizioCantieri
@@ -464,17 +489,21 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 				.filter( Controllori.PROFILO.ne("IPSCAN_VisualizzatoreCentrale_RC") )
 				.filter( Controllori.PROFILO.ne("IPSCAN_UtenteCentrale_RC") )
 				.filter( Controllori.PROFILO.ne("IPSCAN_VisualizzatoreArea_RC") )
-				.execute(httpDestination);
+				.execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+				//.execute(httpDestination);
            
           
 		} catch ( ODataException e ) {}
 
 		//Estraggo tutti i periodi di indisponibilità
 		try {
-            final HttpDestination httpDestination = DestinationAccessor
+            /*final HttpDestination httpDestination = DestinationAccessor
 					.getDestination("destinazioneCantieri")
 					.asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
+                    .decorate(DefaultErpHttpDestination::new);*/
 
 
             listaIndisponibilita = servizioCantieri
@@ -483,7 +512,11 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
                 .filter( PeriodiIndisponibilita.DELETED.ne("X") )
                 .filter( PeriodiIndisponibilita.COMPANY_CODE.eq(country))
                 .select()
-                .execute(httpDestination);
+                .execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+                //.execute(httpDestination);
                 //.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
 				// .execute( new ErpConfigContext("destinazioneCantieri") );
 		} catch ( ODataException e ) {
@@ -519,10 +552,10 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		List<MatchingIndex> tabellaMatchingIndexOut = new ArrayList<>();
 		
 		try {
-            final HttpDestination destinazioneMotoreDOM = DestinationAccessor
+            /*final HttpDestination destinazioneMotoreDOM = DestinationAccessor
                                                 .getDestination("destinazioneMotoreDOM")
                                                 .asHttp()
-                                                .decorate(DefaultErpHttpDestination::new);
+                                                .decorate(DefaultErpHttpDestination::new);*/
 
             tabellaMatchingIndexOut = servizioMotore
             .withServicePath("/mewskpiriskV2")
@@ -530,7 +563,11 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
             .filter(MatchingIndex.ID_CANTIERE.eq(idCantiere))
             .filter(MatchingIndex.COMPANY_CODE.eq(country))
 			.orderBy(MatchingIndex.MATCHING_INDEX, Order.DESC)
-			.execute(destinazioneMotoreDOM);
+			.execute(DestinationAccessor
+                                                .getDestination("destinazioneMotoreDOM")
+                                                .asHttp()
+                                                .decorate(DefaultErpHttpDestination::new));
+			//.execute(destinazioneMotoreDOM);
 			
 		} catch ( ODataException e ) {
 			e.printStackTrace();

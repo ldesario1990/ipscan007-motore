@@ -24,7 +24,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
-import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
@@ -50,28 +49,28 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
      
      // ----- DICHIARAZIONE DESTINATION
         
-        final HttpDestination companyLanguDestination = DestinationAccessor
+        /*final HttpDestination companyLanguDestination = DestinationAccessor
                     .getDestination("getCompanyLangu")
-                    .asHttp();
+                    .asHttp();*/
 
-        final HttpDestination destinazioneControlli = DestinationAccessor
+        /*final HttpDestination destinazioneControlli = DestinationAccessor
 					.getDestination("destinazioneControlli")
 					.asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
+                    .decorate(DefaultErpHttpDestination::new);*/
 
-        final HttpDestination destinazioneMotoreDOM = DestinationAccessor
+        /*final HttpDestination destinazioneMotoreDOM = DestinationAccessor
                     .getDestination("destinazioneMotoreDOM")
                     .asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
+                    .decorate(DefaultErpHttpDestination::new);*/
         
-        final HttpDestination destinazioneJobAsync = DestinationAccessor
+        /*final HttpDestination destinazioneJobAsync = DestinationAccessor
                     .getDestination("destinazioneJobAsync")
-                    .asHttp();
+                    .asHttp();*/
         
-        final HttpDestination destinazioneMotore = DestinationAccessor
+        /*final HttpDestination destinazioneMotore = DestinationAccessor
                     .getDestination("destinazioneMotore")
                     .asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
+                    .decorate(DefaultErpHttpDestination::new);*/
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
@@ -98,7 +97,10 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
                 //Funzione per recuperare Country e Language------
                 HttpGet httpget = new HttpGet();
                 //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-                HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+                //HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+                HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor
+                    .getDestination("getCompanyLangu")
+                    .asHttp());
                 HttpResponse httpresponse = httpClient.execute(httpget);
                 HttpEntity entity = httpresponse.getEntity();
                 String sStringaEntity = EntityUtils.toString(entity);
@@ -111,7 +113,11 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
               final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli
                     .withServicePath("/mesafcontrolsV2")
                     .getAllListaUnitaOperative()
-			        .select().execute(destinazioneControlli);
+			        .select().execute(DestinationAccessor
+					.getDestination("destinazioneControlli")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+			        //.select().execute(destinazioneControlli);
 			        // .select().execute(new ErpConfigContext("destinazioneControlli"));
 			
 			listaUnitaOperative.forEach( list -> {
@@ -130,7 +136,11 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
                           .withServicePath("/mewskpiriskV2").getAllSafetyIndexEnel().select()
                           .filter(SafetyIndexEnel.UNITA_OPERATIVA.eq(unitaOperativa))
                           .filter(SafetyIndexEnel.COMPANY_CODE.eq(country))
-						  .execute(destinazioneMotoreDOM);
+						  .execute(DestinationAccessor
+                    .getDestination("destinazioneMotoreDOM")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+						  //.execute(destinazioneMotoreDOM);
 						  //.execute(new ErpConfigContext("destinazioneMotore"));
 					
 					safetyIndexEnel.forEach( valore -> { safetyIndex  = Float.valueOf(valore.getSafetyIndex().toString());});
@@ -141,7 +151,11 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
                           .withServicePath("/mewskpiriskV2").getAllNumeroOperativiUO().select()
                           .filter(NumeroOperativiUO.UNITA_OPERATIVA.eq(unitaOperativa))
                           .filter(NumeroOperativiUO.COMPANY_CODE.eq(country))
-						  .execute(destinazioneMotoreDOM);
+						  .execute(DestinationAccessor
+                    .getDestination("destinazioneMotoreDOM")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+						  //.execute(destinazioneMotoreDOM);
 						  //.execute(new ErpConfigContext("destinazioneMotore"));
 					
 					listNumeroOperai.forEach( numero -> { numeroOperai  = numero.getNumeroOperai();});
@@ -171,7 +185,11 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
                         new DefaultInSCANMotoreCalcoloService()
                         .withServicePath("/mewskpiriskV2")
                         .createSafetyIndexAnnuiUE(nuovoValoreVFEi)
-                        .execute(destinazioneMotoreDOM);	
+                        .execute(DestinationAccessor
+                    .getDestination("destinazioneMotoreDOM")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new));	
+                        //.execute(destinazioneMotoreDOM);	
 						// new DefaultInSCANMotoreCalcoloService().createSafetyIndexAnnuiUE(nuovoValoreVFEi).execute(new ErpConfigContext("destinazioneMotore"));	
 						sJobOutput += "Inserimento OK \n";
 					}
@@ -181,7 +199,11 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
                             new DefaultInSCANMotoreCalcoloService()
                             .withServicePath("/mewskpiriskV2")
                             .updateSafetyIndexAnnuiUE(nuovoValoreVFEi)
-							.modifyingEntity().execute(destinazioneMotoreDOM);
+							.modifyingEntity().execute(DestinationAccessor
+                    .getDestination("destinazioneMotoreDOM")
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+							//.modifyingEntity().execute(destinazioneMotoreDOM);
 							// .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 							sJobOutput += "Modifica OK \n";
 						} catch (ODataException ODataException1)  {
@@ -208,7 +230,10 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
 			
 			// Preparo l'header della chimata di aggiornamento dello stato del JOB
 			//HttpClient httpClient = DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
-		    HttpClient httpClientJob = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
+		    //HttpClient httpClientJob = HttpClientAccessor.getHttpClient(destinazioneJobAsync);
+		    HttpClient httpClientJob = HttpClientAccessor.getHttpClient(DestinationAccessor
+                    .getDestination("destinazioneJobAsync")
+                    .asHttp());
 			// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");
