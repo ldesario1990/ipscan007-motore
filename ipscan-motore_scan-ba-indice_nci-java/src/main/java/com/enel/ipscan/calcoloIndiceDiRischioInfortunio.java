@@ -324,16 +324,14 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
                             .createIndiceRischioInfortuni(frequenzaInfortuni)
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
+                   
                 } catch (ODataException erroreCreazione) {
                     try {
                         new DefaultInSCANMotoreCalcoloService().withServicePath("/mewskpiriskV2")
                                 .updateIndiceRischioInfortuni(frequenzaInfortuni).modifyingEntity()
                                 .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .modifyingEntity().execute(destinazioneMotoreDOM);
-                        // .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+                      
                     } catch (ODataException erroreUpdate) {
                         // ---
                         sJobOutput += "ODataException First read with message :" + erroreUpdate.getMessage();
@@ -356,9 +354,9 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 
         try {
 
-            listaContratti = servizioContratti.withServicePath("/v1/in_SCAN_Solution_Contratti").getAllContratti()
+            listaContratti = servizioContratti.withServicePath("/odata/v2/CatalogServiceCCN").getAllContratti()
                     .filter(Contratti.FLAG_ATTIVO.eq("X")).select().execute(DestinationAccessor
-                            .getDestination("destinazioneMotore").asHttp().decorate(DefaultErpHttpDestination::new));
+                            .getDestination("destinazioneContrattiSol").asHttp().decorate(DefaultErpHttpDestination::new));
             // .execute(destinazioneMotore);
             // .execute(new ErpConfigContext("destinazioneContratti"));
 

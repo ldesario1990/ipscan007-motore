@@ -177,10 +177,10 @@ public class calcoloNumeroMinControlli extends HttpServlet {
             try {
 
                 final List<ViewPuntiConsuntivatiPerContratto> listaContratti = servizioContratti
-                        .withServicePath("/v1/in_SCAN_Solution_Contratti").getAllViewPuntiConsuntivatiPerContratto()
+                        .withServicePath("/odata/v2/CatalogServiceCCN").getAllViewPuntiConsuntivatiPerContratto()
                         .filter(ViewPuntiConsuntivatiPerContratto.IMPRESA_ESECUTRICE_LAVORI
                                 .eq(datiCalcControlli.getImpresa_esecutrice_lavori()))
-                        .select().execute(DestinationAccessor.getDestination("destinazioneMotore").asHttp()
+                        .select().execute(DestinationAccessor.getDestination("destinazioneContrattiSol").asHttp()
                                 .decorate(DefaultErpHttpDestination::new));
                 // .select().execute(destinazioneMotore);
 
@@ -236,9 +236,9 @@ public class calcoloNumeroMinControlli extends HttpServlet {
 
                         // Per ogni contratto recupero tutti i gruppi merci associati
                         final List<ViewGruppoMerciPerContratto> listaGM = servizioContratti
-                                .withServicePath("/v1/in_SCAN_Solution_Contratti").getAllViewGruppoMerciPerContratto()
+                                .withServicePath("/odata/v2/CatalogServiceCCN").getAllViewGruppoMerciPerContratto()
                                 .filter(ViewGruppoMerciPerContratto.CONTRATTO.eq(contratto.getContratto())).select()
-                                .execute(DestinationAccessor.getDestination("destinazioneMotore").asHttp()
+                                .execute(DestinationAccessor.getDestination("destinazioneContrattiSol").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
                         // .select().execute(destinazioneMotore);
 
@@ -313,8 +313,7 @@ public class calcoloNumeroMinControlli extends HttpServlet {
                                 .filter(SafetyIndex.COMPANY_CODE.eq(country)).select()
                                 .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .select().execute(destinazioneMotoreDOM);
-                        // .select().execute(new ErpConfigContext("destinazioneMotore"));
+                        
 
                         listaSafetyIndex.forEach(safetyIndexLine -> {
                             fCSI = Float.valueOf(safetyIndexLine.getSafetyIndex());
@@ -331,10 +330,7 @@ public class calcoloNumeroMinControlli extends HttpServlet {
                                     .createNumeroMinimoControlliDaEseguire(numeroMinimoControlli)
                                     .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                             .decorate(DefaultErpHttpDestination::new));
-                            // .execute(destinazioneMotoreDOM);
-                            // new
-                            // DefaultInSCANMotoreCalcoloService().createNumeroMinimoControlliDaEseguire(numeroMinimoControlli).execute(new
-                            // ErpConfigContext("destinazioneMotore"));
+                           
 
                         } catch (ODataException erroreCreazione) {
                             try {
@@ -343,10 +339,7 @@ public class calcoloNumeroMinControlli extends HttpServlet {
                                         .updateNumeroMinimoControlliDaEseguire(numeroMinimoControlli).modifyingEntity()
                                         .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                                 .decorate(DefaultErpHttpDestination::new));
-                                // .execute(destinazioneMotoreDOM);
-                                // new
-                                // DefaultInSCANMotoreCalcoloService().updateNumeroMinimoControlliDaEseguire(numeroMinimoControlli).modifyingEntity().execute(new
-                                // ErpConfigContext("destinazioneMotore"));
+                               
 
                             } catch (ODataException erroreUpdate) {
                                 // --
@@ -379,9 +372,9 @@ public class calcoloNumeroMinControlli extends HttpServlet {
         List<DatiCalcControlli> listaImpreseEsecutriceLavori = new ArrayList<>();
 
         try {
-            listaImpreseEsecutriceLavori = datiCalcControlli.withServicePath("/v1/in_SCAN_Solution_Contratti")
+            listaImpreseEsecutriceLavori = datiCalcControlli.withServicePath("/odata/v2/CatalogServiceCCN")
                     .getAllDatiCalcControlli().filter(DatiCalcControlli.IMPRESA_ESECUTRICE_LAVORI.ne("")).select()
-                    .execute(DestinationAccessor.getDestination("destinazioneMotore").asHttp()
+                    .execute(DestinationAccessor.getDestination("destinazioneContrattiSol").asHttp()
                             .decorate(DefaultErpHttpDestination::new));
             // .select().execute(destinazioneMotore);
         } catch (ODataException erroreLetturaServizio) {

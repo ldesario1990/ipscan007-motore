@@ -519,11 +519,7 @@ public class calcoloNCI extends HttpServlet {
                         new DefaultInSCANMotoreCalcoloService().withServicePath("/mewskpiriskV2")
                                 .updateIndiciNonConformita(indiciNCI).modifyingEntity()
                                 .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
-                                        .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneMotoreDOM);
-                        // new
-                        // DefaultInSCANMotoreCalcoloService().updateIndiciNonConformita(indiciNCI).modifyingEntity().execute(new
-                        // ErpConfigContext("destinazioneMotore"));
+                                        .decorate(DefaultErpHttpDestination::new));                     
                     }
 
                 } catch (ODataException erroreOdata) {

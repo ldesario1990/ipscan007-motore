@@ -95,13 +95,13 @@ public class recuperoDatiContratto extends HttpServlet {
 				
 				// Provo l'inserimento, in caso di errore faccio update del record
 				try {
-					new DefaultInSCANContrattiService().createDatiCalcControlli(contrattoDaInserire).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+					new DefaultInSCANContrattiService().createDatiCalcControlli(contrattoDaInserire).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneContrattiSol"));
 					// new DefaultInSCANContrattiService().createDatiCalcControlli(contrattoDaInserire).execute(new ErpConfigContext("destinazioneContratti"));
 					sJobOutput += "Contratto " + contrattoECC.getContratto() + "inserito correttamente \n";
 				} 
 				catch (ODataException erroreCreazione) {
 					try {
-						new DefaultInSCANContrattiService().updateDatiCalcControlli(contrattoDaInserire).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotore"));
+						new DefaultInSCANContrattiService().updateDatiCalcControlli(contrattoDaInserire).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneContrattiSol"));
 						// new DefaultInSCANContrattiService().updateDatiCalcControlli(contrattoDaInserire).modifyingEntity().execute(new ErpConfigContext("destinazioneContratti"));
 						sJobOutput += "Contratto " + contrattoECC.getContratto() + "modificato correttamente \n";
 					}

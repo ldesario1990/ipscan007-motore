@@ -188,21 +188,14 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                 // Recupero la sommatoria dei punti consuntivati dall'impresa
 
                 sommaPuntiConsuntivati = 0f;
-                try {
-
-                    /*
-                     * final HttpDestination destinazioneMotore = DestinationAccessor
-                     * .getDestination("destinazioneMotore") .asHttp()
-                     * .decorate(DefaultErpHttpDestination::new);
-                     */
+                try {                  
 
                     List<ViewPuntiConsuntivati> listaPuntiConsuntivati = servizioContratti
-                            .withServicePath("/v1/in_SCAN_Solution_Contratti").getAllViewPuntiConsuntivati()
+                            .withServicePath("/odata/v2/CatalogServiceCCN").getAllViewPuntiConsuntivati()
                             .filter(ViewPuntiConsuntivati.IMPRESA_ESECUTRICE_LAVORI.eq(impresa.getSoggetto_controllo()))
-                            .select().execute(DestinationAccessor.getDestination("destinazioneMotore").asHttp()
+                            .select().execute(DestinationAccessor.getDestination("destinazioneContrattiSol").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .select().execute(destinazioneMotore);
-                    // .select().execute(new ErpConfigContext("destinazioneContratti"));
+                  
                     listaPuntiConsuntivati.forEach(riga -> {
                         sommaPuntiConsuntivati = riga.getSommaPuntiConsuntivati().floatValue();
                     });
@@ -269,9 +262,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                         new DefaultInSCANMotoreCalcoloService().withServicePath("/mewskpiriskV2")
                                 .createFrequenzaInfortuniImpresa(frequenzaInfortuni)
                                 .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
-                                        .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneMotoreDOM);
-                        // .execute(new ErpConfigContext("destinazioneMotore"));
+                                        .decorate(DefaultErpHttpDestination::new));                      
                         sJobOutput += "Inserimento OK" + frequenzaInfortuni.getSoggetto_controllo() + "\n";
                     }
 
@@ -289,8 +280,6 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                                     .updateFrequenzaInfortuniImpresa(frequenzaInfortuni).modifyingEntity()
                                     .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                             .decorate(DefaultErpHttpDestination::new));
-                            // .execute(destinazioneMotoreDOM);
-                            // .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
                             sJobOutput += "Modifica OK" + frequenzaInfortuni.getSoggetto_controllo() + "\n";
                         } catch (ODataException erroreUpdate) {
                             sJobOutput += "Errore Inserimento o modifica" + frequenzaInfortuni.getSoggetto_controllo()
@@ -319,9 +308,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                         new DefaultInSCANMotoreCalcoloService().withServicePath("/mewskpiriskV2")
                                 .createFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniEL)
                                 .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
-                                        .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneMotoreDOM);
-                        // .execute(new ErpConfigContext("destinazioneMotore"));
+                                        .decorate(DefaultErpHttpDestination::new));                     
                         sJobOutput += "Inserimento EL OK: " + frequenzaInfortuniEL.getSoggetto_controllo() + "\n";
                     }
 
@@ -338,8 +325,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                                     .updateFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniEL).modifyingEntity()
                                     .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                             .decorate(DefaultErpHttpDestination::new));
-                            // .execute(destinazioneMotoreDOM);
-                            // .execute(new ErpConfigContext("destinazioneMotore"));
+                          
                             sJobOutput += "Modifica EL OK: " + frequenzaInfortuniEL.getSoggetto_controllo() + "\n";
                         } catch (ODataException erroreUpdate) {
                             sJobOutput += "Errore EL Inserimento o modifica: "
@@ -388,8 +374,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                                     .updateFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniMR).modifyingEntity()
                                     .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                             .decorate(DefaultErpHttpDestination::new));
-                            // .execute(destinazioneMotoreDOM);
-                            // .execute(new ErpConfigContext("destinazioneMotore"));
+                            
                             sJobOutput += "Modifica MR OK: " + frequenzaInfortuniMR.getSoggetto_controllo() + "\n";
                         } catch (ODataException erroreUpdate) {
                             sJobOutput += "Errore MR Inserimento o modifica: "
@@ -418,8 +403,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                                 .createFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniCA)
                                 .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneMotoreDOM);
-                        // .execute(new ErpConfigContext("destinazioneMotore"));
+                    
                         sJobOutput += "Inserimento CA OK: " + frequenzaInfortuniCA.getSoggetto_controllo() + "\n";
                     }
 
@@ -436,8 +420,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                                     .updateFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniCA).modifyingEntity()
                                     .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                             .decorate(DefaultErpHttpDestination::new));
-                            // .execute(destinazioneMotoreDOM);
-                            // .execute(new ErpConfigContext("destinazioneMotore"));
+                          
                             sJobOutput += "Modifica CA OK: " + frequenzaInfortuniCA.getSoggetto_controllo() + "\n";
                         } catch (ODataException erroreUpdate) {
                             sJobOutput += "Errore CA Inserimento o modifica: "

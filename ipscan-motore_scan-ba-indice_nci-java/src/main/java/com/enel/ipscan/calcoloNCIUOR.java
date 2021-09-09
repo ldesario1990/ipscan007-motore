@@ -368,10 +368,7 @@ public class calcoloNCIUOR extends HttpServlet {
                                 .createNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa)
                                 .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneMotoreDOM);
-                        // new
-                        // DefaultInSCANMotoreCalcoloService().createNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).execute(new
-                        // ErpConfigContext("destinazioneMotore"));
+                     
                         sJobOutput += "Inserimento riuscito \n";
 
                     } catch (Exception e) {
@@ -381,10 +378,7 @@ public class calcoloNCIUOR extends HttpServlet {
                                     .modifyingEntity()
                                     .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                             .decorate(DefaultErpHttpDestination::new));
-                            // .execute(destinazioneMotoreDOM);
-                            // new
-                            // DefaultInSCANMotoreCalcoloService().updateNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).modifyingEntity().execute(new
-                            // ErpConfigContext("destinazioneMotore"));
+                      
                             sJobOutput += "Modifica riuscita \n";
                         } catch (ODataException ODataException) {
                             // ---

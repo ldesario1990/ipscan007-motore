@@ -262,10 +262,10 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
                                             .decorate(DefaultErpHttpDestination::new);*/
 
                                 new DefaultInSCANSolutionControlliService()
-                                    .withServicePath("/v1/in_SCAN_Solution_Controlli")
+                                    .withServicePath("/odata/v2/CatalogServiceCCO")
                                     .createControlloDaPianificazione(controlloSolution)
                                     .execute(DestinationAccessor
-                                            .getDestination("destinazioneMotore")
+                                            .getDestination("destinazioneControlliSol")
                                             .asHttp()
                                             .decorate(DefaultErpHttpDestination::new));
                                     //.execute(destinazioneMotore);

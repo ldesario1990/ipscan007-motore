@@ -246,8 +246,7 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
                             .filter(NumeroOperativiUO.COMPANY_CODE.eq(country)).select()
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
+                   
 
                     // calcolo la consistenza - numero operativi * ore al giorno * 20 giorni
                     // lavorativi
@@ -294,8 +293,7 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
                             .createFrequenzaInfortuniUnitaOperativa(frequenzaInfortuni)
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
+                
                     sJobOutput += "Inserimento OK: " + frequenzaInfortuni.getUnitaOperativa() + "\n";
                 }
 
@@ -306,8 +304,7 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
                                 .updateFrequenzaInfortuniUnitaOperativa(frequenzaInfortuni).modifyingEntity()
                                 .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneMotoreDOM);
-                        // .execute(new ErpConfigContext("destinazioneMotore"));
+                       
                         sJobOutput += "Modifica OK: " + frequenzaInfortuni.getUnitaOperativa() + "\n";
                     } catch (ODataException erroreUpdate) {
                         sJobOutput += "Errore Inserimento o modifica: " + frequenzaInfortuni.getUnitaOperativa()
@@ -330,8 +327,7 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
                             .createFrequenzaInfortuniUORischioSpec(frequenzaInfortuniEL)
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
+                   
                     sJobOutput += "Inserimento EL OK: " + frequenzaInfortuniEL.getUnitaOperativa() + "\n";
                 }
 
@@ -342,8 +338,7 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
                                 .updateFrequenzaInfortuniUORischioSpec(frequenzaInfortuniEL).modifyingEntity()
                                 .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneMotoreDOM);
-                        // .execute(new ErpConfigContext("destinazioneMotore"));
+                       
                         sJobOutput += "Modifica EL OK: " + frequenzaInfortuniEL.getUnitaOperativa() + "\n";
                     } catch (ODataException erroreUpdate) {
                         sJobOutput += "Errore EL Inserimento o modifica: " + frequenzaInfortuniEL.getUnitaOperativa()
@@ -364,8 +359,7 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
                             .createFrequenzaInfortuniUORischioSpec(frequenzaInfortuniMR)
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
+               
                     sJobOutput += "Inserimento MR OK: " + frequenzaInfortuniMR.getUnitaOperativa() + "\n";
                 }
                 // MODIFICA
@@ -375,8 +369,7 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
                                 .updateFrequenzaInfortuniUORischioSpec(frequenzaInfortuniMR).modifyingEntity()
                                 .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneMotoreDOM);
-                        // .execute(new ErpConfigContext("destinazioneMotore"));
+                       
                         sJobOutput += "Modifica MR OK: " + frequenzaInfortuniMR.getUnitaOperativa() + "\n";
                     } catch (ODataException erroreUpdate) {
                         sJobOutput += "Errore MR Inserimento o modifica: " + frequenzaInfortuniMR.getUnitaOperativa()
@@ -399,8 +392,7 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
                             .createFrequenzaInfortuniUORischioSpec(frequenzaInfortuniCA)
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
+                 
                     sJobOutput += "Inserimento CA OK: " + frequenzaInfortuniCA.getUnitaOperativa() + "\n";
                 }
 
@@ -411,8 +403,7 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
                                 .updateFrequenzaInfortuniUORischioSpec(frequenzaInfortuniCA).modifyingEntity()
                                 .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneMotoreDOM);
-                        // .execute(new ErpConfigContext("destinazioneMotore"));
+                    
                         sJobOutput += "Modifica CA OK: " + frequenzaInfortuniCA.getUnitaOperativa() + "\n";
                     } catch (ODataException erroreUpdate) {
                         sJobOutput += "Errore CA Inserimento o modifica: " + frequenzaInfortuniCA.getUnitaOperativa()

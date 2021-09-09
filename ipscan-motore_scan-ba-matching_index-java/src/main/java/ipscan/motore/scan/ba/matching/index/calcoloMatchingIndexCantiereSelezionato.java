@@ -540,8 +540,7 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
                                                 .getDestination("destinazioneMotoreDOM")
                                                 .asHttp()
                                                 .decorate(DefaultErpHttpDestination::new));
-								//.execute(destinazioneMotoreDOM);
-								// .execute(new ErpConfigContext("destinazioneMotore"));
+							
 					} catch (ODataException e1) {
 						try {
                             /*final HttpDestination destinazioneMotoreDOM = DestinationAccessor
@@ -557,8 +556,7 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
                                                 .getDestination("destinazioneMotoreDOM")
                                                 .asHttp()
                                                 .decorate(DefaultErpHttpDestination::new));
-                                    //.execute(destinazioneMotoreDOM);
-									// .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+                                
 						} catch (ODataException e2) {
 						}
 					}

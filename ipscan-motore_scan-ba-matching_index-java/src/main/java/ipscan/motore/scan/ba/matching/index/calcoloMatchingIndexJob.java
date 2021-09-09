@@ -600,8 +600,7 @@ public class calcoloMatchingIndexJob extends HttpServlet {
                                                 .getDestination("destinazioneMotoreDOM")
                                                 .asHttp()
                                                 .decorate(DefaultErpHttpDestination::new));
-								//.execute(destinazioneMotoreDOM);
-								// .execute(new ErpConfigContext("destinazioneMotore"));
+								
 					} catch (ODataException e1) {
 						e1.printStackTrace();
 						try {
@@ -618,8 +617,7 @@ public class calcoloMatchingIndexJob extends HttpServlet {
                                                 .getDestination("destinazioneMotoreDOM")
                                                 .asHttp()
                                                 .decorate(DefaultErpHttpDestination::new));
-                                    //.execute(destinazioneMotoreDOM);
-									// .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+                                  
 						} catch (ODataException e2) {
 							e2.printStackTrace();
 						}

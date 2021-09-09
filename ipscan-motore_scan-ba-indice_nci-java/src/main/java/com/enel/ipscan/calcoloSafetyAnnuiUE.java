@@ -140,8 +140,7 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
                     .getDestination("destinazioneMotoreDOM")
                     .asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-						  //.execute(destinazioneMotoreDOM);
-						  //.execute(new ErpConfigContext("destinazioneMotore"));
+			
 					
 					safetyIndexEnel.forEach( valore -> { safetyIndex  = Float.valueOf(valore.getSafetyIndex().toString());});
 						  
@@ -155,8 +154,7 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
                     .getDestination("destinazioneMotoreDOM")
                     .asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-						  //.execute(destinazioneMotoreDOM);
-						  //.execute(new ErpConfigContext("destinazioneMotore"));
+						 
 					
 					listNumeroOperai.forEach( numero -> { numeroOperai  = numero.getNumeroOperai();});
 						  
@@ -189,9 +187,7 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
                     .getDestination("destinazioneMotoreDOM")
                     .asHttp()
                     .decorate(DefaultErpHttpDestination::new));	
-                        //.execute(destinazioneMotoreDOM);	
-						// new DefaultInSCANMotoreCalcoloService().createSafetyIndexAnnuiUE(nuovoValoreVFEi).execute(new ErpConfigContext("destinazioneMotore"));	
-						sJobOutput += "Inserimento OK \n";
+                        sJobOutput += "Inserimento OK \n";
 					}
 					catch (Exception e) {
 						try {
