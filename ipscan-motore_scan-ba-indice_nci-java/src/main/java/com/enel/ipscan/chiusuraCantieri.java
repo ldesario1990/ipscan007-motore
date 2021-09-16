@@ -144,7 +144,9 @@ public class chiusuraCantieri extends HttpServlet {
 								// ---
 							}
 
-						}
+						} else {
+                            vSkipNumber = vSkipNumber + 1; //INS. LPDS-001 Gestione a pacchetti
+                        }
 
 					});
 
