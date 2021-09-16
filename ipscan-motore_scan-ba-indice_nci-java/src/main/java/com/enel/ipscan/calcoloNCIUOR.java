@@ -135,7 +135,7 @@ public class calcoloNCIUOR extends HttpServlet {
             // Recupero tutte le unità operative che hanno controlli
 
             final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli.withServicePath("/mesafcontrolsV2")
-                    .getAllListaUnitaOperative().select().execute(DestinationAccessor
+                    .getAllListaUnitaOperative().filter(ListaUnitaOperative.COMPANY_CODE.eq(country)).select().execute(DestinationAccessor
                             .getDestination("destinazioneControlli").asHttp().decorate(DefaultErpHttpDestination::new));
             // .select().execute(destinazioneControlli);
             // .select().execute(new ErpConfigContext("destinazioneControlli"));

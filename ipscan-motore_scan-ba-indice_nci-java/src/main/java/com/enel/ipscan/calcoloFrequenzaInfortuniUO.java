@@ -147,10 +147,9 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
 
             // Recupero le UNITA' OPERATIVE
             final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli.withServicePath("/mesafcontrolsV2")
-                    .getAllListaUnitaOperative().select().execute(DestinationAccessor
-                            .getDestination("destinazioneControlli").asHttp().decorate(DefaultErpHttpDestination::new));
-            // .execute(destinazioneControlli);
-            // .execute(new ErpConfigContext("destinazioneControlli"));
+                    .getAllListaUnitaOperative().filter(ListaUnitaOperative.COMPANY_CODE.eq(country))
+                    .select().execute(DestinationAccessor
+                            .getDestination("destinazioneControlli").asHttp().decorate(DefaultErpHttpDestination::new));          
 
             // Per ogni UNITà OPERATIVA
             listaUnitaOperative.forEach(unitaOperativa -> {
@@ -173,9 +172,9 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
                             .filter(HS_ACCIDENT.ORG_UNIT_CODE2.eq(unitaOperativa.getUnita_operativa()))
                             .filter(HS_ACCIDENT.INCIDENT_STATUS.eq("O")).select()
                             .execute(DestinationAccessor.getDestination("destinazioneAida").asHttp()
-                                    .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneAida);
-                    // .execute(new ErpConfigContext("destinazioneAida"));
+                            .decorate(DefaultErpHttpDestination::new));
+                            //    .filter(HS_ACCIDENT.GROUP_P.eq(country))
+                    
                     listaInfortuni.forEach(infortunio -> {
                         nInfortuniOP++;
                     });
@@ -628,9 +627,7 @@ public class calcoloFrequenzaInfortuniUO extends HttpServlet {
                         .getAllFrequenzaCalcoloCSI().filter(FrequenzaCalcoloCSI.ID_FREQUENZA.eq("inRis")).select()
                         .filter(FrequenzaCalcoloCSI.COMPANY_CODE.eq(country)).select()
                         .execute(DestinationAccessor.getDestination("destinazioneCoefficienti").asHttp()
-                                .decorate(DefaultErpHttpDestination::new));
-                // .execute(destinazioneCoefficienti);
-                // .execute(new ErpConfigContext("destinazioneCoefficienti"));
+                                .decorate(DefaultErpHttpDestination::new));              
 
             } catch (IOException e) {
             }

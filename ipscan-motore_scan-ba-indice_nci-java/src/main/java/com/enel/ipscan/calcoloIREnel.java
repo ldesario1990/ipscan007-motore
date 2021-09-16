@@ -199,9 +199,7 @@ public class calcoloIREnel extends HttpServlet {
                     .select().filter(Cantiere.STATO.ne("CH")).filter(Cantiere.TIPO.eq("E"))
                     .filter(Cantiere.COMPANY_CODE.eq(country)).execute(DestinationAccessor
                             .getDestination("destinazioneCantieri").asHttp().decorate(DefaultErpHttpDestination::new));
-            // .execute(destinazioneCantieri);
-            // .execute(new ErpConfigContext("destinazioneCantieri"));
-
+        
             // Estraggo tutti i coefficienti dell'indice di rischio dal DB
             List<Coefficienti> listaCoefficienti = this.leggiTabellaCoefficientiDB();
 
@@ -364,8 +362,7 @@ public class calcoloIREnel extends HttpServlet {
                                 .filter(Attivita_Cantiere.COMPANY_CODE.eq(country))
                                 .execute(DestinationAccessor.getDestination("destinazioneCantieri").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneCantieri);
-                        // .execute(new ErpConfigContext("destinazioneCantieri"));
+                      
                     } else {
                         listaAttiviaCantiere = servizioCantieri.withServicePath("/meworksitesV2")
                                 .getAllAttivita_Cantiere().select()
@@ -375,8 +372,7 @@ public class calcoloIREnel extends HttpServlet {
                                 .filter(Attivita_Cantiere.COMPANY_CODE.eq(country))
                                 .execute(DestinationAccessor.getDestination("destinazioneCantieri").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneCantieri);
-                        // .execute(new ErpConfigContext("destinazioneCantieri"));
+                 
                     }
 
                     // Per ogni attività leggo i rischi specifici per determinare se presenti o meno
@@ -391,8 +387,7 @@ public class calcoloIREnel extends HttpServlet {
                                     .filter(AttivitaRischio.COMPANY_CODE.eq(country))
                                     .execute(DestinationAccessor.getDestination("destinazioneCoefficienti").asHttp()
                                             .decorate(DefaultErpHttpDestination::new));
-                            // .execute(destinazioneCoefficienti);
-                            // .execute(new ErpConfigContext("destinazioneCoefficienti"));
+                            
 
                             listaAttivitaRischio.forEach(attivitaRischio -> {
                                 if (Float.valueOf(attivitaRischio.getPesoRischio()) > 0) {
@@ -469,9 +464,7 @@ public class calcoloIREnel extends HttpServlet {
                                         .filter(Impianto.COMPANY_CODE.eq(country))
                                         .execute(DestinationAccessor.getDestination("destinazioneCoefficienti").asHttp()
                                                 .decorate(DefaultErpHttpDestination::new));
-                                // .execute(destinazioneCoefficienti);
-                                // .execute(new ErpConfigContext("destinazioneCoefficienti"));
-
+                             
                                 listaImpianti.forEach(impianto -> {
                                     if (Float.valueOf(impianto.getRischio()) > fMaxImpianto) {
                                         fMaxImpianto = Float.valueOf(impianto.getRischio());

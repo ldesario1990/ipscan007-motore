@@ -268,8 +268,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
                                             .getDestination("destinazioneControlliSol")
                                             .asHttp()
                                             .decorate(DefaultErpHttpDestination::new));
-                                    //.execute(destinazioneMotore);
-							
+                                   							
                                 oSpoolJob.addProperty(sIDControllo, "Creazione OK");
 								//oSpoolJob.addProperty(oDatiControllore.get("Profilo").toString(), "Profilo OK");
 								//nuovo try-catch per invio notifica push --> scrivere altro .java che gestisce l'invio della notifica, cui passare solo l'oggetto da sparare a SendNotificaServlet
@@ -375,8 +374,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 					.getDestination("destinazioneCantieri")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-					//.execute(httpDestination);
-					// .execute( new ErpConfigContext("destinazioneCantieri") );
+			
 			}
 			
 			// AREA valorizzata e ZONA vuota
@@ -398,8 +396,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 					.getDestination("destinazioneCantieri")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-                    //.execute(httpDestination);
-					// .execute( new ErpConfigContext("destinazioneCantieri") );
+                    
 			}
 			
 			// AREA vuota e ZONA valorizzata
@@ -443,9 +440,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 					.getDestination("destinazioneCantieri")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-                    //.execute(httpDestination);
-                    //.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
-					// .execute( new ErpConfigContext("destinazioneCantieri") );
+                   
 			}
 			
 		} catch ( ODataException e ) {
@@ -492,9 +487,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 				.execute(DestinationAccessor
 					.getDestination("destinazioneCantieri")
 					.asHttp()
-                    .decorate(DefaultErpHttpDestination::new));
-				//.execute(httpDestination);
-           
+                    .decorate(DefaultErpHttpDestination::new));         
           
 		} catch ( ODataException e ) {}
 
@@ -516,9 +509,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 					.getDestination("destinazioneCantieri")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-                //.execute(httpDestination);
-                //.execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneCantieri"));
-				// .execute( new ErpConfigContext("destinazioneCantieri") );
+          
 		} catch ( ODataException e ) {
 			e.printStackTrace();
 		}
@@ -567,7 +558,6 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
                                                 .getDestination("destinazioneMotoreDOM")
                                                 .asHttp()
                                                 .decorate(DefaultErpHttpDestination::new));
-			//.execute(destinazioneMotoreDOM);
 			
 		} catch ( ODataException e ) {
 			e.printStackTrace();

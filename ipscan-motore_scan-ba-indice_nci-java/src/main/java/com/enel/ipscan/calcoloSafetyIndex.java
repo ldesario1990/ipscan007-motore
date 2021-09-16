@@ -209,6 +209,7 @@ public class calcoloSafetyIndex extends HttpServlet {
             final List<SoggettiControllati> listaSoggettiControllati = servizioControlli
                 .withServicePath("/mesafcontrolsV2")
                 .getAllSoggettiControllati()
+                .filter(SoggettiControllati.COMPANY_CODE.eq(country))
 				.filter(SoggettiControllati.SOGGETTO_CONTROLLO.ne(""))
 				.select().execute(DestinationAccessor
 					.getDestination("destinazioneControlli")
@@ -241,9 +242,10 @@ public class calcoloSafetyIndex extends HttpServlet {
                         .getAllHS_ACCIDENT()
 						.filter(HS_ACCIDENT.ID_CONTRACTOR.eq(listaSoggettiControllati.get(i).getSoggetto_controllo()))
 						.select().execute(DestinationAccessor
-                    .getDestination("destinazioneAida")
-                    .asHttp()
-                    .decorate(DefaultErpHttpDestination::new));	
+                        .getDestination("destinazioneAida")
+                        .asHttp()
+                        .decorate(DefaultErpHttpDestination::new));	
+                        //   .filter(HS_ACCIDENT.GROUP_P.eq(country))
 						//.select().execute(destinazioneAida);	
 						// .select().execute(new ErpConfigContext("destinazioneAida"));	
 						

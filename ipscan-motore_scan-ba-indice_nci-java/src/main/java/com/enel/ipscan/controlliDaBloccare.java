@@ -130,7 +130,7 @@ public class controlliDaBloccare extends HttpServlet {
  
            
             //2 - Recupera tutti i controlli che si trovano in Stato (IC-RI) e (IA) 
-		    List<UltimoStatoControllo> listaControlli = this.leggiControlli();
+		    List<UltimoStatoControllo> listaControlli = this.leggiControlli(country);
 		    sJobOutput += String.valueOf(listaControlli.size());
 		    
 		    //3- Loop su tutti i controlli 
@@ -216,14 +216,13 @@ public class controlliDaBloccare extends HttpServlet {
                         final List<Cantiere> listaCantieri = servizioCantieri
                             .withServicePath("/meworksitesV2")
                             .getAllCantiere().select()
-					         .filter(Cantiere.ID_CANTIERE.eq( listaControlli.get(i).getId_cantiere() ))
-						     .execute(DestinationAccessor
+                            .filter(Cantiere.COMPANY_CODE.eq(country))
+					        .filter(Cantiere.ID_CANTIERE.eq( listaControlli.get(i).getId_cantiere() ))
+						    .execute(DestinationAccessor
 					.getDestination("destinazioneCantieri")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-						     //.execute(destinazioneCantieri);
-						     //.execute(new ErpConfigContext("destinazioneCantieri"));
-						
+												
 					   // Se ho estratto il cantiere corrispondente (al massimo 1 cantiere visto che ID è chiave, posizione 0)
 					   
 					   if ( listaCantieri.size() > 0 ) {
@@ -351,7 +350,7 @@ public class controlliDaBloccare extends HttpServlet {
 		return fValoreCoefficiente;
 	}
 	
-	private List<UltimoStatoControllo> leggiControlli () {
+	private List<UltimoStatoControllo> leggiControlli (String country) {
 		
 		// Dichiarazione dei servizi
 		DefaultInSCANControlliService servizioControlli = new DefaultInSCANControlliService();
@@ -362,14 +361,13 @@ public class controlliDaBloccare extends HttpServlet {
             listaControlli = servizioControlli
             .withServicePath("/mesafcontrolsV2")
             .getAllUltimoStatoControllo().select()
+            .filter(UltimoStatoControllo.COMPANY_CODE.eq(country))
 			.filter(UltimoStatoControllo.STATO_CONTROLLO.eq("RI").or(UltimoStatoControllo.STATO_CONTROLLO.eq("CO"))
 			.or(UltimoStatoControllo.STATO_CONTROLLO.eq("IA")))
 			.execute(DestinationAccessor
 					.getDestination("destinazioneControlli")
 					.asHttp()
-                    .decorate(DefaultErpHttpDestination::new));
-			//.execute(destinazioneControlli);
-			// .execute(new ErpConfigContext("destinazioneControlli"));
+                    .decorate(DefaultErpHttpDestination::new));		
 		}	
 		catch (ODataException erroreLetturaServizio) {
 			// --- 

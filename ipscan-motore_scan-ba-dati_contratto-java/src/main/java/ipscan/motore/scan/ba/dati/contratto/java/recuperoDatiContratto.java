@@ -65,8 +65,7 @@ public class recuperoDatiContratto extends HttpServlet {
 			final List<PuntiConsuntivatiPreventivati> contrattiECC = 
 				ODataQueryBuilder.withEntity("/sap/opu/odata/sap/ZSCAN_PUNTI_CONSUNTIVATI_SRV", "puntiConsuntivatiPreventivatiSet")
 				.build().execute(DestSingleton.getInstance().getErpHttpDestination("IPSCAN_HTTP_sap_contabile_ita_SCM")).asList(PuntiConsuntivatiPreventivati.class);
-				// execute(new ErpConfigContext("IPSCAN_HTTP_sap_contabile_ita_SCM")).asList(PuntiConsuntivatiPreventivati.class);
-			
+				
 			// final List<PuntiConsuntivatiPreventivati> contrattiECC = new DefaultZSCANPUNTICONSUNTIVATISRVService()
 			// 	.getAllDatiCalcControlli().select()
 			// 	.execute(new ErpConfigContext("IPSCAN_HTTP_sap_contabile_ita"));

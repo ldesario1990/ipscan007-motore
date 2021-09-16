@@ -135,14 +135,13 @@ public class calcoloMatchingIndexJob extends HttpServlet {
             List<ViewMatchingIndex> listaControlloriTOT = servizioCantieri
                     .withServicePath("/meworksitesV2")
                     .getAllViewMatchingIndex()
+                    .filter(ViewMatchingIndex.COMPANY_CODE.eq(country))
 					.orderBy(ViewMatchingIndex.USER, Order.ASC).select()
 					.execute(DestinationAccessor
 					.getDestination("destinazioneCantieri")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-					//.execute(httpDestination);
-					// .execute(new ErpConfigContext("destinazioneCantieri"));
-
+				
 			// Leggo tutte le indisponibilità
             List<PeriodiIndisponibilita> tPeriodiIndisponibilita = servizioCantieri
                     .withServicePath("/meworksitesV2")
@@ -153,8 +152,7 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 					.getDestination("destinazioneCantieri")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-					//.execute(httpDestination);
-					// .execute(new ErpConfigContext("destinazioneCantieri"));
+			
 
 			// Creo una lista con i soli controllori abilitati al dispactching che non si
 			// sono dichiarati indisponibili
@@ -175,9 +173,7 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 					.getDestination("destinazioneCantieri")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-					//.execute(httpDestination);
-					// .execute(new ErpConfigContext("destinazioneCantieri"));
-
+				
             jsonOut.addProperty("Cantieri", listaCantieri.size());
 
 			for (int iCantieri = 0; iCantieri < listaCantieri.size(); iCantieri++) {
@@ -201,8 +197,7 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 					.getDestination("destinazioneCantieri")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-							//.execute(httpDestination);
-							// .execute(new ErpConfigContext("destinazioneCantieri"));
+						
 				} else {
                     listaAttiviaCantiere = servizioCantieri
                             .withServicePath("/meworksitesV2")
@@ -214,8 +209,7 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 					.getDestination("destinazioneCantieri")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-							//.execute(httpDestination);
-							// .execute(new ErpConfigContext("destinazioneCantieri"));
+		
 				}
 
 				// Per ogni attività leggo i rischi specifici per determinare se presenti o meno
@@ -235,15 +229,15 @@ public class calcoloMatchingIndexJob extends HttpServlet {
                     List<AttivitaRischio> listaAttivitaRischio = servizioCoefficientiCorrettivi
                             .withServicePath("/mesafwsfactorsV2")
                             .getAllAttivitaRischio()
-							.select()
+                            .select()
+                            .filter(AttivitaRischio.COMPANY_CODE.eq(country))
 							.filter(AttivitaRischio.ID_ATTIVITA
 									.eq(listaAttiviaCantiere.get(iAttivita_Cantiere).getCodice_attivita()))
 							.execute(DestinationAccessor
                         .getDestination("destinazioneCoefficienti")
                         .asHttp()
                         .decorate(DefaultErpHttpDestination::new));
-							//.execute(destinazioneCoefficienti);
-							// .execute(new ErpConfigContext("destinazioneCoefficienti"));
+						
 
 					for (int iAttivitaRischio = 0; iAttivitaRischio < listaAttivitaRischio.size(); iAttivitaRischio++) {
 						if (Float.valueOf(listaAttivitaRischio.get(iAttivitaRischio).getPesoRischio()) > 0) {
@@ -347,9 +341,7 @@ public class calcoloMatchingIndexJob extends HttpServlet {
                         .getDestination("destinazioneCoefficienti")
                         .asHttp()
                         .decorate(DefaultErpHttpDestination::new));
-					//.select().execute(destinazioneCoefficienti);
-					// .select().execute(new ErpConfigContext("destinazioneCoefficienti"));
-
+					
 		} catch (ODataException erroreLetturaServizio) {
 			// ---
 		}

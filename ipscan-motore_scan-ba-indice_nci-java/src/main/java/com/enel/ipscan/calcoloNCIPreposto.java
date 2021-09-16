@@ -205,6 +205,7 @@ public class calcoloNCIPreposto extends HttpServlet {
             // Leggo i preposti dalla view creata sul microservizio cantieri
             final List<ListaPreposti> listaPreposti = servizioCantieri.withServicePath("/meworksitesV2")
                     .getAllListaPreposti().select().filter(ListaPreposti.MATRICOLA_PREPOSTO.ne(""))
+                    .filter(ListaPreposti.COMPANY_CODE.eq(country))
                     .execute(DestinationAccessor.getDestination("destinazioneCantieri").asHttp()
                             .decorate(DefaultErpHttpDestination::new));
             // .execute(destinazioneCantieri);

@@ -182,8 +182,7 @@ public class calcoloNumeroMinControlli extends HttpServlet {
                                 .eq(datiCalcControlli.getImpresa_esecutrice_lavori()))
                         .select().execute(DestinationAccessor.getDestination("destinazioneContrattiSol").asHttp()
                                 .decorate(DefaultErpHttpDestination::new));
-                // .select().execute(destinazioneMotore);
-
+           
                 // Per ogni contratto recupero il CQI dell'impresa su quel contratto
 
                 listaContratti.forEach(contratto -> {
@@ -289,8 +288,7 @@ public class calcoloNumeroMinControlli extends HttpServlet {
                                 .filter(Controllo.COMPANY_CODE.eq(country)).select()
                                 .execute(DestinationAccessor.getDestination("destinazioneControlli").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .select().execute(destinazioneControlli);
-
+                    
                         // STORY 484
 
                         nControlliEffettuati = listaControlli.size();
@@ -376,7 +374,7 @@ public class calcoloNumeroMinControlli extends HttpServlet {
                     .getAllDatiCalcControlli().filter(DatiCalcControlli.IMPRESA_ESECUTRICE_LAVORI.ne("")).select()
                     .execute(DestinationAccessor.getDestination("destinazioneContrattiSol").asHttp()
                             .decorate(DefaultErpHttpDestination::new));
-            // .select().execute(destinazioneMotore);
+            
         } catch (ODataException erroreLetturaServizio) {
             // ----
         }
@@ -411,9 +409,7 @@ public class calcoloNumeroMinControlli extends HttpServlet {
                     .filter(Coefficienti.ID_TAB.eq("tab08")).filter(Coefficienti.COMPANY_CODE.eq(country)).select()
                     .execute(DestinationAccessor.getDestination("destinazioneCoefficienti").asHttp()
                             .decorate(DefaultErpHttpDestination::new));
-            // .select().execute(destinazioneCoefficienti);
-            // ).select().execute(new ErpConfigContext("destinazioneCoefficienti"));
-
+          
         } catch (ODataException erroreLetturaServizio) {
             // ---
         }

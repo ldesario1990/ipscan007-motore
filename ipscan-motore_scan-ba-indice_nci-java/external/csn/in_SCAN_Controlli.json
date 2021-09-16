@@ -3,87 +3,6 @@
     "in_SCAN_Controlli": {
       "kind": "service"
     },
-    "in_SCAN_Controlli.AllegatiControllo": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "companyCode": {
-          "key": true,
-          "type": "cds.String",
-          "length": 4
-        },
-        "idAllegato": {
-          "key": true,
-          "type": "cds.UUID"
-        },
-        "idControllo": {
-          "key": true,
-          "type": "cds.String",
-          "length": 40
-        },
-        "createdAt": {
-          "type": "cds.Timestamp"
-        },
-        "createdBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "modifiedAt": {
-          "type": "cds.Timestamp"
-        },
-        "modifiedBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "idTemplate": {
-          "type": "cds.String",
-          "length": 20
-        },
-        "idDomanda": {
-          "type": "cds.String",
-          "length": 20
-        },
-        "idOperazione": {
-          "type": "cds.String",
-          "length": 40
-        },
-        "idFile": {
-          "type": "cds.String",
-          "length": 200
-        },
-        "idFileIoda": {
-          "type": "cds.String",
-          "length": 30
-        },
-        "data": {
-          "type": "cds.String",
-          "length": 8
-        },
-        "ora": {
-          "type": "cds.String",
-          "length": 6
-        },
-        "utente": {
-          "type": "cds.String",
-          "length": 12
-        },
-        "coordinate": {
-          "type": "cds.String",
-          "length": 50
-        },
-        "idChiave": {
-          "type": "cds.String",
-          "length": 20
-        },
-        "blob": {
-          "type": "cds.LargeBinary"
-        },
-        "flagDelete": {
-          "type": "cds.String",
-          "length": 1
-        }
-      }
-    },
     "in_SCAN_Controlli.Controllo": {
       "kind": "entity",
       "@cds.persistence.skip": true,
@@ -191,6 +110,18 @@
           "type": "cds.String",
           "length": 12
         },
+        "nome_preposto": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "cognome_preposto": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "mail_preposto": {
+          "type": "cds.String",
+          "length": 100
+        },
         "numero_operatori": {
           "type": "cds.String",
           "length": 3
@@ -288,7 +219,7 @@
         },
         "profilo": {
           "type": "cds.String",
-          "length": 30
+          "length": 50
         },
         "controlloSuGuasto": {
           "type": "cds.String",
@@ -297,6 +228,18 @@
         "flagIrregolaritaSospeso": {
           "type": "cds.String",
           "length": 1
+        },
+        "flagRemote": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "inspectionVideo": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "inspectionImages": {
+          "type": "cds.String",
+          "length": 1000
         },
         "lcl": {
           "type": "cds.String",
@@ -309,6 +252,13 @@
         "joinTestTempl": {
           "type": "cds.Association",
           "target": "in_SCAN_Controlli.joinTestTempl",
+          "cardinality": {
+            "max": "*"
+          }
+        },
+        "Testata_Template": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Controlli.Testata_Template",
           "cardinality": {
             "max": "*"
           }
@@ -429,6 +379,18 @@
           "type": "cds.String",
           "length": 12
         },
+        "nome_preposto": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "cognome_preposto": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "mail_preposto": {
+          "type": "cds.String",
+          "length": 100
+        },
         "numero_operatori": {
           "type": "cds.String",
           "length": 3
@@ -526,7 +488,7 @@
         },
         "profilo": {
           "type": "cds.String",
-          "length": 30
+          "length": 50
         },
         "controlloSuGuasto": {
           "type": "cds.String",
@@ -535,6 +497,18 @@
         "flagIrregolaritaSospeso": {
           "type": "cds.String",
           "length": 1
+        },
+        "flagRemote": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "inspectionVideo": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "inspectionImages": {
+          "type": "cds.String",
+          "length": 1000
         },
         "lcl": {
           "type": "cds.String",
@@ -551,6 +525,13 @@
             "max": "*"
           }
         },
+        "Testata_Template": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Controlli.Testata_Template",
+          "cardinality": {
+            "max": "*"
+          }
+        },
         "Testata_TemplateAmbiente": {
           "type": "cds.Association",
           "target": "in_SCAN_Controlli.Testata_TemplateAmbiente",
@@ -560,7 +541,7 @@
         }
       }
     },
-    "in_SCAN_Controlli.ControlloPreChecklist": {
+    "in_SCAN_Controlli.AllegatiControllo": {
       "kind": "entity",
       "@cds.persistence.skip": true,
       "elements": {
@@ -569,20 +550,14 @@
           "type": "cds.String",
           "length": 4
         },
-        "id_controllo": {
+        "idAllegato": {
           "key": true,
-          "type": "cds.String",
-          "length": 25
+          "type": "cds.UUID"
         },
-        "idSezione": {
+        "idControllo": {
           "key": true,
           "type": "cds.String",
-          "length": 2
-        },
-        "idRisposta": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
+          "length": 40
         },
         "createdAt": {
           "type": "cds.Timestamp"
@@ -598,123 +573,73 @@
           "type": "cds.String",
           "length": 255
         },
-        "valoreRisposta": {
+        "idTemplate": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "idDomanda": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "idOperazione": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "idFile": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "idFileIoda": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "data": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "ora": {
+          "type": "cds.String",
+          "length": 6
+        },
+        "utente": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "coordinate": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "idChiave": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "blob": {
+          "type": "cds.LargeBinary"
+        },
+        "flagDelete": {
           "type": "cds.String",
           "length": 1
-        },
-        "SezioniPreChecklist": {
-          "type": "cds.Association",
-          "target": "in_SCAN_Controlli.SezioniPreChecklist",
-          "cardinality": {
-            "max": "*"
-          }
         }
       }
     },
-    "in_SCAN_Controlli.Feedbackpreposto": {
+    "in_SCAN_Controlli.ultimoStatoControllo": {
       "kind": "entity",
       "@cds.persistence.skip": true,
       "elements": {
-        "companyCode": {
-          "key": true,
-          "type": "cds.String",
-          "length": 4
-        },
         "id_controllo": {
           "key": true,
           "type": "cds.String",
           "length": 25
-        },
-        "createdAt": {
-          "type": "cds.Timestamp"
-        },
-        "createdBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "modifiedAt": {
-          "type": "cds.Timestamp"
-        },
-        "modifiedBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "area_controllore": {
-          "type": "cds.String",
-          "length": 4
-        },
-        "unita_controllore": {
-          "type": "cds.String",
-          "length": 10
-        },
-        "numerolcl": {
-          "type": "cds.String",
-          "length": 20
-        },
-        "soggetto_controllo": {
-          "type": "cds.String",
-          "length": 20
         },
         "id_cantiere": {
           "type": "cds.String",
           "length": 40
         },
-        "indirizzo_cantiere": {
+        "stato_controllo": {
           "type": "cds.String",
-          "length": 200
+          "length": 2
         },
-        "nota_attivita": {
-          "type": "cds.String",
-          "length": 1000
-        },
-        "nome_preposto": {
-          "type": "cds.String",
-          "length": 20
-        },
-        "cognome_preposto": {
-          "type": "cds.String",
-          "length": 20
-        },
-        "presenzanoncoformita": {
-          "type": "cds.String",
-          "length": 1
-        },
-        "presenzaG": {
-          "type": "cds.String",
-          "length": 1
-        },
-        "presenzaGG": {
-          "type": "cds.String",
-          "length": 1
-        },
-        "presenzaGR": {
-          "type": "cds.String",
-          "length": 1
-        },
-        "numnonconformita": {
-          "type": "cds.Integer"
-        },
-        "data_controllo": {
-          "type": "cds.String",
-          "length": 8
-        },
-        "ora_controllo": {
-          "type": "cds.String",
-          "length": 8
-        },
-        "data_rilascio_feedback": {
-          "type": "cds.String",
-          "length": 8
-        },
-        "ora_rilascio_feedback": {
-          "type": "cds.String",
-          "length": 8
-        },
-        "Ragione_Sociale": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "matricola_controllore": {
+        "controllore": {
           "type": "cds.String",
           "length": 12
         },
@@ -726,517 +651,84 @@
           "type": "cds.String",
           "length": 20
         },
-        "notaFeedback": {
+        "codRifiutoControllore": {
           "type": "cds.String",
-          "length": 200
-        }
-      }
-    },
-    "in_SCAN_Controlli.IrregolaritaRisorse": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "companyCode": {
-          "key": true,
+          "length": 2
+        },
+        "definizione": {
           "type": "cds.String",
-          "length": 4
+          "length": 100
         },
-        "id_controllo": {
-          "key": true,
+        "nota": {
           "type": "cds.String",
-          "length": 25
+          "length": 1000
         },
-        "idTemplate": {
-          "key": true,
+        "notaRigettoResp": {
           "type": "cds.String",
-          "length": 20
+          "length": 1000
         },
-        "idDomanda": {
-          "key": true,
+        "data": {
           "type": "cds.String",
-          "length": 20
+          "length": 8
         },
-        "id_persona": {
-          "key": true,
+        "ora": {
           "type": "cds.String",
-          "length": 36
+          "length": 6
         },
-        "createdAt": {
-          "type": "cds.Timestamp"
-        },
-        "createdBy": {
+        "tipoCreazione": {
           "type": "cds.String",
-          "length": 255
+          "length": 2
         },
-        "modifiedAt": {
-          "type": "cds.Timestamp"
-        },
-        "modifiedBy": {
+        "assegnatario": {
           "type": "cds.String",
-          "length": 255
+          "length": 12
         },
-        "flagDelete": {
+        "data_esecuzione_controllo": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "tipo": {
           "type": "cds.String",
           "length": 1
+        },
+        "descTipoCreazione": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
-    "in_SCAN_Controlli.NotaControllo": {
+    "in_SCAN_Controlli.autorizzazioneMassivaControlli": {
       "kind": "entity",
       "@cds.persistence.skip": true,
       "elements": {
-        "companyCode": {
-          "key": true,
-          "type": "cds.String",
-          "length": 4
-        },
         "id_controllo": {
           "key": true,
           "type": "cds.String",
           "length": 25
         },
-        "id_nota": {
-          "key": true,
-          "type": "cds.UUID"
-        },
-        "createdAt": {
-          "type": "cds.Timestamp"
-        },
-        "createdBy": {
+        "soggetto_controllo": {
           "type": "cds.String",
-          "length": 255
+          "length": 20
         },
-        "modifiedAt": {
-          "type": "cds.Timestamp"
-        },
-        "modifiedBy": {
+        "tipoControllo": {
           "type": "cds.String",
-          "length": 255
+          "length": 2
         },
         "controllore": {
           "type": "cds.String",
           "length": 12
         },
-        "nota": {
-          "type": "cds.String",
-          "length": 1000
-        },
-        "data": {
-          "type": "cds.String",
-          "length": 8
-        },
-        "ora": {
-          "type": "cds.String",
-          "length": 6
-        }
-      }
-    },
-    "in_SCAN_Controlli.OpzioniChiusuraControllo": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "language_key": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
-        "codice": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
-        "createdAt": {
-          "type": "cds.Timestamp"
-        },
-        "createdBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "modifiedAt": {
-          "type": "cds.Timestamp"
-        },
-        "modifiedBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "definizione": {
-          "type": "cds.String",
-          "length": 100
-        }
-      }
-    },
-    "in_SCAN_Controlli.OpzioniTipoCreazione": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "language_key": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
-        "codice": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
-        "createdAt": {
-          "type": "cds.Timestamp"
-        },
-        "createdBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "modifiedAt": {
-          "type": "cds.Timestamp"
-        },
-        "modifiedBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "definizione": {
-          "type": "cds.String",
-          "length": 100
-        }
-      }
-    },
-    "in_SCAN_Controlli.Opzioni_RifiutaControllo": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "language_key": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
-        "codice": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
-        "createdAt": {
-          "type": "cds.Timestamp"
-        },
-        "createdBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "modifiedAt": {
-          "type": "cds.Timestamp"
-        },
-        "modifiedBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "definizione": {
-          "type": "cds.String",
-          "length": 100
-        }
-      }
-    },
-    "in_SCAN_Controlli.Opzioni_TemplateNonEseguibile": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "language_key": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
-        "codice": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
-        "createdAt": {
-          "type": "cds.Timestamp"
-        },
-        "createdBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "modifiedAt": {
-          "type": "cds.Timestamp"
-        },
-        "modifiedBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "definizione": {
-          "type": "cds.String",
-          "length": 40
-        }
-      }
-    },
-    "in_SCAN_Controlli.Posizione_Template": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "companyCode": {
-          "key": true,
-          "type": "cds.String",
-          "length": 4
-        },
-        "id_controllo": {
-          "key": true,
-          "type": "cds.String",
-          "length": 25
-        },
-        "idTemplate": {
-          "key": true,
+        "nome_controllore": {
           "type": "cds.String",
           "length": 20
         },
-        "idDomanda": {
-          "key": true,
+        "cognome_controllore": {
           "type": "cds.String",
           "length": 20
-        },
-        "createdAt": {
-          "type": "cds.Timestamp"
-        },
-        "createdBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "modifiedAt": {
-          "type": "cds.Timestamp"
-        },
-        "modifiedBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "numeroDomanda": {
-          "type": "cds.Integer"
-        },
-        "codiceIdentificativo": {
-          "type": "cds.String",
-          "length": 4
-        },
-        "risposta": {
-          "type": "cds.String",
-          "length": 3
-        },
-        "pesoDomanda": {
-          "type": "cds.String",
-          "length": 5
-        },
-        "tipoRischio": {
-          "type": "cds.String",
-          "length": 3
-        },
-        "nota": {
-          "type": "cds.String",
-          "length": 1000
-        },
-        "utente": {
-          "type": "cds.String",
-          "length": 12
-        },
-        "data": {
-          "type": "cds.String",
-          "length": 8
-        },
-        "ora": {
-          "type": "cds.String",
-          "length": 6
-        },
-        "FlagRispNC": {
-          "type": "cds.String",
-          "length": 1
-        },
-        "campoFlagFoto": {
-          "type": "cds.String",
-          "length": 1
-        },
-        "campoFlagFotoRegolarita": {
-          "type": "cds.String",
-          "length": 1
-        },
-        "idRaggruppamento": {
-          "type": "cds.String",
-          "length": 11
-        },
-        "idRischioPrechecklist": {
-          "type": "cds.String",
-          "length": 2
-        },
-        "Testo_Domanda": {
-          "type": "cds.Association",
-          "target": "in_SCAN_Controlli.Testo_Domanda",
-          "cardinality": {
-            "max": "*"
-          }
-        }
-      }
-    },
-    "in_SCAN_Controlli.RipresaDatiStorico": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "companyCode": {
-          "key": true,
-          "type": "cds.String",
-          "length": 4
-        },
-        "codiceSap": {
-          "key": true,
-          "type": "cds.String",
-          "length": 12
-        },
-        "contratto": {
-          "key": true,
-          "type": "cds.String",
-          "length": 50
-        },
-        "partitaIva": {
-          "key": true,
-          "type": "cds.String",
-          "length": 20
-        },
-        "mese": {
-          "key": true,
-          "type": "cds.Integer"
-        },
-        "ragioneSociale": {
-          "type": "cds.String",
-          "length": 50
-        },
-        "regolari": {
-          "type": "cds.Integer"
-        },
-        "risposteNO": {
-          "type": "cds.Integer"
-        },
-        "NumG": {
-          "type": "cds.Integer"
-        },
-        "NumGG": {
-          "type": "cds.Integer"
-        },
-        "NumGR": {
-          "type": "cds.Integer"
-        },
-        "NumGEL": {
-          "type": "cds.Integer"
-        },
-        "NumGGEL": {
-          "type": "cds.Integer"
-        },
-        "NumGREL": {
-          "type": "cds.Integer"
-        },
-        "risposteSiEL": {
-          "type": "cds.Integer"
-        },
-        "NumGHT": {
-          "type": "cds.Integer"
-        },
-        "NumGGHT": {
-          "type": "cds.Integer"
-        },
-        "NumGRHT": {
-          "type": "cds.Integer"
-        },
-        "risposteSiHT": {
-          "type": "cds.Integer"
-        },
-        "NumGUTS": {
-          "type": "cds.Integer"
-        },
-        "NumGGUTS": {
-          "type": "cds.Integer"
-        },
-        "NumGRUTS": {
-          "type": "cds.Integer"
-        },
-        "risposteSiUTS": {
-          "type": "cds.Integer"
-        }
-      }
-    },
-    "in_SCAN_Controlli.RisposteTemplateQualita": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "risposta": {
-          "key": true,
-          "type": "cds.String",
-          "length": 3
-        },
-        "createdAt": {
-          "type": "cds.Timestamp"
-        },
-        "createdBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "modifiedAt": {
-          "type": "cds.Timestamp"
-        },
-        "modifiedBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "descrizioneRisposta": {
-          "type": "cds.String",
-          "length": 20
-        },
-        "language_key": {
-          "type": "cds.String",
-          "length": 2
-        }
-      }
-    },
-    "in_SCAN_Controlli.SezioniPreChecklist": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "idSezione": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
-        "idRisposta": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
-        "createdAt": {
-          "type": "cds.Timestamp"
-        },
-        "createdBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "modifiedAt": {
-          "type": "cds.Timestamp"
-        },
-        "modifiedBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "descrizione": {
-          "type": "cds.String",
-          "length": 50
-        },
-        "language_key": {
-          "type": "cds.String",
-          "length": 2
-        }
-      }
-    },
-    "in_SCAN_Controlli.SoggettiControllati": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "soggetto_controllo": {
-          "key": true,
-          "type": "cds.String",
-          "length": 20
-        },
-        "tipo": {
-          "type": "cds.String",
-          "length": 1
         },
         "area_operativa": {
           "type": "cds.String",
@@ -1250,9 +742,33 @@
           "type": "cds.String",
           "length": 10
         },
-        "ragione_sociale": {
+        "id_cantiere": {
           "type": "cds.String",
-          "length": 255
+          "length": 40
+        },
+        "data": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "stato_controllo": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "esitoControllo": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "nota": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "assegnatario": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -1321,6 +837,142 @@
         "definizione": {
           "type": "cds.String",
           "length": 40
+        }
+      }
+    },
+    "in_SCAN_Controlli.Opzioni_TemplateNonEseguibile": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "language_key": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "codice": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "definizione": {
+          "type": "cds.String",
+          "length": 40
+        }
+      }
+    },
+    "in_SCAN_Controlli.Opzioni_RifiutaControllo": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "language_key": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "codice": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "definizione": {
+          "type": "cds.String",
+          "length": 100
+        }
+      }
+    },
+    "in_SCAN_Controlli.OpzioniChiusuraControllo": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "language_key": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "codice": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "definizione": {
+          "type": "cds.String",
+          "length": 100
+        }
+      }
+    },
+    "in_SCAN_Controlli.OpzioniTipoCreazione": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "language_key": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "codice": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "definizione": {
+          "type": "cds.String",
+          "length": 100
         }
       }
     },
@@ -1497,6 +1149,230 @@
         }
       }
     },
+    "in_SCAN_Controlli.RipresaDatiStorico": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "codiceSap": {
+          "key": true,
+          "type": "cds.String",
+          "length": 12
+        },
+        "contratto": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "partitaIva": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "mese": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "ragioneSociale": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "regolari": {
+          "type": "cds.Integer"
+        },
+        "risposteNO": {
+          "type": "cds.Integer"
+        },
+        "NumG": {
+          "type": "cds.Integer"
+        },
+        "NumGG": {
+          "type": "cds.Integer"
+        },
+        "NumGR": {
+          "type": "cds.Integer"
+        },
+        "NumGEL": {
+          "type": "cds.Integer"
+        },
+        "NumGGEL": {
+          "type": "cds.Integer"
+        },
+        "NumGREL": {
+          "type": "cds.Integer"
+        },
+        "risposteSiEL": {
+          "type": "cds.Integer"
+        },
+        "NumGHT": {
+          "type": "cds.Integer"
+        },
+        "NumGGHT": {
+          "type": "cds.Integer"
+        },
+        "NumGRHT": {
+          "type": "cds.Integer"
+        },
+        "risposteSiHT": {
+          "type": "cds.Integer"
+        },
+        "NumGUTS": {
+          "type": "cds.Integer"
+        },
+        "NumGGUTS": {
+          "type": "cds.Integer"
+        },
+        "NumGRUTS": {
+          "type": "cds.Integer"
+        },
+        "risposteSiUTS": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "in_SCAN_Controlli.NotaControllo": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "id_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "id_nota": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "controllore": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "nota": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "data": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "ora": {
+          "type": "cds.String",
+          "length": 6
+        }
+      }
+    },
+    "in_SCAN_Controlli.SezioniPreChecklist": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "idSezione": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "idRisposta": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "descrizione": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "language_key": {
+          "type": "cds.String",
+          "length": 2
+        }
+      }
+    },
+    "in_SCAN_Controlli.ControlloPreChecklist": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "id_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "idSezione": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "idRisposta": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "valoreRisposta": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "SezioniPreChecklist": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Controlli.SezioniPreChecklist",
+          "cardinality": {
+            "max": "*"
+          }
+        }
+      }
+    },
     "in_SCAN_Controlli.Testata_Template": {
       "kind": "entity",
       "@cds.persistence.skip": true,
@@ -1602,6 +1478,206 @@
           "cardinality": {
             "max": "*"
           }
+        }
+      }
+    },
+    "in_SCAN_Controlli.Testata_Template_Descr": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "language_key": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "idTemplate": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "descrizioneTemplate": {
+          "type": "cds.String",
+          "length": 50
+        }
+      }
+    },
+    "in_SCAN_Controlli.joinTestTempl": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "id_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "idTemplate": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "language_key": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "idTipologia": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "statoTemplate": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "utente": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "data": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "ora": {
+          "type": "cds.String",
+          "length": 6
+        },
+        "Num_G": {
+          "type": "cds.Integer"
+        },
+        "Num_GG": {
+          "type": "cds.Integer"
+        },
+        "Num_GR": {
+          "type": "cds.Integer"
+        },
+        "calcoloNC": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "nota": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "codice_opzione": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "calcoloCQI": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "numConformita": {
+          "type": "cds.Integer"
+        },
+        "numNonConformita": {
+          "type": "cds.Integer"
+        },
+        "flagUpdate": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "completa": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "descrizioneTemplate": {
+          "type": "cds.String",
+          "length": 50
+        }
+      }
+    },
+    "in_SCAN_Controlli.Testata_TemplateQualita": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "id_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "idTemplate": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "idTipologia": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "statoTemplate": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "utente": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "data": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "ora": {
+          "type": "cds.String",
+          "length": 6
+        },
+        "nota": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "codice_opzione": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "calcoloCQI": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "numConformita": {
+          "type": "cds.Integer"
+        },
+        "numNonConformita": {
+          "type": "cds.Integer"
+        },
+        "flagUpdate": {
+          "type": "cds.String",
+          "length": 1
         }
       }
     },
@@ -1713,7 +1789,7 @@
         }
       }
     },
-    "in_SCAN_Controlli.Testata_TemplateQualita": {
+    "in_SCAN_Controlli.Posizione_Template": {
       "kind": "entity",
       "@cds.persistence.skip": true,
       "elements": {
@@ -1732,74 +1808,7 @@
           "type": "cds.String",
           "length": 20
         },
-        "createdAt": {
-          "type": "cds.Timestamp"
-        },
-        "createdBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "modifiedAt": {
-          "type": "cds.Timestamp"
-        },
-        "modifiedBy": {
-          "type": "cds.String",
-          "length": 255
-        },
-        "idTipologia": {
-          "type": "cds.String",
-          "length": 3
-        },
-        "statoTemplate": {
-          "type": "cds.String",
-          "length": 2
-        },
-        "utente": {
-          "type": "cds.String",
-          "length": 12
-        },
-        "data": {
-          "type": "cds.String",
-          "length": 8
-        },
-        "ora": {
-          "type": "cds.String",
-          "length": 6
-        },
-        "nota": {
-          "type": "cds.String",
-          "length": 1000
-        },
-        "codice_opzione": {
-          "type": "cds.String",
-          "length": 2
-        },
-        "calcoloCQI": {
-          "type": "cds.String",
-          "length": 1
-        },
-        "numConformita": {
-          "type": "cds.Integer"
-        },
-        "numNonConformita": {
-          "type": "cds.Integer"
-        },
-        "flagUpdate": {
-          "type": "cds.String",
-          "length": 1
-        }
-      }
-    },
-    "in_SCAN_Controlli.Testata_Template_Descr": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "language_key": {
-          "key": true,
-          "type": "cds.String",
-          "length": 25
-        },
-        "idTemplate": {
+        "idDomanda": {
           "key": true,
           "type": "cds.String",
           "length": 20
@@ -1818,9 +1827,67 @@
           "type": "cds.String",
           "length": 255
         },
-        "descrizioneTemplate": {
+        "numeroDomanda": {
+          "type": "cds.Integer"
+        },
+        "codiceIdentificativo": {
           "type": "cds.String",
-          "length": 50
+          "length": 4
+        },
+        "risposta": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "pesoDomanda": {
+          "type": "cds.String",
+          "length": 5
+        },
+        "tipoRischio": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "nota": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "utente": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "data": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "ora": {
+          "type": "cds.String",
+          "length": 6
+        },
+        "FlagRispNC": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "campoFlagFoto": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "campoFlagFotoRegolarita": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "idRaggruppamento": {
+          "type": "cds.String",
+          "length": 11
+        },
+        "idRischioPrechecklist": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "Testo_Domanda": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Controlli.Testo_Domanda",
+          "cardinality": {
+            "max": "*"
+          }
         }
       }
     },
@@ -1855,211 +1922,6 @@
         "testoDomanda": {
           "type": "cds.String",
           "length": 500
-        }
-      }
-    },
-    "in_SCAN_Controlli.ViewTileControlli": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "stato_controllo": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
-        "numStatoControllo": {
-          "type": "cds.Integer"
-        }
-      }
-    },
-    "in_SCAN_Controlli.ViewTileControlliArea": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "stato_controllo": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
-        "area_operativa": {
-          "key": true,
-          "type": "cds.String",
-          "length": 4
-        },
-        "numStatoControllo": {
-          "type": "cds.Integer"
-        }
-      }
-    },
-    "in_SCAN_Controlli.ViewTileControlliUOper": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "stato_controllo": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
-        "unita_operativa": {
-          "key": true,
-          "type": "cds.String",
-          "length": 10
-        },
-        "numStatoControllo": {
-          "type": "cds.Integer"
-        }
-      }
-    },
-    "in_SCAN_Controlli.ViewTileControlliZona": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "stato_controllo": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
-        "zona": {
-          "key": true,
-          "type": "cds.String",
-          "length": 3
-        },
-        "numStatoControllo": {
-          "type": "cds.Integer"
-        }
-      }
-    },
-    "in_SCAN_Controlli.autorizzazioneMassivaControlli": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "id_controllo": {
-          "key": true,
-          "type": "cds.String",
-          "length": 25
-        },
-        "soggetto_controllo": {
-          "type": "cds.String",
-          "length": 20
-        },
-        "tipoControllo": {
-          "type": "cds.String",
-          "length": 2
-        },
-        "controllore": {
-          "type": "cds.String",
-          "length": 12
-        },
-        "nome_controllore": {
-          "type": "cds.String",
-          "length": 20
-        },
-        "cognome_controllore": {
-          "type": "cds.String",
-          "length": 20
-        },
-        "area_operativa": {
-          "type": "cds.String",
-          "length": 4
-        },
-        "zona": {
-          "type": "cds.String",
-          "length": 3
-        },
-        "unita_operativa": {
-          "type": "cds.String",
-          "length": 10
-        },
-        "id_cantiere": {
-          "type": "cds.String",
-          "length": 40
-        },
-        "data": {
-          "type": "cds.String",
-          "length": 8
-        },
-        "stato_controllo": {
-          "type": "cds.String",
-          "length": 2
-        },
-        "esitoControllo": {
-          "type": "cds.String",
-          "length": 3
-        },
-        "nota": {
-          "type": "cds.String",
-          "length": 1000
-        },
-        "assegnatario": {
-          "type": "cds.String",
-          "length": 12
-        }
-      }
-    },
-    "in_SCAN_Controlli.controlliDaSboccare": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "id_controllo": {
-          "key": true,
-          "type": "cds.String",
-          "length": 25
-        },
-        "soggetto_controllo": {
-          "type": "cds.String",
-          "length": 20
-        },
-        "tipoControllo": {
-          "type": "cds.String",
-          "length": 2
-        },
-        "controllore": {
-          "type": "cds.String",
-          "length": 12
-        },
-        "nome_controllore": {
-          "type": "cds.String",
-          "length": 20
-        },
-        "cognome_controllore": {
-          "type": "cds.String",
-          "length": 20
-        },
-        "area_operativa": {
-          "type": "cds.String",
-          "length": 4
-        },
-        "zona": {
-          "type": "cds.String",
-          "length": 3
-        },
-        "unita_operativa": {
-          "type": "cds.String",
-          "length": 10
-        },
-        "id_cantiere": {
-          "type": "cds.String",
-          "length": 40
-        },
-        "data": {
-          "type": "cds.String",
-          "length": 8
-        },
-        "stato_controllo": {
-          "type": "cds.String",
-          "length": 2
-        },
-        "esitoControllo": {
-          "type": "cds.String",
-          "length": 3
-        },
-        "nota": {
-          "type": "cds.String",
-          "length": 1000
-        },
-        "assegnatario": {
-          "type": "cds.String",
-          "length": 12
         }
       }
     },
@@ -2153,7 +2015,40 @@
         }
       }
     },
-    "in_SCAN_Controlli.joinTestTempl": {
+    "in_SCAN_Controlli.RisposteTemplateQualita": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "risposta": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "descrizioneRisposta": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "language_key": {
+          "type": "cds.String",
+          "length": 2
+        }
+      }
+    },
+    "in_SCAN_Controlli.Feedbackpreposto": {
       "kind": "entity",
       "@cds.persistence.skip": true,
       "elements": {
@@ -2167,78 +2062,145 @@
           "type": "cds.String",
           "length": 25
         },
-        "idTemplate": {
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "area_controllore": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "unita_controllore": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "numerolcl": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "soggetto_controllo": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "id_cantiere": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "indirizzo_cantiere": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "nota_attivita": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "nome_preposto": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "cognome_preposto": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "presenzanoncoformita": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "presenzaG": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "presenzaGG": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "presenzaGR": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "numnonconformita": {
+          "type": "cds.Integer"
+        },
+        "data_controllo": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "ora_controllo": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "data_rilascio_feedback": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "ora_rilascio_feedback": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "Ragione_Sociale": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "matricola_controllore": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "nome_controllore": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "cognome_controllore": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "notaFeedback": {
+          "type": "cds.String",
+          "length": 200
+        }
+      }
+    },
+    "in_SCAN_Controlli.SoggettiControllati": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "soggetto_controllo": {
           "key": true,
           "type": "cds.String",
           "length": 20
         },
-        "language_key": {
-          "key": true,
+        "tipo": {
           "type": "cds.String",
-          "length": 25
+          "length": 1
         },
-        "idTipologia": {
+        "area_operativa": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "zona": {
           "type": "cds.String",
           "length": 3
         },
-        "statoTemplate": {
+        "unita_operativa": {
           "type": "cds.String",
-          "length": 2
+          "length": 10
         },
-        "utente": {
+        "ragione_sociale": {
           "type": "cds.String",
-          "length": 12
+          "length": 255
         },
-        "data": {
+        "companyCode": {
           "type": "cds.String",
-          "length": 8
-        },
-        "ora": {
-          "type": "cds.String",
-          "length": 6
-        },
-        "Num_G": {
-          "type": "cds.Integer"
-        },
-        "Num_GG": {
-          "type": "cds.Integer"
-        },
-        "Num_GR": {
-          "type": "cds.Integer"
-        },
-        "calcoloNC": {
-          "type": "cds.String",
-          "length": 1
-        },
-        "nota": {
-          "type": "cds.String",
-          "length": 1000
-        },
-        "codice_opzione": {
-          "type": "cds.String",
-          "length": 2
-        },
-        "calcoloCQI": {
-          "type": "cds.String",
-          "length": 1
-        },
-        "numConformita": {
-          "type": "cds.Integer"
-        },
-        "numNonConformita": {
-          "type": "cds.Integer"
-        },
-        "flagUpdate": {
-          "type": "cds.String",
-          "length": 1
-        },
-        "completa": {
-          "type": "cds.String",
-          "length": 1
-        },
-        "descrizioneTemplate": {
-          "type": "cds.String",
-          "length": 50
+          "length": 4
         }
       }
     },
@@ -2254,6 +2216,10 @@
         "tipo": {
           "type": "cds.String",
           "length": 1
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -2265,81 +2231,10 @@
           "key": true,
           "type": "cds.String",
           "length": 10
-        }
-      }
-    },
-    "in_SCAN_Controlli.ultimoStatoControllo": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "id_controllo": {
-          "key": true,
-          "type": "cds.String",
-          "length": 25
         },
-        "id_cantiere": {
+        "companyCode": {
           "type": "cds.String",
-          "length": 40
-        },
-        "stato_controllo": {
-          "type": "cds.String",
-          "length": 2
-        },
-        "controllore": {
-          "type": "cds.String",
-          "length": 12
-        },
-        "nome_controllore": {
-          "type": "cds.String",
-          "length": 20
-        },
-        "cognome_controllore": {
-          "type": "cds.String",
-          "length": 20
-        },
-        "codRifiutoControllore": {
-          "type": "cds.String",
-          "length": 2
-        },
-        "definizione": {
-          "type": "cds.String",
-          "length": 100
-        },
-        "nota": {
-          "type": "cds.String",
-          "length": 1000
-        },
-        "notaRigettoResp": {
-          "type": "cds.String",
-          "length": 1000
-        },
-        "data": {
-          "type": "cds.String",
-          "length": 8
-        },
-        "ora": {
-          "type": "cds.String",
-          "length": 6
-        },
-        "tipoCreazione": {
-          "type": "cds.String",
-          "length": 2
-        },
-        "assegnatario": {
-          "type": "cds.String",
-          "length": 12
-        },
-        "data_esecuzione_controllo": {
-          "type": "cds.String",
-          "length": 8
-        },
-        "tipo": {
-          "type": "cds.String",
-          "length": 1
-        },
-        "descTipoCreazione": {
-          "type": "cds.String",
-          "length": 100
+          "length": 4
         }
       }
     },
@@ -2374,82 +2269,10 @@
         },
         "sommaNCAmbiente": {
           "type": "cds.Integer"
-        }
-      }
-    },
-    "in_SCAN_Controlli.viewCalcolo_Globale_Nck": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "id_controllore": {
-          "key": true,
-          "type": "cds.String",
-          "length": 25
         },
-        "anno": {
-          "key": true,
+        "companyCode": {
           "type": "cds.String",
           "length": 4
-        },
-        "numRispSi": {
-          "type": "cds.Integer"
-        },
-        "numRispNo": {
-          "type": "cds.Integer"
-        }
-      }
-    },
-    "in_SCAN_Controlli.viewCalcolo_Globale_Nckh": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "id_controllore": {
-          "key": true,
-          "type": "cds.String",
-          "length": 25
-        },
-        "anno": {
-          "key": true,
-          "type": "cds.String",
-          "length": 4
-        },
-        "idTipologiaRischio": {
-          "key": true,
-          "type": "cds.String",
-          "length": 3
-        },
-        "numRispSi": {
-          "type": "cds.Integer"
-        },
-        "numRispNo": {
-          "type": "cds.Integer"
-        }
-      }
-    },
-    "in_SCAN_Controlli.viewCalcolo_Nck": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "id_controllore": {
-          "key": true,
-          "type": "cds.String",
-          "length": 25
-        },
-        "anno": {
-          "key": true,
-          "type": "cds.String",
-          "length": 4
-        },
-        "tipo": {
-          "key": true,
-          "type": "cds.String",
-          "length": 1
-        },
-        "numRispSi": {
-          "type": "cds.Integer"
-        },
-        "numRispNo": {
-          "type": "cds.Integer"
         }
       }
     },
@@ -2481,6 +2304,353 @@
           "type": "cds.Integer"
         },
         "numRispNo": {
+          "type": "cds.Integer"
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
+        }
+      }
+    },
+    "in_SCAN_Controlli.viewCalcolo_Nck": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "id_controllore": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "anno": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "tipo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1
+        },
+        "numRispSi": {
+          "type": "cds.Integer"
+        },
+        "numRispNo": {
+          "type": "cds.Integer"
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
+        }
+      }
+    },
+    "in_SCAN_Controlli.viewCalcolo_Globale_Nckh": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "id_controllore": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "anno": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "idTipologiaRischio": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "numRispSi": {
+          "type": "cds.Integer"
+        },
+        "numRispNo": {
+          "type": "cds.Integer"
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
+        }
+      }
+    },
+    "in_SCAN_Controlli.viewCalcolo_Globale_Nck": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "id_controllore": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "anno": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "numRispSi": {
+          "type": "cds.Integer"
+        },
+        "numRispNo": {
+          "type": "cds.Integer"
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
+        }
+      }
+    },
+    "in_SCAN_Controlli.ViewTileControlli": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "stato_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "numStatoControllo": {
+          "type": "cds.Integer"
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
+        }
+      }
+    },
+    "in_SCAN_Controlli.ViewTileControlliArea": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "stato_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "area_operativa": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "numStatoControllo": {
+          "type": "cds.Integer"
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
+        }
+      }
+    },
+    "in_SCAN_Controlli.ViewTileControlliZona": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "stato_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "zona": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "numStatoControllo": {
+          "type": "cds.Integer"
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
+        }
+      }
+    },
+    "in_SCAN_Controlli.ViewTileControlliUOper": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "stato_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "unita_operativa": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "numStatoControllo": {
+          "type": "cds.Integer"
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
+        }
+      }
+    },
+    "in_SCAN_Controlli.viewCountControlli": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "stato": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "dt": {
+          "key": true,
+          "type": "cds.String",
+          "length": 6
+        },
+        "val": {
+          "type": "cds.Integer"
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
+        }
+      }
+    },
+    "in_SCAN_Controlli.viewCountControlliArea": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "stato": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "dt": {
+          "key": true,
+          "type": "cds.String",
+          "length": 6
+        },
+        "area_operativa": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "val": {
+          "type": "cds.Integer"
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
+        }
+      }
+    },
+    "in_SCAN_Controlli.viewCountControlliZona": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "stato": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "dt": {
+          "key": true,
+          "type": "cds.String",
+          "length": 6
+        },
+        "zona": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "val": {
+          "type": "cds.Integer"
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
+        }
+      }
+    },
+    "in_SCAN_Controlli.viewCountControlliUOper": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "stato": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "dt": {
+          "key": true,
+          "type": "cds.String",
+          "length": 6
+        },
+        "unita_operativa": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "val": {
+          "type": "cds.Integer"
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
+        }
+      }
+    },
+    "in_SCAN_Controlli.viewTileControlloriAnnuali": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "controllore": {
+          "key": true,
+          "type": "cds.String",
+          "length": 12
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
+        }
+      }
+    },
+    "in_SCAN_Controlli.viewTileProgressivoControlli": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "ID_KEY": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "REGOLARI": {
+          "type": "cds.Integer"
+        },
+        "IRREGOLARI": {
+          "type": "cds.Integer"
+        },
+        "SWP": {
+          "type": "cds.Integer"
+        }
+      }
+    },
+    "in_SCAN_Controlli.viewTileDaAutorizzare": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "ID_KEY": {
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "AUT_REGOLARI": {
+          "type": "cds.Integer"
+        },
+        "AUT_IRREGOLARI": {
+          "type": "cds.Integer"
+        },
+        "RESPINTI": {
           "type": "cds.Integer"
         }
       }
@@ -2514,97 +2684,10 @@
         "contratto": {
           "type": "cds.String",
           "length": 50
-        }
-      }
-    },
-    "in_SCAN_Controlli.viewCountControlli": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "stato": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
         },
-        "dt": {
-          "key": true,
-          "type": "cds.String",
-          "length": 6
-        },
-        "val": {
-          "type": "cds.Integer"
-        }
-      }
-    },
-    "in_SCAN_Controlli.viewCountControlliArea": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "stato": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
-        "dt": {
-          "key": true,
-          "type": "cds.String",
-          "length": 6
-        },
-        "area_operativa": {
-          "key": true,
+        "companyCode": {
           "type": "cds.String",
           "length": 4
-        },
-        "val": {
-          "type": "cds.Integer"
-        }
-      }
-    },
-    "in_SCAN_Controlli.viewCountControlliUOper": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "stato": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
-        "dt": {
-          "key": true,
-          "type": "cds.String",
-          "length": 6
-        },
-        "unita_operativa": {
-          "key": true,
-          "type": "cds.String",
-          "length": 10
-        },
-        "val": {
-          "type": "cds.Integer"
-        }
-      }
-    },
-    "in_SCAN_Controlli.viewCountControlliZona": {
-      "kind": "entity",
-      "@cds.persistence.skip": true,
-      "elements": {
-        "stato": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2
-        },
-        "dt": {
-          "key": true,
-          "type": "cds.String",
-          "length": 6
-        },
-        "zona": {
-          "key": true,
-          "type": "cds.String",
-          "length": 3
-        },
-        "val": {
-          "type": "cds.Integer"
         }
       }
     },
@@ -2730,7 +2813,7 @@
         },
         "profilo": {
           "type": "cds.String",
-          "length": 30
+          "length": 50
         },
         "idTeam": {
           "type": "cds.String",
@@ -2787,6 +2870,10 @@
         "creatore": {
           "type": "cds.String",
           "length": 12
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -2912,7 +2999,7 @@
         },
         "profilo": {
           "type": "cds.String",
-          "length": 30
+          "length": 50
         },
         "idTeam": {
           "type": "cds.String",
@@ -2964,55 +3051,246 @@
         "completa": {
           "type": "cds.String",
           "length": 1
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
-    "in_SCAN_Controlli.viewTileControlloriAnnuali": {
+    "in_SCAN_Controlli.controlliDaSboccare": {
       "kind": "entity",
       "@cds.persistence.skip": true,
       "elements": {
-        "controllore": {
+        "id_controllo": {
           "key": true,
           "type": "cds.String",
+          "length": 25
+        },
+        "soggetto_controllo": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "tipoControllo": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "controllore": {
+          "type": "cds.String",
           "length": 12
+        },
+        "nome_controllore": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "cognome_controllore": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "area_operativa": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "zona": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "unita_operativa": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "id_cantiere": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "data": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "stato_controllo": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "esitoControllo": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "nota": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "assegnatario": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
-    "in_SCAN_Controlli.viewTileDaAutorizzare": {
+    "in_SCAN_Controlli.IrregolaritaRisorse": {
       "kind": "entity",
       "@cds.persistence.skip": true,
       "elements": {
-        "ID_KEY": {
+        "companyCode": {
           "key": true,
-          "type": "cds.Integer"
+          "type": "cds.String",
+          "length": 4
         },
-        "AUT_REGOLARI": {
-          "type": "cds.Integer"
+        "id_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
         },
-        "AUT_IRREGOLARI": {
-          "type": "cds.Integer"
+        "idTemplate": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
         },
-        "RESPINTI": {
-          "type": "cds.Integer"
+        "idDomanda": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "id_persona": {
+          "key": true,
+          "type": "cds.String",
+          "length": 36
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "flagDelete": {
+          "type": "cds.String",
+          "length": 1
         }
       }
     },
-    "in_SCAN_Controlli.viewTileProgressivoControlli": {
+    "in_SCAN_Controlli.Disputes": {
       "kind": "entity",
       "@cds.persistence.skip": true,
       "elements": {
-        "ID_KEY": {
+        "companyCode": {
           "key": true,
-          "type": "cds.Integer"
+          "type": "cds.String",
+          "length": 4
         },
-        "REGOLARI": {
-          "type": "cds.Integer"
+        "id": {
+          "key": true,
+          "type": "cds.UUID"
         },
-        "IRREGOLARI": {
-          "type": "cds.Integer"
+        "disputeId": {
+          "type": "cds.String",
+          "length": 100
         },
-        "SWP": {
-          "type": "cds.Integer"
+        "linkedControlId": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "pdfRefNumber": {
+          "type": "cds.String",
+          "length": 50
+        }
+      }
+    },
+    "in_SCAN_Controlli.ControlliRemoto": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "id_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "id_cantiere": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "stato_controllo": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "data_esecuzione_controllo": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "controllore": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "nome_controllore": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "cognome_controllore": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "geolocalizzazione": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "mailControllore": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "preposto": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "nome_preposto": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "cognome_preposto": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "mail_preposto": {
+          "type": "cds.String",
+          "length": 100
+        }
+      }
+    },
+    "in_SCAN_Controlli.RaggruppamentiTemplate": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "companyCode": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "id_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "idTemplate": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "idRaggruppamento": {
+          "type": "cds.String",
+          "length": 11
         }
       }
     }

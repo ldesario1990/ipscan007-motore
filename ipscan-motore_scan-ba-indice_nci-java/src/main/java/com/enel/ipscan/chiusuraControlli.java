@@ -173,9 +173,7 @@ public class chiusuraControlli extends HttpServlet {
 					.getDestination("destinazioneCantieri")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-				//.execute(destinazioneCantieri);
-				// .execute(new ErpConfigContext("destinazioneCantieri"));
-			
+				
 			for (int i = 0; i < listaControllori.size(); i++ ) {
 				
 				// Considero la data di indisponibilità
@@ -294,9 +292,7 @@ public class chiusuraControlli extends HttpServlet {
 					.getDestination("destinazioneControlli")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-				//.execute(destinazioneControlli);
-				// .execute(new ErpConfigContext("destinazioneCantieri"));
-			
+							
 			// Cambio lo stato di tutti questi controlli rimasti pending in NE -> Non Effettuato
 			
 			for (int i = 0; i < listaControlli.size(); i++ ) {

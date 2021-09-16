@@ -105,15 +105,32 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
              * .decorate(DefaultErpHttpDestination::new);
              */
 
+             HttpGet httpget = new HttpGet();
+
+                    final HttpDestination companyLanguDestination = DestinationAccessor
+                            .getDestination("getCompanyLangu").asHttp();
+
+                    // HttpClient httpClient =
+                    // DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+                    HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+                    HttpResponse httpresponse = httpClient.execute(httpget);
+                    HttpEntity entity = httpresponse.getEntity();
+
+                    String sStringaEntity = EntityUtils.toString(entity);
+                    // Converto in un JSON
+                    JsonParser parser = new JsonParser();
+                    JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+                    String country = oInfoResult.get("country").getAsString();
+
             // Recupero le IMPRESE ESECUTRICI (chiamate anche soggetti controllati o
             // contractors)
             final List<SoggettiControllati> listaImprese = servizioControlli.withServicePath("/mesafcontrolsV2")
-                    .getAllSoggettiControllati().filter(SoggettiControllati.SOGGETTO_CONTROLLO.ne(""))
+                    .getAllSoggettiControllati()
+                    .filter(SoggettiControllati.COMPANY_CODE.eq(country))
+                    .filter(SoggettiControllati.SOGGETTO_CONTROLLO.ne(""))
                     .filter(SoggettiControllati.TIPO.eq("I")).select().execute(DestinationAccessor
                             .getDestination("destinazioneControlli").asHttp().decorate(DefaultErpHttpDestination::new));
-            // .select().execute(destinazioneControlli);
-            // .select().execute(new ErpConfigContext("destinazioneControlli"));
-
+            
             // Per ogni IMRPESA
             listaImprese.forEach(impresa -> {
 
@@ -139,9 +156,8 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                             .filter(HS_ACCIDENT.ID_CONTRACTOR.eq(impresa.getSoggetto_controllo()))
                             .filter(HS_ACCIDENT.INCIDENT_STATUS.eq("O")).select()
                             .execute(DestinationAccessor.getDestination("destinazioneAida").asHttp()
-                                    .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneAida);
-                    // .execute(new ErpConfigContext("destinazioneAida"));
+                            .decorate(DefaultErpHttpDestination::new));                   
+                            //      .filter(HS_ACCIDENT.GROUP_P.eq(country)) sarebbe la companycode
 
                     listaInfortuni.forEach(infortunio -> {
                         nInfortuniOP++;
@@ -226,26 +242,8 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                 // SALVATAGGIO FRI PER IMPRESA
                 // ***************************************************
 
-                FrequenzaInfortuniImpresa frequenzaInfortuni = new FrequenzaInfortuniImpresa();
-
-                try {
-                    HttpGet httpget = new HttpGet();
-
-                    final HttpDestination companyLanguDestination = DestinationAccessor
-                            .getDestination("getCompanyLangu").asHttp();
-
-                    // HttpClient httpClient =
-                    // DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-                    HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
-                    HttpResponse httpresponse = httpClient.execute(httpget);
-                    HttpEntity entity = httpresponse.getEntity();
-
-                    String sStringaEntity = EntityUtils.toString(entity);
-                    // Converto in un JSON
-                    JsonParser parser = new JsonParser();
-                    JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
-                    String country = oInfoResult.get("country").getAsString();
-
+                FrequenzaInfortuniImpresa frequenzaInfortuni = new FrequenzaInfortuniImpresa();               
+                    
                     frequenzaInfortuni.setCompanyCode(country);
                     frequenzaInfortuni.setSoggetto_controllo(impresa.getSoggetto_controllo());
                     frequenzaInfortuni.setData(oggi);
@@ -355,8 +353,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                         new DefaultInSCANMotoreCalcoloService().withServicePath("/mewskpiriskV2")
                                 .createFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniMR)
                                 .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
-                                        .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneMotoreDOM);
+                                        .decorate(DefaultErpHttpDestination::new));                  
 
                         sJobOutput += "Inserimento MR OK: " + frequenzaInfortuniMR.getSoggetto_controllo() + "\n";
                     }
@@ -364,12 +361,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                     // MODIFICA
                     catch (ODataException erroreCreazione) {
                         try {
-                            /*
-                             * final HttpDestination destinazioneMotoreDOM = DestinationAccessor
-                             * .getDestination("destinazioneMotoreDOM") .asHttp()
-                             * .decorate(DefaultErpHttpDestination::new);
-                             */
-
+                          
                             new DefaultInSCANMotoreCalcoloService().withServicePath("/mewskpiriskV2")
                                     .updateFrequenzaInfortuniImpresaRischioSpec(frequenzaInfortuniMR).modifyingEntity()
                                     .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
@@ -584,8 +576,7 @@ public class calcoloFrequenzaInfortuniImpresa extends HttpServlet {
                      * erroreUpdate.getMessage() + "\n"; } }
                      */
 
-                } catch (IOException e) {
-                }
+              
 
             });
 

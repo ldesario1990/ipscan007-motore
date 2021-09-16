@@ -108,9 +108,7 @@ public class chiusuraCantieri extends HttpServlet {
 						.filter(Cantiere.COMPANY_CODE.eq(country))
 						.execute(DestinationAccessor.getDestination("destinazioneCantieri").asHttp()
 								.decorate(DefaultErpHttpDestination::new));
-				// .execute(destinazioneCantieri);
-				// .execute(new ErpConfigContext("destinazioneCantieri"));
-
+			
 				// Start INS. LPDS-001 Gestione a pacchetti
 				int lengthData = listaCantieri.size();
 				if ( lengthData > 0) {

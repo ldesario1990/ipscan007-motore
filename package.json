@@ -26,10 +26,6 @@
           "db",
           "srv"
         ]
-      },
-      "in_SCAN_Cantieri": {
-        "kind": "odata",
-        "model": "ipscan-motore_scan-ba-indice_nci-java/external/csn/in_SCAN_Cantieri.json"
       }
     },
     "odata": {

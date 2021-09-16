@@ -74,6 +74,10 @@
           "type": "cds.String",
           "length": 1
         },
+        "firma_avvicendamento": {
+          "type": "cds.String",
+          "length": 1
+        },
         "Sezionamento": {
           "type": "cds.Association",
           "target": "in_SCAN_Cantieri.Sezionamento",
@@ -394,6 +398,81 @@
         "descProfilo": {
           "type": "cds.String",
           "length": 100
+        }
+      }
+    },
+    "in_SCAN_Cantieri.Assicurazione_Richiusura_Tab": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "company_code": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "id_sezionamento": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "id": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "Assicurazione_Richiusura_Tab_Desc": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Cantieri.Assicurazione_Richiusura_Tab_Desc",
+          "cardinality": {
+            "max": "*"
+          }
+        }
+      }
+    },
+    "in_SCAN_Cantieri.Assicurazione_Richiusura_Tab_Desc": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "language_key": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "id": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "value": {
+          "type": "cds.String",
+          "length": 50
         }
       }
     },
@@ -937,6 +1016,10 @@
           "type": "cds.String",
           "length": 30
         },
+        "comune": {
+          "type": "cds.String",
+          "length": 50
+        },
         "indirizzo": {
           "type": "cds.String",
           "length": 200
@@ -978,6 +1061,10 @@
           "length": 200
         },
         "impresa_esecutrice_lavori": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "impresa_dichiarante": {
           "type": "cds.String",
           "length": 50
         },
@@ -1140,9 +1227,64 @@
           "type": "cds.String",
           "length": 1
         },
+        "n_hpr": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "n_gesi": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "n_pdl": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "fotoAmbienteLavoro": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "ruoloConsegnaImpianto": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "riDesignato_id": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "riDesignato_name": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "riDesignato_surname": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "prepLavori_id": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "prepLavori_name": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "prepLavori_surname": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "idConsegnaImpianto": {
+          "type": "cds.String",
+          "length": 50
+        },
         "join_Attivita_Cantiere": {
           "type": "cds.Association",
           "target": "in_SCAN_Cantieri.join_Attivita_Cantiere",
+          "cardinality": {
+            "max": "*"
+          }
+        },
+        "Storico_Stati_Cantiere": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Cantieri.StoricoStatiCantiere",
           "cardinality": {
             "max": "*"
           }
@@ -2185,6 +2327,139 @@
         }
       }
     },
+    "in_SCAN_Cantieri.PJC_Fasi": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "company_code": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "id_pjc": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "id": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "id_fase": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "nota": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "flag_allegato": {
+          "type": "cds.String",
+          "length": 1
+        }
+      }
+    },
+    "in_SCAN_Cantieri.PJC_Rischio": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "company_code": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "id_pjc": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "id_rischio": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "luogo_lavoro": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "modalita": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "nota": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "PJC_Rischio_Desc": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Cantieri.PJC_Rischio_Desc",
+          "cardinality": {
+            "max": "*"
+          }
+        }
+      }
+    },
+    "in_SCAN_Cantieri.PJC_Rischio_Desc": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "language_key": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "id_rischio": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
+        "createdAt": {
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr_rischio": {
+          "type": "cds.String",
+          "length": 50
+        }
+      }
+    },
     "in_SCAN_Cantieri.PJC_lista": {
       "kind": "entity",
       "@cds.persistence.skip": true,
@@ -2316,6 +2591,10 @@
           "type": "cds.String",
           "length": 6
         },
+        "descr_cantiere": {
+          "type": "cds.String",
+          "length": 200
+        },
         "matricola_preposto": {
           "type": "cds.String",
           "length": 20
@@ -2323,6 +2602,21 @@
         "odm": {
           "type": "cds.String",
           "length": 200
+        },
+        "n_hpr": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "n_gesi": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "id_pjc": {
+          "type": "cds.UUID"
+        },
+        "tipo_attivita": {
+          "type": "cds.String",
+          "length": 100
         },
         "indirizzo": {
           "type": "cds.String",
@@ -2347,6 +2641,20 @@
         "lcl": {
           "type": "cds.String",
           "length": 25
+        },
+        "PJC_Fasi": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Cantieri.PJC_Fasi",
+          "cardinality": {
+            "max": "*"
+          }
+        },
+        "PJC_Rischio": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Cantieri.PJC_Rischio",
+          "cardinality": {
+            "max": "*"
+          }
         }
       }
     },
@@ -2713,11 +3021,11 @@
         },
         "nome": {
           "type": "cds.String",
-          "length": 20
+          "length": 40
         },
         "cognome": {
           "type": "cds.String",
-          "length": 20
+          "length": 40
         },
         "stato": {
           "type": "cds.String",
@@ -2837,6 +3145,14 @@
         "flagSospeso": {
           "type": "cds.String",
           "length": 1
+        },
+        "pjc_condiviso": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "unita_appartenenza": {
+          "type": "cds.String",
+          "length": 10
         },
         "StoricoPersone": {
           "type": "cds.Association",
@@ -3083,11 +3399,11 @@
         },
         "nome": {
           "type": "cds.String",
-          "length": 20
+          "length": 40
         },
         "cognome": {
           "type": "cds.String",
-          "length": 20
+          "length": 40
         },
         "stato": {
           "type": "cds.String",
@@ -3206,6 +3522,18 @@
           "length": 1
         },
         "flagSospeso": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "pjc_condiviso": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "unita_appartenenza": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "nuovoPreposto": {
           "type": "cds.String",
           "length": 1
         },
@@ -3521,6 +3849,10 @@
           "key": true,
           "type": "cds.String",
           "length": 2
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -3818,9 +4150,41 @@
           "type": "cds.String",
           "length": 50
         },
+        "elementId1": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "elementType1": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "elementId2": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "elementType2": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "elementId3": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "elementType3": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "elementId4": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "elementType4": {
+          "type": "cds.String",
+          "length": 30
+        },
         "note": {
           "type": "cds.String",
-          "length": 50
+          "length": 200
         },
         "motivoSezionamento": {
           "type": "cds.String",
@@ -3857,6 +4221,13 @@
         "SezionamentoRegole": {
           "type": "cds.Association",
           "target": "in_SCAN_Cantieri.SezionamentoRegole",
+          "cardinality": {
+            "max": "*"
+          }
+        },
+        "Assicurazione_Richiusura_Tab": {
+          "type": "cds.Association",
+          "target": "in_SCAN_Cantieri.Assicurazione_Richiusura_Tab",
           "cardinality": {
             "max": "*"
           }
@@ -4199,6 +4570,10 @@
         "flagPJE": {
           "type": "cds.String",
           "length": 1
+        },
+        "flag_cambio_stato_a2a": {
+          "type": "cds.String",
+          "length": 1
         }
       }
     },
@@ -4238,6 +4613,10 @@
         "indirizzo": {
           "type": "cds.String",
           "length": 200
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -4261,6 +4640,10 @@
         "unita_operativa": {
           "type": "cds.String",
           "length": 10
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         },
         "COUNT_CHECK_IN": {
           "type": "cds.Integer"
@@ -4678,6 +5061,10 @@
           "key": true,
           "type": "cds.String",
           "length": 50
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -4693,6 +5080,10 @@
         "tipo": {
           "type": "cds.String",
           "length": 1
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -4716,6 +5107,10 @@
         "unitaOrganizzativaResponsabile": {
           "type": "cds.String",
           "length": 8
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -4735,6 +5130,10 @@
         "emailResponsabileHSE": {
           "type": "cds.String",
           "length": 100
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -4774,6 +5173,10 @@
         "cognome_preposto": {
           "type": "cds.String",
           "length": 30
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -4891,6 +5294,10 @@
           "type": "cds.String",
           "length": 50
         },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
+        },
         "zdata_Fine": {
           "type": "cds.String",
           "length": 8
@@ -4909,6 +5316,10 @@
           "key": true,
           "type": "cds.String",
           "length": 50
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -4920,6 +5331,10 @@
           "key": true,
           "type": "cds.String",
           "length": 2
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -4931,6 +5346,10 @@
           "key": true,
           "type": "cds.String",
           "length": 50
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -4942,6 +5361,10 @@
           "key": true,
           "type": "cds.String",
           "length": 10
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -5008,6 +5431,10 @@
           "key": true,
           "type": "cds.String",
           "length": 10
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -5033,6 +5460,10 @@
         "marca": {
           "type": "cds.String",
           "length": 30
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         },
         "tipo": {
           "type": "cds.String",
@@ -5060,6 +5491,10 @@
         "descrizione": {
           "type": "cds.String",
           "length": 500
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -5088,11 +5523,11 @@
         },
         "nome": {
           "type": "cds.String",
-          "length": 20
+          "length": 40
         },
         "cognome": {
           "type": "cds.String",
-          "length": 20
+          "length": 40
         },
         "stato": {
           "type": "cds.String",
@@ -5193,6 +5628,10 @@
         "Azione": {
           "type": "cds.String",
           "length": 3
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -5221,11 +5660,11 @@
         },
         "nome": {
           "type": "cds.String",
-          "length": 20
+          "length": 40
         },
         "cognome": {
           "type": "cds.String",
-          "length": 20
+          "length": 40
         },
         "stato": {
           "type": "cds.String",
@@ -5338,6 +5777,10 @@
         "Azione": {
           "type": "cds.String",
           "length": 3
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -5371,15 +5814,19 @@
         },
         "nome": {
           "type": "cds.String",
-          "length": 20
+          "length": 40
         },
         "cognome": {
           "type": "cds.String",
-          "length": 20
+          "length": 40
         },
         "flag_preposto": {
           "type": "cds.String",
           "length": 1
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -5414,9 +5861,17 @@
           "type": "cds.String",
           "length": 200
         },
+        "flag_cambio_stato_a2a": {
+          "type": "cds.String",
+          "length": 1
+        },
         "flagSWP": {
           "type": "cds.String",
           "length": 1
+        },
+        "company_code": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     }

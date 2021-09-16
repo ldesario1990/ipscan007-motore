@@ -67,8 +67,7 @@ public class recuperoNumeroOperaiUO extends HttpServlet {
 			final List<NumeroOperai> UnitaOperativa = 
 				ODataQueryBuilder.withEntity("/sap/opu/odata/sap/ZSCA_SMARTCONTROL_SRV", "numeroOperaiSet")
 				.build().execute(DestSingleton.getInstance().getErpHttpDestination("IPSCAN_HTTP_sap_contabile_ita_SCM")).asList(NumeroOperai.class);
-				// .build().execute(new ErpConfigContext("IPSCAN_HTTP_sap_contabile_ita_SCM")).asList(NumeroOperai.class);
-
+			
 			sJobOutput += "Record estratti: " + String.valueOf( UnitaOperativa.size() ) + "\n";
 		
 			// Per ogni contratto letto da ECC creo una entry nel DB Hana		

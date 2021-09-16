@@ -113,12 +113,11 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
               final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli
                     .withServicePath("/mesafcontrolsV2")
                     .getAllListaUnitaOperative()
+                    .filter(ListaUnitaOperative.COMPANY_CODE.eq(country))
 			        .select().execute(DestinationAccessor
 					.getDestination("destinazioneControlli")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-			        //.select().execute(destinazioneControlli);
-			        // .select().execute(new ErpConfigContext("destinazioneControlli"));
 			
 			listaUnitaOperative.forEach( list -> {
 			  	try {
