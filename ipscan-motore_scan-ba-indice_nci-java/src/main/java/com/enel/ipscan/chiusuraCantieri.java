@@ -37,6 +37,8 @@ public class chiusuraCantieri extends HttpServlet {
 
 	private static final long serialVersionUID = 1L;
 	private String sJobOutput = "";
+	
+	private int vSkipNumber = 0; // INS. LPDS-001 Gestione a pacchetti
 
 	/*
 	 * final HttpDestination destinazioneCantieri = DestinationAccessor
@@ -68,7 +70,8 @@ public class chiusuraCantieri extends HttpServlet {
 		String sRunAt = this.getHeaderParam(request, "x-sap-run-at");
 
 		sJobOutput = "";
-
+		vSkipNumber = 0; // INS. LPDS-001 Gestione a pacchetti
+		
 		DefaultInSCANCantieriService servizioCantieri = new DefaultInSCANCantieriService();
 
 		try {
@@ -96,7 +99,7 @@ public class chiusuraCantieri extends HttpServlet {
 			String sOggi = anno + mese + giorno;
 
 			// Start INS. LPDS-001 Gestione a pacchetti
-			int vSkipNumber = 0;
+			//int vSkipNumber = 0;
 			int vTopNumber = 999;
 			int count = 1;
 			while (count > 0) {
@@ -145,7 +148,8 @@ public class chiusuraCantieri extends HttpServlet {
 							}
 
 						} else {
-                            vSkipNumber = vSkipNumber + 1; //INS. LPDS-001 Gestione a pacchetti
+							//Nel secondo pacchetto skip dei record con data pianificata futura
+                            vSkipNumber = vSkipNumber + 1; //INS. LPDS-001 Gestione a pacchetti 
                         }
 
 					});
@@ -190,6 +194,7 @@ public class chiusuraCantieri extends HttpServlet {
 		}
 
 		catch (Exception e) {
+			response.getWriter().write("Errore Generico chiusura cantieri");
 		}
 
 	}
