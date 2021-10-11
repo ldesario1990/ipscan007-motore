@@ -485,7 +485,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
                 .filter( Controllori.PROFILO.ne("IPSCAN_RespSedeCentrale_RC") )
 				.filter( Controllori.PROFILO.ne("IPSCAN_VisualizzatoreCentrale_RC") )
 				.filter( Controllori.PROFILO.ne("IPSCAN_UtenteCentrale_RC") )
-				.filter( Controllori.PROFILO.ne("IPSCAN_VisualizzatoreArea_RC") )
+				.filter( Controllori.PROFILO.ne("IPSCAN_VisualizzatoreAreaRegionale_RC") )
 				.execute(DestinationAccessor
 					.getDestination("destinazioneCantieri")
 					.asHttp()
@@ -645,7 +645,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 	
 	private String _setTipoControllo(String zonaCantiere, String zonaControllore, String profiloControllore, String uoCantiere, String uoControllore){
         String tipoControllo = "FL";
-        if (profiloControllore.equals("IPSCAN_CapoSquadra_RC")) {
+        if (profiloControllore.equals("IPSCAN_CapoBlueTeam_RC")) {
             if (uoCantiere.equals(uoControllore)) {
                 tipoControllo = "IL";
             }
