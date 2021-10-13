@@ -193,6 +193,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 						oSingoloMatching.addProperty("controllore", 				tabMatchingIndexCantiere.get(i2).getIdControllore() );
 						oSingoloMatching.addProperty("nome_controllore",			oDatiControllore.get("NomeControllore") );
 						oSingoloMatching.addProperty("cognome_controllore", 		oDatiControllore.get("CognomeControllore") );
+						oSingoloMatching.addProperty("area_controllore", 			oDatiControllore.get("AreaControllore") );
 						oSingoloMatching.addProperty("zona_controllore", 			oDatiControllore.get("ZonaControllore") );
 						oSingoloMatching.addProperty("uo_controllore", 			    oDatiControllore.get("UOControllore") );
 						oSingoloMatching.addProperty("profilo_controllore", 		oDatiControllore.get("ProfiloControllore") );
@@ -215,7 +216,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 					    // Se viene chiamato dal job creo il controllo
                           if(!sJobID.equals("")){
 							// Tipo Controllo
-							String sTipoControllo = this._setTipoControllo(listaCantieri.get(i).getZona(),oDatiControllore.get("ZonaControllore"),oDatiControllore.get("ProfiloControllore"),listaCantieri.get(i).getUnita_operativa(),oDatiControllore.get("UOControllore"));                        
+							String sTipoControllo = this._setTipoControllo(listaCantieri.get(i).getArea_operativa(),oDatiControllore.get("AreaControllore"),listaCantieri.get(i).getZona(),oDatiControllore.get("ZonaControllore"),oDatiControllore.get("ProfiloControllore"),listaCantieri.get(i).getUnita_operativa(),oDatiControllore.get("UOControllore"));                        
                         
                         // Genero Id controllo con il getTime della data odierna
                         String sIDControllo = this._creaIdControllo(listaCantieri.get(i).getTipo(),sTipoControllo);
@@ -619,6 +620,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 			if ( elencoControllori.get(i).getUser().equals(idControllore) ) {
 				oMapOut.put( "NomeControllore", elencoControllori.get(i).getNome() );
 				oMapOut.put( "CognomeControllore", elencoControllori.get(i).getCognome() );
+				oMapOut.put( "AreaControllore", elencoControllori.get(i).getArea_operativa() );
 				oMapOut.put( "ZonaControllore", elencoControllori.get(i).getZona() );
 				oMapOut.put( "UOControllore", elencoControllori.get(i).getUnita_operativa() );
 				oMapOut.put( "ProfiloControllore", elencoControllori.get(i).getProfilo() );
@@ -643,13 +645,13 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
         return ID_Controllo;
 	}
 	
-	private String _setTipoControllo(String zonaCantiere, String zonaControllore, String profiloControllore, String uoCantiere, String uoControllore){
+	private String _setTipoControllo(String areaCantiere, String areaControllore, String zonaCantiere, String zonaControllore, String profiloControllore, String uoCantiere, String uoControllore){
         String tipoControllo = "FL";
-        if (profiloControllore.equals("IPSCAN_CapoBlueTeam_RC")) {
-            if (uoCantiere.equals(uoControllore)) {
+        if (profiloControllore.equals("IPSCAN_RespAreaRegionale_RC")) {
+            if (areaCantiere.equals(areaControllore)) {
                 tipoControllo = "IL";
             }
-        } else if(zonaCantiere.equals(zonaControllore)){
+        } else if(uoCantiere.equals(uoControllore)){
 			tipoControllo = "IL";
 		}
 		return tipoControllo;
