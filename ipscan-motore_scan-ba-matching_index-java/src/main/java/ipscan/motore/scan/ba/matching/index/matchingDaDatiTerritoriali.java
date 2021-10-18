@@ -65,6 +65,7 @@ import com.sap.cloud.sdk.datamodel.odata.helper.Order;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
+import vdm.namespaces.inscancantieri.Attivita_Cantiere;
 // MICROSERVIZIO CANTIERI
 import vdm.namespaces.inscancantieri.Cantiere;
 import vdm.namespaces.inscancantieri.Controllori;
@@ -224,6 +225,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
                         //funzione che, dal controllore e dal tipoControllo, restituisce una Lista [matricolaAssegnatario, mailAssegnatario]
                         List<String> datiAssegnatario = this._definisciAssegnatario(sTipoControllo, oDatiControllore);										
                        
+                        //Funzione per recuperare i CFT dalle attività del Cantiere
+                        String cftAttivitaCantiere = this._estraiCftAttivitaCantieri(listaCantieri.get(i).getId_cantiere(), country);
                       
                        ControlloDaPianificazione controlloSolution = new ControlloDaPianificazione();
                             
@@ -236,6 +239,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
                        controlloSolution.setZona(listaCantieri.get(i).getZona());
                        controlloSolution.setUnita_operativa(listaCantieri.get(i).getUnita_operativa());
                        controlloSolution.setIndirizzo(listaCantieri.get(i).getIndirizzo());
+                       controlloSolution.setCft(cftAttivitaCantiere);
                        controlloSolution.setCft_ubicazioni("");
                        controlloSolution.setAssegnatario(datiAssegnatario.get(0));
                        controlloSolution.setData_esecuzione_controllo(listaCantieri.get(i).getData_pianificata());
@@ -537,6 +541,39 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		}		
 		return listaControlloriOut;
 		
+    }
+    
+	private String _estraiCftAttivitaCantieri (String idCantiere, String country) {
+		
+		DefaultInSCANCantieriService servizioCantieri = new DefaultInSCANCantieriService();
+		
+        List<Attivita_Cantiere> listaAttivitaOut = new ArrayList<>();
+        String cft = "";
+		
+		//Estraggo le Attività legate al Cantiere
+		try {
+            listaAttivitaOut = servizioCantieri
+                .withServicePath("/meworksitesV2")
+                .getAllAttivita_Cantiere().select()
+				.filter(Attivita_Cantiere.ID_CANTIERE.eq(idCantiere))
+                .filter(Attivita_Cantiere.COMPANY_CODE.eq(country))
+				.execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));         
+          
+		} catch ( ODataException e ) {
+            e.printStackTrace();
+        }
+		
+		//Considero la prima Attività che presenta il campo CFT popolato
+		for (int i=0; i<listaAttivitaOut.size(); i++){
+			if (null != listaAttivitaOut.get(i).getCft_ubicazione() && !listaAttivitaOut.get(i).getCft_ubicazione().equals("")) {
+                cft = listaAttivitaOut.get(i).getCft_ubicazione();
+                break;
+			}
+		}
+		return cft;
 	}
 
 	private List<MatchingIndex> _estraiMatchingIndex(String idCantiere, String country) {
