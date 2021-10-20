@@ -429,9 +429,14 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
                             String sIR = "";
 
                             try {
-
-                                String sSedeTecnica = attivitaCantiere.getSedeTecnica();
-                                String serviceURLsiteID = "/" + sSedeTecnica;
+                            	
+								// START MOD INSSC006-7 ANTONIO MANCUSO
+								
+								String sImpianto= attivitaCantiere.getCodice_impianto();
+								if(sImpianto != "") {
+									String serviceURLsiteID = "/" + sImpianto;
+									//String sSedeTecnica = attivitaCantiere.getSedeTecnica();
+                                //String serviceURLsiteID = "/" + sSedeTecnica;
 
                                 HttpGet getSiteID = new HttpGet(serviceURLsiteID);
                                 HttpResponse responseSiteID = oHttpClientSiteID.execute(getSiteID);
@@ -446,6 +451,8 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
                                     JsonObject jsonObjSiteID = (JsonObject) new JsonParser().parse(entityToString);
                                     sIR = jsonObjSiteID.get("iri").getAsString();
                                 }
+								}
+                                
 
                             } catch (Exception e) {
                                 // ---
