@@ -439,9 +439,14 @@ public class calcoloIREnel extends HttpServlet {
 
                             try {
 
-                                String sSedeTecnica = attivitaCantiere.getSedeTecnica();
-                                String serviceURLsiteID = "/" + sSedeTecnica;
+                               // String sSedeTecnica = attivitaCantiere.getSedeTecnica();
+                               // String serviceURLsiteID = "/" + sSedeTecnica;
 
+							   String sImpianto= attivitaCantiere.getCodice_impianto();
+							   
+							   if(sImpianto != "") {
+                               String serviceURLsiteID = "/IRI/" + sImpianto;
+                               
                                 HttpGet getSiteID = new HttpGet(serviceURLsiteID);
                                 HttpResponse responseSiteID = oHttpClientSiteID.execute(getSiteID);
 
@@ -455,9 +460,9 @@ public class calcoloIREnel extends HttpServlet {
                                     JsonObject jsonObjSiteID = (JsonObject) new JsonParser().parse(entityToString);
                                     sIR = jsonObjSiteID.get("iri").getAsString();
                                 }
-
+								}
                             } catch (Exception e) {
-                                // ---
+                                System.out.println("IRI Exception: " + e);
                             }
 
                             // Se siteID non risponde correttamente oppure non ha un indice per l'impianto,
@@ -492,7 +497,7 @@ public class calcoloIREnel extends HttpServlet {
                             }
 
                         } catch (Exception e) {
-                            // ---
+                            System.out.println("fMaxImpianto Exception: " + e);
                         }
                     });
 
