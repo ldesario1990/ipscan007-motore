@@ -424,7 +424,7 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
 								// START MOD INSSC006-7 ANTONIO MANCUSO
 								
 								String sImpianto= attivitaCantiere.getCodice_impianto();
-								if(sImpianto != "") {
+								if(sImpianto != "" && !sImpianto.equals("")) {
 									String serviceURLsiteID = "/IRI/" + sImpianto;
 									//String sSedeTecnica = attivitaCantiere.getSedeTecnica();
                                 //String serviceURLsiteID = "/" + sSedeTecnica;
@@ -451,7 +451,7 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
 
                             // Se siteID non risponde correttamente oppure non ha un indice per l'impianto,
                             // recupero l'indice di rischio dall'anagrafica SCAN
-                            if (sIR.equals("")) {
+                            if (sIR.equals("") || sIR.equals("null")) {
 
                                 // Per ogni attività leggo l'impianto e trovo quello con rischio maggiore
                                 List<Impianto> listaImpianti = servizioCoefficientiCorrettivi
