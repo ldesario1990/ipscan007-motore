@@ -33,7 +33,7 @@ public class CallSender {
 	public static void sendNotifica (JsonObject jsonInput) {
 		//Preparo la chiamata alla servlet che gestisce l'invio
 	 	//Recupero l'uri su cui fare la post
-         String url = "/v1/in_SCAN_Solution_SendNotificaServlet";
+         String url = "/SendNotificaServlet";
          
 	 	/*final HttpDestination destinazioneMotore = DestinationAccessor
                     .getDestination("destinazioneMotore")
@@ -44,7 +44,7 @@ public class CallSender {
 		// HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneCantieri"));
         //HttpClient httpClient = HttpClientAccessor.getHttpClient(destinazioneMotore);
         HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor
-                    .getDestination("destinazioneMotore")
+                    .getDestination("destinazioneSendNotifica")
                     .asHttp());
         
 		//Converto il body nel formato corretto

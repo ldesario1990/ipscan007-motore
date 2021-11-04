@@ -135,7 +135,7 @@ public class calcoloNCIUOR extends HttpServlet {
             // Recupero tutte le unità operative che hanno controlli
 
             final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli.withServicePath("/mesafcontrolsV2")
-                    .getAllListaUnitaOperative().select().execute(DestinationAccessor
+                    .getAllListaUnitaOperative().filter(ListaUnitaOperative.COMPANY_CODE.eq(country)).select().execute(DestinationAccessor
                             .getDestination("destinazioneControlli").asHttp().decorate(DefaultErpHttpDestination::new));
             // .select().execute(destinazioneControlli);
             // .select().execute(new ErpConfigContext("destinazioneControlli"));
@@ -368,10 +368,7 @@ public class calcoloNCIUOR extends HttpServlet {
                                 .createNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa)
                                 .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneMotoreDOM);
-                        // new
-                        // DefaultInSCANMotoreCalcoloService().createNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).execute(new
-                        // ErpConfigContext("destinazioneMotore"));
+                     
                         sJobOutput += "Inserimento riuscito \n";
 
                     } catch (Exception e) {
@@ -381,10 +378,7 @@ public class calcoloNCIUOR extends HttpServlet {
                                     .modifyingEntity()
                                     .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                             .decorate(DefaultErpHttpDestination::new));
-                            // .execute(destinazioneMotoreDOM);
-                            // new
-                            // DefaultInSCANMotoreCalcoloService().updateNonConformitaUnitaOperativa(nuovoNonConformitaUnitaOperativa).modifyingEntity().execute(new
-                            // ErpConfigContext("destinazioneMotore"));
+                      
                             sJobOutput += "Modifica riuscita \n";
                         } catch (ODataException ODataException) {
                             // ---

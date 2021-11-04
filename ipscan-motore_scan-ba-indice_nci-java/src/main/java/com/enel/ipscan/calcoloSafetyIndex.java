@@ -209,6 +209,7 @@ public class calcoloSafetyIndex extends HttpServlet {
             final List<SoggettiControllati> listaSoggettiControllati = servizioControlli
                 .withServicePath("/mesafcontrolsV2")
                 .getAllSoggettiControllati()
+                .filter(SoggettiControllati.COMPANY_CODE.eq(country))
 				.filter(SoggettiControllati.SOGGETTO_CONTROLLO.ne(""))
 				.select().execute(DestinationAccessor
 					.getDestination("destinazioneControlli")
@@ -241,9 +242,10 @@ public class calcoloSafetyIndex extends HttpServlet {
                         .getAllHS_ACCIDENT()
 						.filter(HS_ACCIDENT.ID_CONTRACTOR.eq(listaSoggettiControllati.get(i).getSoggetto_controllo()))
 						.select().execute(DestinationAccessor
-                    .getDestination("destinazioneAida")
-                    .asHttp()
-                    .decorate(DefaultErpHttpDestination::new));	
+                        .getDestination("destinazioneAida")
+                        .asHttp()
+                        .decorate(DefaultErpHttpDestination::new));	
+                        //   .filter(HS_ACCIDENT.GROUP_P.eq(country))
 						//.select().execute(destinazioneAida);	
 						// .select().execute(new ErpConfigContext("destinazioneAida"));	
 						
@@ -327,8 +329,7 @@ public class calcoloSafetyIndex extends HttpServlet {
                     .getDestination("destinazioneMotoreDOM")
                     .asHttp()
                     .decorate(DefaultErpHttpDestination::new)); 
-						//.select().execute(destinazioneMotoreDOM); 
-						// .select().execute(new ErpConfigContext("destinazioneMotore")); 
+					 
 						
 					sJobOutput += "Estrazione NCI Impresa OK \n";
 						
@@ -383,9 +384,8 @@ public class calcoloSafetyIndex extends HttpServlet {
                     .getDestination("destinazioneMotoreDOM")
                     .asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-                        //.execute(destinazioneMotoreDOM);
-						// new DefaultInSCANMotoreCalcoloService().createSafetyIndex(nuovoSafetyIndex).execute(new ErpConfigContext("destinazioneMotore"));
-						sJobOutput += "SALVATAGGIO OK \n";
+                     
+                    sJobOutput += "SALVATAGGIO OK \n";
 					} 
 					catch (ODataException erroreCreazione) {
 						sJobOutput += "MODIFICO DB \n";
@@ -396,9 +396,7 @@ public class calcoloSafetyIndex extends HttpServlet {
                     .getDestination("destinazioneMotoreDOM")
                     .asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-                        //.execute(destinazioneMotoreDOM);
-						// new DefaultInSCANMotoreCalcoloService().updateSafetyIndex(nuovoSafetyIndex).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
-						sJobOutput += "MODIFICO OK \n";
+                      	sJobOutput += "MODIFICO OK \n";
 					}
 				}
 				catch (ODataException erroreEstrazioneInfortuni) {

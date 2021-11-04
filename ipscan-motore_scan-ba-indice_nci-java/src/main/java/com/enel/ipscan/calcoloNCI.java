@@ -184,6 +184,7 @@ public class calcoloNCI extends HttpServlet {
             // Recupero i soggetti controllati (IMPRESE)
             final List<SoggettiControllati> listaSoggettiControllati = servizioControlli
                     .withServicePath("/mesafcontrolsV2").getAllSoggettiControllati()
+                    .filter(SoggettiControllati.COMPANY_CODE.eq(country))
                     .filter(SoggettiControllati.SOGGETTO_CONTROLLO.ne("")).select().execute(DestinationAccessor
                             .getDestination("destinazioneControlli").asHttp().decorate(DefaultErpHttpDestination::new));
             // .select().execute(destinazioneControlli);
@@ -519,11 +520,7 @@ public class calcoloNCI extends HttpServlet {
                         new DefaultInSCANMotoreCalcoloService().withServicePath("/mewskpiriskV2")
                                 .updateIndiciNonConformita(indiciNCI).modifyingEntity()
                                 .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
-                                        .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneMotoreDOM);
-                        // new
-                        // DefaultInSCANMotoreCalcoloService().updateIndiciNonConformita(indiciNCI).modifyingEntity().execute(new
-                        // ErpConfigContext("destinazioneMotore"));
+                                        .decorate(DefaultErpHttpDestination::new));                     
                     }
 
                 } catch (ODataException erroreOdata) {

@@ -120,14 +120,13 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
             List<ViewMatchingIndex> listaControlloriTOT = servizioCantieri
                     .withServicePath("/meworksitesV2")
                     .getAllViewMatchingIndex()
+                    .filter(ViewMatchingIndex.COMPANY_CODE.eq(country))
 					.orderBy(ViewMatchingIndex.USER, Order.ASC).select()
 					.execute(DestinationAccessor
 					.getDestination("destinazioneCantieri")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-					//.execute(httpDestination);
-					// .execute(new ErpConfigContext("destinazioneCantieri"));
-
+				
 			// Leggo tutte le indisponibilità
             List<PeriodiIndisponibilita> tPeriodiIndisponibilita = servizioCantieri
                     .withServicePath("/meworksitesV2")
@@ -138,9 +137,7 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
 					.getDestination("destinazioneCantieri")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-					//.execute(httpDestination);
-					// .execute(new ErpConfigContext("destinazioneCantieri"));
-
+				
 			// Creo una lista con i soli controllori abilitati al dispactching che non si
 			// sono dichiarati indisponibili
 			List<ViewMatchingIndex> listaControllori = this._controllaDisponibilita(listaControlloriTOT,
@@ -159,9 +156,7 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
 					.getDestination("destinazioneCantieri")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-                    //.execute(httpDestination);
-					// .filter(Cantiere.ID_CANTIERE.eq(sIdCantiere)).execute(new ErpConfigContext("destinazioneCantieri"));
-
+                  
 			jsonOut.addProperty("Cantieri", sIdCantiere);
 
 			for (int iCantieri = 0; iCantieri < listaCantieri.size(); iCantieri++) {
@@ -185,8 +180,7 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
 					.getDestination("destinazioneCantieri")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-							//.execute(httpDestination);
-							// .execute(new ErpConfigContext("destinazioneCantieri"));
+							
 				} else {
                     listaAttiviaCantiere = servizioCantieri
                             .withServicePath("/meworksitesV2")
@@ -198,8 +192,7 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
 					.getDestination("destinazioneCantieri")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-							//.execute(httpDestination);
-							// .execute(new ErpConfigContext("destinazioneCantieri"));
+					
 				}
 
 				// Per ogni attività leggo i rischi specifici per determinare se presenti o meno
@@ -228,9 +221,7 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
                         .getDestination("destinazioneCoefficienti")
                         .asHttp()
                         .decorate(DefaultErpHttpDestination::new));
-							//.execute(destinazioneCoefficienti);
-							// .execute(new ErpConfigContext("destinazioneCoefficienti"));
-
+							
 					for (int iAttivitaRischio = 0; iAttivitaRischio < listaAttivitaRischio.size(); iAttivitaRischio++) {
 						if (Float.valueOf(listaAttivitaRischio.get(iAttivitaRischio).getPesoRischio()) > 0) {
 							// Presenza Rischio Elettrico
@@ -297,9 +288,7 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
                         .getDestination("destinazioneCoefficienti")
                         .asHttp()
                         .decorate(DefaultErpHttpDestination::new));
-					//.select().execute(destinazioneCoefficienti);
-					// .select().execute(new ErpConfigContext("destinazioneCoefficienti"));
-
+			
 		} catch (ODataException erroreLetturaServizio) {
 			// ---
 		}
@@ -540,8 +529,7 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
                                                 .getDestination("destinazioneMotoreDOM")
                                                 .asHttp()
                                                 .decorate(DefaultErpHttpDestination::new));
-								//.execute(destinazioneMotoreDOM);
-								// .execute(new ErpConfigContext("destinazioneMotore"));
+							
 					} catch (ODataException e1) {
 						try {
                             /*final HttpDestination destinazioneMotoreDOM = DestinationAccessor
@@ -557,8 +545,7 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
                                                 .getDestination("destinazioneMotoreDOM")
                                                 .asHttp()
                                                 .decorate(DefaultErpHttpDestination::new));
-                                    //.execute(destinazioneMotoreDOM);
-									// .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+                                
 						} catch (ODataException e2) {
 						}
 					}

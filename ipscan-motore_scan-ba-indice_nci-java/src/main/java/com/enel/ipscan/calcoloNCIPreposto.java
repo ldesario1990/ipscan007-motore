@@ -205,6 +205,7 @@ public class calcoloNCIPreposto extends HttpServlet {
             // Leggo i preposti dalla view creata sul microservizio cantieri
             final List<ListaPreposti> listaPreposti = servizioCantieri.withServicePath("/meworksitesV2")
                     .getAllListaPreposti().select().filter(ListaPreposti.MATRICOLA_PREPOSTO.ne(""))
+                    .filter(ListaPreposti.COMPANY_CODE.eq(country))
                     .execute(DestinationAccessor.getDestination("destinazioneCantieri").asHttp()
                             .decorate(DefaultErpHttpDestination::new));
             // .execute(destinazioneCantieri);
@@ -422,12 +423,8 @@ public class calcoloNCIPreposto extends HttpServlet {
 
                     new DefaultInSCANMotoreCalcoloService().withServicePath("/mewskpiriskV2")
                             .createNonConformitaPreposti(nuovoNonConformitaPreposti)
-                            .execute(DestinationAccessor.getDestination("destinazioneMotore").asHttp()
-                                    .decorate(DefaultErpHttpDestination::new));
-                    // .createNonConformitaPreposti(nuovoNonConformitaPreposti).execute(destinazioneMotore);
-                    // new
-                    // DefaultInSCANMotoreCalcoloService().createNonConformitaPreposti(nuovoNonConformitaPreposti).execute(new
-                    // ErpConfigContext("destinazioneMotore"));
+                            .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
+                                    .decorate(DefaultErpHttpDestination::new));                    
 
                     sJobOutput += new Gson().toJson(nuovoNonConformitaPreposti) + "\n";
 
@@ -438,10 +435,7 @@ public class calcoloNCIPreposto extends HttpServlet {
                                 .updateNonConformitaPreposti(nuovoNonConformitaPreposti).modifyingEntity()
                                 .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .updateNonConformitaPreposti(nuovoNonConformitaPreposti).modifyingEntity().execute(destinazioneMotoreDOM);
-                        // new
-                        // DefaultInSCANMotoreCalcoloService().updateNonConformitaPreposti(nuovoNonConformitaPreposti).modifyingEntity().execute(new
-                        // ErpConfigContext("destinazioneMotore"));
+                      
                     } catch (ODataException erroreOdata) {
                         erroreOdata.printStackTrace();
                     }

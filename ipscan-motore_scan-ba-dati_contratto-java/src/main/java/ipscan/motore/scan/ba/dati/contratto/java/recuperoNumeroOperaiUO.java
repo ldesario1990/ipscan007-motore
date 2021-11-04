@@ -67,8 +67,7 @@ public class recuperoNumeroOperaiUO extends HttpServlet {
 			final List<NumeroOperai> UnitaOperativa = 
 				ODataQueryBuilder.withEntity("/sap/opu/odata/sap/ZSCA_SMARTCONTROL_SRV", "numeroOperaiSet")
 				.build().execute(DestSingleton.getInstance().getErpHttpDestination("IPSCAN_HTTP_sap_contabile_ita_SCM")).asList(NumeroOperai.class);
-				// .build().execute(new ErpConfigContext("IPSCAN_HTTP_sap_contabile_ita_SCM")).asList(NumeroOperai.class);
-
+			
 			sJobOutput += "Record estratti: " + String.valueOf( UnitaOperativa.size() ) + "\n";
 		
 			// Per ogni contratto letto da ECC creo una entry nel DB Hana		
@@ -97,13 +96,11 @@ public class recuperoNumeroOperaiUO extends HttpServlet {
 				// Provo l'inserimento, in caso di errore faccio update del record
 				try {
 					new DefaultInSCANMotoreCalcoloService().createNumeroOperativiUO(numeroOperatiDaInserire).execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
-					// new DefaultInSCANMotoreCalcoloService().createNumeroOperativiUO(numeroOperatiDaInserire).execute(new ErpConfigContext("destinazioneMotore"));
 					sJobOutput += "UO " + listUO.getZzclav() + "inserita correttamente \n";
 				} 
 				catch (ODataException erroreCreazione) {
 					try {
 						new DefaultInSCANMotoreCalcoloService().updateNumeroOperativiUO(numeroOperatiDaInserire).modifyingEntity().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneMotoreDOM"));
-						// new DefaultInSCANMotoreCalcoloService().updateNumeroOperativiUO(numeroOperatiDaInserire).modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
 						sJobOutput += "UO " + listUO.getZzclav() + "modificata correttamente \n";
 					}
 					catch (ODataException erroreUpdate) {

@@ -78,9 +78,25 @@ public class calcoloCQI extends HttpServlet {
              * .asHttp().decorate(DefaultErpHttpDestination::new);
              */
 
+               HttpGet httpget = new HttpGet();
+
+                            final HttpDestination companyLanguDestination = DestinationAccessor
+                                    .getDestination("getCompanyLangu").asHttp();
+                            // HttpClient httpClient =
+                            // DestSingleton.getInstance().getHttpClient("getCompanyLangu");
+                            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+                            HttpResponse httpresponse = httpClient.execute(httpget);
+                            HttpEntity entity = httpresponse.getEntity();
+                            String sStringaEntity = EntityUtils.toString(entity);
+                            // Converto in un JSON
+                            JsonParser parser = new JsonParser();
+                            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
+                            String country = oInfoResult.get("country").getAsString();
+
             // Recupero i soggetti controlalti (IMPRESE)
             final List<SoggettiControllati> listaSoggettiControllati = servizioControlli
                     .withServicePath("/mesafcontrolsV2").getAllSoggettiControllati()
+                    .filter(SoggettiControllati.COMPANY_CODE.eq(country))
                     .filter(SoggettiControllati.SOGGETTO_CONTROLLO.ne("")).select().execute(DestinationAccessor
                             .getDestination("destinazioneControlli").asHttp().decorate(DefaultErpHttpDestination::new));
             // .select().execute(destinazioneControlli);
@@ -98,6 +114,7 @@ public class calcoloCQI extends HttpServlet {
                             .withServicePath("/mesafcontrolsV2").getAllViewCalcoloCQIperContratto()
                             .filter(ViewCalcoloCQIperContratto.SOGGETTO_CONTROLLO
                                     .eq(soggettoControllato.getSoggetto_controllo()))
+                            .filter(ViewCalcoloCQIperContratto.COMPANY_CODE.eq(country))
                             // .select().execute(DestSingleton.getInstance().getErpHttpDestination("destinazioneControlli"));
                             .select().execute(DestinationAccessor.getDestination("destinazioneControlli").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
@@ -143,25 +160,11 @@ public class calcoloCQI extends HttpServlet {
 
                         CqiImpresa cqiImpresaContratto = new CqiImpresa();
 
-                        try {
-                            HttpGet httpget = new HttpGet();
-
-                            final HttpDestination companyLanguDestination = DestinationAccessor
-                                    .getDestination("getCompanyLangu").asHttp();
-                            // HttpClient httpClient =
-                            // DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-                            HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
-                            HttpResponse httpresponse = httpClient.execute(httpget);
-                            HttpEntity entity = httpresponse.getEntity();
-                            String sStringaEntity = EntityUtils.toString(entity);
-                            // Converto in un JSON
-                            JsonParser parser = new JsonParser();
-                            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
-                            String country = oInfoResult.get("country").getAsString();
-
-                            cqiImpresaContratto.setCompanyCode(country);
+                        
+                          
                             cqiImpresaContratto.setImpresa(soggettoControllato.getSoggetto_controllo());
                             cqiImpresaContratto.setContratto(item.getContratto());
+                            cqiImpresaContratto.setCompanyCode(country);
                             if (regolaritaCQIParziale > 0) {
                                 cqiImpresaContratto.setCqi(String.valueOf(regolaritaCQIParziale
                                         / (regolaritaCQIParziale + irregolaritaCQIParziale + 0.000f)));
@@ -170,30 +173,17 @@ public class calcoloCQI extends HttpServlet {
                             }
 
                             // SALVATAGGIO
-                            try {
-
-                                /*
-                                 * final HttpDestination destinazioneMotoreDOM = DestinationAccessor
-                                 * .getDestination("destinazioneMotoreDOM").asHttp()
-                                 * .decorate(DefaultErpHttpDestination::new);
-                                 */
+                            try {                               
 
                                 new DefaultInSCANMotoreCalcoloService().withServicePath("/mewskpiriskV2")
                                         .createCqiImpresa(cqiImpresaContratto)
                                         .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                                 .decorate(DefaultErpHttpDestination::new));
-                                // .createCqiImpresa(cqiImpresaContratto).execute(destinazioneMotoreDOM);
 
                             }
                             // MODIFICA in caso di record esistente
                             catch (Exception e) {
                                 try {
-
-                                    /*
-                                     * final HttpDestination destinazioneMotoreDOM = DestinationAccessor
-                                     * .getDestination("destinazioneMotoreDOM").asHttp()
-                                     * .decorate(DefaultErpHttpDestination::new);
-                                     */
 
                                     new DefaultInSCANMotoreCalcoloService().withServicePath("/mewskpiriskV2")
                                             .updateCqiImpresa(cqiImpresaContratto).modifyingEntity()
@@ -204,31 +194,12 @@ public class calcoloCQI extends HttpServlet {
                                 } catch (ODataException erroreOdata) {
                                 }
                             }
-                        } catch (IOException e) {
-                        }
+                        
                     });
 
                     // ------ SALVATAGGIO A DB DEL CQI TOTALE PER IMPRESA
 
                     CqiImpresa cqiImpresaTotale = new CqiImpresa();
-
-                    try {
-
-                        final HttpDestination companyLanguDestination = DestinationAccessor
-                                .getDestination("getCompanyLangu").asHttp();
-
-                        // Funzione per recuperare Country e Language------
-                        HttpGet httpget = new HttpGet();
-                        // HttpClient httpClient =
-                        // DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-                        HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
-                        HttpResponse httpresponse = httpClient.execute(httpget);
-                        HttpEntity entity = httpresponse.getEntity();
-                        String sStringaEntity = EntityUtils.toString(entity);
-                        // Converto in un JSON
-                        JsonParser parser = new JsonParser();
-                        JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
-                        String country = oInfoResult.get("country").getAsString();
 
                         cqiImpresaTotale.setCompanyCode(country);
                         cqiImpresaTotale.setImpresa(soggettoControllato.getSoggetto_controllo());
@@ -241,13 +212,7 @@ public class calcoloCQI extends HttpServlet {
                         }
 
                         // SALVATAGGIO
-                        try {
-
-                            /*
-                             * final HttpDestination destinazioneMotoreDOM = DestinationAccessor
-                             * .getDestination("destinazioneMotoreDOM").asHttp()
-                             * .decorate(DefaultErpHttpDestination::new);
-                             */
+                        try {                         
 
                             new DefaultInSCANMotoreCalcoloService().withServicePath("/mewskpiriskV2")
                                     .createCqiImpresa(cqiImpresaTotale)
@@ -257,27 +222,18 @@ public class calcoloCQI extends HttpServlet {
 
                         }
                         // MODIFICA
-                        catch (Exception e) {
-
-                            /*
-                             * final HttpDestination destinazioneMotoreDOM = DestinationAccessor
-                             * .getDestination("destinazioneMotoreDOM").a+sHttp()
-                             * .decorate(DefaultErpHttpDestination::new);
-                             */
+                        catch (Exception e) {                          
 
                             new DefaultInSCANMotoreCalcoloService().withServicePath("/mewskpiriskV2")
                                     .updateCqiImpresa(cqiImpresaTotale).modifyingEntity()
                                     .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                             .decorate(DefaultErpHttpDestination::new));
-                            // .execute(destinazioneMotoreDOM);
+                          
 
                         }
 
                         sJobOutput += "Impresa: " + soggettoControllato.getSoggetto_controllo() + " OK \n";
-                    }
-
-                    catch (IOException e) {
-                    }
+                 
                 } catch (ODataException erroreOdata) {
                 }
 
@@ -300,11 +256,8 @@ public class calcoloCQI extends HttpServlet {
              * DestinationAccessor.getDestination("destinazioneJobAsync") .asHttp();
              */
 
-            // HttpClient httpClient =
-            // DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
-            // HttpClient httpClient =
-            // HttpClientAccessor.getHttpClient(destinazioneJobAsync);
-            HttpClient httpClient = HttpClientAccessor
+           
+            HttpClient httpClientJob = HttpClientAccessor
                     .getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync").asHttp());
 
             HttpPut putRequest = new HttpPut(jobToUpdate);
@@ -314,7 +267,7 @@ public class calcoloCQI extends HttpServlet {
             response.setStatus(202);
 
             // Cambio lo stato della schedulazione al termine del JOB
-            HttpResponse postResponse = httpClient.execute(putRequest);
+            HttpResponse postResponse = httpClientJob.execute(putRequest);
 
             // --- --- --- --- FINE GESTIONE JOB ASINCRONO
 

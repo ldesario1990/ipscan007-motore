@@ -199,9 +199,7 @@ public class calcoloIRImpresa extends HttpServlet {
                     .select().filter(Cantiere.STATO.ne("CH")).filter(Cantiere.TIPO.eq("I"))
                     .filter(Cantiere.COMPANY_CODE.eq(country)).execute(DestinationAccessor
                             .getDestination("destinazioneCantieri").asHttp().decorate(DefaultErpHttpDestination::new));
-            // .execute(destinazioneCantieri);
-            // .execute(new ErpConfigContext("destinazioneCantieri"));
-
+        
             // Estraggo tutti i coefficienti dell'indice di rischio dal DB
             List<Coefficienti> listaCoefficienti = this.leggiTabellaCoefficientiDB(country);
 
@@ -277,8 +275,7 @@ public class calcoloIRImpresa extends HttpServlet {
                             .filter(IndiciNonConformita.COMPANY_CODE.eq(country))
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
+                  
 
                     listaNCIImpresa.forEach(nciImpresa -> {
                         valoreNCIImpresa = Float.valueOf(nciImpresa.getIndiceNCI());
@@ -296,8 +293,7 @@ public class calcoloIRImpresa extends HttpServlet {
                             .filter(IndiciNonConformita.COMPANY_CODE.eq(country))
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
+                
 
                     listaNCIMaggiore.forEach(NCIMaggiore -> {
                         nciMax = Float.valueOf(NCIMaggiore.getIndiceNCI());
@@ -356,8 +352,7 @@ public class calcoloIRImpresa extends HttpServlet {
                                 .filter(Attivita_Cantiere.COMPANY_CODE.eq(country))
                                 .execute(DestinationAccessor.getDestination("destinazioneCantieri").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneCantieri);
-                        // .execute(new ErpConfigContext("destinazioneCantieri"));
+                   
                     } else {
                         listaAttiviaCantiere = servizioCantieri.withServicePath("/meworksitesV2")
                                 .getAllAttivita_Cantiere().select()
@@ -367,8 +362,7 @@ public class calcoloIRImpresa extends HttpServlet {
                                 .filter(Attivita_Cantiere.COMPANY_CODE.eq(country))
                                 .execute(DestinationAccessor.getDestination("destinazioneCantieri").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneCantieri);
-                        // .execute(new ErpConfigContext("destinazioneCantieri"));
+                     
                     }
 
                     // Per ogni attività leggo i rischi specifici per determinare se presenti o meno
@@ -383,8 +377,7 @@ public class calcoloIRImpresa extends HttpServlet {
                                     .filter(AttivitaRischio.COMPANY_CODE.eq(country))
                                     .execute(DestinationAccessor.getDestination("destinazioneCoefficienti").asHttp()
                                             .decorate(DefaultErpHttpDestination::new));
-                            // .execute(destinazioneCoefficienti);
-                            // .execute(new ErpConfigContext("destinazioneCoefficienti"));
+                          
 
                             listaAttivitaRischio.forEach(attivitaRischio -> {
                                 if (Float.valueOf(attivitaRischio.getPesoRischio()) > 0) {
@@ -467,8 +460,7 @@ public class calcoloIRImpresa extends HttpServlet {
                                         .filter(Impianto.COMPANY_CODE.eq(country))
                                         .execute(DestinationAccessor.getDestination("destinazioneCoefficienti").asHttp()
                                                 .decorate(DefaultErpHttpDestination::new));
-                                // .execute(destinazioneCoefficienti);
-                                // .execute(new ErpConfigContext("destinazioneCoefficienti"));
+                             
 
                                 listaImpianti.forEach(impianto -> {
                                     if (Float.valueOf(impianto.getRischio()) > fMaxImpianto) {
@@ -527,8 +519,7 @@ public class calcoloIRImpresa extends HttpServlet {
                             .filter(NonConformitaPreposti.COMPANY_CODE.eq(country))
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
+                  
 
                     listaNCIPreposti.forEach(nciPreposto -> {
                         valoreNCIPreposto = Float.valueOf(nciPreposto.getNciPreposto());
@@ -545,8 +536,7 @@ public class calcoloIRImpresa extends HttpServlet {
                             .filter(NonConformitaPreposti.COMPANY_CODE.eq(country))
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
+              
 
                     listaNCIMaggioreCoeff3.forEach(NCIMaggiore -> {
                         nciMax = Float.valueOf(NCIMaggiore.getNciPreposto());
@@ -608,8 +598,7 @@ public class calcoloIRImpresa extends HttpServlet {
                             .orderBy(FrequenzaInfortuniImpresa.DATA, Order.DESC)
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
+                    
 
                     listaFRI.forEach(record -> {
                         friContractor = Float.valueOf(record.getValoreFRi());
@@ -622,8 +611,7 @@ public class calcoloIRImpresa extends HttpServlet {
                             .filter(FrequenzaInfortuniImpresa.COMPANY_CODE.eq(country))
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
+               
 
                     for (int i = 0; i < listaFRI.size(); i++) {
                         if (Float.valueOf(listaFRI.get(i).getValoreFRi()) > friMAX) {
@@ -704,8 +692,7 @@ public class calcoloIRImpresa extends HttpServlet {
                             .filter(IndiceRischioInfortuni.COMPANY_CODE.eq(country))
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
+                    
                     listaIndiceRischioInfortuni.forEach(item -> {
                         indicePreposto = Float.valueOf(item.getIndiceDiRischio());
                     });
@@ -718,8 +705,7 @@ public class calcoloIRImpresa extends HttpServlet {
                             .filter(IndiceRischioInfortuni.COMPANY_CODE.eq(country))
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
+                
 
                     massimoIndiceRischioInfortuni.forEach(item -> {
                         if (Float.valueOf(item.getIndiceDiRischio()) > indiceMax) {
@@ -827,9 +813,7 @@ public class calcoloIRImpresa extends HttpServlet {
                             .updateCantiere(cantiereDaModificare).modifyingEntity()
                             .execute(DestinationAccessor.getDestination("destinazioneCantieri").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneCantieri);
-                    // .execute(new ErpConfigContext("destinazioneCantieri"));
-
+                 
                     sJobOutput += "IR: " + String.valueOf(indiceDiRischioFinale) + "\n";
 
                 }
@@ -917,8 +901,7 @@ public class calcoloIRImpresa extends HttpServlet {
                     .filter(FrequenzaInfortuniImpresaRischioSpec.DATA.eq(oggi)).select()
                     .filter(FrequenzaInfortuniImpresaRischioSpec.COMPANY_CODE.eq(country)).execute(DestinationAccessor
                             .getDestination("destinazioneMotoreDOM").asHttp().decorate(DefaultErpHttpDestination::new));
-            // .execute(destinazioneMotoreDOM);
-            // .execute(new ErpConfigContext("destinazioneMotore"));
+          
 
             for (i = 0; i < listaFRiRischioSpecifico.size(); i++) {
                 fFrh = Float.valueOf(listaFRiRischioSpecifico.get(i).getValoreFRi());
@@ -932,8 +915,7 @@ public class calcoloIRImpresa extends HttpServlet {
                     .filter(FrequenzaInfortuniImpresaRischioSpec.DATA.eq(oggi)).select()
                     .filter(FrequenzaInfortuniImpresaRischioSpec.COMPANY_CODE.eq(country)).execute(DestinationAccessor
                             .getDestination("destinazioneMotoreDOM").asHttp().decorate(DefaultErpHttpDestination::new));
-            // .execute(destinazioneMotoreDOM);
-            // .execute(new ErpConfigContext("destinazioneMotore"));
+        
 
             for (i = 0; i < listaFRiRischioSpecifico2.size(); i++) {
                 if (Float.valueOf(listaFRiRischioSpecifico2.get(i).getValoreFRi()) > fFriMAX) {

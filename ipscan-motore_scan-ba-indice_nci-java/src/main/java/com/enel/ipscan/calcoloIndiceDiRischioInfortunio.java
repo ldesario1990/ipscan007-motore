@@ -136,18 +136,20 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 
             // Elenco dei proposti Enel --> to do mettere quelli non null
             List<HS_ACCIDENT> listaprepostiEnel = servizioAida
-                    .withServicePath("/meaccidentsV2/v2/odata/v4/CatalogAccidents/").getAllHS_ACCIDENT().select()
+                    .withServicePath("/meaccidentsV2/v2/odata/v4/CatalogAccidents/").getAllHS_ACCIDENT()
+                    .select()
                     .execute(DestinationAccessor.getDestination("destinazioneAida").asHttp()
-                            .decorate(DefaultErpHttpDestination::new));
-            // .execute(destinazioneAida);
-
+                    .decorate(DefaultErpHttpDestination::new));
+                    //     .filter(HS_ACCIDENT.GROUP_P.eq(country))
+            
             // Elenco dei preposti Impresa --> to do mettere quelli non null
             List<HS_ACCIDENT> listaprepostiImpresa = servizioAida
-                    .withServicePath("/meaccidentsV2/v2/odata/v4/CatalogAccidents/").getAllHS_ACCIDENT().select()
+                    .withServicePath("/meaccidentsV2/v2/odata/v4/CatalogAccidents/").getAllHS_ACCIDENT()
+                    .select()
                     .execute(DestinationAccessor.getDestination("destinazioneAida").asHttp()
-                            .decorate(DefaultErpHttpDestination::new));
-            // .execute(destinazioneAida);
-
+                    .decorate(DefaultErpHttpDestination::new));
+                    //      .filter(HS_ACCIDENT.GROUP_P.eq(country))
+         
             // faccio il match tra l'Id dei contratti restituiti da Contratti in smart
             // controllo
             // e gli id presenti su HS_ACCIDENT di Aida
@@ -181,9 +183,9 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
                                 .withServicePath("/meaccidentsV2/v2/odata/v4/CatalogAccidents/").getAllHS_ACCIDENT()
                                 .filter(HS_ACCIDENT.ID_ENEL_WORK_PREPOSTO.eq(PrEnelDinstinc.getIdEnelWork_Preposto()))
                                 .select().execute(DestinationAccessor.getDestination("destinazioneAida").asHttp()
-                                        .decorate(DefaultErpHttpDestination::new));
-                        // .select().execute(destinazioneAida);
-                        // .select().execute(new ErpConfigContext("destinazioneAida"));
+                                .decorate(DefaultErpHttpDestination::new));
+                                //        .filter(HS_ACCIDENT.GROUP_P.eq(country))
+
                         this.writeToDb(listaInfortuniPreposto, oggi, "E");
                     } catch (ODataException erroreLettura) {
                         erroreLettura.printStackTrace();
@@ -198,11 +200,11 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
                         List<HS_ACCIDENT> listaInfortuniPreposto = servizioAida
                                 .withServicePath("/meaccidentsV2/v2/odata/v4/CatalogAccidents/").getAllHS_ACCIDENT()
                                 .filter(HS_ACCIDENT.ID_CONTRACTOR_WORK_PREPOSTO
-                                        .eq(PrImprDinstinc.getIdContractorWork_preposto()))
+                                .eq(PrImprDinstinc.getIdContractorWork_preposto()))
                                 .select().execute(DestinationAccessor.getDestination("destinazioneAida").asHttp()
-                                        .decorate(DefaultErpHttpDestination::new));
-                        // .select().execute(destinazioneAida);
-
+                                .decorate(DefaultErpHttpDestination::new));
+                                //     .filter(HS_ACCIDENT.GROUP_P.eq(country)) = company_code
+                      
                         this.writeToDb(listaInfortuniPreposto, oggi, "I");
                     } catch (ODataException erroreLettura) {
                         erroreLettura.printStackTrace();
@@ -324,16 +326,14 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
                             .createIndiceRischioInfortuni(frequenzaInfortuni)
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
+                   
                 } catch (ODataException erroreCreazione) {
                     try {
                         new DefaultInSCANMotoreCalcoloService().withServicePath("/mewskpiriskV2")
                                 .updateIndiceRischioInfortuni(frequenzaInfortuni).modifyingEntity()
                                 .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .modifyingEntity().execute(destinazioneMotoreDOM);
-                        // .modifyingEntity().execute(new ErpConfigContext("destinazioneMotore"));
+                      
                     } catch (ODataException erroreUpdate) {
                         // ---
                         sJobOutput += "ODataException First read with message :" + erroreUpdate.getMessage();
@@ -356,9 +356,9 @@ public class calcoloIndiceDiRischioInfortunio extends HttpServlet {
 
         try {
 
-            listaContratti = servizioContratti.withServicePath("/v1/in_SCAN_Solution_Contratti").getAllContratti()
+            listaContratti = servizioContratti.withServicePath("/odata/v2/CatalogServiceCCN").getAllContratti()
                     .filter(Contratti.FLAG_ATTIVO.eq("X")).select().execute(DestinationAccessor
-                            .getDestination("destinazioneMotore").asHttp().decorate(DefaultErpHttpDestination::new));
+                            .getDestination("destinazioneContrattiSol").asHttp().decorate(DefaultErpHttpDestination::new));
             // .execute(destinazioneMotore);
             // .execute(new ErpConfigContext("destinazioneContratti"));
 

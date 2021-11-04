@@ -113,12 +113,11 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
               final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli
                     .withServicePath("/mesafcontrolsV2")
                     .getAllListaUnitaOperative()
+                    .filter(ListaUnitaOperative.COMPANY_CODE.eq(country))
 			        .select().execute(DestinationAccessor
 					.getDestination("destinazioneControlli")
 					.asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-			        //.select().execute(destinazioneControlli);
-			        // .select().execute(new ErpConfigContext("destinazioneControlli"));
 			
 			listaUnitaOperative.forEach( list -> {
 			  	try {
@@ -140,8 +139,7 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
                     .getDestination("destinazioneMotoreDOM")
                     .asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-						  //.execute(destinazioneMotoreDOM);
-						  //.execute(new ErpConfigContext("destinazioneMotore"));
+			
 					
 					safetyIndexEnel.forEach( valore -> { safetyIndex  = Float.valueOf(valore.getSafetyIndex().toString());});
 						  
@@ -155,8 +153,7 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
                     .getDestination("destinazioneMotoreDOM")
                     .asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-						  //.execute(destinazioneMotoreDOM);
-						  //.execute(new ErpConfigContext("destinazioneMotore"));
+						 
 					
 					listNumeroOperai.forEach( numero -> { numeroOperai  = numero.getNumeroOperai();});
 						  
@@ -189,9 +186,7 @@ public class calcoloSafetyAnnuiUE extends HttpServlet {
                     .getDestination("destinazioneMotoreDOM")
                     .asHttp()
                     .decorate(DefaultErpHttpDestination::new));	
-                        //.execute(destinazioneMotoreDOM);	
-						// new DefaultInSCANMotoreCalcoloService().createSafetyIndexAnnuiUE(nuovoValoreVFEi).execute(new ErpConfigContext("destinazioneMotore"));	
-						sJobOutput += "Inserimento OK \n";
+                        sJobOutput += "Inserimento OK \n";
 					}
 					catch (Exception e) {
 						try {

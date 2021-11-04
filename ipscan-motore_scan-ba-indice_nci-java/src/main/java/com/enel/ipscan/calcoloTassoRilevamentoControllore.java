@@ -134,6 +134,7 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
             final List<ViewCalcolo_Globale_Nck> listaCalcolo_Globale_Nck = servizioControlli
                   .withServicePath("/mesafcontrolsV2")
                   .getAllViewCalcolo_Globale_Nck().select()
+				  .filter(ViewCalcolo_Globale_Nck.COMPANY_CODE.eq(country))
 				  .filter(ViewCalcolo_Globale_Nck.ID_CONTROLLORE.eq(controllore))
 				  .filter(ViewCalcolo_Globale_Nck.ANNO.eq(sAnno))
 				  .execute(DestinationAccessor
@@ -154,7 +155,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 	         // Recupero Nck_I e Nck_E  ( no rischio specifico)
 			final List<ViewCalcolo_Nck> listaCalcolo_Nck = servizioControlli
                   .withServicePath("/mesafcontrolsV2").getAllViewCalcolo_Nck().select()
-			    .filter(ViewCalcolo_Nck.ID_CONTROLLORE.eq(controllore))
+                .filter(ViewCalcolo_Nck.ID_CONTROLLORE.eq(controllore))
+                .filter(ViewCalcolo_Nck.COMPANY_CODE.eq(country))
 			    .filter(ViewCalcolo_Nck.ANNO.eq(sAnno))
 			    .execute(DestinationAccessor
 					.getDestination("destinazioneControlli")
@@ -256,7 +258,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 	      // Recupero Nckh_Globale ( con rischio specifico)
 			final List<ViewCalcolo_Globale_Nckh> listaCalcolo_Globale_Nckh = servizioControlli
                   .withServicePath("/mesafcontrolsV2").getAllViewCalcolo_Globale_Nckh().select()
-			      .filter(ViewCalcolo_Globale_Nckh.ID_CONTROLLORE.eq(controllore))
+                  .filter(ViewCalcolo_Globale_Nckh.ID_CONTROLLORE.eq(controllore))
+                  .filter(ViewCalcolo_Globale_Nckh.COMPANY_CODE.eq(country))
 			      .filter(ViewCalcolo_Globale_Nckh.ANNO.eq(sAnno))
 			      .filter(ViewCalcolo_Globale_Nckh.ID_TIPOLOGIA_RISCHIO.eq("EL"))
 			      .execute(DestinationAccessor
@@ -277,7 +280,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 	         // Recupero Nck_I e Nck_E  ( con rischio specifico)
 			final List<ViewCalcolo_Nckh> listaCalcolo_Nckh_EL = servizioControlli
                 .withServicePath("/mesafcontrolsV2").getAllViewCalcolo_Nckh().select()
-			    .filter(ViewCalcolo_Nckh.ID_CONTROLLORE.eq(controllore))
+                .filter(ViewCalcolo_Nckh.ID_CONTROLLORE.eq(controllore))
+                .filter(ViewCalcolo_Nckh.COMPANY_CODE.eq(country))
 			    .filter(ViewCalcolo_Nckh.ANNO.eq(sAnno))
                 .filter(ViewCalcolo_Nckh.ID_TIPOLOGIA_RISCHIO.eq("EL"))
                 .execute(DestinationAccessor
@@ -394,7 +398,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 	      // Recupero Nckh_Globale ( con rischio specifico)
 			final List<ViewCalcolo_Globale_Nckh> listaCalcolo_Globale_Nckh = servizioControlli
                   .withServicePath("/mesafcontrolsV2").getAllViewCalcolo_Globale_Nckh().select()
-			      .filter(ViewCalcolo_Globale_Nckh.ID_CONTROLLORE.eq(controllore))
+                  .filter(ViewCalcolo_Globale_Nckh.ID_CONTROLLORE.eq(controllore))
+                  .filter(ViewCalcolo_Globale_Nckh.COMPANY_CODE.eq(country))
 			      .filter(ViewCalcolo_Globale_Nckh.ANNO.eq(sAnno))
 			      //.filter(ViewCalcolo_Globale_Nckh.ID_TIPOLOGIA_RISCHIO.eq("UTS"))
 			      .filter(ViewCalcolo_Globale_Nckh.ID_TIPOLOGIA_RISCHIO.eq("MR"))
@@ -420,7 +425,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 			//final List<ViewCalcolo_Nckh> listaCalcolo_Nckh_UTS = servizioControlli.getAllViewCalcolo_Nckh().select()
 			final List<ViewCalcolo_Nckh> listaCalcolo_Nckh_MR = servizioControlli
                 .withServicePath("/mesafcontrolsV2").getAllViewCalcolo_Nckh().select()
-			    .filter(ViewCalcolo_Nckh.ID_CONTROLLORE.eq(controllore))
+                .filter(ViewCalcolo_Nckh.ID_CONTROLLORE.eq(controllore))
+                .filter(ViewCalcolo_Nckh.COMPANY_CODE.eq(country))
 				//.filter(ViewCalcolo_Nckh.ID_TIPOLOGIA_RISCHIO.eq("UTS"))
 				.filter(ViewCalcolo_Nckh.ID_TIPOLOGIA_RISCHIO.eq("MR"))
                 .filter(ViewCalcolo_Nckh.ANNO.eq(sAnno))
@@ -552,7 +558,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 	    	
 			final List<ViewCalcolo_Globale_Nckh> listaCalcolo_Globale_Nckh = servizioControlli
                   .withServicePath("/mesafcontrolsV2").getAllViewCalcolo_Globale_Nckh().select()
-			      .filter(ViewCalcolo_Globale_Nckh.ID_CONTROLLORE.eq(controllore))
+                  .filter(ViewCalcolo_Globale_Nckh.ID_CONTROLLORE.eq(controllore))
+                  .filter(ViewCalcolo_Globale_Nckh.COMPANY_CODE.eq(country))
 			      .filter(ViewCalcolo_Globale_Nckh.ANNO.eq(sAnno))
 			      .filter(ViewCalcolo_Globale_Nckh.ID_TIPOLOGIA_RISCHIO.eq("HT"))
 			      .execute(DestinationAccessor
@@ -575,7 +582,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 	         
 			final List<ViewCalcolo_Nckh> listaCalcolo_Nckh_HT = servizioControlli
                 .withServicePath("/mesafcontrolsV2").getAllViewCalcolo_Nckh().select()
-			    .filter(ViewCalcolo_Nckh.ID_CONTROLLORE.eq(controllore))
+                .filter(ViewCalcolo_Nckh.ID_CONTROLLORE.eq(controllore))
+                .filter(ViewCalcolo_Nckh.COMPANY_CODE.eq(country))
 			    .filter(ViewCalcolo_Nckh.ID_TIPOLOGIA_RISCHIO.eq("HT"))
 			    .filter(ViewCalcolo_Nckh.ANNO.eq(sAnno))
 			    .execute(DestinationAccessor

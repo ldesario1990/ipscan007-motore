@@ -199,9 +199,7 @@ public class calcoloIREnel extends HttpServlet {
                     .select().filter(Cantiere.STATO.ne("CH")).filter(Cantiere.TIPO.eq("E"))
                     .filter(Cantiere.COMPANY_CODE.eq(country)).execute(DestinationAccessor
                             .getDestination("destinazioneCantieri").asHttp().decorate(DefaultErpHttpDestination::new));
-            // .execute(destinazioneCantieri);
-            // .execute(new ErpConfigContext("destinazioneCantieri"));
-
+        
             // Estraggo tutti i coefficienti dell'indice di rischio dal DB
             List<Coefficienti> listaCoefficienti = this.leggiTabellaCoefficientiDB();
 
@@ -278,9 +276,7 @@ public class calcoloIREnel extends HttpServlet {
                             .filter(NonConformitaUnitaOperativa.COMPANY_CODE.eq(country))
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
-
+                  
                     listaNCIEnel.forEach(nciEnel -> {
                         switch (nciEnel.getRischioSpecifico()) {
                         case "TOTAL":
@@ -309,9 +305,7 @@ public class calcoloIREnel extends HttpServlet {
                             .filter(NonConformitaUnitaOperativa.COMPANY_CODE.eq(country))
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
-
+                 
                     listaNCIMaggiore.forEach(NCIMaggiore -> {
                         nciMax = Float.valueOf(NCIMaggiore.getIndiceNCI());
                     });
@@ -368,8 +362,7 @@ public class calcoloIREnel extends HttpServlet {
                                 .filter(Attivita_Cantiere.COMPANY_CODE.eq(country))
                                 .execute(DestinationAccessor.getDestination("destinazioneCantieri").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneCantieri);
-                        // .execute(new ErpConfigContext("destinazioneCantieri"));
+                      
                     } else {
                         listaAttiviaCantiere = servizioCantieri.withServicePath("/meworksitesV2")
                                 .getAllAttivita_Cantiere().select()
@@ -379,8 +372,7 @@ public class calcoloIREnel extends HttpServlet {
                                 .filter(Attivita_Cantiere.COMPANY_CODE.eq(country))
                                 .execute(DestinationAccessor.getDestination("destinazioneCantieri").asHttp()
                                         .decorate(DefaultErpHttpDestination::new));
-                        // .execute(destinazioneCantieri);
-                        // .execute(new ErpConfigContext("destinazioneCantieri"));
+                 
                     }
 
                     // Per ogni attività leggo i rischi specifici per determinare se presenti o meno
@@ -395,8 +387,7 @@ public class calcoloIREnel extends HttpServlet {
                                     .filter(AttivitaRischio.COMPANY_CODE.eq(country))
                                     .execute(DestinationAccessor.getDestination("destinazioneCoefficienti").asHttp()
                                             .decorate(DefaultErpHttpDestination::new));
-                            // .execute(destinazioneCoefficienti);
-                            // .execute(new ErpConfigContext("destinazioneCoefficienti"));
+                            
 
                             listaAttivitaRischio.forEach(attivitaRischio -> {
                                 if (Float.valueOf(attivitaRischio.getPesoRischio()) > 0) {
@@ -478,9 +469,7 @@ public class calcoloIREnel extends HttpServlet {
                                         .filter(Impianto.COMPANY_CODE.eq(country))
                                         .execute(DestinationAccessor.getDestination("destinazioneCoefficienti").asHttp()
                                                 .decorate(DefaultErpHttpDestination::new));
-                                // .execute(destinazioneCoefficienti);
-                                // .execute(new ErpConfigContext("destinazioneCoefficienti"));
-
+                             
                                 listaImpianti.forEach(impianto -> {
                                     if (Float.valueOf(impianto.getRischio()) > fMaxImpianto) {
                                         fMaxImpianto = Float.valueOf(impianto.getRischio());
@@ -540,9 +529,7 @@ public class calcoloIREnel extends HttpServlet {
                             .filter(NonConformitaPreposti.COMPANY_CODE.eq(country))
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
-
+                  
                     listaNCIPreposti.forEach(nciPreposto -> {
                         valoreNCIPreposto = Float.valueOf(nciPreposto.getNciPreposto());
                         valoreNCIEL = Float.valueOf(nciPreposto.getNciEL());
@@ -560,9 +547,7 @@ public class calcoloIREnel extends HttpServlet {
                             .filter(NonConformitaPreposti.COMPANY_CODE.eq(country))
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
-
+                  
                     listaNCIMaggioreCoeff3.forEach(NCIMaggiore -> {
                         nciMax = Float.valueOf(NCIMaggiore.getNciPreposto());
                     });
@@ -622,9 +607,7 @@ public class calcoloIREnel extends HttpServlet {
                             .orderBy(FrequenzaInfortuniUnitaOperativa.DATA, Order.DESC)
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
-
+                 
                     listaFRI.forEach(record -> {
                         friEnel = Float.valueOf(record.getValoreFRi());
                     });
@@ -636,9 +619,7 @@ public class calcoloIREnel extends HttpServlet {
                             .filter(FrequenzaInfortuniUnitaOperativa.COMPANY_CODE.eq(country))
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
-
+                   
                     for (int i = 0; i < listaFRI.size(); i++) {
                         if (Float.valueOf(listaFRI.get(i).getValoreFRi()) > friMAX) {
                             friMAX = Float.valueOf(listaFRI.get(i).getValoreFRi());
@@ -720,8 +701,7 @@ public class calcoloIREnel extends HttpServlet {
                             .filter(IndiceRischioInfortuni.COMPANY_CODE.eq(country))
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
+                  
                     listaIndiceRischioInfortuni.forEach(item -> {
                         indicePreposto = Float.valueOf(item.getIndiceDiRischio());
                     });
@@ -734,9 +714,7 @@ public class calcoloIREnel extends HttpServlet {
                             .filter(IndiceRischioInfortuni.COMPANY_CODE.eq(country))
                             .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                                     .decorate(DefaultErpHttpDestination::new));
-                    // .execute(destinazioneMotoreDOM);
-                    // .execute(new ErpConfigContext("destinazioneMotore"));
-
+                
                     massimoIndiceRischioInfortuni.forEach(item -> {
                         if (Float.valueOf(item.getIndiceDiRischio()) > indiceMax) {
                             indiceMax = Float.valueOf(item.getIndiceDiRischio());
@@ -937,8 +915,7 @@ public class calcoloIREnel extends HttpServlet {
                     .filter(FrequenzaInfortuniUORischioSpec.COMPANY_CODE.eq(country)).select()
                     .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                             .decorate(DefaultErpHttpDestination::new));
-            // .select().execute(destinazioneMotoreDOM);
-            // .select().execute(new ErpConfigContext("destinazioneMotore"));
+         
 
             for (i = 0; i < listaFRiRischioSpecifico.size(); i++) {
                 fFrh = Float.valueOf(listaFRiRischioSpecifico.get(i).getValoreFRi());
@@ -953,8 +930,7 @@ public class calcoloIREnel extends HttpServlet {
                     .filter(FrequenzaInfortuniUORischioSpec.COMPANY_CODE.eq(country)).select()
                     .execute(DestinationAccessor.getDestination("destinazioneMotoreDOM").asHttp()
                             .decorate(DefaultErpHttpDestination::new));
-            // .select().execute(destinazioneMotoreDOM);
-            // .select().execute(new ErpConfigContext("destinazioneMotore"));
+        
 
             for (i = 0; i < listaFRiRischioSpecifico2.size(); i++) {
                 if (Float.valueOf(listaFRiRischioSpecifico2.get(i).getValoreFRi()) > fFriMAX) {
