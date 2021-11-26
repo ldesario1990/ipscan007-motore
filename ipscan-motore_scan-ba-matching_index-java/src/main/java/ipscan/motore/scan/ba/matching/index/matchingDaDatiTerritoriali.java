@@ -217,7 +217,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 					    // Se viene chiamato dal job creo il controllo
                           if(!sJobID.equals("")){
 							// Tipo Controllo
-							String sTipoControllo = this._setTipoControllo(listaCantieri.get(i).getArea_operativa(),oDatiControllore.get("AreaControllore"),listaCantieri.get(i).getZona(),oDatiControllore.get("ZonaControllore"),oDatiControllore.get("ProfiloControllore"),listaCantieri.get(i).getUnita_operativa(),oDatiControllore.get("UOControllore"));                        
+							String sTipoControllo = this._setTipoControllo(listaCantieri.get(i).getArea_operativa(),oDatiControllore.get("AreaControllore"),listaCantieri.get(i).getZona(),oDatiControllore.get("ZonaControllore"),oDatiControllore.get("ProfiloControllore"),listaCantieri.get(i).getUnita_operativa(),oDatiControllore.get("UOControllore"),listaCantieri.get(i).getTipo());                        
                         
                         // Genero Id controllo con il getTime della data odierna
                         String sIDControllo = this._creaIdControllo(listaCantieri.get(i).getTipo(),sTipoControllo);
@@ -682,17 +682,20 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
         return ID_Controllo;
 	}
 	
-	private String _setTipoControllo(String areaCantiere, String areaControllore, String zonaCantiere, String zonaControllore, String profiloControllore, String uoCantiere, String uoControllore){
+	private String _setTipoControllo(String areaCantiere, String areaControllore, String zonaCantiere, String zonaControllore, String profiloControllore, String uoCantiere, String uoControllore, String tipoCantiere){
         String tipoControllo = "FL";
-        if (profiloControllore.equals("IPSCAN_RespAreaRegionale_RC")) {
-            if (areaCantiere.equals(areaControllore)) {
+        if (tipoCantiere.equals("E")) {
+            if (profiloControllore.equals("IPSCAN_RespAreaRegionale_RC") && areaCantiere.equals(areaControllore)) {
+                tipoControllo = "IL";
+            } else if(uoCantiere.equals(uoControllore)){
+			    tipoControllo = "IL";
+		    }
+        } else {
+            if(zonaCantiere.equals(zonaControllore)) {
                 tipoControllo = "IL";
             }
-        } else if(uoCantiere.equals(uoControllore)){
-			tipoControllo = "IL";
-		}
+        }
 		return tipoControllo;
-		
 	}
 	
 	private String getHeaderParam(HttpServletRequest request, String valore) {
