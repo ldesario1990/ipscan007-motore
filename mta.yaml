@@ -2,7 +2,7 @@ ID: IPSCAN-MOTORE_SCAN-BA
 _schema-version: 3.2.0
 parameters:
   enable-parallel-deployments: true
-version: 1.0.7
+version: 1.0.8
 modules:
   - name: ipscan-motore_scan-ba-srv
     type: java
@@ -34,6 +34,9 @@ modules:
       - name: dest-ipscan-motore_scan-ba
       - name: job-ipscan-motorescan-ba
       - name: log-ipscan-motorescan-ba
+      - name: autoscaler-ipscan-motorescan-ba
+        properties:
+          path: ./autoscaler.json
     properties:
       ALLOW_MOCKED_AUTH_HEADER: true
       SAP_JWT_TRUST_ACL: '[{"clientid" : "*", "identityzone" : "*"}]'
@@ -69,6 +72,9 @@ modules:
       - name: dest-ipscan-motore_scan-ba
       - name: job-ipscan-motorescan-ba
       - name: log-ipscan-motorescan-ba
+      - name: autoscaler-ipscan-motorescan-ba
+        properties:
+          path: ./autoscaler.json
     properties:
       ALLOW_MOCKED_AUTH_HEADER: true
       SAP_JWT_TRUST_ACL: '[{"clientid" : "*", "identityzone" : "*"}]'
@@ -102,3 +108,9 @@ resources:
       service-plan: lite
       service: application-logs
     type: org.cloudfoundry.managed-service
+  - name: autoscaler-ipscan-motorescan-ba
+    type: org.cloudfoundry.managed-service
+    parameters:
+      path: ./autoscaler.json
+      service: autoscaler
+      service-plan: standard  
