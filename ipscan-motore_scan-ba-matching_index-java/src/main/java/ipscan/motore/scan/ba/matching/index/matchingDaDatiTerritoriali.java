@@ -687,11 +687,17 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
         if (tipoCantiere.equals("E")) {
             if (profiloControllore.equals("IPSCAN_RespAreaRegionale_RC") && areaCantiere.equals(areaControllore)) {
                 tipoControllo = "IL";
-            } else if(uoCantiere.equals(uoControllore)){
-			    tipoControllo = "IL";
-		    }
+            } else if (!uoControllore.equals("ALL")) {
+                if (zonaCantiere.equals(zonaControllore)) {
+                    tipoControllo = "IL";
+                }
+            } else {
+                if (uoCantiere.equals(uoControllore)){
+                    tipoControllo = "IL";
+                }
+            }
         } else {
-            if(zonaCantiere.equals(zonaControllore)) {
+            if (zonaCantiere.equals(zonaControllore)) {
                 tipoControllo = "IL";
             }
         }
