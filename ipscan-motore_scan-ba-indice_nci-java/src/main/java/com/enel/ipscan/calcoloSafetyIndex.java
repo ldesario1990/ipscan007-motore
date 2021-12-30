@@ -262,7 +262,10 @@ public class calcoloSafetyIndex extends HttpServlet {
 							listaInfortuni.add( listaInfortuniAll.get(iListaInf) );	
 									
 						}
+					  } /* START INS AM INC000079906604 - cruscotto ESI: mancata visualizzazione di tutte le aree  */ else {
+					  	listaInfortuni.add( listaInfortuniAll.get(iListaInf) );	
 					  }
+					  /* END INS AM INC000079906604 - cruscotto ESI: mancata visualizzazione di tutte le aree  */
 					}
 						
 					sJobOutput += "Soggetto controllato: " + listaSoggettiControllati.get(i).getSoggetto_controllo() + "\n";
