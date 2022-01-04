@@ -260,10 +260,7 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 							listaInfortuni.add( listaInfortuniAll.get(iListaInf) );	
 									
 						}
-					  } /* START INS AM INC000079906604 - cruscotto ESI: mancata visualizzazione di tutte le aree  */ else {
-					  	listaInfortuni.add( listaInfortuniAll.get(iListaInf) );	
 					  }
-					  /* END INS AM INC000079906604 - cruscotto ESI: mancata visualizzazione di tutte le aree  */
 					}
 					
 					sJobOutput += "UO: " + listaUnitaOperative.get(i).getUnita_operativa() + "\n";

@@ -1,4 +1,8 @@
 {
+  "meta": {
+    "creator": "cds-dk 4.4.1"
+  },
+  "$version": "2.0",
   "definitions": {
     "in_SCAN_Controlli": {
       "kind": "service"
@@ -58,6 +62,10 @@
         "unita_operativa": {
           "type": "cds.String",
           "length": 10
+        },
+        "cft": {
+          "type": "cds.String",
+          "length": 7
         },
         "indirizzo": {
           "type": "cds.String",
@@ -327,6 +335,10 @@
         "unita_operativa": {
           "type": "cds.String",
           "length": 10
+        },
+        "cft": {
+          "type": "cds.String",
+          "length": 7
         },
         "indirizzo": {
           "type": "cds.String",
@@ -765,6 +777,10 @@
         "assegnatario": {
           "type": "cds.String",
           "length": 12
+        },
+        "tipo": {
+          "type": "cds.String",
+          "length": 1
         },
         "companyCode": {
           "type": "cds.String",
@@ -3122,6 +3138,10 @@
         "assegnatario": {
           "type": "cds.String",
           "length": 12
+        },
+        "tipo": {
+          "type": "cds.String",
+          "length": 1
         },
         "companyCode": {
           "type": "cds.String",

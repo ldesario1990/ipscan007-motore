@@ -65,6 +65,7 @@ import com.sap.cloud.sdk.datamodel.odata.helper.Order;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
+import vdm.namespaces.inscancantieri.Attivita_Cantiere;
 // MICROSERVIZIO CANTIERI
 import vdm.namespaces.inscancantieri.Cantiere;
 import vdm.namespaces.inscancantieri.Controllori;
@@ -193,7 +194,10 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 						oSingoloMatching.addProperty("controllore", 				tabMatchingIndexCantiere.get(i2).getIdControllore() );
 						oSingoloMatching.addProperty("nome_controllore",			oDatiControllore.get("NomeControllore") );
 						oSingoloMatching.addProperty("cognome_controllore", 		oDatiControllore.get("CognomeControllore") );
+						oSingoloMatching.addProperty("area_controllore", 			oDatiControllore.get("AreaControllore") );
 						oSingoloMatching.addProperty("zona_controllore", 			oDatiControllore.get("ZonaControllore") );
+						oSingoloMatching.addProperty("uo_controllore", 			    oDatiControllore.get("UOControllore") );
+						oSingoloMatching.addProperty("profilo_controllore", 		oDatiControllore.get("ProfiloControllore") );
 						oSingoloMatching.addProperty("numero_operatori",			String.valueOf(listaCantieri.get(i).getNumero_operatori()) );
 						oSingoloMatching.addProperty("indirizzo",					listaCantieri.get(i).getIndirizzo() );
 						oSingoloMatching.addProperty("contratto",					listaCantieri.get(i).getContratto() );
@@ -213,7 +217,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 					    // Se viene chiamato dal job creo il controllo
                           if(!sJobID.equals("")){
 							// Tipo Controllo
-							String sTipoControllo = this._setTipoControllo(listaCantieri.get(i).getZona(),oDatiControllore.get("ZonaControllore"));                        
+							String sTipoControllo = this._setTipoControllo(listaCantieri.get(i).getArea_operativa(),oDatiControllore.get("AreaControllore"),listaCantieri.get(i).getZona(),oDatiControllore.get("ZonaControllore"),oDatiControllore.get("ProfiloControllore"),listaCantieri.get(i).getUnita_operativa(),oDatiControllore.get("UOControllore"),listaCantieri.get(i).getTipo());                        
                         
                         // Genero Id controllo con il getTime della data odierna
                         String sIDControllo = this._creaIdControllo(listaCantieri.get(i).getTipo(),sTipoControllo);
@@ -221,6 +225,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
                         //funzione che, dal controllore e dal tipoControllo, restituisce una Lista [matricolaAssegnatario, mailAssegnatario]
                         List<String> datiAssegnatario = this._definisciAssegnatario(sTipoControllo, oDatiControllore);										
                        
+                        //Funzione per recuperare i CFT dalle attività del Cantiere
+                        String cftAttivitaCantiere = this._estraiCftAttivitaCantieri(listaCantieri.get(i).getId_cantiere(), country);
                       
                        ControlloDaPianificazione controlloSolution = new ControlloDaPianificazione();
                             
@@ -233,6 +239,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
                        controlloSolution.setZona(listaCantieri.get(i).getZona());
                        controlloSolution.setUnita_operativa(listaCantieri.get(i).getUnita_operativa());
                        controlloSolution.setIndirizzo(listaCantieri.get(i).getIndirizzo());
+                       controlloSolution.setCft(cftAttivitaCantiere);
                        controlloSolution.setCft_ubicazioni("");
                        controlloSolution.setAssegnatario(datiAssegnatario.get(0));
                        controlloSolution.setData_esecuzione_controllo(listaCantieri.get(i).getData_pianificata());
@@ -483,7 +490,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
                 .filter( Controllori.PROFILO.ne("IPSCAN_RespSedeCentrale_RC") )
 				.filter( Controllori.PROFILO.ne("IPSCAN_VisualizzatoreCentrale_RC") )
 				.filter( Controllori.PROFILO.ne("IPSCAN_UtenteCentrale_RC") )
-				.filter( Controllori.PROFILO.ne("IPSCAN_VisualizzatoreArea_RC") )
+				.filter( Controllori.PROFILO.ne("IPSCAN_VisualizzatoreAreaRegionale_RC") )
 				.execute(DestinationAccessor
 					.getDestination("destinazioneCantieri")
 					.asHttp()
@@ -534,6 +541,39 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 		}		
 		return listaControlloriOut;
 		
+    }
+    
+	private String _estraiCftAttivitaCantieri (String idCantiere, String country) {
+		
+		DefaultInSCANCantieriService servizioCantieri = new DefaultInSCANCantieriService();
+		
+        List<Attivita_Cantiere> listaAttivitaOut = new ArrayList<>();
+        String cft = "";
+		
+		//Estraggo le Attività legate al Cantiere
+		try {
+            listaAttivitaOut = servizioCantieri
+                .withServicePath("/meworksitesV2")
+                .getAllAttivita_Cantiere().select()
+				.filter(Attivita_Cantiere.ID_CANTIERE.eq(idCantiere))
+                .filter(Attivita_Cantiere.COMPANY_CODE.eq(country))
+				.execute(DestinationAccessor
+					.getDestination("destinazioneCantieri")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));         
+          
+		} catch ( ODataException e ) {
+            e.printStackTrace();
+        }
+		
+		//Considero la prima Attività che presenta il campo CFT popolato
+		for (int i=0; i<listaAttivitaOut.size(); i++){
+			if (null != listaAttivitaOut.get(i).getCft_ubicazione() && !listaAttivitaOut.get(i).getCft_ubicazione().equals("")) {
+                cft = listaAttivitaOut.get(i).getCft_ubicazione();
+                break;
+			}
+		}
+		return cft;
 	}
 
 	private List<MatchingIndex> _estraiMatchingIndex(String idCantiere, String country) {
@@ -617,7 +657,10 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 			if ( elencoControllori.get(i).getUser().equals(idControllore) ) {
 				oMapOut.put( "NomeControllore", elencoControllori.get(i).getNome() );
 				oMapOut.put( "CognomeControllore", elencoControllori.get(i).getCognome() );
+				oMapOut.put( "AreaControllore", elencoControllori.get(i).getArea_operativa() );
 				oMapOut.put( "ZonaControllore", elencoControllori.get(i).getZona() );
+				oMapOut.put( "UOControllore", elencoControllori.get(i).getUnita_operativa() );
+				oMapOut.put( "ProfiloControllore", elencoControllori.get(i).getProfilo() );
 				oMapOut.put( "MatricolaResponsabile", elencoControllori.get(i).getMatricolaResponsabile());
 				oMapOut.put( "EmailResponsabile", elencoControllori.get(i).getEmailResponsabile());
 				oMapOut.put( "MatricolaRespHSE", elencoControllori.get(i).getMatricolaResponsabileHSE());
@@ -639,13 +682,26 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
         return ID_Controllo;
 	}
 	
-	private String _setTipoControllo(String zonaCantiere, String zonaControllore){
-		String tipoControllo = "FL";
-		if(zonaCantiere.equals(zonaControllore)){
-			tipoControllo = "IL";
-		}
+	private String _setTipoControllo(String areaCantiere, String areaControllore, String zonaCantiere, String zonaControllore, String profiloControllore, String uoCantiere, String uoControllore, String tipoCantiere){
+        String tipoControllo = "FL";
+        if (tipoCantiere.equals("E")) {
+            if (profiloControllore.equals("IPSCAN_RespAreaRegionale_RC") && areaCantiere.equals(areaControllore)) {
+                tipoControllo = "IL";
+            } else if (!uoControllore.equals("ALL")) {
+                if (zonaCantiere.equals(zonaControllore)) {
+                    tipoControllo = "IL";
+                }
+            } else {
+                if (uoCantiere.equals(uoControllore)){
+                    tipoControllo = "IL";
+                }
+            }
+        } else {
+            if (zonaCantiere.equals(zonaControllore)) {
+                tipoControllo = "IL";
+            }
+        }
 		return tipoControllo;
-		
 	}
 	
 	private String getHeaderParam(HttpServletRequest request, String valore) {

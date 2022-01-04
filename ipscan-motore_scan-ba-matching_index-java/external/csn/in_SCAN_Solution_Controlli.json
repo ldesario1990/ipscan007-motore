@@ -1,4 +1,8 @@
 {
+  "meta": {
+    "creator": "cds-dk 4.4.1"
+  },
+  "$version": "2.0",
   "definitions": {
     "in_SCAN_Solution_Controlli": {
       "kind": "service"
@@ -58,6 +62,10 @@
         "unita_operativa": {
           "type": "cds.String",
           "length": 10
+        },
+        "cft": {
+          "type": "cds.String",
+          "length": 7
         },
         "indirizzo": {
           "type": "cds.String",
@@ -207,7 +215,7 @@
         },
         "profilo": {
           "type": "cds.String",
-          "length": 30
+          "length": 50
         },
         "controlloSuGuasto": {
           "type": "cds.String",
@@ -224,34 +232,6 @@
         "QCAN": {
           "type": "cds.String",
           "length": 1
-        },
-        "joinTestTempl_companyCode": {
-          "type": "cds.String",
-          "length": 4
-        },
-        "joinTestTempl_id_controllo": {
-          "type": "cds.String",
-          "length": 25
-        },
-        "joinTestTempl_idTemplate": {
-          "type": "cds.String",
-          "length": 20
-        },
-        "joinTestTempl_language_key": {
-          "type": "cds.String",
-          "length": 25
-        },
-        "Testata_TemplateAmbiente_companyCode": {
-          "type": "cds.String",
-          "length": 4
-        },
-        "Testata_TemplateAmbiente_id_controllo": {
-          "type": "cds.String",
-          "length": 25
-        },
-        "Testata_TemplateAmbiente_idTemplate": {
-          "type": "cds.String",
-          "length": 20
         }
       }
     }
