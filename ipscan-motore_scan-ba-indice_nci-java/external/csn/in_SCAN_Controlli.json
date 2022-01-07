@@ -70,7 +70,7 @@
         },
         "cft": {
           "type": "cds.String",
-          "length": 10
+          "length": 7
         },
         "indirizzo": {
           "type": "cds.String",
@@ -353,7 +353,7 @@
         },
         "cft": {
           "type": "cds.String",
-          "length": 10
+          "length": 7
         },
         "indirizzo": {
           "type": "cds.String",
