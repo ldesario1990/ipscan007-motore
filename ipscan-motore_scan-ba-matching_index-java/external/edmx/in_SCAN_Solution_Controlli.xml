@@ -32,7 +32,7 @@
                 <Property Name="area_operativa" Type="Edm.String" MaxLength="4"/>
                 <Property Name="zona" Type="Edm.String" MaxLength="3"/>
                 <Property Name="unita_operativa" Type="Edm.String" MaxLength="10"/>
-                <Property Name="cft" Type="Edm.String" MaxLength="7"/>
+                <Property Name="cft" Type="Edm.String" MaxLength="10"/>
                 <Property Name="indirizzo" Type="Edm.String" MaxLength="200"/>
                 <Property Name="cft_ubicazioni" Type="Edm.String" MaxLength="10"/>
                 <Property Name="stop_work_policy" Type="Edm.Int32"/>

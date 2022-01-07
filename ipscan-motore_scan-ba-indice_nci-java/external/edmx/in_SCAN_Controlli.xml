@@ -63,7 +63,9 @@
                 <EntitySet Name="viewTileDaAutorizzare" EntityType="CatalogServiceCCO.viewTileDaAutorizzare"/>
                 <EntitySet Name="viewControlliSafety" EntityType="CatalogServiceCCO.viewControlliSafety"/>
                 <EntitySet Name="viewEsitoControllo" EntityType="CatalogServiceCCO.viewEsitoControllo"/>
+                <EntitySet Name="viewEsitoControlloFinal" EntityType="CatalogServiceCCO.viewEsitoControlloFinal"/>
                 <EntitySet Name="viewEsitoControlloAmbiente" EntityType="CatalogServiceCCO.viewEsitoControlloAmbiente"/>
+                <EntitySet Name="viewEsitoControlloAmbienteFinal" EntityType="CatalogServiceCCO.viewEsitoControlloAmbienteFinal"/>
                 <EntitySet Name="controlliDaSboccare" EntityType="CatalogServiceCCO.controlliDaSboccare"/>
                 <EntitySet Name="IrregolaritaRisorse" EntityType="CatalogServiceCCO.IrregolaritaRisorse"/>
                 <EntitySet Name="Disputes" EntityType="CatalogServiceCCO.Disputes"/>
@@ -140,7 +142,7 @@
                 <Property Name="area_operativa" Type="Edm.String" MaxLength="4"/>
                 <Property Name="zona" Type="Edm.String" MaxLength="3"/>
                 <Property Name="unita_operativa" Type="Edm.String" MaxLength="10"/>
-                <Property Name="cft" Type="Edm.String" MaxLength="7"/>
+                <Property Name="cft" Type="Edm.String" MaxLength="10"/>
                 <Property Name="indirizzo" Type="Edm.String" MaxLength="200"/>
                 <Property Name="cft_ubicazioni" Type="Edm.String" MaxLength="10"/>
                 <Property Name="stop_work_policy" Type="Edm.Int32"/>
@@ -211,7 +213,7 @@
                 <Property Name="area_operativa" Type="Edm.String" MaxLength="4"/>
                 <Property Name="zona" Type="Edm.String" MaxLength="3"/>
                 <Property Name="unita_operativa" Type="Edm.String" MaxLength="10"/>
-                <Property Name="cft" Type="Edm.String" MaxLength="7"/>
+                <Property Name="cft" Type="Edm.String" MaxLength="10"/>
                 <Property Name="indirizzo" Type="Edm.String" MaxLength="200"/>
                 <Property Name="cft_ubicazioni" Type="Edm.String" MaxLength="10"/>
                 <Property Name="stop_work_policy" Type="Edm.Int32"/>
@@ -311,6 +313,7 @@
                 <Property Name="data_esecuzione_controllo" Type="Edm.String" MaxLength="8"/>
                 <Property Name="tipo" Type="Edm.String" MaxLength="1"/>
                 <Property Name="descTipoCreazione" Type="Edm.String" MaxLength="100"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="2"/>
                 <Property Name="companyCode" Type="Edm.String" MaxLength="4"/>
             </EntityType>
             <EntityType Name="autorizzazioneMassivaControlli">
@@ -526,6 +529,7 @@
                 <Key>
                     <PropertyRef Name="idSezione"/>
                     <PropertyRef Name="idRisposta"/>
+                    <PropertyRef Name="language_key"/>
                 </Key>
                 <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
                 <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
@@ -534,7 +538,7 @@
                 <Property Name="idSezione" Type="Edm.String" MaxLength="2" Nullable="false"/>
                 <Property Name="idRisposta" Type="Edm.String" MaxLength="2" Nullable="false"/>
                 <Property Name="descrizione" Type="Edm.String" MaxLength="50"/>
-                <Property Name="language_key" Type="Edm.String" MaxLength="2"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="2" Nullable="false"/>
             </EntityType>
             <EntityType Name="ControlloPreChecklist">
                 <Key>
@@ -1075,6 +1079,68 @@
                 <Property Name="tipoCreazione" Type="Edm.String" MaxLength="2"/>
                 <Property Name="creatore" Type="Edm.String" MaxLength="12"/>
                 <Property Name="companyCode" Type="Edm.String" MaxLength="4"/>
+                <Property Name="calcoloNC" Type="Edm.String" MaxLength="1"/>
+            </EntityType>
+            <EntityType Name="viewEsitoControlloFinal">
+                <Key>
+                    <PropertyRef Name="id_controllo"/>
+                    <PropertyRef Name="idTemplate"/>
+                    <PropertyRef Name="idDomanda"/>
+                </Key>
+                <Property Name="id_controllo" Type="Edm.String" MaxLength="25" Nullable="false"/>
+                <Property Name="idTemplate" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="idDomanda" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="id_cantiere" Type="Edm.String" MaxLength="40"/>
+                <Property Name="assegnatario" Type="Edm.String" MaxLength="12"/>
+                <Property Name="mailAssegnatario" Type="Edm.String" MaxLength="100"/>
+                <Property Name="controllore" Type="Edm.String" MaxLength="12"/>
+                <Property Name="nome_controllore" Type="Edm.String" MaxLength="20"/>
+                <Property Name="cognome_controllore" Type="Edm.String" MaxLength="20"/>
+                <Property Name="mailControllore" Type="Edm.String" MaxLength="100"/>
+                <Property Name="data_esecuzione_controllo" Type="Edm.String" MaxLength="8"/>
+                <Property Name="soggetto_controllo" Type="Edm.String" MaxLength="20"/>
+                <Property Name="contratto" Type="Edm.String" MaxLength="50"/>
+                <Property Name="notaAttivita" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="ora_inizio_controllo" Type="Edm.String" MaxLength="8"/>
+                <Property Name="idTipologia" Type="Edm.String" MaxLength="3"/>
+                <Property Name="numeroDomanda" Type="Edm.Int32"/>
+                <Property Name="risposta" Type="Edm.String" MaxLength="3"/>
+                <Property Name="nota" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="stato_controllo" Type="Edm.String" MaxLength="2"/>
+                <Property Name="tipo" Type="Edm.String" MaxLength="1"/>
+                <Property Name="indirizzo" Type="Edm.String" MaxLength="200"/>
+                <Property Name="area_operativa" Type="Edm.String" MaxLength="4"/>
+                <Property Name="zona" Type="Edm.String" MaxLength="3"/>
+                <Property Name="unita_operativa" Type="Edm.String" MaxLength="10"/>
+                <Property Name="tipoControllo" Type="Edm.String" MaxLength="2"/>
+                <Property Name="esitoControllo" Type="Edm.String" MaxLength="3"/>
+                <Property Name="numConformita" Type="Edm.Int32"/>
+                <Property Name="numNonConformita" Type="Edm.Int32"/>
+                <Property Name="profilo" Type="Edm.String" MaxLength="50"/>
+                <Property Name="idTeam" Type="Edm.String" MaxLength="36"/>
+                <Property Name="nomeTeam" Type="Edm.String" MaxLength="50"/>
+                <Property Name="esclusivoTeam" Type="Edm.String" MaxLength="1"/>
+                <Property Name="testoDomanda" Type="Edm.String" MaxLength="500"/>
+                <Property Name="pesoDomanda" Type="Edm.String" MaxLength="5"/>
+                <Property Name="idRaggruppamento" Type="Edm.String" MaxLength="11"/>
+                <Property Name="codiceIdentificativo" Type="Edm.String" MaxLength="4"/>
+                <Property Name="Num_G" Type="Edm.Int32"/>
+                <Property Name="Num_GG" Type="Edm.Int32"/>
+                <Property Name="Num_GR" Type="Edm.Int32"/>
+                <Property Name="tipoRischio" Type="Edm.String" MaxLength="3"/>
+                <Property Name="stop_work_policy" Type="Edm.Int32"/>
+                <Property Name="ragione_sociale" Type="Edm.String" MaxLength="255"/>
+                <Property Name="tipoCreazione" Type="Edm.String" MaxLength="2"/>
+                <Property Name="creatore" Type="Edm.String" MaxLength="12"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4"/>
+                <Property Name="calcoloNC" Type="Edm.String" MaxLength="1"/>
+                <Property Name="rispSiEL" Type="Edm.Int32"/>
+                <Property Name="rispNoEL" Type="Edm.Int32"/>
+                <Property Name="rispSiHT" Type="Edm.Int32"/>
+                <Property Name="rispNoHT" Type="Edm.Int32"/>
+                <Property Name="rispSiMR" Type="Edm.Int32"/>
+                <Property Name="rispNoMR" Type="Edm.Int32"/>
+                <Property Name="itemNo" Type="Edm.Int32"/>
             </EntityType>
             <EntityType Name="viewEsitoControlloAmbiente">
                 <Key>
@@ -1126,6 +1192,69 @@
                 <Property Name="creatore" Type="Edm.String" MaxLength="12"/>
                 <Property Name="completa" Type="Edm.String" MaxLength="1"/>
                 <Property Name="companyCode" Type="Edm.String" MaxLength="4"/>
+                <Property Name="calcoloNC" Type="Edm.String" MaxLength="1"/>
+            </EntityType>
+            <EntityType Name="viewEsitoControlloAmbienteFinal">
+                <Key>
+                    <PropertyRef Name="id_controllo"/>
+                    <PropertyRef Name="idTemplate"/>
+                    <PropertyRef Name="idDomanda"/>
+                </Key>
+                <Property Name="id_controllo" Type="Edm.String" MaxLength="25" Nullable="false"/>
+                <Property Name="idTemplate" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="idDomanda" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="id_cantiere" Type="Edm.String" MaxLength="40"/>
+                <Property Name="assegnatario" Type="Edm.String" MaxLength="12"/>
+                <Property Name="mailAssegnatario" Type="Edm.String" MaxLength="100"/>
+                <Property Name="controllore" Type="Edm.String" MaxLength="12"/>
+                <Property Name="nome_controllore" Type="Edm.String" MaxLength="20"/>
+                <Property Name="cognome_controllore" Type="Edm.String" MaxLength="20"/>
+                <Property Name="mailControllore" Type="Edm.String" MaxLength="100"/>
+                <Property Name="data_esecuzione_controllo" Type="Edm.String" MaxLength="8"/>
+                <Property Name="soggetto_controllo" Type="Edm.String" MaxLength="20"/>
+                <Property Name="contratto" Type="Edm.String" MaxLength="50"/>
+                <Property Name="notaAttivita" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="ora_inizio_controllo" Type="Edm.String" MaxLength="8"/>
+                <Property Name="idTipologia" Type="Edm.String" MaxLength="3"/>
+                <Property Name="numeroDomanda" Type="Edm.Int32"/>
+                <Property Name="risposta" Type="Edm.String" MaxLength="3"/>
+                <Property Name="nota" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="stato_controllo" Type="Edm.String" MaxLength="2"/>
+                <Property Name="tipo" Type="Edm.String" MaxLength="1"/>
+                <Property Name="indirizzo" Type="Edm.String" MaxLength="200"/>
+                <Property Name="area_operativa" Type="Edm.String" MaxLength="4"/>
+                <Property Name="zona" Type="Edm.String" MaxLength="3"/>
+                <Property Name="unita_operativa" Type="Edm.String" MaxLength="10"/>
+                <Property Name="tipoControllo" Type="Edm.String" MaxLength="2"/>
+                <Property Name="esitoControllo" Type="Edm.String" MaxLength="3"/>
+                <Property Name="numConformita" Type="Edm.Int32"/>
+                <Property Name="numNonConformita" Type="Edm.Int32"/>
+                <Property Name="profilo" Type="Edm.String" MaxLength="50"/>
+                <Property Name="idTeam" Type="Edm.String" MaxLength="36"/>
+                <Property Name="nomeTeam" Type="Edm.String" MaxLength="50"/>
+                <Property Name="esclusivoTeam" Type="Edm.String" MaxLength="1"/>
+                <Property Name="testoDomanda" Type="Edm.String" MaxLength="500"/>
+                <Property Name="pesoDomanda" Type="Edm.String" MaxLength="5"/>
+                <Property Name="idRaggruppamento" Type="Edm.String" MaxLength="11"/>
+                <Property Name="codiceIdentificativo" Type="Edm.String" MaxLength="4"/>
+                <Property Name="tipoRischio" Type="Edm.String" MaxLength="3"/>
+                <Property Name="stop_work_policy" Type="Edm.Int32"/>
+                <Property Name="ragione_sociale" Type="Edm.String" MaxLength="255"/>
+                <Property Name="tipoCreazione" Type="Edm.String" MaxLength="2"/>
+                <Property Name="creatore" Type="Edm.String" MaxLength="12"/>
+                <Property Name="completa" Type="Edm.String" MaxLength="1"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4"/>
+                <Property Name="calcoloNC" Type="Edm.String" MaxLength="1"/>
+                <Property Name="rispSiEL" Type="Edm.Int32"/>
+                <Property Name="rispNoEL" Type="Edm.Int32"/>
+                <Property Name="rispSiHT" Type="Edm.Int32"/>
+                <Property Name="rispNoHT" Type="Edm.Int32"/>
+                <Property Name="rispSiMR" Type="Edm.Int32"/>
+                <Property Name="rispNoMR" Type="Edm.Int32"/>
+                <Property Name="itemNo" Type="Edm.Int32"/>
+                <Property Name="pesoBas" Type="Edm.Int32"/>
+                <Property Name="pesoMed" Type="Edm.Int32"/>
+                <Property Name="pesoAlt" Type="Edm.Int32"/>
             </EntityType>
             <EntityType Name="controlliDaSboccare">
                 <Key>
@@ -3512,6 +3641,61 @@
                     </Record>
                 </Annotation>
             </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloFinal" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.EntityContainer/viewEsitoControlloFinal" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloFinal/rispSiEL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloFinal/rispNoEL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloFinal/rispSiHT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloFinal/rispNoHT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloFinal/rispSiMR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloFinal/rispNoMR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloFinal/itemNo" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
             <Annotations Target="CatalogServiceCCO.viewEsitoControlloAmbiente" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="Capabilities.DeleteRestrictions">
                     <Record Type="Capabilities.DeleteRestrictionsType">
@@ -3545,6 +3729,70 @@
                         <PropertyValue Property="Updatable" Bool="false"/>
                     </Record>
                 </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloAmbienteFinal" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.EntityContainer/viewEsitoControlloAmbienteFinal" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloAmbienteFinal/rispSiEL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloAmbienteFinal/rispNoEL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloAmbienteFinal/rispSiHT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloAmbienteFinal/rispNoHT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloAmbienteFinal/rispSiMR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloAmbienteFinal/rispNoMR" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloAmbienteFinal/itemNo" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloAmbienteFinal/pesoBas" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloAmbienteFinal/pesoMed" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCCO.viewEsitoControlloAmbienteFinal/pesoAlt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
             </Annotations>
             <Annotations Target="CatalogServiceCCO.controlliDaSboccare" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="Capabilities.DeleteRestrictions">

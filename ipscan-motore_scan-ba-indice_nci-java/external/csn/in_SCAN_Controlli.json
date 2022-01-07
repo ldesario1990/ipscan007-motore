@@ -1,11 +1,12 @@
 {
   "meta": {
-    "creator": "cds-dk 4.4.1"
+    "creator": "cds-dk 4.7.1"
   },
   "$version": "2.0",
   "definitions": {
     "in_SCAN_Controlli": {
-      "kind": "service"
+      "kind": "service",
+      "@cds.external": true
     },
     "in_SCAN_Controlli.Controllo": {
       "kind": "entity",
@@ -22,14 +23,18 @@
           "length": 25
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -65,7 +70,7 @@
         },
         "cft": {
           "type": "cds.String",
-          "length": 7
+          "length": 10
         },
         "indirizzo": {
           "type": "cds.String",
@@ -258,25 +263,31 @@
           "length": 1
         },
         "joinTestTempl": {
+          "@cds.ambiguous": "missing on condition?",
           "type": "cds.Association",
           "target": "in_SCAN_Controlli.joinTestTempl",
           "cardinality": {
             "max": "*"
-          }
+          },
+          "keys": []
         },
         "Testata_Template": {
+          "@cds.ambiguous": "missing on condition?",
           "type": "cds.Association",
           "target": "in_SCAN_Controlli.Testata_Template",
           "cardinality": {
             "max": "*"
-          }
+          },
+          "keys": []
         },
         "Testata_TemplateAmbiente": {
+          "@cds.ambiguous": "missing on condition?",
           "type": "cds.Association",
           "target": "in_SCAN_Controlli.Testata_TemplateAmbiente",
           "cardinality": {
             "max": "*"
-          }
+          },
+          "keys": []
         }
       }
     },
@@ -295,14 +306,18 @@
           "length": 25
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -338,7 +353,7 @@
         },
         "cft": {
           "type": "cds.String",
-          "length": 7
+          "length": 10
         },
         "indirizzo": {
           "type": "cds.String",
@@ -531,25 +546,31 @@
           "length": 1
         },
         "joinTestTempl": {
+          "@cds.ambiguous": "missing on condition?",
           "type": "cds.Association",
           "target": "in_SCAN_Controlli.joinTestTempl",
           "cardinality": {
             "max": "*"
-          }
+          },
+          "keys": []
         },
         "Testata_Template": {
+          "@cds.ambiguous": "missing on condition?",
           "type": "cds.Association",
           "target": "in_SCAN_Controlli.Testata_Template",
           "cardinality": {
             "max": "*"
-          }
+          },
+          "keys": []
         },
         "Testata_TemplateAmbiente": {
+          "@cds.ambiguous": "missing on condition?",
           "type": "cds.Association",
           "target": "in_SCAN_Controlli.Testata_TemplateAmbiente",
           "cardinality": {
             "max": "*"
-          }
+          },
+          "keys": []
         }
       }
     },
@@ -572,14 +593,18 @@
           "length": 40
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -707,6 +732,10 @@
           "type": "cds.String",
           "length": 100
         },
+        "language_key": {
+          "type": "cds.String",
+          "length": 2
+        },
         "companyCode": {
           "type": "cds.String",
           "length": 4
@@ -803,14 +832,18 @@
           "length": 2
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -837,14 +870,18 @@
           "length": 2
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -871,14 +908,18 @@
           "length": 2
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -905,14 +946,18 @@
           "length": 2
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -939,14 +984,18 @@
           "length": 2
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -973,14 +1022,18 @@
           "length": 2
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -1022,14 +1075,18 @@
           "length": 6
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -1087,11 +1144,13 @@
           "length": 1000
         },
         "Opzioni_RifiutaControllo": {
+          "@cds.ambiguous": "missing on condition?",
           "type": "cds.Association",
           "target": "in_SCAN_Controlli.Opzioni_RifiutaControllo",
           "cardinality": {
             "max": "*"
-          }
+          },
+          "keys": []
         }
       }
     },
@@ -1140,14 +1199,18 @@
           "length": 6
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -1269,14 +1332,18 @@
           "type": "cds.UUID"
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -1314,15 +1381,24 @@
           "type": "cds.String",
           "length": 2
         },
+        "language_key": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -1331,10 +1407,6 @@
         "descrizione": {
           "type": "cds.String",
           "length": 50
-        },
-        "language_key": {
-          "type": "cds.String",
-          "length": 2
         }
       }
     },
@@ -1363,14 +1435,18 @@
           "length": 2
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -1381,11 +1457,13 @@
           "length": 1
         },
         "SezioniPreChecklist": {
+          "@cds.ambiguous": "missing on condition?",
           "type": "cds.Association",
           "target": "in_SCAN_Controlli.SezioniPreChecklist",
           "cardinality": {
             "max": "*"
-          }
+          },
+          "keys": []
         }
       }
     },
@@ -1409,14 +1487,18 @@
           "length": 20
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -1482,18 +1564,22 @@
           "length": 1
         },
         "joinPosTemplate": {
+          "@cds.ambiguous": "missing on condition?",
           "type": "cds.Association",
           "target": "in_SCAN_Controlli.joinPosTemplate",
           "cardinality": {
             "max": "*"
-          }
+          },
+          "keys": []
         },
         "Testata_Template_Descr": {
+          "@cds.ambiguous": "missing on condition?",
           "type": "cds.Association",
           "target": "in_SCAN_Controlli.Testata_Template_Descr",
           "cardinality": {
             "max": "*"
-          }
+          },
+          "keys": []
         }
       }
     },
@@ -1512,14 +1598,18 @@
           "length": 20
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -1640,14 +1730,18 @@
           "length": 20
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -1717,14 +1811,18 @@
           "length": 20
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -1790,18 +1888,22 @@
           "length": 1
         },
         "joinPosTemplate": {
+          "@cds.ambiguous": "missing on condition?",
           "type": "cds.Association",
           "target": "in_SCAN_Controlli.joinPosTemplate",
           "cardinality": {
             "max": "*"
-          }
+          },
+          "keys": []
         },
         "Testata_Template_Descr": {
+          "@cds.ambiguous": "missing on condition?",
           "type": "cds.Association",
           "target": "in_SCAN_Controlli.Testata_Template_Descr",
           "cardinality": {
             "max": "*"
-          }
+          },
+          "keys": []
         }
       }
     },
@@ -1830,14 +1932,18 @@
           "length": 20
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -1899,11 +2005,13 @@
           "length": 2
         },
         "Testo_Domanda": {
+          "@cds.ambiguous": "missing on condition?",
           "type": "cds.Association",
           "target": "in_SCAN_Controlli.Testo_Domanda",
           "cardinality": {
             "max": "*"
-          }
+          },
+          "keys": []
         }
       }
     },
@@ -1922,14 +2030,18 @@
           "length": 20
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -2041,14 +2153,18 @@
           "length": 3
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -2079,14 +2195,18 @@
           "length": 25
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
@@ -2890,6 +3010,221 @@
         "companyCode": {
           "type": "cds.String",
           "length": 4
+        },
+        "calcoloNC": {
+          "type": "cds.String",
+          "length": 1
+        }
+      }
+    },
+    "in_SCAN_Controlli.viewEsitoControlloFinal": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "id_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "idTemplate": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "idDomanda": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "id_cantiere": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "assegnatario": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "mailAssegnatario": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "controllore": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "nome_controllore": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "cognome_controllore": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "mailControllore": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "data_esecuzione_controllo": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "soggetto_controllo": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "contratto": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "notaAttivita": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "ora_inizio_controllo": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "idTipologia": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "numeroDomanda": {
+          "type": "cds.Integer"
+        },
+        "risposta": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "nota": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "stato_controllo": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "tipo": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "indirizzo": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "area_operativa": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "zona": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "unita_operativa": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "tipoControllo": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "esitoControllo": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "numConformita": {
+          "type": "cds.Integer"
+        },
+        "numNonConformita": {
+          "type": "cds.Integer"
+        },
+        "profilo": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "idTeam": {
+          "type": "cds.String",
+          "length": 36
+        },
+        "nomeTeam": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "esclusivoTeam": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "testoDomanda": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "pesoDomanda": {
+          "type": "cds.String",
+          "length": 5
+        },
+        "idRaggruppamento": {
+          "type": "cds.String",
+          "length": 11
+        },
+        "codiceIdentificativo": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "Num_G": {
+          "type": "cds.Integer"
+        },
+        "Num_GG": {
+          "type": "cds.Integer"
+        },
+        "Num_GR": {
+          "type": "cds.Integer"
+        },
+        "tipoRischio": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "stop_work_policy": {
+          "type": "cds.Integer"
+        },
+        "ragione_sociale": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "tipoCreazione": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "creatore": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "calcoloNC": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "rispSiEL": {
+          "type": "cds.Integer"
+        },
+        "rispNoEL": {
+          "type": "cds.Integer"
+        },
+        "rispSiHT": {
+          "type": "cds.Integer"
+        },
+        "rispNoHT": {
+          "type": "cds.Integer"
+        },
+        "rispSiMR": {
+          "type": "cds.Integer"
+        },
+        "rispNoMR": {
+          "type": "cds.Integer"
+        },
+        "itemNo": {
+          "type": "cds.Integer"
         }
       }
     },
@@ -3071,6 +3406,225 @@
         "companyCode": {
           "type": "cds.String",
           "length": 4
+        },
+        "calcoloNC": {
+          "type": "cds.String",
+          "length": 1
+        }
+      }
+    },
+    "in_SCAN_Controlli.viewEsitoControlloAmbienteFinal": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "id_controllo": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "idTemplate": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "idDomanda": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "id_cantiere": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "assegnatario": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "mailAssegnatario": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "controllore": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "nome_controllore": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "cognome_controllore": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "mailControllore": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "data_esecuzione_controllo": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "soggetto_controllo": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "contratto": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "notaAttivita": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "ora_inizio_controllo": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "idTipologia": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "numeroDomanda": {
+          "type": "cds.Integer"
+        },
+        "risposta": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "nota": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "stato_controllo": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "tipo": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "indirizzo": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "area_operativa": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "zona": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "unita_operativa": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "tipoControllo": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "esitoControllo": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "numConformita": {
+          "type": "cds.Integer"
+        },
+        "numNonConformita": {
+          "type": "cds.Integer"
+        },
+        "profilo": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "idTeam": {
+          "type": "cds.String",
+          "length": 36
+        },
+        "nomeTeam": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "esclusivoTeam": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "testoDomanda": {
+          "type": "cds.String",
+          "length": 500
+        },
+        "pesoDomanda": {
+          "type": "cds.String",
+          "length": 5
+        },
+        "idRaggruppamento": {
+          "type": "cds.String",
+          "length": 11
+        },
+        "codiceIdentificativo": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "tipoRischio": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "stop_work_policy": {
+          "type": "cds.Integer"
+        },
+        "ragione_sociale": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "tipoCreazione": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "creatore": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "completa": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "companyCode": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "calcoloNC": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "rispSiEL": {
+          "type": "cds.Integer"
+        },
+        "rispNoEL": {
+          "type": "cds.Integer"
+        },
+        "rispSiHT": {
+          "type": "cds.Integer"
+        },
+        "rispNoHT": {
+          "type": "cds.Integer"
+        },
+        "rispSiMR": {
+          "type": "cds.Integer"
+        },
+        "rispNoMR": {
+          "type": "cds.Integer"
+        },
+        "itemNo": {
+          "type": "cds.Integer"
+        },
+        "pesoBas": {
+          "type": "cds.Integer"
+        },
+        "pesoMed": {
+          "type": "cds.Integer"
+        },
+        "pesoAlt": {
+          "type": "cds.Integer"
         }
       }
     },
@@ -3179,14 +3733,18 @@
           "length": 36
         },
         "createdAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "createdBy": {
           "type": "cds.String",
           "length": 255
         },
         "modifiedAt": {
-          "type": "cds.Timestamp"
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
         },
         "modifiedBy": {
           "type": "cds.String",
