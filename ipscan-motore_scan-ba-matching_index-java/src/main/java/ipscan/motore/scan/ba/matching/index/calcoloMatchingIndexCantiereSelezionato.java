@@ -121,6 +121,8 @@ public class calcoloMatchingIndexCantiereSelezionato extends HttpServlet {
                     .withServicePath("/meworksitesV2")
                     .getAllViewMatchingIndex()
                     .filter(ViewMatchingIndex.COMPANY_CODE.eq(country))
+                    .filter(ViewMatchingIndex.PROFILO.ne("RespImpresaEsterna_RC"))
+                    .filter(ViewMatchingIndex.PROFILO.ne("TecnicoImpresaEsterna_RC"))
 					.orderBy(ViewMatchingIndex.USER, Order.ASC).select()
 					.execute(DestinationAccessor
 					.getDestination("destinazioneCantieri")

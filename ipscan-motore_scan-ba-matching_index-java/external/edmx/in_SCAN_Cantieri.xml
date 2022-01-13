@@ -147,10 +147,6 @@
                     <End Role="Cantiere" EntitySet="Cantiere"/>
                     <End Role="join_Attivita_Cantiere" EntitySet="join_Attivita_Cantiere"/>
                 </AssociationSet>
-                <AssociationSet Name="Cantiere_Storico_Stati_Cantiere" Association="CatalogServiceCCA.Cantiere_Storico_Stati_Cantiere">
-                    <End Role="Cantiere" EntitySet="Cantiere"/>
-                    <End Role="StoricoStatiCantiere" EntitySet="StoricoStatiCantiere"/>
-                </AssociationSet>
                 <AssociationSet Name="Cantiere_Attivita_CantiereControlli" Association="CatalogServiceCCA.Cantiere_Attivita_CantiereControlli">
                     <End Role="Cantiere" EntitySet="Cantiere"/>
                     <End Role="Attivita_CantiereControlli" EntitySet="Attivita_CantiereControlli"/>
@@ -538,6 +534,7 @@
                 <Key>
                     <PropertyRef Name="language_key"/>
                     <PropertyRef Name="id_AttivitaRilevata"/>
+                    <PropertyRef Name="company_code"/>
                 </Key>
                 <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
                 <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
@@ -545,6 +542,7 @@
                 <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
                 <Property Name="language_key" Type="Edm.String" MaxLength="2" Nullable="false"/>
                 <Property Name="id_AttivitaRilevata" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="company_code" Type="Edm.String" MaxLength="4" Nullable="false"/>
                 <Property Name="desc_AttivitaRilevata" Type="Edm.String" MaxLength="200"/>
             </EntityType>
             <EntityType Name="Attivita_Cantiere">
@@ -648,7 +646,7 @@
                 <Property Name="tipo" Type="Edm.String" MaxLength="1"/>
                 <Property Name="contratto" Type="Edm.String" MaxLength="50"/>
                 <Property Name="stato" Type="Edm.String" MaxLength="2"/>
-                <Property Name="matricola_preposto" Type="Edm.String" MaxLength="8"/>
+                <Property Name="matricola_preposto" Type="Edm.String" MaxLength="15"/>
                 <Property Name="cognome_preposto" Type="Edm.String" MaxLength="30"/>
                 <Property Name="nome_preposto" Type="Edm.String" MaxLength="30"/>
                 <Property Name="comune" Type="Edm.String" MaxLength="50"/>
@@ -718,7 +716,6 @@
                 <Property Name="prepLavori_surname" Type="Edm.String" MaxLength="50"/>
                 <Property Name="idConsegnaImpianto" Type="Edm.String" MaxLength="50"/>
                 <NavigationProperty Name="join_Attivita_Cantiere" Relationship="CatalogServiceCCA.Cantiere_join_Attivita_Cantiere" FromRole="Cantiere" ToRole="join_Attivita_Cantiere"/>
-                <NavigationProperty Name="Storico_Stati_Cantiere" Relationship="CatalogServiceCCA.Cantiere_Storico_Stati_Cantiere" FromRole="Cantiere" ToRole="StoricoStatiCantiere"/>
                 <NavigationProperty Name="Attivita_CantiereControlli" Relationship="CatalogServiceCCA.Cantiere_Attivita_CantiereControlli" FromRole="Cantiere" ToRole="Attivita_CantiereControlli"/>
                 <NavigationProperty Name="Attivita_Cantiere" Relationship="CatalogServiceCCA.Cantiere_Attivita_Cantiere" FromRole="Cantiere" ToRole="Attivita_Cantiere"/>
                 <NavigationProperty Name="Persone" Relationship="CatalogServiceCCA.Cantiere_Persone" FromRole="Cantiere" ToRole="Persone"/>
@@ -880,14 +877,17 @@
             </EntityType>
             <EntityType Name="Macro_Attivita">
                 <Key>
+                    <PropertyRef Name="language_key"/>
                     <PropertyRef Name="id_MacroAttivita"/>
+                    <PropertyRef Name="company_code"/>
                 </Key>
                 <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
                 <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
                 <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
                 <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
-                <Property Name="language_key" Type="Edm.String" MaxLength="2"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="2" Nullable="false"/>
                 <Property Name="id_MacroAttivita" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="company_code" Type="Edm.String" MaxLength="4" Nullable="false"/>
                 <Property Name="desc_MacroAttivita" Type="Edm.String" MaxLength="100"/>
             </EntityType>
             <EntityType Name="Mezzi">
@@ -1226,7 +1226,7 @@
                 <Property Name="idcantiere" Type="Edm.String" MaxLength="40"/>
                 <Property Name="idAttivita" Type="Edm.String" MaxLength="40"/>
                 <Property Name="datachiusura" Type="Edm.String" MaxLength="8"/>
-                <Property Name="idPreposto" Type="Edm.String" MaxLength="8"/>
+                <Property Name="idPreposto" Type="Edm.String" MaxLength="15"/>
                 <Property Name="uorTvi" Type="Edm.String" MaxLength="10"/>
                 <Property Name="zonaEsr" Type="Edm.String" MaxLength="3"/>
                 <Property Name="nulladadichiarare" Type="Edm.String" MaxLength="1"/>
@@ -1248,7 +1248,7 @@
                 <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
                 <Property Name="company_code" Type="Edm.String" MaxLength="4" Nullable="false"/>
                 <Property Name="idPeriodo" Type="Edm.String" MaxLength="36" Nullable="false"/>
-                <Property Name="user" Type="Edm.String" MaxLength="8"/>
+                <Property Name="user" Type="Edm.String" MaxLength="15"/>
                 <Property Name="inizioValidita" Type="Edm.String" MaxLength="8"/>
                 <Property Name="fineValidita" Type="Edm.String" MaxLength="8"/>
                 <Property Name="deleted" Type="Edm.String" MaxLength="1"/>
@@ -1586,14 +1586,14 @@
                 <Property Name="lato_lineaMT" Type="Edm.String" MaxLength="50"/>
                 <Property Name="lato_nodo" Type="Edm.String" MaxLength="2"/>
                 <Property Name="lato_descrizione" Type="Edm.String" MaxLength="50"/>
-                <Property Name="elementId1" Type="Edm.String" MaxLength="30"/>
-                <Property Name="elementType1" Type="Edm.String" MaxLength="30"/>
-                <Property Name="elementId2" Type="Edm.String" MaxLength="30"/>
-                <Property Name="elementType2" Type="Edm.String" MaxLength="30"/>
-                <Property Name="elementId3" Type="Edm.String" MaxLength="30"/>
-                <Property Name="elementType3" Type="Edm.String" MaxLength="30"/>
-                <Property Name="elementId4" Type="Edm.String" MaxLength="30"/>
-                <Property Name="elementType4" Type="Edm.String" MaxLength="30"/>
+                <Property Name="elementId1" Type="Edm.String" MaxLength="100"/>
+                <Property Name="elementType1" Type="Edm.String" MaxLength="100"/>
+                <Property Name="elementId2" Type="Edm.String" MaxLength="100"/>
+                <Property Name="elementType2" Type="Edm.String" MaxLength="100"/>
+                <Property Name="elementId3" Type="Edm.String" MaxLength="100"/>
+                <Property Name="elementType3" Type="Edm.String" MaxLength="100"/>
+                <Property Name="elementId4" Type="Edm.String" MaxLength="100"/>
+                <Property Name="elementType4" Type="Edm.String" MaxLength="100"/>
                 <Property Name="note" Type="Edm.String" MaxLength="200"/>
                 <Property Name="motivoSezionamento" Type="Edm.String" MaxLength="2"/>
                 <Property Name="assicurazioneRichiusura" Type="Edm.String" MaxLength="2"/>
@@ -1730,7 +1730,6 @@
                 <Property Name="flag_PJC" Type="Edm.String" MaxLength="1"/>
                 <Property Name="flag_5RO" Type="Edm.String" MaxLength="1"/>
                 <Property Name="flagPJE" Type="Edm.String" MaxLength="1"/>
-                <Property Name="flag_cambio_stato_a2a" Type="Edm.String" MaxLength="1"/>
             </EntityType>
             <EntityType Name="ViewIndiceRischio">
                 <Key>
@@ -1910,7 +1909,7 @@
                 <Key>
                     <PropertyRef Name="matricola_preposto"/>
                 </Key>
-                <Property Name="matricola_preposto" Type="Edm.String" MaxLength="8" Nullable="false"/>
+                <Property Name="matricola_preposto" Type="Edm.String" MaxLength="15" Nullable="false"/>
                 <Property Name="tipo" Type="Edm.String" MaxLength="1"/>
                 <Property Name="company_code" Type="Edm.String" MaxLength="4"/>
             </EntityType>
@@ -1942,7 +1941,7 @@
                 <Property Name="impresa_esecutrice_lavori" Type="Edm.String" MaxLength="50"/>
                 <Property Name="lcl" Type="Edm.String" MaxLength="20"/>
                 <Property Name="SedeTecnica" Type="Edm.String" MaxLength="30"/>
-                <Property Name="matricola_preposto" Type="Edm.String" MaxLength="8"/>
+                <Property Name="matricola_preposto" Type="Edm.String" MaxLength="15"/>
                 <Property Name="nome_preposto" Type="Edm.String" MaxLength="30"/>
                 <Property Name="cognome_preposto" Type="Edm.String" MaxLength="30"/>
                 <Property Name="company_code" Type="Edm.String" MaxLength="4"/>
@@ -2032,6 +2031,7 @@
                 <Property Name="user" Type="Edm.String" MaxLength="12" Nullable="false"/>
                 <Property Name="UO_Controllore" Type="Edm.String" MaxLength="10" Nullable="false"/>
                 <Property Name="company_code" Type="Edm.String" MaxLength="4"/>
+                <Property Name="profilo" Type="Edm.String" MaxLength="50"/>
                 <Property Name="NCIEnel" Type="Edm.String" MaxLength="10" Nullable="false"/>
                 <Property Name="NCIContractor" Type="Edm.String" MaxLength="10" Nullable="false"/>
                 <Property Name="UO_Ambito" Type="Edm.String" MaxLength="10" Nullable="false"/>
@@ -2177,7 +2177,6 @@
                 <Property Name="stato_cantiere" Type="Edm.String" MaxLength="2"/>
                 <Property Name="geolocalizzazione" Type="Edm.String" MaxLength="50"/>
                 <Property Name="nota" Type="Edm.String" MaxLength="200"/>
-                <Property Name="flag_cambio_stato_a2a" Type="Edm.String" MaxLength="1"/>
                 <Property Name="flagSWP" Type="Edm.String" MaxLength="1"/>
                 <Property Name="company_code" Type="Edm.String" MaxLength="4"/>
             </EntityType>
@@ -2208,14 +2207,6 @@
             <Association Name="AttivitaRilevata_Macro_Attivita">
                 <End Role="AttivitaRilevata" Type="CatalogServiceCCA.AttivitaRilevata" Multiplicity="*"/>
                 <End Role="Macro_Attivita" Type="CatalogServiceCCA.Macro_Attivita" Multiplicity="0..1"/>
-                <ReferentialConstraint>
-                    <Principal Role="Macro_Attivita">
-                        <PropertyRef Name="id_MacroAttivita"/>
-                    </Principal>
-                    <Dependent Role="AttivitaRilevata">
-                        <PropertyRef Name="id_MacroAttivita"/>
-                    </Dependent>
-                </ReferentialConstraint>
             </Association>
             <Association Name="AttivitaRilevata_AttivitaRilevataDescr">
                 <End Role="AttivitaRilevata" Type="CatalogServiceCCA.AttivitaRilevata" Multiplicity="*"/>
@@ -2232,10 +2223,6 @@
             <Association Name="Cantiere_join_Attivita_Cantiere">
                 <End Role="Cantiere" Type="CatalogServiceCCA.Cantiere" Multiplicity="*"/>
                 <End Role="join_Attivita_Cantiere" Type="CatalogServiceCCA.join_Attivita_Cantiere" Multiplicity="*"/>
-            </Association>
-            <Association Name="Cantiere_Storico_Stati_Cantiere">
-                <End Role="Cantiere" Type="CatalogServiceCCA.Cantiere" Multiplicity="*"/>
-                <End Role="StoricoStatiCantiere" Type="CatalogServiceCCA.StoricoStatiCantiere" Multiplicity="*"/>
             </Association>
             <Association Name="Cantiere_Attivita_CantiereControlli">
                 <End Role="Cantiere" Type="CatalogServiceCCA.Cantiere" Multiplicity="*"/>

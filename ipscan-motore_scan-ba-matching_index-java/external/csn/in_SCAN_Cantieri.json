@@ -626,21 +626,7 @@
         },
         "Macro_Attivita": {
           "type": "cds.Association",
-          "target": "in_SCAN_Cantieri.Macro_Attivita",
-          "on": [
-            {
-              "ref": [
-                "Macro_Attivita",
-                "id_MacroAttivita"
-              ]
-            },
-            "=",
-            {
-              "ref": [
-                "id_MacroAttivita"
-              ]
-            }
-          ]
+          "target": "in_SCAN_Cantieri.Macro_Attivita"
         },
         "AttivitaRilevataDescr": {
           "type": "cds.Association",
@@ -664,6 +650,11 @@
           "key": true,
           "type": "cds.String",
           "length": 20
+        },
+        "company_code": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
         },
         "createdAt": {
           "type": "cds.Timestamp"
@@ -1006,7 +997,7 @@
         },
         "matricola_preposto": {
           "type": "cds.String",
-          "length": 8
+          "length": 15
         },
         "cognome_preposto": {
           "type": "cds.String",
@@ -1278,13 +1269,6 @@
         "join_Attivita_Cantiere": {
           "type": "cds.Association",
           "target": "in_SCAN_Cantieri.join_Attivita_Cantiere",
-          "cardinality": {
-            "max": "*"
-          }
-        },
-        "Storico_Stati_Cantiere": {
-          "type": "cds.Association",
-          "target": "in_SCAN_Cantieri.StoricoStatiCantiere",
           "cardinality": {
             "max": "*"
           }
@@ -1828,10 +1812,20 @@
       "kind": "entity",
       "@cds.persistence.skip": true,
       "elements": {
+        "language_key": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2
+        },
         "id_MacroAttivita": {
           "key": true,
           "type": "cds.String",
           "length": 20
+        },
+        "company_code": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
         },
         "createdAt": {
           "type": "cds.Timestamp"
@@ -1846,10 +1840,6 @@
         "modifiedBy": {
           "type": "cds.String",
           "length": 255
-        },
-        "language_key": {
-          "type": "cds.String",
-          "length": 2
         },
         "desc_MacroAttivita": {
           "type": "cds.String",
@@ -2886,7 +2876,7 @@
         },
         "idPreposto": {
           "type": "cds.String",
-          "length": 8
+          "length": 15
         },
         "uorTvi": {
           "type": "cds.String",
@@ -2962,7 +2952,7 @@
         },
         "user": {
           "type": "cds.String",
-          "length": 8
+          "length": 15
         },
         "inizioValidita": {
           "type": "cds.String",
@@ -4152,35 +4142,35 @@
         },
         "elementId1": {
           "type": "cds.String",
-          "length": 30
+          "length": 100
         },
         "elementType1": {
           "type": "cds.String",
-          "length": 30
+          "length": 100
         },
         "elementId2": {
           "type": "cds.String",
-          "length": 30
+          "length": 100
         },
         "elementType2": {
           "type": "cds.String",
-          "length": 30
+          "length": 100
         },
         "elementId3": {
           "type": "cds.String",
-          "length": 30
+          "length": 100
         },
         "elementType3": {
           "type": "cds.String",
-          "length": 30
+          "length": 100
         },
         "elementId4": {
           "type": "cds.String",
-          "length": 30
+          "length": 100
         },
         "elementType4": {
           "type": "cds.String",
-          "length": 30
+          "length": 100
         },
         "note": {
           "type": "cds.String",
@@ -4568,10 +4558,6 @@
           "length": 1
         },
         "flagPJE": {
-          "type": "cds.String",
-          "length": 1
-        },
-        "flag_cambio_stato_a2a": {
           "type": "cds.String",
           "length": 1
         }
@@ -5075,7 +5061,7 @@
         "matricola_preposto": {
           "key": true,
           "type": "cds.String",
-          "length": 8
+          "length": 15
         },
         "tipo": {
           "type": "cds.String",
@@ -5164,7 +5150,7 @@
         },
         "matricola_preposto": {
           "type": "cds.String",
-          "length": 8
+          "length": 15
         },
         "nome_preposto": {
           "type": "cds.String",
@@ -5435,6 +5421,10 @@
         "company_code": {
           "type": "cds.String",
           "length": 4
+        },
+        "profilo": {
+          "type": "cds.String",
+          "length": 50
         }
       }
     },
@@ -5860,10 +5850,6 @@
         "nota": {
           "type": "cds.String",
           "length": 200
-        },
-        "flag_cambio_stato_a2a": {
-          "type": "cds.String",
-          "length": 1
         },
         "flagSWP": {
           "type": "cds.String",
