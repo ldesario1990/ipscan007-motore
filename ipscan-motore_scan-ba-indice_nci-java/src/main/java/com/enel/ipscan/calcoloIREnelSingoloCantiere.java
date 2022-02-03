@@ -443,7 +443,8 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 								// START MOD INSSC006-7 ANTONIO MANCUSO
 								String sImpianto= attivitaCantiere.getCodice_impianto();
 								if(sImpianto != "" && !sImpianto.equals("")) {
-									String serviceURLsiteID = "/IRI/" + sImpianto;
+									//String serviceURLsiteID = "/IRI/" + sImpianto;
+                                    String serviceURLsiteID = "/" + sImpianto; //MOD. FG -001-INSSC006-11
 								
                             	// String sSedeTecnica = attivitaCantiere.getSedeTecnica();
                                 // String serviceURLsiteID = "/" + sSedeTecnica;

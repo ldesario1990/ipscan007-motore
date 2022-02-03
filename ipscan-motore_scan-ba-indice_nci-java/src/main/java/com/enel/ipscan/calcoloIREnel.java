@@ -436,7 +436,8 @@ public class calcoloIREnel extends HttpServlet {
 							   String sImpianto= attivitaCantiere.getCodice_impianto();
 							   
 							   if(sImpianto != "" && !sImpianto.equals("")) {
-                               String serviceURLsiteID = "/IRI/" + sImpianto;
+                              // String serviceURLsiteID = "/IRI/" + sImpianto; //MOD. FG -001-INSSC006-11
+                               String serviceURLsiteID = "/" + sImpianto;
                                
                                 HttpGet getSiteID = new HttpGet(serviceURLsiteID);
                                 HttpResponse responseSiteID = oHttpClientSiteID.execute(getSiteID);

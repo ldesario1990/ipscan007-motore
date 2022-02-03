@@ -425,7 +425,8 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
 								
 								String sImpianto= attivitaCantiere.getCodice_impianto();
 								if(sImpianto != "" && !sImpianto.equals("")) {
-									String serviceURLsiteID = "/IRI/" + sImpianto;
+									//String serviceURLsiteID = "/IRI/" + sImpianto; //MOD. FG -001-INSSC006-11
+                                    String serviceURLsiteID = "/" + sImpianto;
 									//String sSedeTecnica = attivitaCantiere.getSedeTecnica();
                                 //String serviceURLsiteID = "/" + sSedeTecnica;
 
