@@ -136,7 +136,8 @@ public class calcoloMatchingIndexJob extends HttpServlet {
                     .withServicePath("/meworksitesV2")
                     .getAllViewMatchingIndex()
                     .filter(ViewMatchingIndex.COMPANY_CODE.eq(country))
-                    .filter(ViewMatchingIndex.PROFILO.ne("IPSCAN_RespImpresaEsterna_RC"))
+                    .filter(ViewMatchingIndex.PROFILO.ne("IPSCAN_RespImpresaControlExt_RC"))
+                    .filter(ViewMatchingIndex.PROFILO.ne("IPSCAN_RespImpresaEsecExt_RC"))
                     .filter(ViewMatchingIndex.PROFILO.ne("IPSCAN_TecnicoImpresaEsterna_RC"))
 					.orderBy(ViewMatchingIndex.USER, Order.ASC).select()
 					.execute(DestinationAccessor
