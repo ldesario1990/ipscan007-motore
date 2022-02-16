@@ -285,7 +285,8 @@ public class chiusuraControlli extends HttpServlet {
             final List<Controllo> listaControlli = servizioControlli
                 .withServicePath("/mesafcontrolsV2")
                 .getAllControllo().select()
-                .filter(Controllo.STATO_CONTROLLO.eq("CP").or( Controllo.STATO_CONTROLLO.eq("AC") ).or( Controllo.STATO_CONTROLLO.eq("IC") ))
+               // .filter(Controllo.STATO_CONTROLLO.eq("CP").or( Controllo.STATO_CONTROLLO.eq("AC") ).or( Controllo.STATO_CONTROLLO.eq("IC") )) //DEL. LPDS bugfix/INSSC006-12-inc000082258549-job-controlli-in-stato-non-effettuato
+               .filter(Controllo.STATO_CONTROLLO.eq("CP"))//INS. LPDS bugfix/INSSC006-12-inc000082258549-job-controlli-in-stato-non-effettuato
                 .filter(Controllo.COMPANY_CODE.eq(country))
                 .filter(Controllo.QCAN.ne("X"))
 				.execute(DestinationAccessor
@@ -371,9 +372,9 @@ public class chiusuraControlli extends HttpServlet {
 						// Sottraggo un controllo proposto
 						if ( sStatoControlloOriginale.equals("CP") ) { listaCantieri.get(0).setNumControlliProposti( listaCantieri.get(0).getNumControlliProposti() - 1 ); }
 						// Sottraggo un controllo accettato
-						else if ( sStatoControlloOriginale.equals("AC") ) { listaCantieri.get(0).setNumControlliAccettati( listaCantieri.get(0).getNumControlliAccettati() - 1 ); }
+					//	else if ( sStatoControlloOriginale.equals("AC") ) { listaCantieri.get(0).setNumControlliAccettati( listaCantieri.get(0).getNumControlliAccettati() - 1 ); }  //DEL. LPDS bugfix/INSSC006-12-inc000082258549-job-controlli-in-stato-non-effettuato
 						// Sottraggo un controllo in corso
-						else if ( sStatoControlloOriginale.equals("IC") ) { listaCantieri.get(0).setNumControlliInCorso( listaCantieri.get(0).getNumControlliInCorso() - 1 ); }
+					//	else if ( sStatoControlloOriginale.equals("IC") ) { listaCantieri.get(0).setNumControlliInCorso( listaCantieri.get(0).getNumControlliInCorso() - 1 ); } //DEL. LPDS bugfix/INSSC006-12-inc000082258549-job-controlli-in-stato-non-effettuato
 						
 						// Modifico il cantiere a DB
 						try {
