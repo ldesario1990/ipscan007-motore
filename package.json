@@ -26,6 +26,14 @@
           "db",
           "srv"
         ]
+      },
+      "in_SCAN_Controlli": {
+        "kind": "odata-v2",
+        "model": "ipscan-motore_scan-ba-matching_index-java/external/csn/in_SCAN_Controlli"
+      },
+      "in_SCAN_Cantieri": {
+        "kind": "odata",
+        "model": "ipscan-motore_scan-ba-matching_index-java/external/csn/in_SCAN_Cantieri"
       }
     },
     "odata": {

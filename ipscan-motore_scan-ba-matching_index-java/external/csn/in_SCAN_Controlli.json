@@ -262,6 +262,10 @@
           "type": "cds.String",
           "length": 1
         },
+        "controllo_impresa": {
+          "type": "cds.String",
+          "length": 20
+        },
         "joinTestTempl": {
           "@cds.ambiguous": "missing on condition?",
           "type": "cds.Association",
@@ -544,6 +548,10 @@
         "QCAN": {
           "type": "cds.String",
           "length": 1
+        },
+        "controllo_impresa": {
+          "type": "cds.String",
+          "length": 20
         },
         "joinTestTempl": {
           "@cds.ambiguous": "missing on condition?",

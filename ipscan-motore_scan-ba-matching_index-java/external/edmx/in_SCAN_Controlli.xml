@@ -191,6 +191,7 @@
                 <Property Name="inspectionImages" Type="Edm.String" MaxLength="1000"/>
                 <Property Name="lcl" Type="Edm.String" MaxLength="20"/>
                 <Property Name="QCAN" Type="Edm.String" MaxLength="1"/>
+                <Property Name="controllo_impresa" Type="Edm.String" MaxLength="20"/>
                 <NavigationProperty Name="joinTestTempl" Relationship="CatalogServiceCCO.Controllo_joinTestTempl" FromRole="Controllo" ToRole="joinTestTempl"/>
                 <NavigationProperty Name="Testata_Template" Relationship="CatalogServiceCCO.Controllo_Testata_Template" FromRole="Controllo" ToRole="Testata_Template"/>
                 <NavigationProperty Name="Testata_TemplateAmbiente" Relationship="CatalogServiceCCO.Controllo_Testata_TemplateAmbiente" FromRole="Controllo" ToRole="Testata_TemplateAmbiente"/>
@@ -262,6 +263,7 @@
                 <Property Name="inspectionImages" Type="Edm.String" MaxLength="1000"/>
                 <Property Name="lcl" Type="Edm.String" MaxLength="20"/>
                 <Property Name="QCAN" Type="Edm.String" MaxLength="1"/>
+                <Property Name="controllo_impresa" Type="Edm.String" MaxLength="20"/>
                 <NavigationProperty Name="joinTestTempl" Relationship="CatalogServiceCCO.ControlloDaPianificazione_joinTestTempl" FromRole="ControlloDaPianificazione" ToRole="joinTestTempl"/>
                 <NavigationProperty Name="Testata_Template" Relationship="CatalogServiceCCO.ControlloDaPianificazione_Testata_Template" FromRole="ControlloDaPianificazione" ToRole="Testata_Template"/>
                 <NavigationProperty Name="Testata_TemplateAmbiente" Relationship="CatalogServiceCCO.ControlloDaPianificazione_Testata_TemplateAmbiente" FromRole="ControlloDaPianificazione" ToRole="Testata_TemplateAmbiente"/>

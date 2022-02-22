@@ -491,6 +491,9 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 				.filter( Controllori.PROFILO.ne("IPSCAN_VisualizzatoreCentrale_RC") )
 				.filter( Controllori.PROFILO.ne("IPSCAN_UtenteCentrale_RC") )
 				.filter( Controllori.PROFILO.ne("IPSCAN_VisualizzatoreAreaRegionale_RC") )
+                .filter( Controllori.PROFILO.ne("IPSCAN_RespImpresaControlExt_RC") )
+                .filter( Controllori.PROFILO.ne("IPSCAN_RespImpresaEsecExt_RC") )
+                .filter( Controllori.PROFILO.ne("IPSCAN_TecnicoImpresaEsterna_RC") )
 				.execute(DestinationAccessor
 					.getDestination("destinazioneCantieri")
 					.asHttp()
