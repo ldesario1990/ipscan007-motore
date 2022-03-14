@@ -300,6 +300,10 @@ public class calcoloSafetyIndex extends HttpServlet {
 							iSevero++;
 							isSeveroSignificante = true;
 							break;
+                            case "HPO":
+							iSevero++;
+							isSeveroSignificante = true;
+							break;
 							case "PLCF":
 							iSevero++;
 							isSeveroSignificante = true;
