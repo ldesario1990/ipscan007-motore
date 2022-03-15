@@ -295,7 +295,31 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 								iOrdinari++;
 								isOrdinario = true;
 								break;
-								
+                    //Start Ins. LPDS bugfix/1.0.13-INSSC006-13-inc000082515445-aida-e-scan-infortuni
+                            // SEVERI --> HPO + PLCF
+							case "LCA":
+							iSevero++;
+							isSeveroSignificante = true;
+							break;
+                            case "HPO":
+							iSevero++;
+							isSeveroSignificante = true;
+							break;
+							case "PLCF":
+							iSevero++;
+							isSeveroSignificante = true;
+							break;
+                            // SIGNIFICANT --> 'RI'							   
+                            case "RI":
+                            iSignificativo++;
+                            isSeveroSignificante = true;
+                            break;
+	                        // ORDINARI --> 'MI'
+                            case "MI":
+                            iOrdinari++;
+                            isOrdinario = true;
+                            break;
+                    //End Ins. LPDS bugfix/1.0.13-INSSC006-13-inc000082515445-aida-e-scan-infortuni
 						}
 					  }
 					});
