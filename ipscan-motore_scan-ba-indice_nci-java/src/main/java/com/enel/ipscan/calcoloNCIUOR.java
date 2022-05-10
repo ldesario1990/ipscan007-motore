@@ -350,7 +350,8 @@ public class calcoloNCIUOR extends HttpServlet {
                             nuovoNonConformitaUnitaOperativa.setIndiceNCI(String.valueOf(nciMR));
                         }
                     } else if (aRischiSpeicfici.get(rischioSpecificoIndex).equals("TOTAL")) {
-                        if (String.valueOf(nciMR).length() > 10) {
+                      //  if (String.valueOf(nciMR).length() > 10) {
+                          if (String.valueOf(nciUOR).length() > 10) {
                             nuovoNonConformitaUnitaOperativa.setIndiceNCI(String.valueOf(nciUOR).substring(0, 10));
                         } else {
                             nuovoNonConformitaUnitaOperativa.setIndiceNCI(String.valueOf(nciUOR));
@@ -381,6 +382,7 @@ public class calcoloNCIUOR extends HttpServlet {
                       
                             sJobOutput += "Modifica riuscita \n";
                         } catch (ODataException ODataException) {
+                            sJobOutput +=  "Modifica fallita - Error message: {}" + ODataException.getMessage() + "\n";
                             // ---
                         }
                     }
@@ -424,6 +426,7 @@ public class calcoloNCIUOR extends HttpServlet {
 
         } catch (Exception e) {
             // ---
+            sJobOutput +=  "Job Failed - Error message: {}" + e.getMessage() + "\n";
         }
 
     }
