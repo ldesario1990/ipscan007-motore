@@ -37,10 +37,11 @@ import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 // MICROSERVIZIO DI AIDA
 import vdm.namespaces.inipdaidaaccidents.HS_ACCIDENT;
 // MICROSERVIZIO CONTROLLI
-import vdm.namespaces.inscancontrolli.ListaUnitaOperative;
+// import vdm.namespaces.inscancontrolli.ListaUnitaOperative;
 // MICROSERVIZIO COEFFICIENTI CORRETTIVI
 import vdm.namespaces.inscanindicerischio.Coefficienti;
 import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI;
+import vdm.namespaces.inscanmessage.UO_SCP;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa;
 // MICROSERVIZIO MOTORE DI CALCOLO
 import vdm.namespaces.inscanmotorecalcolo.SafetyIndexEnel;
@@ -48,6 +49,7 @@ import vdm.services.DefaultInIPDAIDAAccidentsService;
 import vdm.services.DefaultInSCANControlliService;
 import vdm.services.DefaultInSCANIndiceRischioService;
 import vdm.services.DefaultInSCANInfortuniService;
+import vdm.services.DefaultInSCANMessageService;
 import vdm.services.DefaultInSCANMotoreCalcoloService;
 
 @WebServlet("/calcoloSafetyIndexEnel")
@@ -122,6 +124,7 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 		DefaultInSCANInfortuniService		servizioInfortuni				= new DefaultInSCANInfortuniService();
 		DefaultInSCANMotoreCalcoloService	servizioMotoreCalcolo 			= new DefaultInSCANMotoreCalcoloService();
 		DefaultInIPDAIDAAccidentsService servizioAida               = new DefaultInIPDAIDAAccidentsService();
+        DefaultInSCANMessageService         servizioMessage                 = new DefaultInSCANMessageService();
 
 		try {
 
@@ -201,16 +204,24 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 	// RECUPERO LE UNITA' OPERATIVE
 	
 			sJobOutput += "RECUPERO LE UNITA' OPERATIVE \n";
-            final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli
+            /*final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli
             .withServicePath("/mesafcontrolsV2")
             .getAllListaUnitaOperative()
             .filter(ListaUnitaOperative.COMPANY_CODE.eq(country)).select().execute(DestinationAccessor
 					.getDestination("destinazioneControlli")
 					.asHttp()
-                    .decorate(DefaultErpHttpDestination::new));
+                    .decorate(DefaultErpHttpDestination::new));*/
             //.getAllListaUnitaOperative().select().execute(destinazioneControlli);
 			// final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli.getAllListaUnitaOperative().select().execute(new ErpConfigContext("destinazioneControlli"));
-			
+			final List<UO_SCP> listaUnitaOperative = servizioMessage
+            .withServicePath("/")
+            .getAllUO_SCP()
+            .select(UO_SCP.DTEZUO).execute(DestinationAccessor
+					.getDestination("destinazioneMessageService")
+					.asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+            
+            
 			for (i = 0; i < listaUnitaOperative.size(); i++  ) {
 
 				try {
@@ -226,7 +237,7 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 					isFatale				= false;
 					isSeveroSignificante	= false;
 					isOrdinario 			= false;
-					
+
 					/*final List<Storico_Infortuni> listaInfortuniAll = servizioInfortuni.getAllStorico_Infortuni()
 						.filter(Storico_Infortuni.CODICEUA.eq(listaUnitaOperative.get(i).getUnita_operativa()))
 						.select().execute(new ErpConfigContext("destinazioneCantieri")); 
@@ -241,7 +252,8 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
                     final List<HS_ACCIDENT> listaInfortuniAll = servizioAida
                         .withServicePath("/meaccidentsV2/v2/odata/v4/CatalogAccidents/")
                         .getAllHS_ACCIDENT()
-						.filter(HS_ACCIDENT.ORG_UNIT_CODE2.eq(listaUnitaOperative.get(i).getUnita_operativa()))
+						//.filter(HS_ACCIDENT.ORG_UNIT_CODE2.eq(listaUnitaOperative.get(i).getUnita_operativa()))
+                        .filter(HS_ACCIDENT.ORG_UNIT_CODE2.eq(listaUnitaOperative.get(i).getDTEZUO()))
 						.select().execute(destinazioneAida);
                         //        .filter(HS_ACCIDENT.GROUP_P.eq(country))
 						// .select().execute(new ErpConfigContext("destinazioneAida"));
@@ -263,10 +275,11 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 					  }
 					}
 					
-					sJobOutput += "UO: " + listaUnitaOperative.get(i).getUnita_operativa() + "\n";
-						
+					//sJobOutput += "UO: " + listaUnitaOperative.get(i).getUnita_operativa() + "\n";
+                    sJobOutput += "UO: " + listaUnitaOperative.get(i).getDTEZUO() + "\n";
+                    
 					iNumeroInfortuniUO = listaInfortuni.size();
-					
+					sJobOutput += "NumeroInfortuniUO: " + iNumeroInfortuniUO + "\n";
 					listaInfortuni.forEach( infortunio -> {
 						
 					  if(infortunio.getAccidentSeverity() != null){
@@ -325,7 +338,8 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 					});
 					
 					SafetyIndexEnel nuovoSafetyIndex = new SafetyIndexEnel();
-					nuovoSafetyIndex.setUnitaOperativa(listaUnitaOperative.get(i).getUnita_operativa());
+					//nuovoSafetyIndex.setUnitaOperativa(listaUnitaOperative.get(i).getUnita_operativa());
+                    nuovoSafetyIndex.setUnitaOperativa(listaUnitaOperative.get(i).getDTEZUO());
 					nuovoSafetyIndex.setFatali(iFatale);
 					nuovoSafetyIndex.setSeveri(iSevero);
 					nuovoSafetyIndex.setSignificanti(iSignificativo);
@@ -349,7 +363,8 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
                     final List<NonConformitaUnitaOperativa> listaNCI = servizioMotoreCalcolo
                         .withServicePath("/mewskpiriskV2")
                         .getAllNonConformitaUnitaOperativa()
-						.filter(NonConformitaUnitaOperativa.UNITA_OPERATIVA.eq(listaUnitaOperative.get(i).getUnita_operativa()))
+						//.filter(NonConformitaUnitaOperativa.UNITA_OPERATIVA.eq(listaUnitaOperative.get(i).getUnita_operativa()))
+                        .filter(NonConformitaUnitaOperativa.UNITA_OPERATIVA.eq(listaUnitaOperative.get(i).getDTEZUO()))
                         .filter(NonConformitaUnitaOperativa.RISCHIO_SPECIFICO.eq("TOTAL"))
                         .filter(NonConformitaUnitaOperativa.COMPANY_CODE.eq(country))
 						.select().execute(DestinationAccessor

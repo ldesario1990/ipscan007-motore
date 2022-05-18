@@ -1,0 +1,1216 @@
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:sap="http://www.sap.com/Protocols/SAPData" xmlns:ux="http://www.sap.com/Protocols/OData4SAP/UX" xmlns:gp="http://www.sap.com/Protocols/SAPData/GenericPlayer" Version="1.0">
+  <edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+    <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+  </edmx:Reference>
+  <edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+    <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+  </edmx:Reference>
+  <edmx:DataServices xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" m:DataServiceVersion="2.0">
+    <Schema xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="Message_Service">
+      <EntityType Name="Attivita">
+        <Key>
+          <PropertyRef Name="NUMERO_DPG"/>
+          <PropertyRef Name="LCL_ITEM"/>
+          <PropertyRef Name="NUM_DOC_SAP_ORIGINE"/>
+          <PropertyRef Name="ATTIVITA"/>
+        </Key>
+        <Property Name="NUMERO_DPG" Type="Edm.String" Nullable="false" MaxLength="50"/>
+        <Property Name="LCL_ITEM" Type="Edm.String" Nullable="false" MaxLength="10"/>
+        <Property Name="NUM_DOC_SAP_ORIGINE" Type="Edm.String" Nullable="false" MaxLength="25"/>
+        <Property Name="ATTIVITA" Type="Edm.String" Nullable="false" MaxLength="10"/>
+        <Property Name="CFT_UBICAZIONE" Type="Edm.String" MaxLength="10"/>
+        <Property Name="GRUPPO_MERCI" Type="Edm.String" MaxLength="10"/>
+        <Property Name="LINKTOTESTATA_NUMERO_DPG" Type="Edm.String" MaxLength="50"/>
+        <NavigationProperty Name="LINKTOTESTATA" Relationship="Message_Service.Attivita_LINKTOTESTATA" FromRole="Attivita" ToRole="DPG_Testata"/>
+      </EntityType>
+      <EntityType Name="Attivita_OP">
+        <Key>
+          <PropertyRef Name="NUMERO_DPG"/>
+          <PropertyRef Name="LCL_ITEM"/>
+          <PropertyRef Name="NUM_DOC_SAP_ORIGINE"/>
+          <PropertyRef Name="ATTIVITA"/>
+        </Key>
+        <Property Name="NUMERO_DPG" Type="Edm.String" Nullable="false" MaxLength="50"/>
+        <Property Name="LCL_ITEM" Type="Edm.String" Nullable="false" MaxLength="10"/>
+        <Property Name="NUM_DOC_SAP_ORIGINE" Type="Edm.String" Nullable="false" MaxLength="25"/>
+        <Property Name="ATTIVITA" Type="Edm.String" Nullable="false" MaxLength="10"/>
+        <Property Name="CFT_UBICAZIONE" Type="Edm.String" MaxLength="10"/>
+        <Property Name="GRUPPO_MERCI" Type="Edm.String" MaxLength="10"/>
+        <Property Name="LINKTOTESTATA_NUMERO_DPG" Type="Edm.String" MaxLength="50"/>
+        <NavigationProperty Name="LINKTOTESTATA" Relationship="Message_Service.Attivita_OP_LINKTOTESTATA" FromRole="Attivita_OP" ToRole="DPG_Testata_OP"/>
+      </EntityType>
+      <EntityType Name="Attivita_SCRT">
+        <Key>
+          <PropertyRef Name="NUMERO_DPG"/>
+          <PropertyRef Name="LCL_ITEM"/>
+          <PropertyRef Name="TS_CARICAMENTO"/>
+        </Key>
+        <Property Name="NUMERO_DPG" Type="Edm.String" Nullable="false" MaxLength="50"/>
+        <Property Name="LCL_ITEM" Type="Edm.String" Nullable="false" MaxLength="10"/>
+        <Property Name="NUM_DOC_SAP_ORIGINE" Type="Edm.String" MaxLength="25"/>
+        <Property Name="ATTIVITA" Type="Edm.String" MaxLength="10"/>
+        <Property Name="CFT_UBICAZIONE" Type="Edm.String" MaxLength="10"/>
+        <Property Name="GRUPPO_MERCI" Type="Edm.String" MaxLength="10"/>
+        <Property Name="TS_CARICAMENTO" Type="Edm.String" Nullable="false" MaxLength="19"/>
+        <Property Name="LINKTOTESTATA_ID_DPG" Type="Edm.Guid"/>
+        <Property Name="LINKTOTESTATA_TS_CARICAMENTO" Type="Edm.String" MaxLength="19"/>
+        <NavigationProperty Name="LINKTOTESTATA" Relationship="Message_Service.Attivita_SCRT_LINKTOTESTATA" FromRole="Attivita_SCRT" ToRole="DPG_Testata_SCRT"/>
+      </EntityType>
+      <EntityType Name="CFT">
+        <Key>
+          <PropertyRef Name="CFT"/>
+          <PropertyRef Name="BLUE_TEAM"/>
+          <PropertyRef Name="UNITA_TERRITORIALE"/>
+        </Key>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="CFT" Type="Edm.String" Nullable="false" MaxLength="7"/>
+        <Property Name="DESCRIZIONE_CFT" Type="Edm.String" MaxLength="255"/>
+        <Property Name="BLUE_TEAM" Type="Edm.String" Nullable="false" MaxLength="6"/>
+        <Property Name="UNITA_TERRITORIALE" Type="Edm.String" Nullable="false" MaxLength="4"/>
+      </EntityType>
+      <EntityType Name="Common_Data">
+        <Key>
+          <PropertyRef Name="MESSAGE_ID"/>
+        </Key>
+        <Property Name="MESSAGE_ID" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <Property Name="PLANDAY_EXECUTION" Type="Edm.String" MaxLength="255"/>
+        <Property Name="LINKTOPAYLOAD_MESSAGE_ID" Type="Edm.String" MaxLength="255"/>
+        <NavigationProperty Name="LINKTOPAYLOAD" Relationship="Message_Service.Common_Data_LINKTOPAYLOAD" FromRole="Common_Data" ToRole="Payload"/>
+      </EntityType>
+      <EntityType Name="Contratti">
+        <Key>
+          <PropertyRef Name="KONNR"/>
+          <PropertyRef Name="TIME"/>
+        </Key>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="KONNR" Type="Edm.String" Nullable="false" MaxLength="10"/>
+        <Property Name="BUKRS" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ACTIVE" Type="Edm.String" MaxLength="1"/>
+        <Property Name="BATXT" Type="Edm.String" MaxLength="100"/>
+        <Property Name="TIME" Type="Edm.String" Nullable="false" MaxLength="30"/>
+      </EntityType>
+      <EntityType Name="DPG_Testata">
+        <Key>
+          <PropertyRef Name="NUMERO_DPG"/>
+        </Key>
+        <Property Name="NUMERO_DPG" Type="Edm.String" Nullable="false" MaxLength="50"/>
+        <Property Name="NUMERO_DPG_PREC" Type="Edm.String" MaxLength="50"/>
+        <Property Name="ID_DPG" Type="Edm.String" MaxLength="40"/>
+        <Property Name="SISTEMA" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SOCIETA" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CONTRATTO" Type="Edm.String" MaxLength="10"/>
+        <Property Name="LCL" Type="Edm.String" MaxLength="10"/>
+        <Property Name="GUASTO" Type="Edm.String" MaxLength="1"/>
+        <Property Name="GRUPPO_ACQUISTI" Type="Edm.String" MaxLength="3"/>
+        <Property Name="INDIRIZZO" Type="Edm.String" MaxLength="200"/>
+        <Property Name="AREA_OPERATIVA" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ZONA" Type="Edm.String" MaxLength="3"/>
+        <Property Name="UNITA_OPERATIVA" Type="Edm.String" MaxLength="10"/>
+        <Property Name="DESCRIZIONE_CANTIERE" Type="Edm.String" MaxLength="200"/>
+        <Property Name="IMPRESA_DICHIARANTE" Type="Edm.String" MaxLength="50"/>
+        <Property Name="IMPRESA_ESECUTRICE" Type="Edm.String" MaxLength="50"/>
+        <Property Name="DATA_PIANIFICATA" Type="Edm.String" MaxLength="10"/>
+        <Property Name="DURATA_CANTIERE" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PREPOSTO" Type="Edm.String" MaxLength="12"/>
+        <NavigationProperty Name="LINKTODIPENDENTI" Relationship="Message_Service.Dipendenti_LINKTOTESTATA" FromRole="DPG_Testata" ToRole="Dipendenti"/>
+        <NavigationProperty Name="LINKTOATTIVITA" Relationship="Message_Service.Attivita_LINKTOTESTATA" FromRole="DPG_Testata" ToRole="Attivita"/>
+        <NavigationProperty Name="LINKTODOCUMENTI" Relationship="Message_Service.Documenti_LINKTOTESTATA" FromRole="DPG_Testata" ToRole="Documenti"/>
+      </EntityType>
+      <EntityType Name="DPG_Testata_OP">
+        <Key>
+          <PropertyRef Name="NUMERO_DPG"/>
+        </Key>
+        <Property Name="NUMERO_DPG" Type="Edm.String" Nullable="false" MaxLength="50"/>
+        <Property Name="NUMERO_DPG_PREC" Type="Edm.String" MaxLength="50"/>
+        <Property Name="ID_DPG" Type="Edm.String" MaxLength="40"/>
+        <Property Name="SISTEMA" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SOCIETA" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CONTRATTO" Type="Edm.String" MaxLength="10"/>
+        <Property Name="LCL" Type="Edm.String" MaxLength="10"/>
+        <Property Name="GUASTO" Type="Edm.String" MaxLength="1"/>
+        <Property Name="GRUPPO_ACQUISTI" Type="Edm.String" MaxLength="3"/>
+        <Property Name="INDIRIZZO" Type="Edm.String" MaxLength="200"/>
+        <Property Name="AREA_OPERATIVA" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ZONA" Type="Edm.String" MaxLength="3"/>
+        <Property Name="UNITA_OPERATIVA" Type="Edm.String" MaxLength="10"/>
+        <Property Name="DESCRIZIONE_CANTIERE" Type="Edm.String" MaxLength="200"/>
+        <Property Name="IMPRESA_DICHIARANTE" Type="Edm.String" MaxLength="50"/>
+        <Property Name="IMPRESA_ESECUTRICE" Type="Edm.String" MaxLength="50"/>
+        <Property Name="DATA_PIANIFICATA" Type="Edm.String" MaxLength="10"/>
+        <Property Name="DURATA_CANTIERE" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PREPOSTO" Type="Edm.String" MaxLength="12"/>
+        <Property Name="COMUNE" Type="Edm.String" MaxLength="50"/>
+        <Property Name="NOTE" Type="Edm.String" MaxLength="200"/>
+        <Property Name="COORDINATE_GPS" Type="Edm.String" MaxLength="50"/>
+        <NavigationProperty Name="LINKTODIPENDENTI" Relationship="Message_Service.Dipendenti_OP_LINKTOTESTATA" FromRole="DPG_Testata_OP" ToRole="Dipendenti_OP"/>
+        <NavigationProperty Name="LINKTOATTIVITA" Relationship="Message_Service.Attivita_OP_LINKTOTESTATA" FromRole="DPG_Testata_OP" ToRole="Attivita_OP"/>
+        <NavigationProperty Name="LINKTODOCUMENTI" Relationship="Message_Service.Documenti_OP_LINKTOTESTATA" FromRole="DPG_Testata_OP" ToRole="Documenti_OP"/>
+      </EntityType>
+      <EntityType Name="DPG_Testata_SCRT">
+        <Key>
+          <PropertyRef Name="ID_DPG"/>
+          <PropertyRef Name="TS_CARICAMENTO"/>
+        </Key>
+        <Property Name="ID_DPG" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="NUMERO_DPG" Type="Edm.String" MaxLength="50"/>
+        <Property Name="NUMERO_DPG_PREC" Type="Edm.String" MaxLength="50"/>
+        <Property Name="SISTEMA" Type="Edm.String" MaxLength="10"/>
+        <Property Name="SOCIETA" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CONTRATTO" Type="Edm.String" MaxLength="10"/>
+        <Property Name="LCL" Type="Edm.String" MaxLength="10"/>
+        <Property Name="GUASTO" Type="Edm.String" MaxLength="1"/>
+        <Property Name="GRUPPO_ACQUISTI" Type="Edm.String" MaxLength="3"/>
+        <Property Name="INDIRIZZO" Type="Edm.String" MaxLength="200"/>
+        <Property Name="AREA_OPERATIVA" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ZONA" Type="Edm.String" MaxLength="3"/>
+        <Property Name="UNITA_OPERATIVA" Type="Edm.String" MaxLength="10"/>
+        <Property Name="DESCRIZIONE_CANTIERE" Type="Edm.String" MaxLength="200"/>
+        <Property Name="IMPRESA_DICHIARANTE" Type="Edm.String" MaxLength="50"/>
+        <Property Name="IMPRESA_ESECUTRICE" Type="Edm.String" MaxLength="50"/>
+        <Property Name="DATA_PIANIFICATA" Type="Edm.String" MaxLength="10"/>
+        <Property Name="DURATA_CANTIERE" Type="Edm.String" MaxLength="1"/>
+        <Property Name="PREPOSTO" Type="Edm.String" MaxLength="12"/>
+        <Property Name="TS_CARICAMENTO" Type="Edm.String" Nullable="false" MaxLength="19"/>
+        <Property Name="CAUSE" Type="Edm.String"/>
+        <NavigationProperty Name="LINKTODIPENDENTI" Relationship="Message_Service.Dipendenti_SCRT_LINKTOTESTATA" FromRole="DPG_Testata_SCRT" ToRole="Dipendenti_SCRT"/>
+        <NavigationProperty Name="LINKTOATTIVITA" Relationship="Message_Service.Attivita_SCRT_LINKTOTESTATA" FromRole="DPG_Testata_SCRT" ToRole="Attivita_SCRT"/>
+        <NavigationProperty Name="LINKTODOCUMENTI" Relationship="Message_Service.Documenti_SCRT_LINKTOTESTATA" FromRole="DPG_Testata_SCRT" ToRole="Documenti_SCRT"/>
+      </EntityType>
+      <EntityType Name="Dipendenti">
+        <Key>
+          <PropertyRef Name="NUMERO_DPG"/>
+          <PropertyRef Name="CF_DIPENDENTE"/>
+        </Key>
+        <Property Name="NUMERO_DPG" Type="Edm.String" Nullable="false" MaxLength="50"/>
+        <Property Name="CF_DIPENDENTE" Type="Edm.String" Nullable="false" MaxLength="20"/>
+        <Property Name="COGNOME_DIP" Type="Edm.String" MaxLength="30"/>
+        <Property Name="NOME_DIP" Type="Edm.String" MaxLength="30"/>
+        <Property Name="FLAG_PREPOSTO" Type="Edm.String" MaxLength="1"/>
+        <Property Name="MATRICOLA" Type="Edm.String" MaxLength="12"/>
+        <Property Name="LINKTOTESTATA_NUMERO_DPG" Type="Edm.String" MaxLength="50"/>
+        <NavigationProperty Name="LINKTOTESTATA" Relationship="Message_Service.Dipendenti_LINKTOTESTATA" FromRole="Dipendenti" ToRole="DPG_Testata"/>
+      </EntityType>
+      <EntityType Name="Dipendenti_OP">
+        <Key>
+          <PropertyRef Name="NUMERO_DPG"/>
+          <PropertyRef Name="CF_DIPENDENTE"/>
+        </Key>
+        <Property Name="NUMERO_DPG" Type="Edm.String" Nullable="false" MaxLength="50"/>
+        <Property Name="CF_DIPENDENTE" Type="Edm.String" Nullable="false" MaxLength="20"/>
+        <Property Name="COGNOME_DIP" Type="Edm.String" MaxLength="30"/>
+        <Property Name="NOME_DIP" Type="Edm.String" MaxLength="30"/>
+        <Property Name="FLAG_PREPOSTO" Type="Edm.String" MaxLength="1"/>
+        <Property Name="MATRICOLA" Type="Edm.String" MaxLength="12"/>
+        <Property Name="LINKTOTESTATA_NUMERO_DPG" Type="Edm.String" MaxLength="50"/>
+        <NavigationProperty Name="LINKTOTESTATA" Relationship="Message_Service.Dipendenti_OP_LINKTOTESTATA" FromRole="Dipendenti_OP" ToRole="DPG_Testata_OP"/>
+      </EntityType>
+      <EntityType Name="Dipendenti_SCRT">
+        <Key>
+          <PropertyRef Name="NUMERO_DPG"/>
+          <PropertyRef Name="CF_DIPENDENTE"/>
+          <PropertyRef Name="TS_CARICAMENTO"/>
+        </Key>
+        <Property Name="NUMERO_DPG" Type="Edm.String" Nullable="false" MaxLength="50"/>
+        <Property Name="CF_DIPENDENTE" Type="Edm.String" Nullable="false" MaxLength="20"/>
+        <Property Name="COGNOME_DIP" Type="Edm.String" MaxLength="30"/>
+        <Property Name="NOME_DIP" Type="Edm.String" MaxLength="30"/>
+        <Property Name="FLAG_PREPOSTO" Type="Edm.String" MaxLength="1"/>
+        <Property Name="MATRICOLA" Type="Edm.String" MaxLength="12"/>
+        <Property Name="TS_CARICAMENTO" Type="Edm.String" Nullable="false" MaxLength="19"/>
+        <Property Name="LINKTOTESTATA_ID_DPG" Type="Edm.Guid"/>
+        <Property Name="LINKTOTESTATA_TS_CARICAMENTO" Type="Edm.String" MaxLength="19"/>
+        <NavigationProperty Name="LINKTOTESTATA" Relationship="Message_Service.Dipendenti_SCRT_LINKTOTESTATA" FromRole="Dipendenti_SCRT" ToRole="DPG_Testata_SCRT"/>
+      </EntityType>
+      <EntityType Name="Documenti">
+        <Key>
+          <PropertyRef Name="NUMERO_DPG"/>
+          <PropertyRef Name="TIPO_DOCUMENTO"/>
+          <PropertyRef Name="ID_FILE"/>
+        </Key>
+        <Property Name="NUMERO_DPG" Type="Edm.String" Nullable="false" MaxLength="50"/>
+        <Property Name="TIPO_DOCUMENTO" Type="Edm.String" Nullable="false" MaxLength="30"/>
+        <Property Name="ID_FILE" Type="Edm.String" Nullable="false" MaxLength="200"/>
+        <Property Name="LINKTOTESTATA_NUMERO_DPG" Type="Edm.String" MaxLength="50"/>
+        <NavigationProperty Name="LINKTOTESTATA" Relationship="Message_Service.Documenti_LINKTOTESTATA" FromRole="Documenti" ToRole="DPG_Testata"/>
+      </EntityType>
+      <EntityType Name="Documenti_OP">
+        <Key>
+          <PropertyRef Name="NUMERO_DPG"/>
+          <PropertyRef Name="TIPO_DOCUMENTO"/>
+          <PropertyRef Name="ID_FILE"/>
+        </Key>
+        <Property Name="NUMERO_DPG" Type="Edm.String" Nullable="false" MaxLength="50"/>
+        <Property Name="TIPO_DOCUMENTO" Type="Edm.String" Nullable="false" MaxLength="30"/>
+        <Property Name="ID_FILE" Type="Edm.String" Nullable="false" MaxLength="200"/>
+        <Property Name="LINKTOTESTATA_NUMERO_DPG" Type="Edm.String" MaxLength="50"/>
+        <NavigationProperty Name="LINKTOTESTATA" Relationship="Message_Service.Documenti_OP_LINKTOTESTATA" FromRole="Documenti_OP" ToRole="DPG_Testata_OP"/>
+      </EntityType>
+      <EntityType Name="Documenti_SCRT">
+        <Key>
+          <PropertyRef Name="NUMERO_DPG"/>
+          <PropertyRef Name="TIPO_DOCUMENTO"/>
+          <PropertyRef Name="ID_FILE"/>
+          <PropertyRef Name="TS_CARICAMENTO"/>
+        </Key>
+        <Property Name="NUMERO_DPG" Type="Edm.String" Nullable="false" MaxLength="50"/>
+        <Property Name="TIPO_DOCUMENTO" Type="Edm.String" Nullable="false" MaxLength="30"/>
+        <Property Name="ID_FILE" Type="Edm.String" Nullable="false" MaxLength="200"/>
+        <Property Name="TS_CARICAMENTO" Type="Edm.String" Nullable="false" MaxLength="19"/>
+        <Property Name="LINKTOTESTATA_ID_DPG" Type="Edm.Guid"/>
+        <Property Name="LINKTOTESTATA_TS_CARICAMENTO" Type="Edm.String" MaxLength="19"/>
+        <NavigationProperty Name="LINKTOTESTATA" Relationship="Message_Service.Documenti_SCRT_LINKTOTESTATA" FromRole="Documenti_SCRT" ToRole="DPG_Testata_SCRT"/>
+      </EntityType>
+      <EntityType Name="ForceBeatMessage">
+        <Key>
+          <PropertyRef Name="MESSAGE_ID"/>
+        </Key>
+        <Property Name="MESSAGE_ID" Type="Edm.String" Nullable="false" MaxLength="50"/>
+        <NavigationProperty Name="LINKTOHEADER" Relationship="Message_Service.Header_LINKTOMESSAGE" FromRole="ForceBeatMessage" ToRole="Header"/>
+        <NavigationProperty Name="LINKTOPAYLOAD" Relationship="Message_Service.Payload_LINKTOMESSAGE" FromRole="ForceBeatMessage" ToRole="Payload"/>
+      </EntityType>
+      <EntityType Name="Header">
+        <Key>
+          <PropertyRef Name="MESSAGE_ID"/>
+        </Key>
+        <Property Name="MESSAGE_ID" Type="Edm.String" Nullable="false" MaxLength="50"/>
+        <Property Name="SOURCE" Type="Edm.String" MaxLength="20"/>
+        <Property Name="CORRELATION_ID" Type="Edm.String" MaxLength="50"/>
+        <Property Name="TARGET" Type="Edm.String" MaxLength="20"/>
+        <Property Name="VERB" Type="Edm.String" MaxLength="20"/>
+        <Property Name="NOUN" Type="Edm.String" MaxLength="50"/>
+        <Property Name="REVISION" Type="Edm.String" MaxLength="10"/>
+        <Property Name="TIMESTAMP" Type="Edm.String" MaxLength="30"/>
+        <Property Name="LINKTOMESSAGE_MESSAGE_ID" Type="Edm.String" MaxLength="50"/>
+        <NavigationProperty Name="LINKTOMESSAGE" Relationship="Message_Service.Header_LINKTOMESSAGE" FromRole="Header" ToRole="ForceBeatMessage"/>
+      </EntityType>
+      <EntityType Name="KeyMapSezione">
+        <Key>
+          <PropertyRef Name="SEZIONE"/>
+        </Key>
+        <Property Name="SEZIONE" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <Property Name="SITE2NM" Type="Edm.String" MaxLength="255"/>
+        <Property Name="SITE2INJ" Type="Edm.String" MaxLength="255"/>
+      </EntityType>
+      <EntityType Name="KeyMapTipologia">
+        <Key>
+          <PropertyRef Name="TIPOLOGIA"/>
+        </Key>
+        <Property Name="TIPOLOGIA" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <Property Name="SITE1" Type="Edm.String" MaxLength="255"/>
+      </EntityType>
+      <EntityType Name="Odl">
+        <Key>
+          <PropertyRef Name="MESSAGE_ID"/>
+          <PropertyRef Name="ODLID"/>
+          <PropertyRef Name="ODL_OPERATION"/>
+        </Key>
+        <Property Name="MESSAGE_ID" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <Property Name="ODLID" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <Property Name="ODL_OPERATION" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <Property Name="WOAID" Type="Edm.String" MaxLength="255"/>
+        <Property Name="COD_OPERATIONAL_UNIT" Type="Edm.String" MaxLength="255"/>
+        <Property Name="COD_CFT" Type="Edm.String" MaxLength="255"/>
+        <Property Name="ODS" Type="Edm.String" MaxLength="255"/>
+        <Property Name="CIT" Type="Edm.String" MaxLength="255"/>
+        <Property Name="TAM" Type="Edm.String" MaxLength="255"/>
+        <Property Name="TIS" Type="Edm.String" MaxLength="255"/>
+        <Property Name="ACTIVITY_TYPE" Type="Edm.String" MaxLength="255"/>
+        <Property Name="ACTIVITY_SUBTYPE" Type="Edm.String" MaxLength="255"/>
+        <Property Name="ACTIVITY_REASON" Type="Edm.String" MaxLength="255"/>
+        <Property Name="DATE_EXECUTION_START" Type="Edm.String" MaxLength="255"/>
+        <Property Name="DATE_EXECUTION_END" Type="Edm.String" MaxLength="255"/>
+        <Property Name="PERFORMER_TYPE" Type="Edm.String" MaxLength="255"/>
+        <Property Name="DT_ODL_CREATION" Type="Edm.String" MaxLength="255"/>
+        <Property Name="CORRELATION_FB_ID" Type="Edm.String" MaxLength="255"/>
+        <Property Name="LINKTOPAYLOAD_MESSAGE_ID" Type="Edm.String" MaxLength="255"/>
+        <NavigationProperty Name="LINKTOSOURCE_SYSTEM_DETAIL" Relationship="Message_Service.Source_System_Detail_LINKTOODL" FromRole="Odl" ToRole="Source_System_Detail"/>
+        <NavigationProperty Name="LINKTOPERFORMER" Relationship="Message_Service.Performer_LINKTOODL" FromRole="Odl" ToRole="Performer"/>
+        <NavigationProperty Name="LINKTOPAYLOAD" Relationship="Message_Service.Odl_LINKTOPAYLOAD" FromRole="Odl" ToRole="Payload"/>
+      </EntityType>
+      <EntityType Name="Payload">
+        <Key>
+          <PropertyRef Name="MESSAGE_ID"/>
+        </Key>
+        <Property Name="MESSAGE_ID" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <Property Name="LINKTOMESSAGE_MESSAGE_ID" Type="Edm.String" MaxLength="50"/>
+        <NavigationProperty Name="LINKTOMESSAGE" Relationship="Message_Service.Payload_LINKTOMESSAGE" FromRole="Payload" ToRole="ForceBeatMessage"/>
+        <NavigationProperty Name="LINKTOCOMMON_DATA" Relationship="Message_Service.Common_Data_LINKTOPAYLOAD" FromRole="Payload" ToRole="Common_Data"/>
+        <NavigationProperty Name="LINKTOPLAN_GESI" Relationship="Message_Service.Plan_Gesi_LINKTOPAYLOAD" FromRole="Payload" ToRole="Plan_Gesi"/>
+        <NavigationProperty Name="LINKTOODL" Relationship="Message_Service.Odl_LINKTOPAYLOAD" FromRole="Payload" ToRole="Odl"/>
+      </EntityType>
+      <EntityType Name="Performer">
+        <Key>
+          <PropertyRef Name="MESSAGE_ID"/>
+          <PropertyRef Name="CODE"/>
+          <PropertyRef Name="LINKTOODL_MESSAGE_ID"/>
+          <PropertyRef Name="LINKTOODL_ODLID"/>
+          <PropertyRef Name="LINKTOODL_ODL_OPERATION"/>
+        </Key>
+        <Property Name="MESSAGE_ID" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <Property Name="TIPO" Type="Edm.String" MaxLength="255"/>
+        <Property Name="PIVA" Type="Edm.String" MaxLength="255"/>
+        <Property Name="COMPANY_NAME" Type="Edm.String" MaxLength="255"/>
+        <Property Name="CODE" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <Property Name="FIRST_NAME" Type="Edm.String" MaxLength="255"/>
+        <Property Name="SURNAME" Type="Edm.String" MaxLength="255"/>
+        <Property Name="FLAG_PREPOSTO" Type="Edm.String" MaxLength="255"/>
+        <Property Name="ATTESTAZIONE" Type="Edm.String" MaxLength="255"/>
+        <Property Name="LINKTOODL_MESSAGE_ID" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <Property Name="LINKTOODL_ODLID" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <Property Name="LINKTOODL_ODL_OPERATION" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <NavigationProperty Name="LINKTOODL" Relationship="Message_Service.Performer_LINKTOODL" FromRole="Performer" ToRole="Odl"/>
+      </EntityType>
+      <EntityType Name="Plan_Gesi">
+        <Key>
+          <PropertyRef Name="MESSAGE_ID"/>
+          <PropertyRef Name="NUMTICKET"/>
+        </Key>
+        <Property Name="MESSAGE_ID" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <Property Name="PLANID" Type="Edm.String" MaxLength="255"/>
+        <Property Name="PART_KEY" Type="Edm.String" MaxLength="255"/>
+        <Property Name="NUMTICKET" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <Property Name="STATOTICKET" Type="Edm.String" MaxLength="255"/>
+        <Property Name="NOTETICKET" Type="Edm.String" MaxLength="255"/>
+        <Property Name="DTTICKET" Type="Edm.String" MaxLength="255"/>
+        <Property Name="DTCHIUSURA" Type="Edm.String" MaxLength="255"/>
+        <Property Name="DTINIZIOAGG" Type="Edm.String" MaxLength="255"/>
+        <Property Name="DTFINEAGG" Type="Edm.String" MaxLength="255"/>
+        <Property Name="CDUNTACFT" Type="Edm.String" MaxLength="255"/>
+        <Property Name="CDUNITAUO" Type="Edm.String" MaxLength="255"/>
+        <Property Name="CDPDL" Type="Edm.String" MaxLength="255"/>
+        <Property Name="USO_GE" Type="Edm.String" MaxLength="255"/>
+        <Property Name="LAVORIACARICO" Type="Edm.String" MaxLength="255"/>
+        <Property Name="CDTPDISSERVIZIO" Type="Edm.String" MaxLength="255"/>
+        <Property Name="NUMTICKET_PADRE" Type="Edm.String" MaxLength="255"/>
+        <Property Name="MATRICOLA_PREPOSTO" Type="Edm.String" MaxLength="255"/>
+        <Property Name="NOMINATIVO_PREPOSTO" Type="Edm.String" MaxLength="255"/>
+        <Property Name="CABINA_PRIMARIA" Type="Edm.String" MaxLength="255"/>
+        <Property Name="CABINE_SECONDARIE" Type="Edm.String" MaxLength="255"/>
+        <Property Name="ODMWBS" Type="Edm.String" MaxLength="255"/>
+        <Property Name="PREAVVISO" Type="Edm.String" MaxLength="255"/>
+        <Property Name="PREAVVESTESO" Type="Edm.String" MaxLength="255"/>
+        <Property Name="UO1_MANOVRE" Type="Edm.String" MaxLength="255"/>
+        <Property Name="RISORSE_UO1_MANOVRE" Type="Edm.String" MaxLength="255"/>
+        <Property Name="UO2_MANOVRE" Type="Edm.String" MaxLength="255"/>
+        <Property Name="RISORSE_UO2_MANOVRE" Type="Edm.String" MaxLength="255"/>
+        <Property Name="NOTE_MANOVRE" Type="Edm.String" MaxLength="255"/>
+        <Property Name="UO1_LAVORI" Type="Edm.String" MaxLength="255"/>
+        <Property Name="RISORSE_UO1_LAVORI" Type="Edm.String" MaxLength="255"/>
+        <Property Name="UO2_LAVORI" Type="Edm.String" MaxLength="255"/>
+        <Property Name="RISORSE_UO2_LAVORI" Type="Edm.String" MaxLength="255"/>
+        <Property Name="NOTE_LAVORI" Type="Edm.String" MaxLength="255"/>
+        <Property Name="CORRELATION_FB_ID" Type="Edm.String" MaxLength="255"/>
+        <Property Name="LINKTOPAYLOAD_MESSAGE_ID" Type="Edm.String" MaxLength="255"/>
+        <NavigationProperty Name="LINKTOPAYLOAD" Relationship="Message_Service.Plan_Gesi_LINKTOPAYLOAD" FromRole="Plan_Gesi" ToRole="Payload"/>
+      </EntityType>
+      <EntityType Name="Source_System_Detail">
+        <Key>
+          <PropertyRef Name="MESSAGE_ID"/>
+          <PropertyRef Name="LINKTOODL_MESSAGE_ID"/>
+          <PropertyRef Name="LINKTOODL_ODLID"/>
+          <PropertyRef Name="LINKTOODL_ODL_OPERATION"/>
+        </Key>
+        <Property Name="MESSAGE_ID" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <Property Name="SOURCE_SYSTEM" Type="Edm.String" MaxLength="255"/>
+        <Property Name="ID_GESI" Type="Edm.String" MaxLength="255"/>
+        <Property Name="ID_FOUR" Type="Edm.String" MaxLength="255"/>
+        <Property Name="ID_MARE" Type="Edm.String" MaxLength="255"/>
+        <Property Name="ID_PGSBT" Type="Edm.String" MaxLength="255"/>
+        <Property Name="LINKTOODL_MESSAGE_ID" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <Property Name="LINKTOODL_ODLID" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <Property Name="LINKTOODL_ODL_OPERATION" Type="Edm.String" Nullable="false" MaxLength="255"/>
+        <NavigationProperty Name="LINKTOODL" Relationship="Message_Service.Source_System_Detail_LINKTOODL" FromRole="Source_System_Detail" ToRole="Odl"/>
+      </EntityType>
+      <EntityType Name="UO_SCP">
+        <Key>
+          <PropertyRef Name="GA"/>
+          <PropertyRef Name="DTEZUO"/>
+        </Key>
+        <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+        <Property Name="GA" Type="Edm.String" Nullable="false" MaxLength="3"/>
+        <Property Name="DESCRIZIONE_UO" Type="Edm.String" MaxLength="255"/>
+        <Property Name="GA_RE" Type="Edm.String" MaxLength="3"/>
+        <Property Name="ZZEKNAM_NEW" Type="Edm.String" MaxLength="255"/>
+        <Property Name="AREA" Type="Edm.String" MaxLength="4"/>
+        <Property Name="DESCRIZIONE_AREA" Type="Edm.String" MaxLength="255"/>
+        <Property Name="FLAG_NO_TERR" Type="Edm.String" MaxLength="1"/>
+        <Property Name="DTEZUO" Type="Edm.String" Nullable="false" MaxLength="6"/>
+      </EntityType>
+      <EntityType Name="viewArea">
+        <Key>
+          <PropertyRef Name="AREA"/>
+        </Key>
+        <Property Name="AREA" Type="Edm.String" Nullable="false" MaxLength="4"/>
+        <Property Name="DESCRIZIONE_AREA" Type="Edm.String" MaxLength="255"/>
+      </EntityType>
+      <EntityType Name="viewZona">
+        <Key>
+          <PropertyRef Name="GA_RE"/>
+        </Key>
+        <Property Name="GA_RE" Type="Edm.String" Nullable="false" MaxLength="3"/>
+        <Property Name="AREA" Type="Edm.String" MaxLength="4"/>
+        <Property Name="ZZEKNAM_NEW" Type="Edm.String" MaxLength="255"/>
+      </EntityType>
+      <Association Name="Attivita_LINKTOTESTATA">
+        <End Type="Message_Service.Attivita" Multiplicity="*" Role="Attivita"/>
+        <End Type="Message_Service.DPG_Testata" Multiplicity="0..1" Role="DPG_Testata"/>
+        <ReferentialConstraint>
+          <Principal Role="DPG_Testata">
+            <PropertyRef Name="NUMERO_DPG"/>
+          </Principal>
+          <Dependent Role="Attivita">
+            <PropertyRef Name="LINKTOTESTATA_NUMERO_DPG"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Attivita_OP_LINKTOTESTATA">
+        <End Type="Message_Service.Attivita_OP" Multiplicity="*" Role="Attivita_OP"/>
+        <End Type="Message_Service.DPG_Testata_OP" Multiplicity="0..1" Role="DPG_Testata_OP"/>
+        <ReferentialConstraint>
+          <Principal Role="DPG_Testata_OP">
+            <PropertyRef Name="NUMERO_DPG"/>
+          </Principal>
+          <Dependent Role="Attivita_OP">
+            <PropertyRef Name="LINKTOTESTATA_NUMERO_DPG"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Attivita_SCRT_LINKTOTESTATA">
+        <End Type="Message_Service.Attivita_SCRT" Multiplicity="*" Role="Attivita_SCRT"/>
+        <End Type="Message_Service.DPG_Testata_SCRT" Multiplicity="0..1" Role="DPG_Testata_SCRT"/>
+        <ReferentialConstraint>
+          <Principal Role="DPG_Testata_SCRT">
+            <PropertyRef Name="ID_DPG"/>
+            <PropertyRef Name="TS_CARICAMENTO"/>
+          </Principal>
+          <Dependent Role="Attivita_SCRT">
+            <PropertyRef Name="LINKTOTESTATA_ID_DPG"/>
+            <PropertyRef Name="LINKTOTESTATA_TS_CARICAMENTO"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Common_Data_LINKTOPAYLOAD">
+        <End Type="Message_Service.Common_Data" Multiplicity="0..1" Role="Common_Data"/>
+        <End Type="Message_Service.Payload" Multiplicity="0..1" Role="Payload"/>
+        <ReferentialConstraint>
+          <Principal Role="Payload">
+            <PropertyRef Name="MESSAGE_ID"/>
+          </Principal>
+          <Dependent Role="Common_Data">
+            <PropertyRef Name="LINKTOPAYLOAD_MESSAGE_ID"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Dipendenti_LINKTOTESTATA">
+        <End Type="Message_Service.Dipendenti" Multiplicity="*" Role="Dipendenti"/>
+        <End Type="Message_Service.DPG_Testata" Multiplicity="0..1" Role="DPG_Testata"/>
+        <ReferentialConstraint>
+          <Principal Role="DPG_Testata">
+            <PropertyRef Name="NUMERO_DPG"/>
+          </Principal>
+          <Dependent Role="Dipendenti">
+            <PropertyRef Name="LINKTOTESTATA_NUMERO_DPG"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Dipendenti_OP_LINKTOTESTATA">
+        <End Type="Message_Service.Dipendenti_OP" Multiplicity="*" Role="Dipendenti_OP"/>
+        <End Type="Message_Service.DPG_Testata_OP" Multiplicity="0..1" Role="DPG_Testata_OP"/>
+        <ReferentialConstraint>
+          <Principal Role="DPG_Testata_OP">
+            <PropertyRef Name="NUMERO_DPG"/>
+          </Principal>
+          <Dependent Role="Dipendenti_OP">
+            <PropertyRef Name="LINKTOTESTATA_NUMERO_DPG"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Dipendenti_SCRT_LINKTOTESTATA">
+        <End Type="Message_Service.Dipendenti_SCRT" Multiplicity="*" Role="Dipendenti_SCRT"/>
+        <End Type="Message_Service.DPG_Testata_SCRT" Multiplicity="0..1" Role="DPG_Testata_SCRT"/>
+        <ReferentialConstraint>
+          <Principal Role="DPG_Testata_SCRT">
+            <PropertyRef Name="ID_DPG"/>
+            <PropertyRef Name="TS_CARICAMENTO"/>
+          </Principal>
+          <Dependent Role="Dipendenti_SCRT">
+            <PropertyRef Name="LINKTOTESTATA_ID_DPG"/>
+            <PropertyRef Name="LINKTOTESTATA_TS_CARICAMENTO"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Documenti_LINKTOTESTATA">
+        <End Type="Message_Service.Documenti" Multiplicity="*" Role="Documenti"/>
+        <End Type="Message_Service.DPG_Testata" Multiplicity="0..1" Role="DPG_Testata"/>
+        <ReferentialConstraint>
+          <Principal Role="DPG_Testata">
+            <PropertyRef Name="NUMERO_DPG"/>
+          </Principal>
+          <Dependent Role="Documenti">
+            <PropertyRef Name="LINKTOTESTATA_NUMERO_DPG"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Documenti_OP_LINKTOTESTATA">
+        <End Type="Message_Service.Documenti_OP" Multiplicity="*" Role="Documenti_OP"/>
+        <End Type="Message_Service.DPG_Testata_OP" Multiplicity="0..1" Role="DPG_Testata_OP"/>
+        <ReferentialConstraint>
+          <Principal Role="DPG_Testata_OP">
+            <PropertyRef Name="NUMERO_DPG"/>
+          </Principal>
+          <Dependent Role="Documenti_OP">
+            <PropertyRef Name="LINKTOTESTATA_NUMERO_DPG"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Documenti_SCRT_LINKTOTESTATA">
+        <End Type="Message_Service.Documenti_SCRT" Multiplicity="*" Role="Documenti_SCRT"/>
+        <End Type="Message_Service.DPG_Testata_SCRT" Multiplicity="0..1" Role="DPG_Testata_SCRT"/>
+        <ReferentialConstraint>
+          <Principal Role="DPG_Testata_SCRT">
+            <PropertyRef Name="ID_DPG"/>
+            <PropertyRef Name="TS_CARICAMENTO"/>
+          </Principal>
+          <Dependent Role="Documenti_SCRT">
+            <PropertyRef Name="LINKTOTESTATA_ID_DPG"/>
+            <PropertyRef Name="LINKTOTESTATA_TS_CARICAMENTO"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Header_LINKTOMESSAGE">
+        <End Type="Message_Service.Header" Multiplicity="0..1" Role="Header"/>
+        <End Type="Message_Service.ForceBeatMessage" Multiplicity="0..1" Role="ForceBeatMessage"/>
+        <ReferentialConstraint>
+          <Principal Role="ForceBeatMessage">
+            <PropertyRef Name="MESSAGE_ID"/>
+          </Principal>
+          <Dependent Role="Header">
+            <PropertyRef Name="LINKTOMESSAGE_MESSAGE_ID"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Odl_LINKTOPAYLOAD">
+        <End Type="Message_Service.Odl" Multiplicity="*" Role="Odl"/>
+        <End Type="Message_Service.Payload" Multiplicity="0..1" Role="Payload"/>
+        <ReferentialConstraint>
+          <Principal Role="Payload">
+            <PropertyRef Name="MESSAGE_ID"/>
+          </Principal>
+          <Dependent Role="Odl">
+            <PropertyRef Name="LINKTOPAYLOAD_MESSAGE_ID"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Payload_LINKTOMESSAGE">
+        <End Type="Message_Service.Payload" Multiplicity="0..1" Role="Payload"/>
+        <End Type="Message_Service.ForceBeatMessage" Multiplicity="0..1" Role="ForceBeatMessage"/>
+        <ReferentialConstraint>
+          <Principal Role="ForceBeatMessage">
+            <PropertyRef Name="MESSAGE_ID"/>
+          </Principal>
+          <Dependent Role="Payload">
+            <PropertyRef Name="LINKTOMESSAGE_MESSAGE_ID"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Performer_LINKTOODL">
+        <End Type="Message_Service.Performer" Multiplicity="*" Role="Performer"/>
+        <End Type="Message_Service.Odl" Multiplicity="0..1" Role="Odl"/>
+        <ReferentialConstraint>
+          <Principal Role="Odl">
+            <PropertyRef Name="MESSAGE_ID"/>
+            <PropertyRef Name="ODLID"/>
+            <PropertyRef Name="ODL_OPERATION"/>
+          </Principal>
+          <Dependent Role="Performer">
+            <PropertyRef Name="LINKTOODL_MESSAGE_ID"/>
+            <PropertyRef Name="LINKTOODL_ODLID"/>
+            <PropertyRef Name="LINKTOODL_ODL_OPERATION"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Plan_Gesi_LINKTOPAYLOAD">
+        <End Type="Message_Service.Plan_Gesi" Multiplicity="*" Role="Plan_Gesi"/>
+        <End Type="Message_Service.Payload" Multiplicity="0..1" Role="Payload"/>
+        <ReferentialConstraint>
+          <Principal Role="Payload">
+            <PropertyRef Name="MESSAGE_ID"/>
+          </Principal>
+          <Dependent Role="Plan_Gesi">
+            <PropertyRef Name="LINKTOPAYLOAD_MESSAGE_ID"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <Association Name="Source_System_Detail_LINKTOODL">
+        <End Type="Message_Service.Source_System_Detail" Multiplicity="0..1" Role="Source_System_Detail"/>
+        <End Type="Message_Service.Odl" Multiplicity="0..1" Role="Odl"/>
+        <ReferentialConstraint>
+          <Principal Role="Odl">
+            <PropertyRef Name="MESSAGE_ID"/>
+            <PropertyRef Name="ODLID"/>
+            <PropertyRef Name="ODL_OPERATION"/>
+          </Principal>
+          <Dependent Role="Source_System_Detail">
+            <PropertyRef Name="LINKTOODL_MESSAGE_ID"/>
+            <PropertyRef Name="LINKTOODL_ODLID"/>
+            <PropertyRef Name="LINKTOODL_ODL_OPERATION"/>
+          </Dependent>
+        </ReferentialConstraint>
+      </Association>
+      <EntityContainer Name="EntityContainer" m:IsDefaultEntityContainer="true">
+        <EntitySet Name="Attivita" EntityType="Message_Service.Attivita"/>
+        <EntitySet Name="Attivita_OP" EntityType="Message_Service.Attivita_OP"/>
+        <EntitySet Name="Attivita_SCRT" EntityType="Message_Service.Attivita_SCRT"/>
+        <EntitySet Name="CFT" EntityType="Message_Service.CFT"/>
+        <EntitySet Name="Common_Data" EntityType="Message_Service.Common_Data"/>
+        <EntitySet Name="Contratti" EntityType="Message_Service.Contratti"/>
+        <EntitySet Name="DPG_Testata" EntityType="Message_Service.DPG_Testata"/>
+        <EntitySet Name="DPG_Testata_OP" EntityType="Message_Service.DPG_Testata_OP"/>
+        <EntitySet Name="DPG_Testata_SCRT" EntityType="Message_Service.DPG_Testata_SCRT"/>
+        <EntitySet Name="Dipendenti" EntityType="Message_Service.Dipendenti"/>
+        <EntitySet Name="Dipendenti_OP" EntityType="Message_Service.Dipendenti_OP"/>
+        <EntitySet Name="Dipendenti_SCRT" EntityType="Message_Service.Dipendenti_SCRT"/>
+        <EntitySet Name="Documenti" EntityType="Message_Service.Documenti"/>
+        <EntitySet Name="Documenti_OP" EntityType="Message_Service.Documenti_OP"/>
+        <EntitySet Name="Documenti_SCRT" EntityType="Message_Service.Documenti_SCRT"/>
+        <EntitySet Name="ForceBeatMessage" EntityType="Message_Service.ForceBeatMessage"/>
+        <EntitySet Name="Header" EntityType="Message_Service.Header"/>
+        <EntitySet Name="KeyMapSezione" EntityType="Message_Service.KeyMapSezione"/>
+        <EntitySet Name="KeyMapTipologia" EntityType="Message_Service.KeyMapTipologia"/>
+        <EntitySet Name="Odl" EntityType="Message_Service.Odl"/>
+        <EntitySet Name="Payload" EntityType="Message_Service.Payload"/>
+        <EntitySet Name="Performer" EntityType="Message_Service.Performer"/>
+        <EntitySet Name="Plan_Gesi" EntityType="Message_Service.Plan_Gesi"/>
+        <EntitySet Name="Source_System_Detail" EntityType="Message_Service.Source_System_Detail"/>
+        <EntitySet Name="UO_SCP" EntityType="Message_Service.UO_SCP"/>
+        <EntitySet Name="viewArea" EntityType="Message_Service.viewArea"/>
+        <EntitySet Name="viewZona" EntityType="Message_Service.viewZona"/>
+        <AssociationSet Name="Attivita_LINKTOTESTATA" Association="Message_Service.Attivita_LINKTOTESTATA">
+          <End EntitySet="Attivita" Role="Attivita"/>
+          <End EntitySet="DPG_Testata" Role="DPG_Testata"/>
+        </AssociationSet>
+        <AssociationSet Name="Attivita_OP_LINKTOTESTATA" Association="Message_Service.Attivita_OP_LINKTOTESTATA">
+          <End EntitySet="Attivita_OP" Role="Attivita_OP"/>
+          <End EntitySet="DPG_Testata_OP" Role="DPG_Testata_OP"/>
+        </AssociationSet>
+        <AssociationSet Name="Attivita_SCRT_LINKTOTESTATA" Association="Message_Service.Attivita_SCRT_LINKTOTESTATA">
+          <End EntitySet="Attivita_SCRT" Role="Attivita_SCRT"/>
+          <End EntitySet="DPG_Testata_SCRT" Role="DPG_Testata_SCRT"/>
+        </AssociationSet>
+        <AssociationSet Name="Common_Data_LINKTOPAYLOAD" Association="Message_Service.Common_Data_LINKTOPAYLOAD">
+          <End EntitySet="Common_Data" Role="Common_Data"/>
+          <End EntitySet="Payload" Role="Payload"/>
+        </AssociationSet>
+        <AssociationSet Name="Dipendenti_LINKTOTESTATA" Association="Message_Service.Dipendenti_LINKTOTESTATA">
+          <End EntitySet="Dipendenti" Role="Dipendenti"/>
+          <End EntitySet="DPG_Testata" Role="DPG_Testata"/>
+        </AssociationSet>
+        <AssociationSet Name="Dipendenti_OP_LINKTOTESTATA" Association="Message_Service.Dipendenti_OP_LINKTOTESTATA">
+          <End EntitySet="Dipendenti_OP" Role="Dipendenti_OP"/>
+          <End EntitySet="DPG_Testata_OP" Role="DPG_Testata_OP"/>
+        </AssociationSet>
+        <AssociationSet Name="Dipendenti_SCRT_LINKTOTESTATA" Association="Message_Service.Dipendenti_SCRT_LINKTOTESTATA">
+          <End EntitySet="Dipendenti_SCRT" Role="Dipendenti_SCRT"/>
+          <End EntitySet="DPG_Testata_SCRT" Role="DPG_Testata_SCRT"/>
+        </AssociationSet>
+        <AssociationSet Name="Documenti_LINKTOTESTATA" Association="Message_Service.Documenti_LINKTOTESTATA">
+          <End EntitySet="Documenti" Role="Documenti"/>
+          <End EntitySet="DPG_Testata" Role="DPG_Testata"/>
+        </AssociationSet>
+        <AssociationSet Name="Documenti_OP_LINKTOTESTATA" Association="Message_Service.Documenti_OP_LINKTOTESTATA">
+          <End EntitySet="Documenti_OP" Role="Documenti_OP"/>
+          <End EntitySet="DPG_Testata_OP" Role="DPG_Testata_OP"/>
+        </AssociationSet>
+        <AssociationSet Name="Documenti_SCRT_LINKTOTESTATA" Association="Message_Service.Documenti_SCRT_LINKTOTESTATA">
+          <End EntitySet="Documenti_SCRT" Role="Documenti_SCRT"/>
+          <End EntitySet="DPG_Testata_SCRT" Role="DPG_Testata_SCRT"/>
+        </AssociationSet>
+        <AssociationSet Name="Header_LINKTOMESSAGE" Association="Message_Service.Header_LINKTOMESSAGE">
+          <End EntitySet="Header" Role="Header"/>
+          <End EntitySet="ForceBeatMessage" Role="ForceBeatMessage"/>
+        </AssociationSet>
+        <AssociationSet Name="Odl_LINKTOPAYLOAD" Association="Message_Service.Odl_LINKTOPAYLOAD">
+          <End EntitySet="Odl" Role="Odl"/>
+          <End EntitySet="Payload" Role="Payload"/>
+        </AssociationSet>
+        <AssociationSet Name="Payload_LINKTOMESSAGE" Association="Message_Service.Payload_LINKTOMESSAGE">
+          <End EntitySet="Payload" Role="Payload"/>
+          <End EntitySet="ForceBeatMessage" Role="ForceBeatMessage"/>
+        </AssociationSet>
+        <AssociationSet Name="Performer_LINKTOODL" Association="Message_Service.Performer_LINKTOODL">
+          <End EntitySet="Performer" Role="Performer"/>
+          <End EntitySet="Odl" Role="Odl"/>
+        </AssociationSet>
+        <AssociationSet Name="Plan_Gesi_LINKTOPAYLOAD" Association="Message_Service.Plan_Gesi_LINKTOPAYLOAD">
+          <End EntitySet="Plan_Gesi" Role="Plan_Gesi"/>
+          <End EntitySet="Payload" Role="Payload"/>
+        </AssociationSet>
+        <AssociationSet Name="Source_System_Detail_LINKTOODL" Association="Message_Service.Source_System_Detail_LINKTOODL">
+          <End EntitySet="Source_System_Detail" Role="Source_System_Detail"/>
+          <End EntitySet="Odl" Role="Odl"/>
+        </AssociationSet>
+      </EntityContainer>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/Attivita">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/Attivita_OP">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/Attivita_SCRT">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/CFT">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.CFT/createdAt">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.CFT/createdBy">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.CFT/modifiedAt">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.CFT/modifiedBy">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/Common_Data">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.Contratti/createdAt">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.Contratti/createdBy">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.Contratti/modifiedAt">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.Contratti/modifiedBy">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/Dipendenti">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/Dipendenti_OP">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/Dipendenti_SCRT">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/Documenti">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/Documenti_OP">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/Documenti_SCRT">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/Header">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/KeyMapSezione">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/KeyMapTipologia">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/Odl">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/Payload">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/Performer">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/Plan_Gesi">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/Source_System_Detail">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/UO_SCP">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.UO_SCP/createdAt">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.UO_SCP/createdBy">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.UO_SCP/modifiedAt">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.UO_SCP/modifiedBy">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="User's unique ID"/>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/viewArea">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="Message_Service.EntityContainer/viewZona">
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+          </Record>
+        </Annotation>
+        <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+          <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+            <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>
