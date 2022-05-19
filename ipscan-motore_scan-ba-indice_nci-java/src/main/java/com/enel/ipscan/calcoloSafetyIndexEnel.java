@@ -124,7 +124,7 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 		DefaultInSCANInfortuniService		servizioInfortuni				= new DefaultInSCANInfortuniService();
 		DefaultInSCANMotoreCalcoloService	servizioMotoreCalcolo 			= new DefaultInSCANMotoreCalcoloService();
 		DefaultInIPDAIDAAccidentsService servizioAida               = new DefaultInIPDAIDAAccidentsService();
-        DefaultInSCANMessageService         servizioMessage                 = new DefaultInSCANMessageService();
+       // DefaultInSCANMessageService         servizioMessage                 = new DefaultInSCANMessageService();
 
 		try {
 
@@ -213,19 +213,19 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
                     .decorate(DefaultErpHttpDestination::new));*/
             //.getAllListaUnitaOperative().select().execute(destinazioneControlli);
 			// final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli.getAllListaUnitaOperative().select().execute(new ErpConfigContext("destinazioneControlli"));
-			final List<UO_SCP> listaUnitaOperative = servizioMessage
-            .withServicePath("/")
-            .getAllUO_SCP()
-            .select(UO_SCP.DTEZUO).execute(DestinationAccessor
-					.getDestination("destinazioneMessageService")
-					.asHttp()
-                    .decorate(DefaultErpHttpDestination::new));
-            
-            
-			for (i = 0; i < listaUnitaOperative.size(); i++  ) {
+          
+            List<UO_SCP> listaUnitaOperative = new ArrayList<UO_SCP>();
+         
+            try {
+                DefaultInSCANMessageService servizioMessage = new DefaultInSCANMessageService();
+                listaUnitaOperative = servizioMessage.withServicePath("/odata/v2/Message_Service/").getAllUO_SCP().select().execute(DestinationAccessor.getDestination("SCAN_HTTP_MESSAGESERVICE").asHttp().decorate(DefaultErpHttpDestination::new));    
+            } catch (Exception e) {
+                e.printStackTrace();
+                sJobOutput +=  "Job Failed - MessageService - Error message: {}" + e.getMessage() + "\n";
+            }   
 
-				try {
-					
+			for (i = 0; i < listaUnitaOperative.size(); i++  ) {
+				try {					
 					// RECUPERO GLI INFORTUNI DI QUELLA UO NEL PERIODO SELEZIONATO COME PROFONDITA' DI CALCOLO
 					
 					fKInf					= 0.00f;
