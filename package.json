@@ -38,6 +38,10 @@
       "in_SCAN_Message_Service": {
         "kind": "odata",
         "model": "ipscan-motore_scan-ba-indice_nci-java/external/csn/in_SCAN_Message_Service.json"
+      },
+      "in_IPDAIDA_accidents": {
+        "kind": "odata",
+        "model": "ipscan-motore_scan-ba-indice_nci-java/external/csn/in_IPDAIDA_accidents.json"
       }
     },
     "odata": {

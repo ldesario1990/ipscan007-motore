@@ -22,7 +22,7 @@
         },
         "segnalazione": {
           "type": "cds.String",
-          "length": 11
+          "length": 20
         },
         "act_type": {
           "type": "cds.String",
@@ -98,6 +98,10 @@
           "length": 4
         },
         "langu_act_subtype": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "group_p": {
           "type": "cds.String",
           "length": 4
         }
@@ -185,7 +189,7 @@
         },
         "segnalazione": {
           "type": "cds.String",
-          "length": 11
+          "length": 20
         },
         "granr": {
           "type": "cds.String",
@@ -369,7 +373,11 @@
         },
         "segnalazione": {
           "type": "cds.String",
-          "length": 11
+          "length": 20
+        },
+        "group_p": {
+          "type": "cds.String",
+          "length": 4
         },
         "app": {
           "type": "cds.String",
@@ -384,6 +392,10 @@
           "length": 4
         },
         "holdingcode": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "gincode": {
           "type": "cds.String",
           "length": 30
         },
@@ -431,15 +443,15 @@
         },
         "area": {
           "type": "cds.String",
-          "length": 4
+          "length": 6
         },
         "zona": {
           "type": "cds.String",
-          "length": 4
+          "length": 6
         },
         "unop": {
           "type": "cds.String",
-          "length": 6
+          "length": 10
         },
         "geolon": {
           "type": "cds.Decimal",
@@ -453,7 +465,7 @@
         },
         "country": {
           "type": "cds.String",
-          "length": 2
+          "length": 3
         },
         "region": {
           "type": "cds.String",
@@ -466,6 +478,10 @@
         "city": {
           "type": "cds.String",
           "length": 6
+        },
+        "cft": {
+          "type": "cds.String",
+          "length": 7
         },
         "local": {
           "type": "cds.String",
@@ -700,6 +716,33 @@
         "databozza": {
           "type": "cds.Date"
         },
+        "injuredpeople": {
+          "type": "cds.Integer"
+        },
+        "shiftype": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "severitylocal": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "exclusion_type": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "exclusion_subtype": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "shestart": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "mediaexposure": {
+          "type": "cds.String",
+          "length": 1
+        },
         "Codelists": {
           "type": "cds.Association",
           "target": "in_IPDAIDA_accidents.Codelists",
@@ -749,7 +792,7 @@
         },
         "segnalazione": {
           "type": "cds.String",
-          "length": 11
+          "length": 20
         },
         "act_type": {
           "type": "cds.String",
@@ -810,10 +853,18 @@
         "idIncident": {
           "key": true,
           "type": "cds.String",
-          "length": 11
+          "length": 20
+        },
+        "enel_cp_inv": {
+          "type": "cds.String",
+          "length": 1000
         },
         "idInf": {
           "type": "cds.UUID"
+        },
+        "group_p": {
+          "type": "cds.String",
+          "length": 4
         },
         "HoldingCode": {
           "type": "cds.String",
@@ -834,7 +885,7 @@
         },
         "incidentLocationCountry": {
           "type": "cds.String",
-          "length": 2
+          "length": 3
         },
         "incidentLocationRegion": {
           "type": "cds.String",
@@ -847,6 +898,10 @@
         "incidentLocationCity": {
           "type": "cds.String",
           "length": 6
+        },
+        "Gincode": {
+          "type": "cds.String",
+          "length": 30
         },
         "CITY_TEXT": {
           "type": "cds.String",
@@ -874,7 +929,11 @@
         },
         "injuryType": {
           "type": "cds.String",
-          "length": 3
+          "length": 1
+        },
+        "injuryLoca": {
+          "type": "cds.String",
+          "length": 1
         },
         "orgUnitCode": {
           "type": "cds.String",
@@ -904,13 +963,9 @@
           "type": "cds.String",
           "length": 10
         },
-        "injuryLoca": {
-          "type": "cds.String",
-          "length": 3
-        },
         "Global_ID": {
           "type": "cds.String",
-          "length": 10
+          "length": 8
         },
         "idEnelWork": {
           "type": "cds.String",
@@ -918,11 +973,11 @@
         },
         "idContractorEmployeeNam": {
           "type": "cds.String",
-          "length": 30
+          "length": 40
         },
         "idContractorEmployeeSur": {
           "type": "cds.String",
-          "length": 30
+          "length": 80
         },
         "idContractorEmployeeLCL": {
           "type": "cds.String",
@@ -982,7 +1037,7 @@
         },
         "orgUnitCode2": {
           "type": "cds.String",
-          "length": 6
+          "length": 10
         },
         "WORKPLACE": {
           "type": "cds.String",
@@ -1102,7 +1157,7 @@
         },
         "segnalazione": {
           "type": "cds.String",
-          "length": 11
+          "length": 20
         },
         "preview": {
           "type": "cds.String",
@@ -1124,7 +1179,7 @@
         },
         "segnalazione": {
           "type": "cds.String",
-          "length": 11
+          "length": 20
         },
         "rca1": {
           "type": "cds.String",
@@ -1228,7 +1283,7 @@
         },
         "segnalazione": {
           "type": "cds.String",
-          "length": 11
+          "length": 20
         },
         "rca1": {
           "type": "cds.String",
@@ -1304,7 +1359,7 @@
         "area": {
           "key": true,
           "type": "cds.String",
-          "length": 4
+          "length": 6
         },
         "who": {
           "key": true,
@@ -1315,6 +1370,11 @@
           "key": true,
           "type": "cds.String",
           "length": 4
+        },
+        "country": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3
         },
         "CASE_GRAVITY": {
           "type": "cds.String",
@@ -1329,7 +1389,7 @@
         "field_name": {
           "key": true,
           "type": "cds.String",
-          "length": 15
+          "length": 17
         },
         "langu": {
           "key": true,
@@ -1387,7 +1447,7 @@
         "area": {
           "key": true,
           "type": "cds.String",
-          "length": 4
+          "length": 6
         },
         "who": {
           "key": true,
@@ -1398,6 +1458,11 @@
           "key": true,
           "type": "cds.String",
           "length": 5
+        },
+        "country": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3
         },
         "annoev": {
           "key": true,
@@ -1416,12 +1481,17 @@
         "area": {
           "key": true,
           "type": "cds.String",
-          "length": 4
+          "length": 6
         },
         "who": {
           "key": true,
           "type": "cds.String",
           "length": 1
+        },
+        "country": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3
         },
         "anno": {
           "key": true,
@@ -1437,6 +1507,11 @@
       "kind": "entity",
       "@cds.persistence.skip": true,
       "elements": {
+        "group_p": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
         "annoev": {
           "key": true,
           "type": "cds.String",
@@ -1444,7 +1519,7 @@
         },
         "area": {
           "type": "cds.String",
-          "length": 4
+          "length": 6
         },
         "countInj": {
           "type": "cds.Integer"
@@ -1458,7 +1533,11 @@
         "idIncident": {
           "key": true,
           "type": "cds.String",
-          "length": 11
+          "length": 20
+        },
+        "ENEL_CP_INV": {
+          "type": "cds.String",
+          "length": 1000
         },
         "incidentTimestamp": {
           "type": "cds.Timestamp"
@@ -1475,7 +1554,7 @@
         },
         "incidentLocationCountry": {
           "type": "cds.String",
-          "length": 2
+          "length": 3
         },
         "incidentLocationRegion": {
           "type": "cds.String",
@@ -1503,7 +1582,11 @@
         },
         "injuryType": {
           "type": "cds.String",
-          "length": 3
+          "length": 1
+        },
+        "injuryLoca": {
+          "type": "cds.String",
+          "length": 1
         },
         "orgUnitCode": {
           "type": "cds.String",
@@ -1519,7 +1602,7 @@
         },
         "idEnelWork_Preposto": {
           "type": "cds.String",
-          "length": 10
+          "length": 15
         },
         "idContract": {
           "type": "cds.String",
@@ -1529,13 +1612,9 @@
           "type": "cds.String",
           "length": 30
         },
-        "injuryLoca": {
-          "type": "cds.String",
-          "length": 3
-        },
         "Global_ID": {
           "type": "cds.String",
-          "length": 10
+          "length": 8
         },
         "idEnelWork": {
           "type": "cds.String",
@@ -1543,19 +1622,19 @@
         },
         "idContractorEmployeeNam": {
           "type": "cds.String",
-          "length": 30
+          "length": 40
         },
         "idContractorEmployeeSur": {
           "type": "cds.String",
-          "length": 30
+          "length": 80
         },
         "idOtherInjuredNam": {
           "type": "cds.String",
-          "length": 30
+          "length": 40
         },
         "idOtherInjuredSur": {
           "type": "cds.String",
-          "length": 30
+          "length": 80
         },
         "idContractorEmployeeLCL": {
           "type": "cds.String",
@@ -1611,7 +1690,7 @@
         },
         "orgUnitCode2": {
           "type": "cds.String",
-          "length": 6
+          "length": 10
         },
         "WorkCode": {
           "type": "cds.String",
@@ -1634,10 +1713,22 @@
         "SEGNALAZIONE": {
           "key": true,
           "type": "cds.String",
-          "length": 11
+          "length": 20
+        },
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
         },
         "EVDAT": {
           "type": "cds.Date"
+        },
+        "country": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "group_p": {
+          "type": "cds.String",
+          "length": 4
         },
         "STATUS": {
           "type": "cds.String",
@@ -1657,15 +1748,15 @@
         },
         "AREA": {
           "type": "cds.String",
-          "length": 4
+          "length": 6
         },
         "zona": {
           "type": "cds.String",
-          "length": 4
+          "length": 6
         },
         "UNOP": {
           "type": "cds.String",
-          "length": 6
+          "length": 10
         },
         "NOT_REC": {
           "type": "cds.String",
@@ -1731,15 +1822,15 @@
         },
         "REPINJ_ROL_NAM": {
           "type": "cds.String",
-          "length": 30
+          "length": 40
         },
         "REPINJ_ROL_NR": {
           "type": "cds.String",
-          "length": 10
+          "length": 15
         },
         "REPINJ_ROL_SUR": {
           "type": "cds.String",
-          "length": 30
+          "length": 80
         },
         "CONSDESC": {
           "type": "cds.String",
@@ -1839,15 +1930,15 @@
         },
         "rol_nr": {
           "type": "cds.String",
-          "length": 10
+          "length": 15
         },
         "rol_nam": {
           "type": "cds.String",
-          "length": 30
+          "length": 40
         },
         "rol_sur": {
           "type": "cds.String",
-          "length": 30
+          "length": 80
         },
         "rol_bda": {
           "type": "cds.Date"
@@ -1874,7 +1965,7 @@
         },
         "attendance": {
           "type": "cds.String",
-          "length": 1
+          "length": 4
         },
         "who": {
           "type": "cds.String",
@@ -1894,6 +1985,30 @@
         "rol_age": {
           "type": "cds.String",
           "length": 3
+        },
+        "LenghtOfService": {
+          "type": "cds.String",
+          "length": 5
+        },
+        "Seniority": {
+          "type": "cds.String",
+          "length": 5
+        },
+        "orgunit": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "personNumber": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "positionDesc": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "jobDescription": {
+          "type": "cds.String",
+          "length": 50
         }
       }
     },
@@ -1980,7 +2095,7 @@
         "segnalazione": {
           "key": true,
           "type": "cds.String",
-          "length": 11
+          "length": 20
         },
         "begdat": {
           "key": true,
@@ -1995,7 +2110,7 @@
         },
         "zona": {
           "type": "cds.String",
-          "length": 4
+          "length": 6
         },
         "status": {
           "type": "cds.String",
@@ -2037,7 +2152,11 @@
         },
         "REPAZ_SEGNALAZIONE": {
           "type": "cds.String",
-          "length": 11
+          "length": 20
+        },
+        "group_p": {
+          "type": "cds.String",
+          "length": 4
         },
         "REPAZ_COD_TYPE": {
           "type": "cds.String",
@@ -2116,6 +2235,14 @@
         "REPAZ_CAUSA_DESCR": {
           "type": "cds.String",
           "length": 1000
+        },
+        "REPINJ_EXCLUSION_TYPE": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "REPINJ_EXCLUSION_SUBTYPE": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -2126,10 +2253,18 @@
         "REPINJ_SEGNALAZIONE": {
           "key": true,
           "type": "cds.String",
-          "length": 11
+          "length": 20
         },
         "REPINJ_EVDAT": {
           "type": "cds.Date"
+        },
+        "group_p": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "ENEL_CP_INV": {
+          "type": "cds.String",
+          "length": 1000
         },
         "REPINJ_STATUS": {
           "type": "cds.String",
@@ -2179,6 +2314,10 @@
           "type": "cds.String",
           "length": 1000
         },
+        "REPINJ_CFT": {
+          "type": "cds.String",
+          "length": 1000
+        },
         "REPINJ_IMP_NAM": {
           "type": "cds.String",
           "length": 100
@@ -2197,11 +2336,11 @@
         },
         "REPINJ_ROL_NAM": {
           "type": "cds.String",
-          "length": 30
+          "length": 40
         },
         "REPINJ_ROL_SUR": {
           "type": "cds.String",
-          "length": 30
+          "length": 80
         },
         "REPINJ_INJURED": {
           "type": "cds.String",
@@ -2238,6 +2377,14 @@
         "REPINJ_SITETYPE": {
           "type": "cds.String",
           "length": 3
+        },
+        "REPINJ_EXCLUSION_TYPE": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "REPINJ_EXCLUSION_SUBTYPE": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -2248,7 +2395,7 @@
         "REPINJ_SEGNALAZIONE": {
           "key": true,
           "type": "cds.String",
-          "length": 11
+          "length": 20
         },
         "REPINJ_IDCAUSA": {
           "key": true,
@@ -2257,6 +2404,14 @@
         },
         "REPINJ_EVDAT": {
           "type": "cds.Date"
+        },
+        "group_p": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "ENEL_CP_INV": {
+          "type": "cds.String",
+          "length": 1000
         },
         "REPINJ_STATUS": {
           "type": "cds.String",
@@ -2320,11 +2475,11 @@
         },
         "REPINJ_ROL_NAM": {
           "type": "cds.String",
-          "length": 30
+          "length": 40
         },
         "REPINJ_ROL_SUR": {
           "type": "cds.String",
-          "length": 30
+          "length": 80
         },
         "REPINJ_CONSDESC": {
           "type": "cds.String",
@@ -2365,6 +2520,14 @@
         "REPINJ_SITETYPE": {
           "type": "cds.String",
           "length": 3
+        },
+        "REPINJ_EXCLUSION_TYPE": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "REPINJ_EXCLUSION_SUBTYPE": {
+          "type": "cds.String",
+          "length": 4
         }
       }
     },
@@ -2375,14 +2538,30 @@
         "REPINJ_SEGNALAZIONE": {
           "key": true,
           "type": "cds.String",
-          "length": 11
+          "length": 20
         },
         "REPINJ_ID": {
           "key": true,
           "type": "cds.UUID"
         },
+        "ENEL_CP_INV": {
+          "type": "cds.String",
+          "length": 1000
+        },
         "REPINJ_EVDAT": {
           "type": "cds.Date"
+        },
+        "REPINJ_CATEGORY": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "group_p": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "backtowork": {
+          "type": "cds.String",
+          "length": 1
         },
         "REPINJ_STATUS": {
           "type": "cds.String",
@@ -2399,6 +2578,10 @@
         "REPINJ_GRAVITY": {
           "type": "cds.String",
           "length": 1000
+        },
+        "REPINJ_GRAVITY_CODE": {
+          "type": "cds.String",
+          "length": 15
         },
         "REPINJ_NOT_REC": {
           "type": "cds.String",
@@ -2423,6 +2606,14 @@
         },
         "REPINJ_PROGN": {
           "type": "cds.Integer"
+        },
+        "REPINJ_EXCLUSION_TYPE": {
+          "type": "cds.String",
+          "length": 1000
+        },
+        "REPINJ_EXCLUSION_SUBTYPE": {
+          "type": "cds.String",
+          "length": 1000
         },
         "REPINJ_REJ_INAIL": {
           "type": "cds.String",
@@ -2461,11 +2652,15 @@
         },
         "REPINJ_ROL_NAM": {
           "type": "cds.String",
-          "length": 30
+          "length": 40
         },
         "REPINJ_ROL_SUR": {
           "type": "cds.String",
-          "length": 30
+          "length": 80
+        },
+        "REPINJ_CFT": {
+          "type": "cds.String",
+          "length": 1000
         },
         "REPINJ_INJURED": {
           "type": "cds.String",
@@ -2661,7 +2856,7 @@
         },
         "segnalazione": {
           "type": "cds.String",
-          "length": 11
+          "length": 20
         },
         "date": {
           "type": "cds.Date"
@@ -2691,6 +2886,11 @@
       "@cds.persistence.skip": true,
       "elements": {
         "annoev": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "group_p": {
           "key": true,
           "type": "cds.String",
           "length": 4

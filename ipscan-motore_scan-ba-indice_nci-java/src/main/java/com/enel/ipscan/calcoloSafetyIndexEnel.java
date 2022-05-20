@@ -203,7 +203,7 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 			
 	// RECUPERO LE UNITA' OPERATIVE
 	
-			sJobOutput += "RECUPERO LE UNITA' OPERATIVE \n";
+			sJobOutput += "getAllUO_SCP" + "\n";
             /*final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli
             .withServicePath("/mesafcontrolsV2")
             .getAllListaUnitaOperative()
@@ -218,11 +218,18 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
          
             try {
                 DefaultInSCANMessageService servizioMessage = new DefaultInSCANMessageService();
-                listaUnitaOperative = servizioMessage.withServicePath("/odata/v2/Message_Service/").getAllUO_SCP().select().execute(DestinationAccessor.getDestination("SCAN_HTTP_MESSAGESERVICE").asHttp().decorate(DefaultErpHttpDestination::new));    
+                listaUnitaOperative = servizioMessage
+                .withServicePath("/odata/v2/Message_Service")
+                .getAllUO_SCP()
+                .select(UO_SCP.DTEZUO).execute(DestinationAccessor
+                .getDestination("SCAN_HTTP_MESSAGESERVICE")
+                 .asHttp()
+                 .decorate(DefaultErpHttpDestination::new));
             } catch (Exception e) {
                 e.printStackTrace();
                 sJobOutput +=  "Job Failed - MessageService - Error message: {}" + e.getMessage() + "\n";
             }   
+            sJobOutput += "listaUnitaOperative SIZE: " + listaUnitaOperative.size() + "\n";
 
 			for (i = 0; i < listaUnitaOperative.size(); i++  ) {
 				try {					
@@ -254,7 +261,11 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
                         .getAllHS_ACCIDENT()
 						//.filter(HS_ACCIDENT.ORG_UNIT_CODE2.eq(listaUnitaOperative.get(i).getUnita_operativa()))
                         .filter(HS_ACCIDENT.ORG_UNIT_CODE2.eq(listaUnitaOperative.get(i).getDTEZUO()))
-						.select().execute(destinazioneAida);
+						.select(HS_ACCIDENT.ID_INCIDENT,
+                        HS_ACCIDENT.FIRST_DAY_OUT,
+                        HS_ACCIDENT.ORG_UNIT_CODE2,
+                        HS_ACCIDENT.ACCIDENT_SEVERITY                        
+                        ).execute(destinazioneAida);
                         //        .filter(HS_ACCIDENT.GROUP_P.eq(country))
 						// .select().execute(new ErpConfigContext("destinazioneAida"));
 						
@@ -346,7 +357,7 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
                     nuovoSafetyIndex.setOrdinari(iOrdinari);
                     nuovoSafetyIndex.setCompanyCode(country);
 					
-			// CALCOLO KINF
+			        // CALCOLO KINF
 					
 					fKInf = iFatale + ( iSevero * safetyIndexSevero ) + ( iSignificativo * safetyIndexSignif ) + ( iOrdinari * safetyIndexOrdinaro );
 					
@@ -383,7 +394,7 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 					
 					sJobOutput += "NCI: " +  sNCI + " - " +  iNumGR + " - " + iNumGG + "\n";
 					
-			// CALCOLO IL SAFETY INDEX
+			        // CALCOLO IL SAFETY INDEX
 			
 					if ( sNCI != "" ) {
 						fNCI = Float.valueOf(sNCI);
@@ -442,14 +453,21 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
                         sJobOutput += "MODIFICO OK \n";
 					}
 				}
-				catch (ODataException erroreEstrazioneInfortuni) { }
-				
+				catch (ODataException erroreEstrazioneInfortuni) { 
+                erroreEstrazioneInfortuni.printStackTrace();
+                sJobOutput +=  "Job Failed - erroreEstrazioneInfortuni - Error message: {}" + erroreEstrazioneInfortuni.getMessage() + "\n";
+            }
 			};
-			
 		}
 		catch (ODataException erroreEstrazioneImprese) {
 			// - - -
+            erroreEstrazioneImprese.printStackTrace();
+            sJobOutput +=  "Job Failed - erroreEstrazioneImprese - Error message: {}" + erroreEstrazioneImprese.getMessage() + "\n";
 		}
+        catch (Exception e) {
+            e.printStackTrace();
+            sJobOutput +=  "Job Failed - Error message: {}" + e.getMessage() + "\n";
+        } 
 		
 // --- --- --- --- GESTIONE JOB ASINCRONO	
 
