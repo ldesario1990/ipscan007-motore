@@ -25,6 +25,8 @@ import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPut;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.util.EntityUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -37,10 +39,11 @@ import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 // MICROSERVIZIO DI AIDA
 import vdm.namespaces.inipdaidaaccidents.HS_ACCIDENT;
 // MICROSERVIZIO CONTROLLI
-import vdm.namespaces.inscancontrolli.ListaUnitaOperative;
+// import vdm.namespaces.inscancontrolli.ListaUnitaOperative;
 // MICROSERVIZIO COEFFICIENTI CORRETTIVI
 import vdm.namespaces.inscanindicerischio.Coefficienti;
 import vdm.namespaces.inscanindicerischio.FrequenzaCalcoloCSI;
+import vdm.namespaces.inscanmessage.UO_SCP;
 import vdm.namespaces.inscanmotorecalcolo.NonConformitaUnitaOperativa;
 // MICROSERVIZIO MOTORE DI CALCOLO
 import vdm.namespaces.inscanmotorecalcolo.SafetyIndexEnel;
@@ -48,12 +51,14 @@ import vdm.services.DefaultInIPDAIDAAccidentsService;
 import vdm.services.DefaultInSCANControlliService;
 import vdm.services.DefaultInSCANIndiceRischioService;
 import vdm.services.DefaultInSCANInfortuniService;
+import vdm.services.DefaultInSCANMessageService;
 import vdm.services.DefaultInSCANMotoreCalcoloService;
 
 @WebServlet("/calcoloSafetyIndexEnel")
 @ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
 public class calcoloSafetyIndexEnel extends HttpServlet {
 
+    private final Logger log = LoggerFactory.getLogger(this.getClass());
 	private static final long serialVersionUID = 1L;
 
 	private int iNumeroInfortuniUO = 0;
@@ -102,7 +107,7 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
                     .decorate(DefaultErpHttpDestination::new);*/
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		
+
 		int i = 0;
 		
 		// Recupero i parametri di lancio del JOB
@@ -122,8 +127,10 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 		DefaultInSCANInfortuniService		servizioInfortuni				= new DefaultInSCANInfortuniService();
 		DefaultInSCANMotoreCalcoloService	servizioMotoreCalcolo 			= new DefaultInSCANMotoreCalcoloService();
 		DefaultInIPDAIDAAccidentsService servizioAida               = new DefaultInIPDAIDAAccidentsService();
+       // DefaultInSCANMessageService         servizioMessage                 = new DefaultInSCANMessageService();
 
 		try {
+
 
             //Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
@@ -139,8 +146,8 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
             JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
             String country = oInfoResult.get("country").getAsString();
             //------------------------------------------------
-			
-	// RECUPERO COEFFICIENTI
+			log.info("RECUPERO COEFFICIENTI");
+	        // RECUPERO COEFFICIENTI
 			
 			List<Coefficienti> listaCoefficienti = this.leggiTabellaCoefficientiDB(country);
 			
@@ -148,8 +155,8 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 			safetyIndexSignif		= this.leggiCoefficienteInternal(listaCoefficienti, "safetyIndexSignif", country);
 			safetyIndexSevero		= this.leggiCoefficienteInternal(listaCoefficienti, "safetyIndexSevero", country);
 			
-	// LEGGO LA PROFONDITÀ DI CALCOLO CHE DEVE AVERE IL MATCHING INDEX
-			
+	        // LEGGO LA PROFONDITÀ DI CALCOLO CHE DEVE AVERE IL MATCHING INDEX
+			log.info("MATCHING INDEX");
 			FrequenzaCalcoloCSI frequenzaCalcoloCSI = new FrequenzaCalcoloCSI();
 			
             List<FrequenzaCalcoloCSI> listaFrequenzaCalcoloCSI = new DefaultInSCANIndiceRischioService()
@@ -165,7 +172,7 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 				// .select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 			if ( listaFrequenzaCalcoloCSI.size() > 0 ) { frequenzaCalcoloCSI = listaFrequenzaCalcoloCSI.get(0);	};
 			
-	// CALCOLO GLI ESTREMI DELLA PROFONDITÀ DI CALCOLO
+	        // CALCOLO GLI ESTREMI DELLA PROFONDITÀ DI CALCOLO
 			
 			String sDataInizio = "";
 			String sDataFine = "";
@@ -197,24 +204,42 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 				sDataFine = frequenzaCalcoloCSI.getDataA();
 				
 			}
-			
-	// RECUPERO LE UNITA' OPERATIVE
+			log.info("RECUPERO UNITA OPERATIVE");
+	        // RECUPERO LE UNITA' OPERATIVE
 	
 			sJobOutput += "RECUPERO LE UNITA' OPERATIVE \n";
-            final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli
+            /*final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli
             .withServicePath("/mesafcontrolsV2")
             .getAllListaUnitaOperative()
             .filter(ListaUnitaOperative.COMPANY_CODE.eq(country)).select().execute(DestinationAccessor
 					.getDestination("destinazioneControlli")
 					.asHttp()
-                    .decorate(DefaultErpHttpDestination::new));
+                    .decorate(DefaultErpHttpDestination::new));*/
             //.getAllListaUnitaOperative().select().execute(destinazioneControlli);
 			// final List<ListaUnitaOperative> listaUnitaOperative = servizioControlli.getAllListaUnitaOperative().select().execute(new ErpConfigContext("destinazioneControlli"));
-			
+          
+            List<UO_SCP> listaUnitaOperative = new ArrayList<UO_SCP>();
+         
+            try {
+                DefaultInSCANMessageService servizioMessage = new DefaultInSCANMessageService();
+                //listaUnitaOperative = servizioMessage.withServicePath("/odata/v2/Message_Service/").getAllUO_SCP().select().execute(DestinationAccessor.getDestination("SCAN_HTTP_MESSAGESERVICE").asHttp().decorate(DefaultErpHttpDestination::new));    
+           
+                listaUnitaOperative = servizioMessage
+                .withServicePath("/odata/v2/Message_Service")
+                .getAllUO_SCP()
+                .select(UO_SCP.DTEZUO).execute(DestinationAccessor
+                .getDestination("SCAN_HTTP_MESSAGESERVICE")
+                 .asHttp()
+                 .decorate(DefaultErpHttpDestination::new));
+           
+            } catch (Exception e) {
+                log.info("Job Failed - MessageService - Error message: {}" + e.getMessage() + "\n");
+                e.printStackTrace();
+                sJobOutput +=  "Job Failed - MessageService - Error message: {}" + e.getMessage() + "\n";
+            }   
+            log.info("listaUnitaOperative SIZE: " + listaUnitaOperative.size() + "\n");
 			for (i = 0; i < listaUnitaOperative.size(); i++  ) {
-
-				try {
-					
+				try {					
 					// RECUPERO GLI INFORTUNI DI QUELLA UO NEL PERIODO SELEZIONATO COME PROFONDITA' DI CALCOLO
 					
 					fKInf					= 0.00f;
@@ -226,13 +251,12 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 					isFatale				= false;
 					isSeveroSignificante	= false;
 					isOrdinario 			= false;
-					
+
 					/*final List<Storico_Infortuni> listaInfortuniAll = servizioInfortuni.getAllStorico_Infortuni()
 						.filter(Storico_Infortuni.CODICEUA.eq(listaUnitaOperative.get(i).getUnita_operativa()))
 						.select().execute(new ErpConfigContext("destinazioneCantieri")); 
 						
 					List<Storico_Infortuni> listaInfortuni = new ArrayList<>();*/
-                    
                     final HttpDestination destinazioneAida = DestinationAccessor
                             .getDestination("destinazioneAida")
                             .asHttp()
@@ -241,13 +265,18 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
                     final List<HS_ACCIDENT> listaInfortuniAll = servizioAida
                         .withServicePath("/meaccidentsV2/v2/odata/v4/CatalogAccidents/")
                         .getAllHS_ACCIDENT()
-						.filter(HS_ACCIDENT.ORG_UNIT_CODE2.eq(listaUnitaOperative.get(i).getUnita_operativa()))
-						.select().execute(destinazioneAida);
+						//.filter(HS_ACCIDENT.ORG_UNIT_CODE2.eq(listaUnitaOperative.get(i).getUnita_operativa()))
+                        .filter(HS_ACCIDENT.ORG_UNIT_CODE2.eq(listaUnitaOperative.get(i).getDTEZUO()))
+						.select(
+						HS_ACCIDENT.ID_INCIDENT,
+						HS_ACCIDENT.ORG_UNIT_CODE2,
+						HS_ACCIDENT.FIRST_DAY_OUT,
+						HS_ACCIDENT.ACCIDENT_SEVERITY).execute(destinazioneAida);
                         //        .filter(HS_ACCIDENT.GROUP_P.eq(country))
 						// .select().execute(new ErpConfigContext("destinazioneAida"));
 						
 					List<HS_ACCIDENT> listaInfortuni = new ArrayList<>();	
-					
+					log.info("AIDA SIZE:" + listaInfortuniAll.size() );
 					for( int iListaInf = 0; iListaInf < listaInfortuniAll.size(); iListaInf++ ) {
 					  if( listaInfortuniAll.get(iListaInf).getFirstDayOut() != null){
 						LocalDateTime sDataInfortunio = listaInfortuniAll.get(iListaInf).getFirstDayOut();								// FORMATO GG/MM/AAAA
@@ -263,10 +292,12 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 					  }
 					}
 					
-					sJobOutput += "UO: " + listaUnitaOperative.get(i).getUnita_operativa() + "\n";
-						
+					//sJobOutput += "UO: " + listaUnitaOperative.get(i).getUnita_operativa() + "\n";
+                    sJobOutput += "UO: " + listaUnitaOperative.get(i).getDTEZUO() + "\n";
+                    log.info("UO: " + listaUnitaOperative.get(i).getDTEZUO() + "\n" );
 					iNumeroInfortuniUO = listaInfortuni.size();
-					
+					log.info("NumeroInfortuniUO: " + iNumeroInfortuniUO + "\n" );
+					sJobOutput += "NumeroInfortuniUO: " + iNumeroInfortuniUO + "\n";
 					listaInfortuni.forEach( infortunio -> {
 						
 					  if(infortunio.getAccidentSeverity() != null){
@@ -325,19 +356,20 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 					});
 					
 					SafetyIndexEnel nuovoSafetyIndex = new SafetyIndexEnel();
-					nuovoSafetyIndex.setUnitaOperativa(listaUnitaOperative.get(i).getUnita_operativa());
+					//nuovoSafetyIndex.setUnitaOperativa(listaUnitaOperative.get(i).getUnita_operativa());
+                    nuovoSafetyIndex.setUnitaOperativa(listaUnitaOperative.get(i).getDTEZUO());
 					nuovoSafetyIndex.setFatali(iFatale);
 					nuovoSafetyIndex.setSeveri(iSevero);
 					nuovoSafetyIndex.setSignificanti(iSignificativo);
                     nuovoSafetyIndex.setOrdinari(iOrdinari);
                     nuovoSafetyIndex.setCompanyCode(country);
 					
-			// CALCOLO KINF
+			        // CALCOLO KINF
 					
 					fKInf = iFatale + ( iSevero * safetyIndexSevero ) + ( iSignificativo * safetyIndexSignif ) + ( iOrdinari * safetyIndexOrdinaro );
 					
 					sJobOutput += "Kinf: " + fKInf + "\n";
-					
+					log.info("Kinf: " + fKInf + "\n");
 					// RECUPERO L' INDICE DI NON CONFORMITA' DI QUELL'IMPRESA
 					
 					sNCI		= "";
@@ -349,7 +381,8 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
                     final List<NonConformitaUnitaOperativa> listaNCI = servizioMotoreCalcolo
                         .withServicePath("/mewskpiriskV2")
                         .getAllNonConformitaUnitaOperativa()
-						.filter(NonConformitaUnitaOperativa.UNITA_OPERATIVA.eq(listaUnitaOperative.get(i).getUnita_operativa()))
+						//.filter(NonConformitaUnitaOperativa.UNITA_OPERATIVA.eq(listaUnitaOperative.get(i).getUnita_operativa()))
+                        .filter(NonConformitaUnitaOperativa.UNITA_OPERATIVA.eq(listaUnitaOperative.get(i).getDTEZUO()))
                         .filter(NonConformitaUnitaOperativa.RISCHIO_SPECIFICO.eq("TOTAL"))
                         .filter(NonConformitaUnitaOperativa.COMPANY_CODE.eq(country))
 						.select().execute(DestinationAccessor
@@ -359,7 +392,7 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 				
 						
 					sJobOutput += "Estrazione NCI UO OK \n";
-						
+					log.info("Estrazione NCI UO OK \n");
 					listaNCI.forEach( itemNCI -> {
 						sNCI	= (String) itemNCI.getIndiceNCI();	
 						iNumGR	= (Integer) itemNCI.getNumGR();	
@@ -367,19 +400,19 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 					});
 					
 					sJobOutput += "NCI: " +  sNCI + " - " +  iNumGR + " - " + iNumGG + "\n";
-					
-			// CALCOLO IL SAFETY INDEX
+					log.info("NCI: " +  sNCI + " - " +  iNumGR + " - " + iNumGG + "\n");
+			        // CALCOLO IL SAFETY INDEX
 			
 					if ( sNCI != "" ) {
 						fNCI = Float.valueOf(sNCI);
 					}
 					
 					sJobOutput += "Calcolo il safety index \n";
-					
+					log.info("Calcolo il safety index \n");
 					safetyIndex = (100 * (1 - fNCI )) * (1 - fKInf) ;
 					
 					sJobOutput += "Safety index: " + safetyIndex + "\n";
-					
+					log.info("Safety index: " + safetyIndex + "\n");
 					// RICLASSIFICAZIONE PER IMPRESE CON SAFETY INDEX A ZERO
 					
 					if (safetyIndex <= 0) {
@@ -399,10 +432,11 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 					nuovoSafetyIndex.setSafetyIndex(String.valueOf(safetyIndex));
 					
 					sJobOutput += "Safety index: " + safetyIndex + "\n";
-					
+					log.info("Safety index: " + safetyIndex + "\n");
 					// SALVO O MODIFICO IL DB
 					
 					try {
+                        log.info("SALVO DB \n");
 						sJobOutput += "SALVO DB \n";
                         new DefaultInSCANMotoreCalcoloService()
                         .withServicePath("/mewskpiriskV2")
@@ -411,10 +445,11 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
                     .getDestination("destinazioneMotoreDOM")
                     .asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-                      
-                        sJobOutput += "SALVATAGGIO OK \n";
+                    log.info("MODIFICO DB \n");
+                        sJobOutput += "MODIFICO DB \n";
 					} 
 					catch (ODataException erroreCreazione) {
+                        log.info("MODIFICO DB \n");
 						sJobOutput += "MODIFICO DB \n";
                         new DefaultInSCANMotoreCalcoloService()
                         .withServicePath("/mewskpiriskV2")
@@ -423,20 +458,35 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
                     .getDestination("destinazioneMotoreDOM")
                     .asHttp()
                     .decorate(DefaultErpHttpDestination::new));
-                       
+                    log.info("MODIFICO OK \n");
                         sJobOutput += "MODIFICO OK \n";
 					}
 				}
-				catch (ODataException erroreEstrazioneInfortuni) { }
-				
+				catch (ODataException erroreEstrazioneInfortuni) { 
+                    log.info("Job Failed - erroreEstrazioneInfortuni - Error message: {}" + erroreEstrazioneInfortuni.getMessage() + "\n" );
+                    erroreEstrazioneInfortuni.printStackTrace();
+                    sJobOutput +=  "Job Failed - erroreEstrazioneInfortuni - Error message: {}" + erroreEstrazioneInfortuni.getMessage() + "\n";                
+                }
+				catch (Exception e) {
+                    log.info("Job Failed - erroreEstrazioneInfortuni - Error message: {}" + e.getMessage() + "\n" );
+                    e.printStackTrace();
+                    sJobOutput +=  "Job Failed - Error message: {}" + e.getMessage() + "\n";
+                }
 			};
-			
 		}
 		catch (ODataException erroreEstrazioneImprese) {
+            log.info("Job Failed - erroreEstrazioneImprese - Error message: {}" + erroreEstrazioneImprese.getMessage() + "\n" );
+            erroreEstrazioneImprese.printStackTrace();
+                sJobOutput +=  "Job Failed - erroreEstrazioneImprese - Error message: {}" + erroreEstrazioneImprese.getMessage() + "\n";
 			// - - -
 		}
+        catch (Exception e) {
+            log.info("Job Failed - GENERICO - Error message: {}" + e.getMessage() + "\n" );
+        e.printStackTrace();
+        sJobOutput +=  "Job Failed - Error message: {}" + e.getMessage() + "\n";
+        } 
 		
-// --- --- --- --- GESTIONE JOB ASINCRONO	
+        // --- --- --- --- GESTIONE JOB ASINCRONO	
 
 		// Creo la stringa di update
 		String jobToUpdate = "/scheduler/jobs/" + sJobID + "/schedules/" + sJobScheduleID + "/runs/" + sJobRunID;
@@ -463,7 +513,7 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 		// Cambio lo stato della schedulazione al termine del JOB
 		HttpResponse postResponse = httpClientJob.execute(putRequest);
 			
-// --- --- --- --- FINE GESTIONE JOB ASINCRONO	
+        // --- --- --- --- FINE GESTIONE JOB ASINCRONO	
 		
 	}
 
@@ -497,6 +547,7 @@ public class calcoloSafetyIndexEnel extends HttpServlet {
 					// .select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 
 		} catch (ODataException erroreLetturaServizio) {
+            
 			// ---
 		}
 

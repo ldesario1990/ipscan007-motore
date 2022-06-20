@@ -1,0 +1,2071 @@
+{
+  "meta": {
+    "creator": "cds-dk 4.8.2"
+  },
+  "$version": "2.0",
+  "definitions": {
+    "in_SCAN_Message_Service": {
+      "kind": "service",
+      "@cds.external": true,
+      "@m.IsDefaultEntityContainer": "true"
+    },
+    "in_SCAN_Message_Service.Attivita": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "NUMERO_DPG": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "LCL_ITEM": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "NUM_DOC_SAP_ORIGINE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "ATTIVITA": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "CFT_UBICAZIONE": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "GRUPPO_MERCI": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "LINKTOTESTATA_NUMERO_DPG": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "LINKTOTESTATA": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.DPG_Testata",
+          "on": [
+            {
+              "ref": [
+                "LINKTOTESTATA",
+                "NUMERO_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOTESTATA_NUMERO_DPG"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.Attivita_OP": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "NUMERO_DPG": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "LCL_ITEM": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "NUM_DOC_SAP_ORIGINE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25
+        },
+        "ATTIVITA": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "CFT_UBICAZIONE": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "GRUPPO_MERCI": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "LINKTOTESTATA_NUMERO_DPG": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "LINKTOTESTATA": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.DPG_Testata_OP",
+          "on": [
+            {
+              "ref": [
+                "LINKTOTESTATA",
+                "NUMERO_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOTESTATA_NUMERO_DPG"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.Attivita_SCRT": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "NUMERO_DPG": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "LCL_ITEM": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "TS_CARICAMENTO": {
+          "key": true,
+          "type": "cds.String",
+          "length": 19
+        },
+        "NUM_DOC_SAP_ORIGINE": {
+          "type": "cds.String",
+          "length": 25
+        },
+        "ATTIVITA": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "CFT_UBICAZIONE": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "GRUPPO_MERCI": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "LINKTOTESTATA_ID_DPG": {
+          "type": "cds.UUID"
+        },
+        "LINKTOTESTATA_TS_CARICAMENTO": {
+          "type": "cds.String",
+          "length": 19
+        },
+        "LINKTOTESTATA": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.DPG_Testata_SCRT",
+          "on": [
+            {
+              "ref": [
+                "LINKTOTESTATA",
+                "ID_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOTESTATA_ID_DPG"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "LINKTOTESTATA",
+                "TS_CARICAMENTO"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOTESTATA_TS_CARICAMENTO"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.CFT": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "CFT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 7
+        },
+        "BLUE_TEAM": {
+          "key": true,
+          "type": "cds.String",
+          "length": 6
+        },
+        "UNITA_TERRITORIALE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "createdAt": {
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "DESCRIZIONE_CFT": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    },
+    "in_SCAN_Message_Service.Common_Data": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "MESSAGE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "PLANDAY_EXECUTION": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "LINKTOPAYLOAD_MESSAGE_ID": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "LINKTOPAYLOAD": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Payload",
+          "on": [
+            {
+              "ref": [
+                "LINKTOPAYLOAD",
+                "MESSAGE_ID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOPAYLOAD_MESSAGE_ID"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.Contratti": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "KONNR": {
+          "key": true,
+          "type": "cds.String",
+          "length": 10
+        },
+        "TIME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30
+        },
+        "createdAt": {
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "BUKRS": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "ACTIVE": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "BATXT": {
+          "type": "cds.String",
+          "length": 100
+        }
+      }
+    },
+    "in_SCAN_Message_Service.DPG_Testata": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "NUMERO_DPG": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "NUMERO_DPG_PREC": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "ID_DPG": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "SISTEMA": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "SOCIETA": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "CONTRATTO": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "LCL": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "GUASTO": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "GRUPPO_ACQUISTI": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "INDIRIZZO": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "AREA_OPERATIVA": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "ZONA": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "UNITA_OPERATIVA": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "DESCRIZIONE_CANTIERE": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "IMPRESA_DICHIARANTE": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "IMPRESA_ESECUTRICE": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "DATA_PIANIFICATA": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "DURATA_CANTIERE": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "PREPOSTO": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "LINKTODIPENDENTI": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Dipendenti",
+          "cardinality": {
+            "max": "*"
+          },
+          "on": [
+            {
+              "ref": [
+                "LINKTODIPENDENTI",
+                "LINKTOTESTATA_NUMERO_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "NUMERO_DPG"
+              ]
+            }
+          ]
+        },
+        "LINKTOATTIVITA": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Attivita",
+          "cardinality": {
+            "max": "*"
+          },
+          "on": [
+            {
+              "ref": [
+                "LINKTOATTIVITA",
+                "LINKTOTESTATA_NUMERO_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "NUMERO_DPG"
+              ]
+            }
+          ]
+        },
+        "LINKTODOCUMENTI": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Documenti",
+          "cardinality": {
+            "max": "*"
+          },
+          "on": [
+            {
+              "ref": [
+                "LINKTODOCUMENTI",
+                "LINKTOTESTATA_NUMERO_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "NUMERO_DPG"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.DPG_Testata_OP": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "NUMERO_DPG": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "NUMERO_DPG_PREC": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "ID_DPG": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "SISTEMA": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "SOCIETA": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "CONTRATTO": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "LCL": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "GUASTO": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "GRUPPO_ACQUISTI": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "INDIRIZZO": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "AREA_OPERATIVA": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "ZONA": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "UNITA_OPERATIVA": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "DESCRIZIONE_CANTIERE": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "IMPRESA_DICHIARANTE": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "IMPRESA_ESECUTRICE": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "DATA_PIANIFICATA": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "DURATA_CANTIERE": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "PREPOSTO": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "COMUNE": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "NOTE": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "COORDINATE_GPS": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "LINKTODIPENDENTI": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Dipendenti_OP",
+          "cardinality": {
+            "max": "*"
+          },
+          "on": [
+            {
+              "ref": [
+                "LINKTODIPENDENTI",
+                "LINKTOTESTATA_NUMERO_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "NUMERO_DPG"
+              ]
+            }
+          ]
+        },
+        "LINKTOATTIVITA": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Attivita_OP",
+          "cardinality": {
+            "max": "*"
+          },
+          "on": [
+            {
+              "ref": [
+                "LINKTOATTIVITA",
+                "LINKTOTESTATA_NUMERO_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "NUMERO_DPG"
+              ]
+            }
+          ]
+        },
+        "LINKTODOCUMENTI": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Documenti_OP",
+          "cardinality": {
+            "max": "*"
+          },
+          "on": [
+            {
+              "ref": [
+                "LINKTODOCUMENTI",
+                "LINKTOTESTATA_NUMERO_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "NUMERO_DPG"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.DPG_Testata_SCRT": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "ID_DPG": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "TS_CARICAMENTO": {
+          "key": true,
+          "type": "cds.String",
+          "length": 19
+        },
+        "NUMERO_DPG": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "NUMERO_DPG_PREC": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "SISTEMA": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "SOCIETA": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "CONTRATTO": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "LCL": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "GUASTO": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "GRUPPO_ACQUISTI": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "INDIRIZZO": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "AREA_OPERATIVA": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "ZONA": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "UNITA_OPERATIVA": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "DESCRIZIONE_CANTIERE": {
+          "type": "cds.String",
+          "length": 200
+        },
+        "IMPRESA_DICHIARANTE": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "IMPRESA_ESECUTRICE": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "DATA_PIANIFICATA": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "DURATA_CANTIERE": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "PREPOSTO": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "CAUSE": {
+          "type": "cds.LargeString"
+        },
+        "LINKTODIPENDENTI": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Dipendenti_SCRT",
+          "cardinality": {
+            "max": "*"
+          },
+          "on": [
+            {
+              "ref": [
+                "LINKTODIPENDENTI",
+                "LINKTOTESTATA_ID_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "ID_DPG"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "LINKTODIPENDENTI",
+                "LINKTOTESTATA_TS_CARICAMENTO"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "TS_CARICAMENTO"
+              ]
+            }
+          ]
+        },
+        "LINKTOATTIVITA": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Attivita_SCRT",
+          "cardinality": {
+            "max": "*"
+          },
+          "on": [
+            {
+              "ref": [
+                "LINKTOATTIVITA",
+                "LINKTOTESTATA_ID_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "ID_DPG"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "LINKTOATTIVITA",
+                "LINKTOTESTATA_TS_CARICAMENTO"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "TS_CARICAMENTO"
+              ]
+            }
+          ]
+        },
+        "LINKTODOCUMENTI": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Documenti_SCRT",
+          "cardinality": {
+            "max": "*"
+          },
+          "on": [
+            {
+              "ref": [
+                "LINKTODOCUMENTI",
+                "LINKTOTESTATA_ID_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "ID_DPG"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "LINKTODOCUMENTI",
+                "LINKTOTESTATA_TS_CARICAMENTO"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "TS_CARICAMENTO"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.Dipendenti": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "NUMERO_DPG": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "CF_DIPENDENTE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "COGNOME_DIP": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "NOME_DIP": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "FLAG_PREPOSTO": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "MATRICOLA": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "LINKTOTESTATA_NUMERO_DPG": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "LINKTOTESTATA": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.DPG_Testata",
+          "on": [
+            {
+              "ref": [
+                "LINKTOTESTATA",
+                "NUMERO_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOTESTATA_NUMERO_DPG"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.Dipendenti_OP": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "NUMERO_DPG": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "CF_DIPENDENTE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "COGNOME_DIP": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "NOME_DIP": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "FLAG_PREPOSTO": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "MATRICOLA": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "LINKTOTESTATA_NUMERO_DPG": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "LINKTOTESTATA": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.DPG_Testata_OP",
+          "on": [
+            {
+              "ref": [
+                "LINKTOTESTATA",
+                "NUMERO_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOTESTATA_NUMERO_DPG"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.Dipendenti_SCRT": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "NUMERO_DPG": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "CF_DIPENDENTE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20
+        },
+        "TS_CARICAMENTO": {
+          "key": true,
+          "type": "cds.String",
+          "length": 19
+        },
+        "COGNOME_DIP": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "NOME_DIP": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "FLAG_PREPOSTO": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "MATRICOLA": {
+          "type": "cds.String",
+          "length": 12
+        },
+        "LINKTOTESTATA_ID_DPG": {
+          "type": "cds.UUID"
+        },
+        "LINKTOTESTATA_TS_CARICAMENTO": {
+          "type": "cds.String",
+          "length": 19
+        },
+        "LINKTOTESTATA": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.DPG_Testata_SCRT",
+          "on": [
+            {
+              "ref": [
+                "LINKTOTESTATA",
+                "ID_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOTESTATA_ID_DPG"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "LINKTOTESTATA",
+                "TS_CARICAMENTO"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOTESTATA_TS_CARICAMENTO"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.Documenti": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "NUMERO_DPG": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "TIPO_DOCUMENTO": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30
+        },
+        "ID_FILE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 200
+        },
+        "LINKTOTESTATA_NUMERO_DPG": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "LINKTOTESTATA": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.DPG_Testata",
+          "on": [
+            {
+              "ref": [
+                "LINKTOTESTATA",
+                "NUMERO_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOTESTATA_NUMERO_DPG"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.Documenti_OP": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "NUMERO_DPG": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "TIPO_DOCUMENTO": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30
+        },
+        "ID_FILE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 200
+        },
+        "LINKTOTESTATA_NUMERO_DPG": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "LINKTOTESTATA": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.DPG_Testata_OP",
+          "on": [
+            {
+              "ref": [
+                "LINKTOTESTATA",
+                "NUMERO_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOTESTATA_NUMERO_DPG"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.Documenti_SCRT": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "NUMERO_DPG": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "TIPO_DOCUMENTO": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30
+        },
+        "ID_FILE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 200
+        },
+        "TS_CARICAMENTO": {
+          "key": true,
+          "type": "cds.String",
+          "length": 19
+        },
+        "LINKTOTESTATA_ID_DPG": {
+          "type": "cds.UUID"
+        },
+        "LINKTOTESTATA_TS_CARICAMENTO": {
+          "type": "cds.String",
+          "length": 19
+        },
+        "LINKTOTESTATA": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.DPG_Testata_SCRT",
+          "on": [
+            {
+              "ref": [
+                "LINKTOTESTATA",
+                "ID_DPG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOTESTATA_ID_DPG"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "LINKTOTESTATA",
+                "TS_CARICAMENTO"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOTESTATA_TS_CARICAMENTO"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.ForceBeatMessage": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "MESSAGE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "LINKTOHEADER": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Header",
+          "on": [
+            {
+              "ref": [
+                "LINKTOHEADER",
+                "LINKTOMESSAGE_MESSAGE_ID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "MESSAGE_ID"
+              ]
+            }
+          ]
+        },
+        "LINKTOPAYLOAD": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Payload",
+          "on": [
+            {
+              "ref": [
+                "LINKTOPAYLOAD",
+                "LINKTOMESSAGE_MESSAGE_ID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "MESSAGE_ID"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.Header": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "MESSAGE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 50
+        },
+        "SOURCE": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "CORRELATION_ID": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "TARGET": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "VERB": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "NOUN": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "REVISION": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "TIMESTAMP": {
+          "type": "cds.String",
+          "length": 30
+        },
+        "LINKTOMESSAGE_MESSAGE_ID": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "LINKTOMESSAGE": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.ForceBeatMessage",
+          "on": [
+            {
+              "ref": [
+                "LINKTOMESSAGE",
+                "MESSAGE_ID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOMESSAGE_MESSAGE_ID"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.KeyMapSezione": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "SEZIONE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "SITE2NM": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "SITE2INJ": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    },
+    "in_SCAN_Message_Service.KeyMapTipologia": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "TIPOLOGIA": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "SITE1": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    },
+    "in_SCAN_Message_Service.Odl": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "MESSAGE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "ODLID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "ODL_OPERATION": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "WOAID": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "COD_OPERATIONAL_UNIT": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "COD_CFT": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "ODS": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "CIT": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "TAM": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "TIS": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "ACTIVITY_TYPE": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "ACTIVITY_SUBTYPE": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "ACTIVITY_REASON": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "DATE_EXECUTION_START": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "DATE_EXECUTION_END": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "PERFORMER_TYPE": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "DT_ODL_CREATION": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "CORRELATION_FB_ID": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "LINKTOPAYLOAD_MESSAGE_ID": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "LINKTOSOURCE_SYSTEM_DETAIL": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Source_System_Detail",
+          "on": [
+            {
+              "ref": [
+                "LINKTOSOURCE_SYSTEM_DETAIL",
+                "LINKTOODL_MESSAGE_ID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "MESSAGE_ID"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "LINKTOSOURCE_SYSTEM_DETAIL",
+                "LINKTOODL_ODLID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "ODLID"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "LINKTOSOURCE_SYSTEM_DETAIL",
+                "LINKTOODL_ODL_OPERATION"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "ODL_OPERATION"
+              ]
+            }
+          ]
+        },
+        "LINKTOPERFORMER": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Performer",
+          "cardinality": {
+            "max": "*"
+          },
+          "on": [
+            {
+              "ref": [
+                "LINKTOPERFORMER",
+                "LINKTOODL_MESSAGE_ID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "MESSAGE_ID"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "LINKTOPERFORMER",
+                "LINKTOODL_ODLID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "ODLID"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "LINKTOPERFORMER",
+                "LINKTOODL_ODL_OPERATION"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "ODL_OPERATION"
+              ]
+            }
+          ]
+        },
+        "LINKTOPAYLOAD": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Payload",
+          "on": [
+            {
+              "ref": [
+                "LINKTOPAYLOAD",
+                "MESSAGE_ID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOPAYLOAD_MESSAGE_ID"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.Payload": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "MESSAGE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "LINKTOMESSAGE_MESSAGE_ID": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "LINKTOMESSAGE": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.ForceBeatMessage",
+          "on": [
+            {
+              "ref": [
+                "LINKTOMESSAGE",
+                "MESSAGE_ID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOMESSAGE_MESSAGE_ID"
+              ]
+            }
+          ]
+        },
+        "LINKTOCOMMON_DATA": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Common_Data",
+          "on": [
+            {
+              "ref": [
+                "LINKTOCOMMON_DATA",
+                "LINKTOPAYLOAD_MESSAGE_ID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "MESSAGE_ID"
+              ]
+            }
+          ]
+        },
+        "LINKTOPLAN_GESI": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Plan_Gesi",
+          "cardinality": {
+            "max": "*"
+          },
+          "on": [
+            {
+              "ref": [
+                "LINKTOPLAN_GESI",
+                "LINKTOPAYLOAD_MESSAGE_ID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "MESSAGE_ID"
+              ]
+            }
+          ]
+        },
+        "LINKTOODL": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Odl",
+          "cardinality": {
+            "max": "*"
+          },
+          "on": [
+            {
+              "ref": [
+                "LINKTOODL",
+                "LINKTOPAYLOAD_MESSAGE_ID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "MESSAGE_ID"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.Performer": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "MESSAGE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "LINKTOODL_MESSAGE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "LINKTOODL_ODLID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "LINKTOODL_ODL_OPERATION": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "TIPO": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "PIVA": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "COMPANY_NAME": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "FIRST_NAME": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "SURNAME": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "FLAG_PREPOSTO": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "ATTESTAZIONE": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "LINKTOODL": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Odl",
+          "on": [
+            {
+              "ref": [
+                "LINKTOODL",
+                "MESSAGE_ID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOODL_MESSAGE_ID"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "LINKTOODL",
+                "ODLID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOODL_ODLID"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "LINKTOODL",
+                "ODL_OPERATION"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOODL_ODL_OPERATION"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.Plan_Gesi": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "MESSAGE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "NUMTICKET": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "PLANID": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "PART_KEY": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "STATOTICKET": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "NOTETICKET": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "DTTICKET": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "DTCHIUSURA": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "DTINIZIOAGG": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "DTFINEAGG": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "CDUNTACFT": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "CDUNITAUO": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "CDPDL": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "USO_GE": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "LAVORIACARICO": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "CDTPDISSERVIZIO": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "NUMTICKET_PADRE": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "MATRICOLA_PREPOSTO": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "NOMINATIVO_PREPOSTO": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "CABINA_PRIMARIA": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "CABINE_SECONDARIE": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "ODMWBS": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "PREAVVISO": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "PREAVVESTESO": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "UO1_MANOVRE": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "RISORSE_UO1_MANOVRE": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "UO2_MANOVRE": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "RISORSE_UO2_MANOVRE": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "NOTE_MANOVRE": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "UO1_LAVORI": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "RISORSE_UO1_LAVORI": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "UO2_LAVORI": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "RISORSE_UO2_LAVORI": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "NOTE_LAVORI": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "CORRELATION_FB_ID": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "LINKTOPAYLOAD_MESSAGE_ID": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "LINKTOPAYLOAD": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Payload",
+          "on": [
+            {
+              "ref": [
+                "LINKTOPAYLOAD",
+                "MESSAGE_ID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOPAYLOAD_MESSAGE_ID"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.Source_System_Detail": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "MESSAGE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "LINKTOODL_MESSAGE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "LINKTOODL_ODLID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "LINKTOODL_ODL_OPERATION": {
+          "key": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "SOURCE_SYSTEM": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "ID_GESI": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "ID_FOUR": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "ID_MARE": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "ID_PGSBT": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "LINKTOODL": {
+          "@cds.ambiguous": "missing on condition?",
+          "type": "cds.Association",
+          "target": "in_SCAN_Message_Service.Odl",
+          "on": [
+            {
+              "ref": [
+                "LINKTOODL",
+                "MESSAGE_ID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOODL_MESSAGE_ID"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "LINKTOODL",
+                "ODLID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOODL_ODLID"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "LINKTOODL",
+                "ODL_OPERATION"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "LINKTOODL_ODL_OPERATION"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "in_SCAN_Message_Service.UO_SCP": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "GA": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "DTEZUO": {
+          "key": true,
+          "type": "cds.String",
+          "length": 6
+        },
+        "createdAt": {
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
+        },
+        "createdBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "modifiedAt": {
+          "type": "cds.Timestamp",
+          "@odata.type": "Edm.DateTimeOffset",
+          "@odata.precision": 7
+        },
+        "modifiedBy": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "DESCRIZIONE_UO": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "GA_RE": {
+          "type": "cds.String",
+          "length": 3
+        },
+        "ZZEKNAM_NEW": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "AREA": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "DESCRIZIONE_AREA": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "FLAG_NO_TERR": {
+          "type": "cds.String",
+          "length": 1
+        }
+      }
+    },
+    "in_SCAN_Message_Service.viewArea": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "AREA": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4
+        },
+        "DESCRIZIONE_AREA": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    },
+    "in_SCAN_Message_Service.viewZona": {
+      "kind": "entity",
+      "@cds.persistence.skip": true,
+      "elements": {
+        "GA_RE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "AREA": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "ZZEKNAM_NEW": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    }
+  }
+}
