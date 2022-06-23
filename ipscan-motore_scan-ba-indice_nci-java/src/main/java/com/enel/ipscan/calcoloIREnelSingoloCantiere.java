@@ -801,7 +801,12 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
                     // Coefficiente correttivo
                     coeffCorrettivo = coeffCorrettivo10;
 
-                    fDurataCantiere = Float.valueOf(listaCantieri.get(indexCantiere).getDurata_cantiere());
+                    //START MOD AM INC000087302728
+                    String sDurataCantiere = listaCantieri.get(indexCantiere).getDurata_cantiere();
+                    if(sDurataCantiere != null) {
+                        fDurataCantiere = Float.valueOf(listaCantieri.get(indexCantiere).getDurata_cantiere());
+                    }
+                    //END MOD AM INC000087302728
 
                     if (Float.valueOf(fDurataCantiere * 60) >= Float.valueOf(sogliadurata)) {
                         addendo10 = coeffDurataMax;
