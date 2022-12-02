@@ -12,18 +12,9 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.apache.http.HttpEntity;
-import org.apache.http.HttpResponse;
-import org.apache.http.client.HttpClient;
-import org.apache.http.client.methods.HttpGet;
-import org.apache.http.util.EntityUtils;
-
 import com.enel.ipscan.utils.Utility;
 import com.google.gson.Gson;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
-import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
@@ -60,6 +51,8 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
+		String country = request.getParameter("company");
+
 		response.setContentType("application/json");
 		response.setCharacterEncoding("UTF-8");
 		
@@ -70,7 +63,7 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 		String tassoRilevamento_Nck_HT = "";
 		String tassoRilevamento_Nck_MR = "";
         String sUserController = "";
-        String country = this.getCountry();
+        //String country = this.getCountry();
         
     	if ( request.getParameter("controllore") != "") {
 			sUserController = this.getUserController(request.getParameter("controllore"), country);
@@ -97,10 +90,10 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
 		
 	}
 
-    private String getCountry() {
+    /*private String getCountry() {
         String country = "";
         try{
-            //Funzione per recuperare Country e Language------
+            /*Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
             HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor
                     .getDestination("getCompanyLangu")
@@ -115,7 +108,7 @@ public class calcoloTassoRilevamentoControllore extends HttpServlet {
         catch (Exception e) { }
 
         return country;
-    }
+    }*/
 
     private String getUserController(String sIdUserController, String country) {
         String sUserController = "";

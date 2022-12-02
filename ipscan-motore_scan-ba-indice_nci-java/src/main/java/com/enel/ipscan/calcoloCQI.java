@@ -11,19 +11,14 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.apache.http.HttpEntity;
 import org.apache.http.HttpResponse;
 import org.apache.http.client.HttpClient;
-import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPut;
 import org.apache.http.entity.StringEntity;
-import org.apache.http.util.EntityUtils;
 
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
-import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
@@ -50,6 +45,8 @@ public class calcoloCQI extends HttpServlet {
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+
+        String country = request.getParameter("company");        
 
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
@@ -78,7 +75,7 @@ public class calcoloCQI extends HttpServlet {
              * .asHttp().decorate(DefaultErpHttpDestination::new);
              */
 
-               HttpGet httpget = new HttpGet();
+               /*HttpGet httpget = new HttpGet();
 
                             final HttpDestination companyLanguDestination = DestinationAccessor
                                     .getDestination("getCompanyLangu").asHttp();
@@ -91,7 +88,7 @@ public class calcoloCQI extends HttpServlet {
                             // Converto in un JSON
                             JsonParser parser = new JsonParser();
                             JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
-                            String country = oInfoResult.get("country").getAsString();
+                            String country = oInfoResult.get("country").getAsString();*/
 
             // Recupero i soggetti controlalti (IMPRESE)
             final List<SoggettiControllati> listaSoggettiControllati = servizioControlli

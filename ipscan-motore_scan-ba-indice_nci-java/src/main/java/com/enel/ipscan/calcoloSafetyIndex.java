@@ -18,16 +18,12 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.apache.http.HttpEntity;
 import org.apache.http.HttpResponse;
 import org.apache.http.client.HttpClient;
-import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPut;
 import org.apache.http.entity.StringEntity;
-import org.apache.http.util.EntityUtils;
 
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
@@ -113,6 +109,8 @@ public class calcoloSafetyIndex extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
+		String country = request.getParameter("company");
+
 		// Recupero i parametri di lancio del JOB
 		String sJobID			= this.getHeaderParam(request, "x-sap-job-id");
 		String sJobScheduleID	= this.getHeaderParam(request, "x-sap-job-schedule-id");
@@ -131,7 +129,7 @@ public class calcoloSafetyIndex extends HttpServlet {
 		
 		try {
 
-            //Funzione per recuperare Country e Language------
+            /*Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
             //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
             //HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
@@ -144,7 +142,7 @@ public class calcoloSafetyIndex extends HttpServlet {
             JsonParser parser = new JsonParser();
             JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
             String country = oInfoResult.get("country").getAsString();
-            //------------------------------------------------
+            */
 			
 		// RECUPERO COEFFICIENTI
 			

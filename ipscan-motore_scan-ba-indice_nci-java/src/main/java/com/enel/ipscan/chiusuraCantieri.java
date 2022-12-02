@@ -12,16 +12,12 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.apache.http.HttpEntity;
 import org.apache.http.HttpResponse;
 import org.apache.http.client.HttpClient;
-import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPut;
 import org.apache.http.entity.StringEntity;
-import org.apache.http.util.EntityUtils;
 
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
@@ -59,6 +55,8 @@ public class chiusuraCantieri extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 
+		String country = request.getParameter("company");		
+
 		response.setContentType("application/json");
 		response.setCharacterEncoding("UTF-8");
 
@@ -76,7 +74,7 @@ public class chiusuraCantieri extends HttpServlet {
 
 		try {
 
-			// Funzione per recuperare Country e Language------
+			/* Funzione per recuperare Country e Language------
 			HttpGet httpget = new HttpGet();
 			// HttpClient httpClient =
 			// DestSingleton.getInstance().getHttpClient("getCompanyLangu");
@@ -90,7 +88,7 @@ public class chiusuraCantieri extends HttpServlet {
 			JsonParser parser = new JsonParser();
 			JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
 			String country = oInfoResult.get("country").getAsString();
-			// ------------------------------------------------
+			*/
 
 			// Calcolo la data odierna
 			String anno = String.valueOf(LocalDate.now().getYear());

@@ -64,7 +64,9 @@ public class chiusuraControlli extends HttpServlet {
                     .decorate(DefaultErpHttpDestination::new);*/
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		
+
+		String country = request.getParameter("company");
+
 		response.setContentType("application/json");
 		response.setCharacterEncoding("UTF-8");
 		
@@ -83,7 +85,7 @@ public class chiusuraControlli extends HttpServlet {
 			
 			// GESTIONE DEI CONTROLLORI
 			sJobOutput += "-- CONTROLLORI --\n";
-			sJobOutput += this._resetStatoControllori();
+			sJobOutput += this._resetStatoControllori(country);
 			
 			// GESTIONE DEI CONTROLLI
 			sJobOutput += "-- CONTROLLI --\n";
@@ -133,7 +135,7 @@ public class chiusuraControlli extends HttpServlet {
     }
     
     // Porto lo stato di tutti i controllori che non hanno dichiarato indisponibilità in "DISPONIBILE"
-    private String _resetStatoControllori() {
+    private String _resetStatoControllori(String country) {
     	
     	String sReturn = "";
 		
@@ -148,7 +150,7 @@ public class chiusuraControlli extends HttpServlet {
 		    	
 		try {
 
-            //Funzione per recuperare Country e Language------
+            /*Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
             //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
             //HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
@@ -161,7 +163,7 @@ public class chiusuraControlli extends HttpServlet {
             JsonParser parser = new JsonParser();
             JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
             String country = oInfoResult.get("country").getAsString();
-            //------------------------------------------------
+            */
 			
 			// Estraggo tutti i controllori da rendere disponibili
             final List<Controllori> listaControllori = servizioCantieri
@@ -223,7 +225,7 @@ public class chiusuraControlli extends HttpServlet {
 					
 			};
     	}
-    	catch ( ODataException | IOException e ){
+    	catch ( ODataException e ){
     		// ---
     	}
     	
