@@ -307,7 +307,8 @@ public class calcoloIREnel extends HttpServlet {
                                     .decorate(DefaultErpHttpDestination::new));
                  
                     listaNCIMaggiore.forEach(NCIMaggiore -> {
-                        nciMax = Float.valueOf(NCIMaggiore.getIndiceNCI());
+                        String indiceNCIS = NCIMaggiore.getIndiceNCI().replaceAll("E", "").replaceAll("-", "");
+                        nciMax = Float.valueOf(indiceNCIS);
                     });
 
                     // Calcolo il primo coefficiente
