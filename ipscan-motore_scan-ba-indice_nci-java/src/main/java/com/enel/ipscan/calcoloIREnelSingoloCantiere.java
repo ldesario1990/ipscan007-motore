@@ -315,7 +315,10 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
                     
 
                     listaNCIMaggiore.forEach(NCIMaggiore -> {
-                        nciMax = Float.valueOf(NCIMaggiore.getIndiceNCI());
+                        //START MOD AM INC000100533344
+                        String indiceNCIS = NCIMaggiore.getIndiceNCI().replaceAll("E", "").replaceAll("-", "");
+                        nciMax = Float.valueOf(indiceNCIS);
+                        //END MOD AM INC000100533344
                     });
 
                     // Calcolo il primo coefficiente
