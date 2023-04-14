@@ -72,6 +72,8 @@ public class calcoloMatchingIndexJob extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 
+		String country = request.getParameter("company");
+
 		response.setContentType("application/json");
 		response.setCharacterEncoding("UTF-8");
 
@@ -97,7 +99,7 @@ public class calcoloMatchingIndexJob extends HttpServlet {
                     .getDestination("getCompanyLangu")
                     .asHttp();*/
 
-            //Funzione per recuperare Country e Language------
+            /*Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
             //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
             //HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
@@ -111,8 +113,8 @@ public class calcoloMatchingIndexJob extends HttpServlet {
             JsonParser parser = new JsonParser();
             JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
             String country = oInfoResult.get("country").getAsString();
-            //------------------------------------------------
-
+            */
+			
 			DefaultInSCANCantieriService servizioCantieri = new DefaultInSCANCantieriService();
 			DefaultInSCANIndiceRischioService servizioCoefficientiCorrettivi = new DefaultInSCANIndiceRischioService();
 

@@ -139,6 +139,8 @@ public class calcoloIRImpresa extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        String country = request.getParameter("company");
+
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
 
@@ -177,7 +179,7 @@ public class calcoloIRImpresa extends HttpServlet {
 
         try {
 
-            // Funzione per recuperare Country e Language------
+            /* Funzione per recuperare Country e Language------
             HttpGet httpget = new HttpGet();
             // HttpClient httpClient =
             // DestSingleton.getInstance().getHttpClient("getCompanyLangu");
@@ -191,7 +193,7 @@ public class calcoloIRImpresa extends HttpServlet {
             JsonParser parser = new JsonParser();
             JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
             String country = oInfoResult.get("country").getAsString();
-            // ------------------------------------------------
+            */
 
             // Estraggo tutti i cantieri IMPRESA
 

@@ -48,6 +48,8 @@ public class recuperoNumeroOperaiUO extends HttpServlet {
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
+		String country = request.getParameter("company");
+
 		response.setContentType("application/json");
 		response.setCharacterEncoding("UTF-8");
 		
@@ -76,16 +78,8 @@ public class recuperoNumeroOperaiUO extends HttpServlet {
 				NumeroOperativiUO numeroOperatiDaInserire = new NumeroOperativiUO(); 
                 
                 try {
-                HttpGet httpget = new HttpGet();
-                HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-                HttpResponse httpresponse = httpClient.execute(httpget);
-                HttpEntity entity = httpresponse.getEntity();
-
-                String sStringaEntity = EntityUtils.toString(entity);
-                // Converto in un JSON
-                JsonParser parser = new JsonParser();
-                JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
-                String country = oInfoResult.get("country").getAsString();
+					
+                
                 
 
                 numeroOperatiDaInserire.setCompanyCode(country);
@@ -109,8 +103,7 @@ public class recuperoNumeroOperaiUO extends HttpServlet {
                 }
                 
                 }
-
-                catch (IOException e) {}
+                catch (Exception e) {}
 				
 			});
 			

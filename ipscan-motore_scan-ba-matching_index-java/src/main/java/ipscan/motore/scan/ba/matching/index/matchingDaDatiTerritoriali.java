@@ -46,18 +46,14 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.apache.http.HttpEntity;
-import org.apache.http.HttpResponse;
 import org.apache.http.client.HttpClient;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPut;
 import org.apache.http.entity.StringEntity;
-import org.apache.http.util.EntityUtils;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 // import com.sap.cloud.sdk.s4hana.datamodel.odata.helper.Order;
@@ -85,6 +81,8 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
+		String country = request.getParameter("company");
+
 		response.setContentType("application/json");
 		response.setCharacterEncoding("UTF-8");
 		
@@ -125,7 +123,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
         
         HttpGet httpget = new HttpGet();                        
         //HttpClient httpClient = DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-        //HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
+        /*HttpClient httpClient = HttpClientAccessor.getHttpClient(companyLanguDestination);
         HttpClient httpClient = HttpClientAccessor.getHttpClient(DestinationAccessor
                     .getDestination("getCompanyLangu")
                     .asHttp());
@@ -134,7 +132,7 @@ public class matchingDaDatiTerritoriali extends HttpServlet {
         String sStringaEntity = EntityUtils.toString(entity);
         JsonParser parser = new JsonParser();
         JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
-        String country = oInfoResult.get("country").getAsString();                    					
+        String country = oInfoResult.get("country").getAsString();*/                    					
 		
 	// 2 - Recupero i cantieri appartenenti a quella territorialità
 	
