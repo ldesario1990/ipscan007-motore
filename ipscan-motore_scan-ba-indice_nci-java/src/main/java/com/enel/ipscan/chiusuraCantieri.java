@@ -93,7 +93,7 @@ public class chiusuraCantieri extends HttpServlet {
 			// Calcolo la data odierna
 			String anno = String.valueOf(LocalDate.now().getYear());
 			String mese = String.valueOf(String.format("%02d", LocalDate.now().getMonthValue()));
-			String giorno = String.valueOf(String.format("%02d", LocalDate.now().getDayOfMonth()));
+			String giorno = String.valueOf(String.format("%02d", LocalDate.now().getDayOfMonth() - 1));
 			String sOggi = anno + mese + giorno;
 
 			// Start INS. LPDS-001 Gestione a pacchetti
