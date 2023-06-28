@@ -64,6 +64,7 @@ public class ChiusuraCantieri extends HttpServlet {
 		DefaultInSCANCantieriService servizioCantieri = new DefaultInSCANCantieriService();
 
 		try {
+			log.info("Start date creation");
 			// Calcolo la data odierna
 			String anno = String.valueOf(LocalDate.now().getYear());
 			String mese = String.valueOf(String.format("%02d", LocalDate.now().getMonthValue()));
@@ -76,7 +77,7 @@ public class ChiusuraCantieri extends HttpServlet {
 			int count = 1;
 			while (count > 0) {
 				// End INS. LPDS-001 Gestione a pacchetti
-
+				log.info("Start Cantieri extraction");
 				// Estraggo tutti i cantieri da chiudere
 				final List<Cantiere> listaCantieri = servizioCantieri.withServicePath("/meworksitesV2").getAllCantiere()
 						.select().skip(vSkipNumber).top(vTopNumber).filter(Cantiere.STATO.ne("CH")) //INS. LPDS-001 Gestione a pacchetti SKIP E TOP
@@ -131,7 +132,7 @@ public class ChiusuraCantieri extends HttpServlet {
 
 			// Creo la stringa di update
 			String jobToUpdate = "/scheduler/jobs/" + sJobID + "/schedules/" + sJobScheduleID + "/runs/" + sJobRunID;
-
+			log.info("Start job scheduler state update");
 			// Preparo il body della chiamata di aggiornamento dello stato del JOB
 			JsonObject requestBodyJSON = new JsonObject();
 			requestBodyJSON.addProperty("success", true);
