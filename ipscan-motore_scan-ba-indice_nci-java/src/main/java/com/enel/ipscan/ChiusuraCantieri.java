@@ -70,7 +70,7 @@ public class ChiusuraCantieri extends HttpServlet {
 			String mese = String.valueOf(String.format("%02d", LocalDate.now().getMonthValue()));
 			String giorno = String.valueOf(String.format("%02d", LocalDate.now().getDayOfMonth() - 1));
 			String sOggi = anno + mese + giorno;
-
+			log.info("Generated today date : {}", sOggi);
 			// Start INS. LPDS-001 Gestione a pacchetti
 			//int vSkipNumber = 0;
 			int vTopNumber = 999;
