@@ -24,7 +24,6 @@ import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
-// MICROSERVIZIO CANTIERI
 import vdm.namespaces.inscancantieri.Cantiere;
 import vdm.services.DefaultInSCANCantieriService;
 
@@ -72,7 +71,6 @@ public class ChiusuraCantieri extends HttpServlet {
 			String sOggi = anno + mese + giorno;
 			log.info("Generated today date : {}", sOggi);
 			// Start INS. LPDS-001 Gestione a pacchetti
-			//int vSkipNumber = 0;
 			int vTopNumber = 999;
 			int count = 1;
 			while (count > 0) {
