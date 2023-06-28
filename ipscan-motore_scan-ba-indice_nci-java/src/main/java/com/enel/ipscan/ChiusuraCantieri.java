@@ -12,6 +12,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import lombok.extern.slf4j.Slf4j;
 import org.apache.http.HttpResponse;
 import org.apache.http.client.HttpClient;
 import org.apache.http.client.methods.HttpPut;
@@ -29,32 +30,17 @@ import vdm.services.DefaultInSCANCantieriService;
 
 @WebServlet("/chiusuraCantieri")
 @ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
-public class chiusuraCantieri extends HttpServlet {
+@Slf4j
+public class ChiusuraCantieri extends HttpServlet {
 
 	private static final long serialVersionUID = 1L;
 	private String sJobOutput = "";
 	
 	private int vSkipNumber = 0; // INS. LPDS-001 Gestione a pacchetti
 
-	/*
-	 * final HttpDestination destinazioneCantieri = DestinationAccessor
-	 * .getDestination("destinazioneCantieri") .asHttp()
-	 * .decorate(DefaultErpHttpDestination::new);
-	 */
-
-	/*
-	 * final HttpDestination companyLanguDestination = DestinationAccessor
-	 * .getDestination("getCompanyLangu") .asHttp();
-	 */
-
-	/*
-	 * final HttpDestination destinazioneJobAsync = DestinationAccessor
-	 * .getDestination("destinazioneJobAsync") .asHttp();
-	 */
-
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-
+		log.info("START - ChiusuraCantieri - doGet");
 		String country = request.getParameter("company");		
 
 		response.setContentType("application/json");
@@ -66,6 +52,11 @@ public class chiusuraCantieri extends HttpServlet {
 		String sJobRunID = this.getHeaderParam(request, "x-sap-job-run-id");
 		String sSchedulerHost = this.getHeaderParam(request, "x-sap-scheduler-host");
 		String sRunAt = this.getHeaderParam(request, "x-sap-run-at");
+		log.info("sJobID  : {}", sJobID);
+		log.info("sJobScheduleID : {}", sJobScheduleID);
+		log.info("sJobRunID : {}", sJobRunID);
+		log.info("sSchedulerHost : {}", sSchedulerHost);
+		log.info("sRunAt : {}", sRunAt);
 
 		sJobOutput = "";
 		vSkipNumber = 0; // INS. LPDS-001 Gestione a pacchetti
@@ -73,23 +64,6 @@ public class chiusuraCantieri extends HttpServlet {
 		DefaultInSCANCantieriService servizioCantieri = new DefaultInSCANCantieriService();
 
 		try {
-
-			/* Funzione per recuperare Country e Language------
-			HttpGet httpget = new HttpGet();
-			// HttpClient httpClient =
-			// DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-			// HttpClient httpClient =
-			// HttpClientAccessor.getHttpClient(companyLanguDestination);
-			HttpClient httpClient = HttpClientAccessor
-					.getHttpClient(DestinationAccessor.getDestination("getCompanyLangu").asHttp());
-			HttpResponse httpresponse = httpClient.execute(httpget);
-			HttpEntity entity = httpresponse.getEntity();
-			String sStringaEntity = EntityUtils.toString(entity);
-			JsonParser parser = new JsonParser();
-			JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
-			String country = oInfoResult.get("country").getAsString();
-			*/
-
 			// Calcolo la data odierna
 			String anno = String.valueOf(LocalDate.now().getYear());
 			String mese = String.valueOf(String.format("%02d", LocalDate.now().getMonthValue()));
@@ -109,7 +83,7 @@ public class chiusuraCantieri extends HttpServlet {
 						.filter(Cantiere.COMPANY_CODE.eq(country))
 						.execute(DestinationAccessor.getDestination("destinazioneCantieri").asHttp()
 								.decorate(DefaultErpHttpDestination::new));
-			
+				log.info("Cantieri to close : {}", listaCantieri.size());
 				// Start INS. LPDS-001 Gestione a pacchetti
 				int lengthData = listaCantieri.size();
 				if ( lengthData > 0) {
@@ -131,16 +105,13 @@ public class chiusuraCantieri extends HttpServlet {
 										.updateCantiere(cantiere).modifyingEntity()
 										.execute(DestinationAccessor.getDestination("destinazioneCantieri").asHttp()
 												.decorate(DefaultErpHttpDestination::new));
-								// .execute(destinazioneCantieri);
-								// new
-								// DefaultInSCANCantieriService().updateCantiere(cantiere).modifyingEntity().execute(new
-								// ErpConfigContext("destinazioneCantieri"));
 								response.getWriter().write("Cantiere " + cantiere.getId_cantiere() + " chiuso. \n");
-							} catch (ODataException erroreUpdate) {
+							} catch (ODataException oDataException) {
 								sJobOutput += "Errore durante la chiusura del cantiere " + cantiere.getId_cantiere()
 										+ "\n";
-							} catch (IOException e) {
-								// ---
+								log.error("ODataException in {} with message : {}",oDataException.getStackTrace(), oDataException.getMessage());
+							} catch (IOException ioException) {
+								log.error("IOException in {} with message : {}",ioException.getStackTrace(), ioException.getMessage());
 							}
 
 						} else {
@@ -166,16 +137,8 @@ public class chiusuraCantieri extends HttpServlet {
 			requestBodyJSON.addProperty("success", true);
 			requestBodyJSON.addProperty("message", sJobOutput);
 			StringEntity requestBodyToString = new StringEntity(requestBodyJSON.toString());
-
-			// Preparo l'header della chimata di aggiornamento dello stato del JOB
-			// HttpClient httpClient =
-			// DestSingleton.getInstance().getHttpClient("destinazioneJobAsync");
-			// HttpClient httpClientJob =
-			// HttpClientAccessor.getHttpClient(destinazioneJobAsync);
 			HttpClient httpClientJob = HttpClientAccessor
 					.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync").asHttp());
-			// HttpClient httpClient =
-			// HttpClientAccessor.getHttpClient(DestinationAccessor.getDestination("destinazioneJobAsync"));
 			HttpPut putRequest = new HttpPut(jobToUpdate);
 			putRequest.addHeader("content-type", "application/json");
 			putRequest.setEntity(requestBodyToString);
@@ -189,10 +152,11 @@ public class chiusuraCantieri extends HttpServlet {
 
 		}
 
-		catch (Exception e) {
+		catch (Exception exception) {
 			response.getWriter().write("Errore Generico chiusura cantieri");
+			log.error("Exception in {} with message : {}",exception.getStackTrace(), exception.getMessage());
 		}
-
+		log.info("END - ChiusuraCantieri - doGet");
 	}
 
 	// -------------------------------------------------------------------------------------
