@@ -207,7 +207,7 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
             // .execute(new ErpConfigContext("destinazioneCantieri"));
 
             // Estraggo tutti i coefficienti dell'indice di rischio dal DB
-            List<Coefficienti> listaCoefficienti = this.leggiTabellaCoefficientiDB();
+            List<Coefficienti> listaCoefficienti = this.leggiTabellaCoefficientiDB(country);
 
             // Leggo i singoli coefficienti dalla tabella interna
 
@@ -991,7 +991,7 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 
     // -------------------------------------------------------------------------------------
 
-    private List<Coefficienti> leggiTabellaCoefficientiDB() {
+    private List<Coefficienti> leggiTabellaCoefficientiDB(String company) {
 
         // Dichiarazione dei servizi
         DefaultInSCANIndiceRischioService servizioCoefficientiCorrettivi = new DefaultInSCANIndiceRischioService();
@@ -1006,14 +1006,14 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
             // DestSingleton.getInstance().getHttpClient("getCompanyLangu");
             // HttpClient httpClient =
             // HttpClientAccessor.getHttpClient(companyLanguDestination);
-            HttpClient httpClient = HttpClientAccessor
+            /*HttpClient httpClient = HttpClientAccessor
                     .getHttpClient(DestinationAccessor.getDestination("getCompanyLangu").asHttp());
             HttpResponse httpresponse = httpClient.execute(httpget);
             HttpEntity entity = httpresponse.getEntity();
             String sStringaEntity = EntityUtils.toString(entity);
             JsonParser parser = new JsonParser();
             JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
-            String country = oInfoResult.get("country").getAsString();
+            String country = oInfoResult.get("country").getAsString();*/
             // ------------------------------------------------
 
             listaCoefficienti = servizioCoefficientiCorrettivi.withServicePath("/mesafwsfactorsV2").getAllCoefficienti()
@@ -1035,13 +1035,13 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
                             .or(Coefficienti.ID_COEFF.eq("Add10IndRischioE"))
                             .or(Coefficienti.ID_COEFF.eq("sogliadurata")).or(Coefficienti.ID_COEFF.eq("coeffDurataMin"))
                             .or(Coefficienti.ID_COEFF.eq("coeffDurataMax")))
-                    .filter(Coefficienti.COMPANY_CODE.eq(country)).select()
+                    .filter(Coefficienti.COMPANY_CODE.eq(company)).select()
                     .execute(DestinationAccessor.getDestination("destinazioneCoefficienti").asHttp()
                             .decorate(DefaultErpHttpDestination::new));
             // .select().execute(destinazioneCoefficienti);
             // .select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 
-        } catch (ODataException | IOException erroreLetturaServizio) {
+        } catch (ODataException /*| IOException*/ erroreLetturaServizio) {
             // ---
         }
 
