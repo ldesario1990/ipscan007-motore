@@ -651,20 +651,20 @@ public class calcoloIRImpresa extends HttpServlet {
                     // e il peggiore di giornata
                     if (Float.valueOf(presenzaEL) > 0) {
                         addendo6 += fPesoInfortunioEL * this.leggiFRiRischioSpecifico(
-                                listaCantieri.get(indexCantiere).getImpresa_esecutrice_lavori(), "EL");
+                                listaCantieri.get(indexCantiere).getImpresa_esecutrice_lavori(), "EL", country);
                     }
 
                     // Se presente il rischio CADUTA DALL'ALTO recupero il tasso di frequenza
                     // infortuni HT e il peggiore di giornata
                     if (Float.valueOf(presenzaHT) > 0) {
                         addendo6 += fPesoInfortunioHT * this.leggiFRiRischioSpecifico(
-                                listaCantieri.get(indexCantiere).getImpresa_esecutrice_lavori(), "HT");
+                                listaCantieri.get(indexCantiere).getImpresa_esecutrice_lavori(), "HT", country);
                     }
                     // Se presente il rischio MECCANICO recupero il tasso di frequenza infortuni MR
                     // e il peggiore di giornata
                     if (Float.valueOf(presenzaMR) > 0) {
                         addendo6 += fPesoInfortunioMR * this.leggiFRiRischioSpecifico(
-                                listaCantieri.get(indexCantiere).getImpresa_esecutrice_lavori(), "MR");
+                                listaCantieri.get(indexCantiere).getImpresa_esecutrice_lavori(), "MR", country);
                     }
 
                     addendo6 = coeffCorrettivo * addendo6;
@@ -864,7 +864,7 @@ public class calcoloIRImpresa extends HttpServlet {
 
     // -------------------------------------------------------------------------------------
 
-    private float leggiFRiRischioSpecifico(String soggettoControllo, String rischioSpecifico) {
+    private float leggiFRiRischioSpecifico(String soggettoControllo, String rischioSpecifico, String country) {
 
         float fFRiOut = 0f;
         float fFrh = 0f;
@@ -872,22 +872,6 @@ public class calcoloIRImpresa extends HttpServlet {
         int i = 0;
 
         try {
-
-            // Funzione per recuperare Country e Language------
-            HttpGet httpget = new HttpGet();
-            // HttpClient httpClient =
-            // DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-            // HttpClient httpClient =
-            // HttpClientAccessor.getHttpClient(companyLanguDestination);
-            HttpClient httpClient = HttpClientAccessor
-                    .getHttpClient(DestinationAccessor.getDestination("getCompanyLangu").asHttp());
-            HttpResponse httpresponse = httpClient.execute(httpget);
-            HttpEntity entity = httpresponse.getEntity();
-            String sStringaEntity = EntityUtils.toString(entity);
-            JsonParser parser = new JsonParser();
-            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
-            String country = oInfoResult.get("country").getAsString();
-            // ------------------------------------------------
 
             DefaultInSCANMotoreCalcoloService servizioMotoreCalcolo = new DefaultInSCANMotoreCalcoloService();
 
