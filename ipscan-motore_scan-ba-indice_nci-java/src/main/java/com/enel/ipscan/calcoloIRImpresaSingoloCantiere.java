@@ -920,7 +920,7 @@ public class calcoloIRImpresaSingoloCantiere extends HttpServlet {
                 fFRiOut = fFrh / (fFriMAX + 0f);
             }
 
-        } catch (ODataException | IOException erroreLetturaServizio) {
+        } catch (ODataException /*| IOException*/ erroreLetturaServizio) {
             // ---
         }
 

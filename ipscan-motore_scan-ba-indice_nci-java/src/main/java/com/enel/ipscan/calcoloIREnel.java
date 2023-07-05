@@ -936,7 +936,7 @@ public class calcoloIREnel extends HttpServlet {
                 fFRiOut = fFrh / (fFriMAX + 0f);
             }
 
-        } catch (ODataException | IOException erroreLetturaServizio) {
+        } catch (ODataException /*| IOException */ erroreLetturaServizio) {
             // ---
         }
 
@@ -986,7 +986,7 @@ public class calcoloIREnel extends HttpServlet {
             // .select().execute(destinazioneCoefficienti);
             // .select().execute(new ErpConfigContext("destinazioneCoefficienti"));
 
-        } catch (ODataException | IOException erroreLetturaServizio) {
+        } catch (ODataException /*| IOException*/ erroreLetturaServizio) {
             // ---
         }
 
