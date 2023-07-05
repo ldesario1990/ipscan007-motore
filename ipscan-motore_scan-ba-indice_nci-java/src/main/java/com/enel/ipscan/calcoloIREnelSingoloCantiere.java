@@ -682,21 +682,21 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
                     // e il peggiore di giornata
                     if (Float.valueOf(presenzaEL) > 0) {
                         addendo6 += fPesoInfortunioEL * this
-                                .leggiFRiRischioSpecifico(listaCantieri.get(indexCantiere).getUnita_operativa(), "EL");
+                                .leggiFRiRischioSpecifico(listaCantieri.get(indexCantiere).getUnita_operativa(), "EL", country);
                     }
 
                     // Se presente il rischio CADUTA DALL'ALTO recupero il tasso di frequenza
                     // infortuni HT e il peggiore di giornata
                     if (Float.valueOf(presenzaHT) > 0) {
                         addendo6 += fPesoInfortunioHT * this
-                                .leggiFRiRischioSpecifico(listaCantieri.get(indexCantiere).getUnita_operativa(), "HT");
+                                .leggiFRiRischioSpecifico(listaCantieri.get(indexCantiere).getUnita_operativa(), "HT", country);
                     }
 
                     // Se presente il rischio MECCANICO recupero il tasso di frequenza infortuni MR
                     // e il peggiore di giornata
                     if (Float.valueOf(presenzaMR) > 0) {
                         addendo6 += fPesoInfortunioMR * this
-                                .leggiFRiRischioSpecifico(listaCantieri.get(indexCantiere).getUnita_operativa(), "MR");
+                                .leggiFRiRischioSpecifico(listaCantieri.get(indexCantiere).getUnita_operativa(), "MR", country);
                     }
 
                     addendo6 = coeffCorrettivo * addendo6;
@@ -905,7 +905,7 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
 
     // -------------------------------------------------------------------------------------
 
-    private float leggiFRiRischioSpecifico(String unitOperativa, String rischioSpecifico) {
+    private float leggiFRiRischioSpecifico(String unitOperativa, String rischioSpecifico, String country) {
 
         float fFRiOut = 0f;
         float fFrh = 0f;
@@ -913,22 +913,6 @@ public class calcoloIREnelSingoloCantiere extends HttpServlet {
         int i = 0;
 
         try {
-
-            // Funzione per recuperare Country e Language------
-            HttpGet httpget = new HttpGet();
-            // HttpClient httpClient =
-            // DestSingleton.getInstance().getHttpClient("getCompanyLangu");
-            // HttpClient httpClient =
-            // HttpClientAccessor.getHttpClient(companyLanguDestination);
-            HttpClient httpClient = HttpClientAccessor
-                    .getHttpClient(DestinationAccessor.getDestination("getCompanyLangu").asHttp());
-            HttpResponse httpresponse = httpClient.execute(httpget);
-            HttpEntity entity = httpresponse.getEntity();
-            String sStringaEntity = EntityUtils.toString(entity);
-            JsonParser parser = new JsonParser();
-            JsonObject oInfoResult = parser.parse(sStringaEntity).getAsJsonObject();
-            String country = oInfoResult.get("country").getAsString();
-            // ------------------------------------------------
 
             DefaultInSCANMotoreCalcoloService servizioMotoreCalcolo = new DefaultInSCANMotoreCalcoloService();
 
