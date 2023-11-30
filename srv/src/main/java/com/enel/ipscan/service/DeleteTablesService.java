@@ -7,7 +7,9 @@ public class DeleteTablesService {
 
     public void deleteFileStagingHandlerRecord () {
         log.info("START - HandlerRepository - deleteFileStagingHandlerRecord");
+        //call Entity finalizar e altre 3 tables
 
+        // filter
         log.info("END - HandlerRepository - deleteFileStagingHandlerRecord");
     }
 
@@ -23,7 +25,6 @@ public class DeleteTablesService {
             log.info("END - HandlerRepository - countFileRecords");
             return fileRecords == 0 ? -1 : fileRecords;
         }
-
     }
 
 
