@@ -1,30 +1,131 @@
 package com.enel.ipscan.service;
 
+import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
+import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
+import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 import lombok.extern.slf4j.Slf4j;
+import vdm.namespaces.mesafwfactors.FinalizarActuacionStaging;
+import vdm.namespaces.mesafwfactors.SaveImageStaging;
+import vdm.namespaces.mesafwfactors.SaveJsonStaging;
+import vdm.namespaces.mesafwfactors.SaveLogStaging;
+import vdm.services.DefaultMesafwfactorsService;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 @Slf4j
 public class DeleteTablesService {
 
     public void deleteFileStagingHandlerRecord () {
         log.info("START - HandlerRepository - deleteFileStagingHandlerRecord");
-        //call Entity finalizar e altre 3 tables
 
-        // filter
+        DefaultMesafwfactorsService defaultMesafwfactorsService = new DefaultMesafwfactorsService();
+
+
+        List<SaveJsonStaging> saveJsonStaging = new ArrayList<>();
+        List<SaveImageStaging> saveImageStaging = new ArrayList<>();
+        List<SaveLogStaging> saveLogStaging = new ArrayList<>();
+        List<FinalizarActuacionStaging> finalizarActuacionStaging = new ArrayList<>();
+
+        //Data di 60 giorni fa in formato '20231205'
+        LocalDate today = LocalDate.now();
+        LocalDate sixtyDaysAgo = today.minusDays(60);
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("yyyyMMdd");
+        String formattedDate = sixtyDaysAgo.format(formato);
+
+
+
+
+
+
+        try{
+
+            //Retrieve data from db
+            saveJsonStaging = defaultMesafwfactorsService.withServicePath("/mesafwsfactorsV2")
+                    .getAllSaveJsonStaging()
+                    .filter(SaveJsonStaging.DATA.le(formattedDate))
+                    .execute(DestinationAccessor.getDestination("CruscottoAnagraficheCC")
+                            .asHttp().decorate(DefaultErpHttpDestination::new));
+
+            //Delete data from db
+            saveJsonStaging.forEach(saveJsonStaging1 -> {
+                try {
+                    defaultMesafwfactorsService.withServicePath("/mesafwsfactorsV2")
+                            .deleteSaveJsonStaging(saveJsonStaging1)
+                            .execute(DestinationAccessor.getDestination("CruscottoAnagraficheCC")
+                                    .asHttp().decorate(DefaultErpHttpDestination::new));
+                } catch (ODataException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+
+            //Retreive data from db
+            saveImageStaging = defaultMesafwfactorsService.withServicePath("/mesafwsfactorsV2")
+                    .getAllSaveImageStaging()
+                    .filter(SaveImageStaging.DATA.le(formattedDate))
+                    .execute(DestinationAccessor.getDestination("CruscottoAnagraficheCC")
+                            .asHttp().decorate(DefaultErpHttpDestination::new));
+
+            //Delete data from db
+            saveImageStaging.forEach(saveImageStaging1 -> {
+                try {
+                    defaultMesafwfactorsService.withServicePath("/mesafwsfactorsV2")
+                            .deleteSaveImageStaging(saveImageStaging1)
+                            .execute(DestinationAccessor.getDestination("CruscottoAnagraficheCC")
+                                    .asHttp().decorate(DefaultErpHttpDestination::new));
+                } catch (ODataException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+
+
+            //Retrieve data from db
+            saveLogStaging = defaultMesafwfactorsService.withServicePath("/mesafwsfactorsV2")
+                    .getAllSaveLogStaging()
+                    .filter(SaveLogStaging.DATA.le(formattedDate))
+                    .execute(DestinationAccessor.getDestination("CruscottoAnagraficheCC")
+                            .asHttp().decorate(DefaultErpHttpDestination::new));
+
+            //Delete data from db
+            saveLogStaging.forEach(saveLogStaging1 -> {
+                try {
+                    defaultMesafwfactorsService.withServicePath("/mesafwsfactorsV2")
+                            .deleteSaveLogStaging(saveLogStaging1)
+                            .execute(DestinationAccessor.getDestination("CruscottoAnagraficheCC")
+                                    .asHttp().decorate(DefaultErpHttpDestination::new));
+                } catch (ODataException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+
+            //Retrieve data from db
+            finalizarActuacionStaging = defaultMesafwfactorsService.withServicePath("/mesafwsfactorsV2")
+                    .getAllFinalizarActuacionStaging()
+                    .filter(FinalizarActuacionStaging.DATA.le(formattedDate))
+                    .execute(DestinationAccessor.getDestination("CruscottoAnagraficheCC")
+                            .asHttp().decorate(DefaultErpHttpDestination::new));
+
+            //Delete data from db
+            finalizarActuacionStaging.forEach(finalizarActuacionStaging1 -> {
+                try {
+                    defaultMesafwfactorsService.withServicePath("/mesafwsfactorsV2")
+                            .deleteFinalizarActuacionStaging(finalizarActuacionStaging1)
+                            .execute(DestinationAccessor.getDestination("CruscottoAnagraficheCC")
+                                    .asHttp().decorate(DefaultErpHttpDestination::new));
+                } catch (ODataException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+
+        }catch (Exception e){
+            log.error("Exception in retrieving Data in the db   {} with message : {} ",e.getStackTrace(), e.getMessage());
+        }
+
         log.info("END - HandlerRepository - deleteFileStagingHandlerRecord");
     }
 
-        private Long countFileRecords () {
-            log.info("START - HandlerRepository - countFileRecords");
-            //DefaultCatalogservicesolutionService serviceSolution = new DefaultCatalogservicesolutionService();
-            Long fileRecords = 0L;
-            try {
-               // fileRecords = serviceSolution.countFileStagingRequest().execute(applicationService.getDestinationDb());
-            }catch (Exception e) {
-                log.error("Exception in countFileRecords {} with message : {} ",e.getStackTrace(), e.getMessage());
-            }
-            log.info("END - HandlerRepository - countFileRecords");
-            return fileRecords == 0 ? -1 : fileRecords;
-        }
     }
 
 
