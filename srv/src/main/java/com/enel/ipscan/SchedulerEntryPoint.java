@@ -3,6 +3,8 @@ package com.enel.ipscan;
 import com.enel.ipscan.service.DeleteTablesService;
 import lombok.extern.slf4j.Slf4j;
 
+import javax.servlet.annotation.HttpConstraint;
+import javax.servlet.annotation.ServletSecurity;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -10,6 +12,7 @@ import javax.servlet.http.HttpServletResponse;
 
 @Slf4j
 @WebServlet("/delete-tables")
+@ServletSecurity(@HttpConstraint(rolesAllowed = { "MotoreScanRun_SC", "JOBSCHEDULER" }))
 public class SchedulerEntryPoint extends HttpServlet {
     DeleteTablesService deleteTablesService = new DeleteTablesService();
     @Override
