@@ -35,7 +35,6 @@ public class DeleteTablesService {
         DateTimeFormatter formato = DateTimeFormatter.ofPattern("yyyyMMdd");
         String formattedDate = sixtyDaysAgo.format(formato);
 
-        log.info("formattedDate: " + formattedDate);
 
 
 
@@ -61,7 +60,6 @@ public class DeleteTablesService {
                     throw new RuntimeException(e);
                 }
             });
-            log.info("STAMPA!! saveJsonStaging: " + saveJsonStaging);
 
             //Retreive data from db
             saveImageStaging = defaultMesafwfactorsService.withServicePath("/mesafwsfactorsV2")
