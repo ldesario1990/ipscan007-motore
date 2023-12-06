@@ -16,6 +16,9 @@
 	<welcome-file-list>    
   		<welcome-file>odata/v2</welcome-file>
 	</welcome-file-list>
+	<login-config>
+        <auth-method>XSUAA</auth-method>
+    </login-config>
 
 	<servlet-mapping>
 		<servlet-name>ODataServlet</servlet-name>
