@@ -28,9 +28,6 @@
 		<servlet-name>EndPoints</servlet-name>
 		<url-pattern>/odata/v2/</url-pattern>
 	</servlet-mapping>
-	<login-config>
-		<auth-method>XSUAA</auth-method>
-	</login-config>
 	<servlet>
 	    <servlet-name>EndPoints</servlet-name>
 	    <servlet-class>com.sap.cloud.sdk.service.prov.v2.rt.core.web.EndPointsList</servlet-class>
