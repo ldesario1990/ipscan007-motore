@@ -16,7 +16,7 @@ public class SchedulerEntryPoint extends HttpServlet {
     public void doDelete (HttpServletRequest request, HttpServletResponse response) {
         log.info("START - SchedulerEntryPoint - startDeleteTablesProcess");
         String companyCode = request.getParameter("company");
-        deleteTablesService.deleteFileStagingHandlerRecord();
+        deleteTablesService.deleteFileStagingHandlerRecord(companyCode);
         log.info("END - SchedulerEntryPoint - endDeleteTablesProcess");
     }
 }

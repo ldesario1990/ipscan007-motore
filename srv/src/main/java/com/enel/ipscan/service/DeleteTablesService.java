@@ -18,7 +18,7 @@ import java.util.List;
 @Slf4j
 public class DeleteTablesService {
 
-    public void deleteFileStagingHandlerRecord () {
+    public void deleteFileStagingHandlerRecord (String companyCode) {
         log.info("START - HandlerRepository - deleteFileStagingHandlerRecord");
 
         DefaultMesafwfactorsService defaultMesafwfactorsService = new DefaultMesafwfactorsService();
@@ -41,11 +41,11 @@ public class DeleteTablesService {
 
 
         try{
-
             //Retrieve data from db
             saveJsonStaging = defaultMesafwfactorsService.withServicePath("/mesafwsfactorsV2")
                     .getAllSaveJsonStaging()
                     .filter(SaveJsonStaging.DATA.le(formattedDate))
+                    .filter(SaveJsonStaging.COMPANY_CODE.eq(companyCode))
                     .execute(DestinationAccessor.getDestination("CruscottoAnagraficheCC")
                             .asHttp().decorate(DefaultErpHttpDestination::new));
 
@@ -65,6 +65,7 @@ public class DeleteTablesService {
             saveImageStaging = defaultMesafwfactorsService.withServicePath("/mesafwsfactorsV2")
                     .getAllSaveImageStaging()
                     .filter(SaveImageStaging.DATA.le(formattedDate))
+                    .filter(SaveImageStaging.COMPANY_CODE.eq(companyCode))
                     .execute(DestinationAccessor.getDestination("CruscottoAnagraficheCC")
                             .asHttp().decorate(DefaultErpHttpDestination::new));
 
@@ -85,6 +86,7 @@ public class DeleteTablesService {
             saveLogStaging = defaultMesafwfactorsService.withServicePath("/mesafwsfactorsV2")
                     .getAllSaveLogStaging()
                     .filter(SaveLogStaging.DATA.le(formattedDate))
+                    .filter(SaveLogStaging.COMPANY_CODE.eq(companyCode))
                     .execute(DestinationAccessor.getDestination("CruscottoAnagraficheCC")
                             .asHttp().decorate(DefaultErpHttpDestination::new));
 
@@ -104,6 +106,7 @@ public class DeleteTablesService {
             finalizarActuacionStaging = defaultMesafwfactorsService.withServicePath("/mesafwsfactorsV2")
                     .getAllFinalizarActuacionStaging()
                     .filter(FinalizarActuacionStaging.DATA.le(formattedDate))
+                    .filter(FinalizarActuacionStaging.COMPANY_CODE.eq(companyCode))
                     .execute(DestinationAccessor.getDestination("CruscottoAnagraficheCC")
                             .asHttp().decorate(DefaultErpHttpDestination::new));
 
