@@ -1,0 +1,1351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="CatalogServiceCIR" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityContainer Name="EntityContainer" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="Rischio" EntityType="CatalogServiceCIR.Rischio"/>
+                <EntitySet Name="Descr_Rischio" EntityType="CatalogServiceCIR.Descr_Rischio"/>
+                <EntitySet Name="joinRischio" EntityType="CatalogServiceCIR.joinRischio"/>
+                <EntitySet Name="StoricoRischio" EntityType="CatalogServiceCIR.StoricoRischio"/>
+                <EntitySet Name="Attivita" EntityType="CatalogServiceCIR.Attivita"/>
+                <EntitySet Name="AttivitaRischio" EntityType="CatalogServiceCIR.AttivitaRischio"/>
+                <EntitySet Name="StoricoAttivitaRischio" EntityType="CatalogServiceCIR.StoricoAttivitaRischio"/>
+                <EntitySet Name="Impianto" EntityType="CatalogServiceCIR.Impianto"/>
+                <EntitySet Name="StoricoImpianto" EntityType="CatalogServiceCIR.StoricoImpianto"/>
+                <EntitySet Name="viewTipologiaImpianti" EntityType="CatalogServiceCIR.viewTipologiaImpianti"/>
+                <EntitySet Name="viewSezione" EntityType="CatalogServiceCIR.viewSezione"/>
+                <EntitySet Name="viewParte" EntityType="CatalogServiceCIR.viewParte"/>
+                <EntitySet Name="Coefficienti" EntityType="CatalogServiceCIR.Coefficienti"/>
+                <EntitySet Name="Descr_Coefficienti" EntityType="CatalogServiceCIR.Descr_Coefficienti"/>
+                <EntitySet Name="joinCoefficienti" EntityType="CatalogServiceCIR.joinCoefficienti"/>
+                <EntitySet Name="CoefficientiUnitaOperativa" EntityType="CatalogServiceCIR.CoefficientiUnitaOperativa"/>
+                <EntitySet Name="FrequenzaCalcoloCSI" EntityType="CatalogServiceCIR.FrequenzaCalcoloCSI"/>
+                <EntitySet Name="CoefficientiCorrettivi" EntityType="CatalogServiceCIR.CoefficientiCorrettivi"/>
+                <EntitySet Name="StoricoCoefficientiCorrettivi" EntityType="CatalogServiceCIR.StoricoCoefficientiCorrettivi"/>
+                <EntitySet Name="SaveJsonStaging" EntityType="CatalogServiceCIR.SaveJsonStaging"/>
+                <EntitySet Name="SaveLogStaging" EntityType="CatalogServiceCIR.SaveLogStaging"/>
+                <EntitySet Name="SaveImageStaging" EntityType="CatalogServiceCIR.SaveImageStaging"/>
+                <EntitySet Name="FinalizarActuacionStaging" EntityType="CatalogServiceCIR.FinalizarActuacionStaging"/>
+                <AssociationSet Name="Attivita_AttivitaRischio" Association="CatalogServiceCIR.Attivita_AttivitaRischio">
+                    <End Role="Attivita" EntitySet="Attivita"/>
+                    <End Role="AttivitaRischio" EntitySet="AttivitaRischio"/>
+                </AssociationSet>
+                <AssociationSet Name="AttivitaRischio_Attivita" Association="CatalogServiceCIR.AttivitaRischio_Attivita">
+                    <End Role="AttivitaRischio" EntitySet="AttivitaRischio"/>
+                    <End Role="Attivita" EntitySet="Attivita"/>
+                </AssociationSet>
+                <AssociationSet Name="AttivitaRischio_joinRischio" Association="CatalogServiceCIR.AttivitaRischio_joinRischio">
+                    <End Role="AttivitaRischio" EntitySet="AttivitaRischio"/>
+                    <End Role="joinRischio" EntitySet="joinRischio"/>
+                </AssociationSet>
+                <AssociationSet Name="StoricoAttivitaRischio_Attivita" Association="CatalogServiceCIR.StoricoAttivitaRischio_Attivita">
+                    <End Role="StoricoAttivitaRischio" EntitySet="StoricoAttivitaRischio"/>
+                    <End Role="Attivita" EntitySet="Attivita"/>
+                </AssociationSet>
+                <AssociationSet Name="StoricoAttivitaRischio_joinRischio" Association="CatalogServiceCIR.StoricoAttivitaRischio_joinRischio">
+                    <End Role="StoricoAttivitaRischio" EntitySet="StoricoAttivitaRischio"/>
+                    <End Role="joinRischio" EntitySet="joinRischio"/>
+                </AssociationSet>
+            </EntityContainer>
+            <EntityType Name="Rischio">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="idRischio"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="idRischio" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="statoRischio" Type="Edm.String" MaxLength="1"/>
+                <Property Name="calcoloIR" Type="Edm.String" MaxLength="1"/>
+            </EntityType>
+            <EntityType Name="Descr_Rischio">
+                <Key>
+                    <PropertyRef Name="language_key"/>
+                    <PropertyRef Name="idRischio"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="idRischio" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="descrizioneRischio" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="joinRischio">
+                <Key>
+                    <PropertyRef Name="idRischio"/>
+                    <PropertyRef Name="companyCode"/>
+                </Key>
+                <Property Name="idRischio" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="statoRischio" Type="Edm.String" MaxLength="1"/>
+                <Property Name="calcoloIR" Type="Edm.String" MaxLength="1"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="2"/>
+                <Property Name="descrizioneRischio" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="StoricoRischio">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="idRischio"/>
+                    <PropertyRef Name="dataAttivazione"/>
+                    <PropertyRef Name="oraAttivazione"/>
+                    <PropertyRef Name="statoRischio"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="idRischio" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="dataAttivazione" Type="Edm.String" MaxLength="8" Nullable="false"/>
+                <Property Name="oraAttivazione" Type="Edm.String" MaxLength="6" Nullable="false"/>
+                <Property Name="statoRischio" Type="Edm.String" MaxLength="1" Nullable="false"/>
+                <Property Name="calcoloIR" Type="Edm.String" MaxLength="1"/>
+                <Property Name="dataDisattivazione" Type="Edm.String" MaxLength="8"/>
+                <Property Name="oraDisattivazione" Type="Edm.String" MaxLength="6"/>
+                <Property Name="utenteCreazione" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="Attivita">
+                <Key>
+                    <PropertyRef Name="idAttivita"/>
+                    <PropertyRef Name="companyCode"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="idAttivita" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="descrizioneAttivita" Type="Edm.String" MaxLength="50"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="2"/>
+                <NavigationProperty Name="AttivitaRischio" Relationship="CatalogServiceCIR.Attivita_AttivitaRischio" FromRole="Attivita" ToRole="AttivitaRischio"/>
+            </EntityType>
+            <EntityType Name="AttivitaRischio">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="idAttivita"/>
+                    <PropertyRef Name="idRischio"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="idAttivita" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="idRischio" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="pesoRischio" Type="Edm.Int32"/>
+                <NavigationProperty Name="Attivita" Relationship="CatalogServiceCIR.AttivitaRischio_Attivita" FromRole="AttivitaRischio" ToRole="Attivita"/>
+                <NavigationProperty Name="joinRischio" Relationship="CatalogServiceCIR.AttivitaRischio_joinRischio" FromRole="AttivitaRischio" ToRole="joinRischio"/>
+            </EntityType>
+            <EntityType Name="StoricoAttivitaRischio">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="idAttivita"/>
+                    <PropertyRef Name="idRischio"/>
+                    <PropertyRef Name="data"/>
+                    <PropertyRef Name="ora"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="idAttivita" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="idRischio" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="data" Type="Edm.String" MaxLength="8" Nullable="false"/>
+                <Property Name="ora" Type="Edm.String" MaxLength="6" Nullable="false"/>
+                <Property Name="pesoRischio" Type="Edm.Int32"/>
+                <Property Name="utente" Type="Edm.String" MaxLength="12"/>
+                <NavigationProperty Name="Attivita" Relationship="CatalogServiceCIR.StoricoAttivitaRischio_Attivita" FromRole="StoricoAttivitaRischio" ToRole="Attivita"/>
+                <NavigationProperty Name="joinRischio" Relationship="CatalogServiceCIR.StoricoAttivitaRischio_joinRischio" FromRole="StoricoAttivitaRischio" ToRole="joinRischio"/>
+            </EntityType>
+            <EntityType Name="Impianto">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="idImpianto"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="idImpianto" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="tipologiaImpianto" Type="Edm.String" MaxLength="5"/>
+                <Property Name="sezione" Type="Edm.String" MaxLength="5"/>
+                <Property Name="parte" Type="Edm.String" MaxLength="5"/>
+                <Property Name="rischio" Type="Edm.Int32"/>
+                <Property Name="ro_tipotensione" Type="Edm.String" MaxLength="3"/>
+            </EntityType>
+            <EntityType Name="StoricoImpianto">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="idImpianto"/>
+                    <PropertyRef Name="data"/>
+                    <PropertyRef Name="ora"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="idImpianto" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="data" Type="Edm.String" MaxLength="8" Nullable="false"/>
+                <Property Name="ora" Type="Edm.String" MaxLength="6" Nullable="false"/>
+                <Property Name="tipologiaImpianto" Type="Edm.String" MaxLength="5"/>
+                <Property Name="sezione" Type="Edm.String" MaxLength="5"/>
+                <Property Name="parte" Type="Edm.String" MaxLength="5"/>
+                <Property Name="rischio" Type="Edm.Int32"/>
+            </EntityType>
+            <EntityType Name="viewTipologiaImpianti">
+                <Key>
+                    <PropertyRef Name="tipologiaImpianto"/>
+                </Key>
+                <Property Name="tipologiaImpianto" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4"/>
+            </EntityType>
+            <EntityType Name="viewSezione">
+                <Key>
+                    <PropertyRef Name="sezione"/>
+                </Key>
+                <Property Name="sezione" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4"/>
+            </EntityType>
+            <EntityType Name="viewParte">
+                <Key>
+                    <PropertyRef Name="parte"/>
+                </Key>
+                <Property Name="parte" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4"/>
+            </EntityType>
+            <EntityType Name="Coefficienti">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="id_Tab"/>
+                    <PropertyRef Name="id_Coeff"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="id_Tab" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="id_Coeff" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="valore" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="ordinamentoCampo" Type="Edm.Int32"/>
+            </EntityType>
+            <EntityType Name="Descr_Coefficienti">
+                <Key>
+                    <PropertyRef Name="id_Tab"/>
+                    <PropertyRef Name="id_Coeff"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="id_Tab" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="id_Coeff" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="descrizione" Type="Edm.String" MaxLength="100"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="2"/>
+            </EntityType>
+            <EntityType Name="joinCoefficienti">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="id_Tab"/>
+                    <PropertyRef Name="id_Coeff"/>
+                </Key>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="id_Tab" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="id_Coeff" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="valore" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="ordinamentoCampo" Type="Edm.Int32"/>
+                <Property Name="descrizione" Type="Edm.String" MaxLength="100"/>
+                <Property Name="language_key" Type="Edm.String" MaxLength="2"/>
+            </EntityType>
+            <EntityType Name="CoefficientiUnitaOperativa">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="id_Tab"/>
+                    <PropertyRef Name="id_Coeff"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="id_Tab" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="id_Coeff" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="valore" Type="Edm.Decimal" Scale="2" Precision="10"/>
+            </EntityType>
+            <EntityType Name="FrequenzaCalcoloCSI">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="idFrequenza"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="idFrequenza" Type="Edm.String" MaxLength="5" Nullable="false"/>
+                <Property Name="validoPer" Type="Edm.String" MaxLength="1"/>
+                <Property Name="selezionato" Type="Edm.String" MaxLength="1"/>
+                <Property Name="numeroMesi" Type="Edm.Int32"/>
+                <Property Name="dataDa" Type="Edm.String" MaxLength="8"/>
+                <Property Name="dataA" Type="Edm.String" MaxLength="8"/>
+                <Property Name="visualContrattiAttivi" Type="Edm.String" MaxLength="1"/>
+            </EntityType>
+            <EntityType Name="CoefficientiCorrettivi">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="idInserimento"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="idInserimento" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="coeffAttivita" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffImpianti" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffDurataMin" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffDurataMax" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffG" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffGG" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffGR" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="sogliaDurata" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffSafetyIndexSeveri" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffSafetyIndexSignificanti" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffSafetyIndexOrdinari" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo1IndiceRischioImpresa" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo2IndiceRischioImpresa" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo2IndiceRischioImpresaEL" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo2IndiceRischioImpresaHT" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo2IndiceRischioImpresaUTS" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo3IndiceRischioImpresa" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo3ParametroNCG" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo3ParametroNCGG" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo3ParametroNCR" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo4IndiceRischioImpresa" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo1IndiceRischioEnel" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo2IndiceRischioEnel" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo2IndiceRischioEnelEL" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo2IndiceRischioEnelHT" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo2IndiceRischioEnelUTS" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo3IndiceRischioEnel" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo4IndiceRischioEnel" Type="Edm.Decimal" Scale="2" Precision="10"/>
+            </EntityType>
+            <EntityType Name="StoricoCoefficientiCorrettivi">
+                <Key>
+                    <PropertyRef Name="companyCode"/>
+                    <PropertyRef Name="idInserimento"/>
+                    <PropertyRef Name="data"/>
+                    <PropertyRef Name="ora"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="idInserimento" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="data" Type="Edm.String" MaxLength="8" Nullable="false"/>
+                <Property Name="ora" Type="Edm.String" MaxLength="6" Nullable="false"/>
+                <Property Name="coeffAttivita" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffImpianti" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffDurataMin" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffDurataMax" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffG" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffGG" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffGR" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="sogliaDurata" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffSafetyIndexSeveri" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffSafetyIndexSignificanti" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="coeffSafetyIndexOrdinari" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo1IndiceRischioImpresa" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo2IndiceRischioImpresa" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo2IndiceRischioImpresaEL" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo2IndiceRischioImpresaHT" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo2IndiceRischioImpresaUTS" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo3IndiceRischioImpresa" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo3ParametroNCG" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo3ParametroNCGG" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo3ParametroNCR" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo4IndiceRischioImpresa" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo1IndiceRischioEnel" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo2IndiceRischioEnel" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo2IndiceRischioEnelEL" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo2IndiceRischioEnelHT" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo2IndiceRischioEnelUTS" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo3IndiceRischioEnel" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="addendo4IndiceRischioEnel" Type="Edm.Decimal" Scale="2" Precision="10"/>
+                <Property Name="utente" Type="Edm.String" MaxLength="12"/>
+            </EntityType>
+            <EntityType Name="SaveJsonStaging">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                    <PropertyRef Name="companyCode"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="idCantiere" Type="Edm.String" MaxLength="36"/>
+                <Property Name="pdl" Type="Edm.String" MaxLength="50"/>
+                <Property Name="user" Type="Edm.String" MaxLength="15"/>
+                <Property Name="data" Type="Edm.String" MaxLength="8"/>
+                <Property Name="sent" Type="Edm.String" MaxLength="1"/>
+                <Property Name="mkey" Type="Edm.String" MaxLength="80"/>
+                <Property Name="md5" Type="Edm.String" MaxLength="32"/>
+                <Property Name="info" Type="Edm.Binary"/>
+            </EntityType>
+            <EntityType Name="SaveLogStaging">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                    <PropertyRef Name="companyCode"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="idCantiere" Type="Edm.String" MaxLength="36"/>
+                <Property Name="pdl" Type="Edm.String" MaxLength="50"/>
+                <Property Name="user" Type="Edm.String" MaxLength="15"/>
+                <Property Name="data" Type="Edm.String" MaxLength="8"/>
+                <Property Name="sent" Type="Edm.String" MaxLength="1"/>
+                <Property Name="mkey" Type="Edm.String" MaxLength="80"/>
+                <Property Name="md5" Type="Edm.String" MaxLength="32"/>
+                <Property Name="logAccion" Type="Edm.String" MaxLength="1000"/>
+            </EntityType>
+            <EntityType Name="SaveImageStaging">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                    <PropertyRef Name="companyCode"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="idCantiere" Type="Edm.String" MaxLength="36"/>
+                <Property Name="pdl" Type="Edm.String" MaxLength="50"/>
+                <Property Name="user" Type="Edm.String" MaxLength="15"/>
+                <Property Name="data" Type="Edm.String" MaxLength="8"/>
+                <Property Name="sent" Type="Edm.String" MaxLength="1"/>
+                <Property Name="mkey" Type="Edm.String" MaxLength="80"/>
+                <Property Name="md5" Type="Edm.String" MaxLength="32"/>
+                <Property Name="nomPhoto" Type="Edm.String" MaxLength="40"/>
+                <Property Name="picBase64" Type="Edm.Binary"/>
+            </EntityType>
+            <EntityType Name="FinalizarActuacionStaging">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                    <PropertyRef Name="companyCode"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="idCantiere" Type="Edm.String" MaxLength="36"/>
+                <Property Name="pdl" Type="Edm.String" MaxLength="50"/>
+                <Property Name="user" Type="Edm.String" MaxLength="15"/>
+                <Property Name="data" Type="Edm.String" MaxLength="8"/>
+                <Property Name="sent" Type="Edm.String" MaxLength="1"/>
+                <Property Name="mkey" Type="Edm.String" MaxLength="80"/>
+                <Property Name="md5" Type="Edm.String" MaxLength="32"/>
+                <Property Name="info" Type="Edm.Binary"/>
+                <Property Name="finalizarCreacion" Type="Edm.Boolean"/>
+                <Property Name="finalizarPlanificacion" Type="Edm.Boolean"/>
+                <Property Name="finalizarR1R2" Type="Edm.Boolean"/>
+                <Property Name="finalizarR3R4" Type="Edm.Boolean"/>
+                <Property Name="finalizarR5" Type="Edm.Boolean"/>
+                <Property Name="finalizarActuacion" Type="Edm.Boolean"/>
+                <Property Name="idActuacion" Type="Edm.String" MaxLength="1"/>
+                <Property Name="errormsg" Type="Edm.String" MaxLength="1000"/>
+            </EntityType>
+            <Association Name="Attivita_AttivitaRischio">
+                <End Role="Attivita" Type="CatalogServiceCIR.Attivita" Multiplicity="*"/>
+                <End Role="AttivitaRischio" Type="CatalogServiceCIR.AttivitaRischio" Multiplicity="*"/>
+            </Association>
+            <Association Name="AttivitaRischio_Attivita">
+                <End Role="AttivitaRischio" Type="CatalogServiceCIR.AttivitaRischio" Multiplicity="*"/>
+                <End Role="Attivita" Type="CatalogServiceCIR.Attivita" Multiplicity="0..1"/>
+            </Association>
+            <Association Name="AttivitaRischio_joinRischio">
+                <End Role="AttivitaRischio" Type="CatalogServiceCIR.AttivitaRischio" Multiplicity="*"/>
+                <End Role="joinRischio" Type="CatalogServiceCIR.joinRischio" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="joinRischio">
+                        <PropertyRef Name="idRischio"/>
+                        <PropertyRef Name="companyCode"/>
+                    </Principal>
+                    <Dependent Role="AttivitaRischio">
+                        <PropertyRef Name="idRischio"/>
+                        <PropertyRef Name="companyCode"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="StoricoAttivitaRischio_Attivita">
+                <End Role="StoricoAttivitaRischio" Type="CatalogServiceCIR.StoricoAttivitaRischio" Multiplicity="*"/>
+                <End Role="Attivita" Type="CatalogServiceCIR.Attivita" Multiplicity="0..1"/>
+            </Association>
+            <Association Name="StoricoAttivitaRischio_joinRischio">
+                <End Role="StoricoAttivitaRischio" Type="CatalogServiceCIR.StoricoAttivitaRischio" Multiplicity="*"/>
+                <End Role="joinRischio" Type="CatalogServiceCIR.joinRischio" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="joinRischio">
+                        <PropertyRef Name="idRischio"/>
+                        <PropertyRef Name="companyCode"/>
+                    </Principal>
+                    <Dependent Role="StoricoAttivitaRischio">
+                        <PropertyRef Name="idRischio"/>
+                        <PropertyRef Name="companyCode"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/Rischio" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Rischio/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Rischio/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Rischio/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Rischio/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/Descr_Rischio" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Descr_Rischio/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Descr_Rischio/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Descr_Rischio/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Descr_Rischio/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/joinRischio" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/StoricoRischio" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.StoricoRischio/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.StoricoRischio/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.StoricoRischio/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.StoricoRischio/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/Attivita" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Attivita/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Attivita/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Attivita/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Attivita/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/AttivitaRischio" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.AttivitaRischio/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.AttivitaRischio/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.AttivitaRischio/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.AttivitaRischio/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/StoricoAttivitaRischio" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.StoricoAttivitaRischio/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.StoricoAttivitaRischio/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.StoricoAttivitaRischio/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.StoricoAttivitaRischio/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/Impianto" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Impianto/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Impianto/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Impianto/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Impianto/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/StoricoImpianto" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.StoricoImpianto/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.StoricoImpianto/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.StoricoImpianto/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.StoricoImpianto/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/viewTipologiaImpianti" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/viewSezione" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/viewParte" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/Coefficienti" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Coefficienti/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Coefficienti/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Coefficienti/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Coefficienti/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/Descr_Coefficienti" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Descr_Coefficienti/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Descr_Coefficienti/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Descr_Coefficienti/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.Descr_Coefficienti/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/joinCoefficienti" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/CoefficientiUnitaOperativa" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.CoefficientiUnitaOperativa/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.CoefficientiUnitaOperativa/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.CoefficientiUnitaOperativa/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.CoefficientiUnitaOperativa/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/FrequenzaCalcoloCSI" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.FrequenzaCalcoloCSI/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.FrequenzaCalcoloCSI/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.FrequenzaCalcoloCSI/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.FrequenzaCalcoloCSI/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/CoefficientiCorrettivi" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.CoefficientiCorrettivi/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.CoefficientiCorrettivi/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.CoefficientiCorrettivi/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.CoefficientiCorrettivi/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/StoricoCoefficientiCorrettivi" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.StoricoCoefficientiCorrettivi/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.StoricoCoefficientiCorrettivi/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.StoricoCoefficientiCorrettivi/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.StoricoCoefficientiCorrettivi/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/SaveJsonStaging" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.SaveJsonStaging/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.SaveJsonStaging/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.SaveJsonStaging/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.SaveJsonStaging/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/SaveLogStaging" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.SaveLogStaging/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.SaveLogStaging/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.SaveLogStaging/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.SaveLogStaging/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/SaveImageStaging" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.SaveImageStaging/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.SaveImageStaging/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.SaveImageStaging/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.SaveImageStaging/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.EntityContainer/FinalizarActuacionStaging" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.FinalizarActuacionStaging/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.FinalizarActuacionStaging/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>CreatedBy}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.FinalizarActuacionStaging/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
+            </Annotations>
+            <Annotations Target="CatalogServiceCIR.FinalizarActuacionStaging/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
+                <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

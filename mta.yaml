@@ -19,6 +19,7 @@ modules:
       - name: job-ipscan-motorescan-ba
       - name: log-ipscan-motorescan-ba
     properties:
+      ALLOW_MOCKED_AUTH_HEADER: true
       SAP_JWT_TRUST_ACL: '[{"clientid" : "*", "identityzone" : "*"}]'
   - name: ipscan-motore_scan-ba-indice_nci-java
     type: java
