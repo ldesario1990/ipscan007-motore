@@ -18,7 +18,9 @@ import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
 import lombok.extern.slf4j.Slf4j;
+import vdm.namespaces.inscancontrolli.Controllo;
 import vdm.namespaces.inscancontrolli.CorrectiveActions;
+import vdm.namespaces.inscancontrolli.RelControlCorrectiveActions;
 import vdm.services.DefaultInSCANControlliService;
 
 @WebServlet("/correctiveActionsDelayed")
@@ -69,6 +71,48 @@ public class CorrectiveActionsDelayed extends HttpServlet {
                     } catch (ODataException e) {
                         throw new RuntimeException(e);
                     }
+
+                try {
+                    List<RelControlCorrectiveActions> listCorrectiveActionsControls = controlliService.withServicePath("/v2/odata/v4/CatalogServiceCCO/")
+                            .getAllRelControlCorrectiveActions()
+                            .filter(RelControlCorrectiveActions.COMPANY_CODE.eq(country))
+                            .filter(RelControlCorrectiveActions.ID_CORR_ACT.eq(ac.getIdCorrAct()))
+                            .execute(DestinationAccessor
+                    .getDestination(Constants.DEST_CAT_SERVICE_CCO)
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+
+                    String id_controllo = listCorrectiveActionsControls.get(0).getId_controllo();
+
+                    List<Controllo> listControllo = controlliService.withServicePath("/v2/odata/v4/CatalogServiceCCO/")
+                            .getAllControllo()
+                            .filter(Controllo.COMPANY_CODE.eq(country))
+                            .filter(Controllo.ID_CONTROLLO.eq(id_controllo))
+                            .execute(DestinationAccessor
+                    .getDestination(Constants.DEST_CAT_SERVICE_CCO)
+                    .asHttp()
+                    .decorate(DefaultErpHttpDestination::new));
+
+                    Controllo controlloupdate = listControllo.get(0);
+                    controlloupdate.setCountAC_IC(controlloupdate.getCountAC_IC() - 1);
+                    controlloupdate.setCountAC_IR(controlloupdate.getCountAC_IR() + 1);
+
+                    try {
+                        controlliService.withServicePath("/v2/odata/v4/CatalogServiceCCO/")
+                                .updateControllo(controlloupdate)
+                                .execute(DestinationAccessor
+                        .getDestination(Constants.DEST_CAT_SERVICE_CCO)
+                        .asHttp()
+                        .decorate(DefaultErpHttpDestination::new));
+    
+                        } catch (ODataException e) {
+                            throw new RuntimeException(e);
+                        }
+
+                    } catch (ODataException e) {
+                        throw new RuntimeException(e);
+                    }    
+
                 }
             });
 
