@@ -20,6 +20,7 @@ modules:
       - name: log-ipscan-motorescan-ba
     properties:
       ALLOW_MOCKED_AUTH_HEADER: true
+      NUM_MONTHS: 2
       SAP_JWT_TRUST_ACL: '[{"clientid" : "*", "identityzone" : "*"}]'
   - name: ipscan-motore_scan-ba-indice_nci-java
     type: java
@@ -40,6 +41,7 @@ modules:
           path: ./autoscaler.json
     properties:
       ALLOW_MOCKED_AUTH_HEADER: true
+      NUM_MONTHS: 2
       SAP_JWT_TRUST_ACL: '[{"clientid" : "*", "identityzone" : "*"}]'
   - name: ipscan-motore_scan-ba-dati_contratto-java
     type: java
@@ -58,6 +60,7 @@ modules:
       - name: log-ipscan-motorescan-ba
     properties:
       ALLOW_MOCKED_AUTH_HEADER: true
+      NUM_MONTHS: 2
       SAP_JWT_TRUST_ACL: '[{"clientid" : "*", "identityzone" : "*"}]'
   - name: ipscan-motore_scan-ba-matching_index-java
     type: java
@@ -78,6 +81,7 @@ modules:
           path: ./autoscaler.json
     properties:
       ALLOW_MOCKED_AUTH_HEADER: true
+      NUM_MONTHS: 2
       SAP_JWT_TRUST_ACL: '[{"clientid" : "*", "identityzone" : "*"}]'
 resources:
   - name: uaa-ipscan-motore_scan-ba
