@@ -41,10 +41,18 @@ public class FinalizarActuacionStagingService {
     }
 
     public static List<FinalizarActuacionStaging> readFinalizarActuacionStaging(ExpressionFluentHelper<FinalizarActuacionStaging> totalFilter, Integer h, Integer topQueriesStaging) throws ODataException {
-        return new DefaultMesafwfactorsService().withServicePath("/mesafwsfactorsV2")
-                .getAllFinalizarActuacionStaging()
-                .filter(totalFilter).skip(h * topQueriesStaging).top(topQueriesStaging)
-                .execute(DestinationAccessor.getDestination(Constants.DEST_CAT_SERVICE_ANAG)
-                        .asHttp().decorate(DefaultErpHttpDestination::new));
+        List<FinalizarActuacionStaging> finalizarActuacionStagingList = new ArrayList<FinalizarActuacionStaging>();
+        try {
+            finalizarActuacionStagingList = new DefaultMesafwfactorsService().withServicePath("/mesafwsfactorsV2")
+                    .getAllFinalizarActuacionStaging()
+                    .filter(totalFilter).skip(h * topQueriesStaging).top(topQueriesStaging)
+                    .execute(DestinationAccessor.getDestination(Constants.DEST_CAT_SERVICE_ANAG)
+                            .asHttp().decorate(DefaultErpHttpDestination::new));
+        } catch (Exception e) {
+            log.info("Exception in retrieving Data in the db {} with message : {} ", e.getStackTrace(), e.getMessage());
+            finalizarActuacionStagingList = new ArrayList<FinalizarActuacionStaging>();
+            return finalizarActuacionStagingList;
+        }
+        return finalizarActuacionStagingList;
     }
 }

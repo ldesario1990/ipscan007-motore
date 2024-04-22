@@ -62,10 +62,17 @@ public class Request5ROService {
                 log.info("Request5ROService.executeRequest - responseEntity: {}", entityContent);
                 Gson gsonEntity = new Gson();
                 JsonObject jsonObjectEntity = gsonEntity.fromJson(entityContent, JsonObject.class);
-                if (jsonObjectEntity.has("output")) {
-                    int idActuacion = jsonObjectEntity.getAsJsonObject("output").get("idActuacion").getAsInt();
-                    log.info("Request5ROService.executeRequest - idWorksite: {} - idActuacion: {}", idWorksite, idActuacion);
+                if (jsonObjectEntity.has("output") && jsonObjectEntity.getAsJsonObject("output").has("idActuaction")) {
+                    JsonObject outpuJsonObject = jsonObjectEntity.getAsJsonObject("output");
+                    if (null != outpuJsonObject.get("idActuacion")) {
+                        int idActuacion = outpuJsonObject.get("idActuacion").getAsInt();
+                        log.info("Request5ROService.executeRequest - idWorksite: {} - idActuacion: {}", idWorksite, idActuacion);
+                    } else {
+                        log.info("Request5ROService.executeRequest - idWorksite: {} - idActuacion is NULL", idWorksite);
+                    }
                 }
+            } else {
+                log.info("Request5ROService.executeRequest - idWorksite: {} - Request5RO Error", idWorksite);
             }
 
         } catch (Exception e) {

@@ -34,10 +34,19 @@ public class SaveLogStagingService {
     }
 
     public static List<SaveLogStaging> readSaveLogStaging(String companyCode, ExpressionFluentHelper filterIdWorkLog) throws ODataException {
-        return new DefaultMesafwfactorsService().withServicePath("/mesafwsfactorsV2")
-                .getAllSaveLogStaging()
-                .filter(SaveLogStaging.COMPANY_CODE.eq(companyCode)).filter(filterIdWorkLog)
-                .execute(DestinationAccessor.getDestination(Constants.DEST_CAT_SERVICE_ANAG)
-                        .asHttp().decorate(DefaultErpHttpDestination::new));
+        List<SaveLogStaging> saveLogStagingList = new ArrayList<SaveLogStaging>();
+        try {
+            saveLogStagingList = new DefaultMesafwfactorsService().withServicePath("/mesafwsfactorsV2")
+                    .getAllSaveLogStaging()
+                    .filter(SaveLogStaging.COMPANY_CODE.eq(companyCode)).filter(filterIdWorkLog)
+                    .execute(DestinationAccessor.getDestination(Constants.DEST_CAT_SERVICE_ANAG)
+                            .asHttp().decorate(DefaultErpHttpDestination::new));
+        } catch (Exception e) {
+            log.info("Exception in retrieving Data in the db {} with message : {} ", e.getStackTrace(), e.getMessage());
+            saveLogStagingList = new ArrayList<SaveLogStaging>();
+            return saveLogStagingList;
+        }
+
+        return saveLogStagingList;
     }
 }

@@ -20,6 +20,7 @@ public class AutomaticWeb5RO {
         log.info("automaticDispatch5RO - companyCode: {}", companyCode);
         ExpressionFluentHelper<FinalizarActuacionStaging> totalFilter = FinalizarActuacionStaging.COMPANY_CODE.eq(companyCode);
         totalFilter = totalFilter.and(FinalizarActuacionStaging.SENT.eq(""));
+        totalFilter = totalFilter.and(FinalizarActuacionStaging.COMPANY_CODE.ne(""));
 
         log.info("automaticDispatch5RO - totalFilter: {}", totalFilter.toString());
 
@@ -41,11 +42,15 @@ public class AutomaticWeb5RO {
                 log.info("automaticDispatch5RO - tempFinalizarActuacionStaging.size(): {}", tempFinalizarActuacionStaging.size());
                 
                 if (!tempFinalizarActuacionStaging.isEmpty()) {
-                    List<String> listIdWorksites = new ArrayList<String>();
+                    List<String> listIdWorksitesTemp = new ArrayList<String>();
                     for (FinalizarActuacionStaging singleActuacion : tempFinalizarActuacionStaging) {
                         String idWorksiteActuacion = singleActuacion.getIdCantiere();
-                        listIdWorksites.add(idWorksiteActuacion);
+                        listIdWorksitesTemp.add(idWorksiteActuacion);
                     }
+                    //Rimozione duplicati
+                    List<String> listIdWorksites = new ArrayList<String>();
+                    listIdWorksites.addAll(new LinkedHashSet<String>(listIdWorksitesTemp));
+                    //Costruzione Filtri
                     Optional<ExpressionFluentHelper<SaveJsonStaging>> optValueJson = listIdWorksites.stream()
                             .map(idWork -> SaveJsonStaging.ID_CANTIERE.eq(idWork)).reduce(ExpressionFluentHelper::or);
                     Optional<ExpressionFluentHelper<SaveLogStaging>> optValueLog = listIdWorksites.stream()
@@ -59,9 +64,11 @@ public class AutomaticWeb5RO {
                     if (null != filterIdWorkJson && null != filterIdWorkLog && null != filterIdWorkImage) {
                         List<SaveJsonStaging> tempSaveJsonStaging = SaveJsonStagingService.readSaveJsonStaging(companyCode, filterIdWorkJson);
                         List<SaveLogStaging> tempSaveLogStaging = SaveLogStagingService.readSaveLogStaging(companyCode, filterIdWorkLog);
-                        List<SaveImageStaging> tempSaveImageStaging = SaveImageStagingService.readSaveImageStaging(companyCode, filterIdWorkImage);
+                        Long countTempSaveImageStaging = SaveImageStagingService.readSaveImageStagingCount(companyCode, filterIdWorkImage);
+                        List<SaveImageStaging> tempSaveImageStaging = SaveImageStagingService.readSaveImageStaging(companyCode, filterIdWorkImage, countTempSaveImageStaging);
 
                         for (String idWorksite : listIdWorksites) {
+                            //Raggruppamento Record in base all'IdCantiere
                             if (!tempSaveJsonStaging.isEmpty() && !tempSaveLogStaging.isEmpty() && !tempSaveImageStaging.isEmpty()) {
                                 List<SaveJsonStaging> filteredTempSaveJsonStaging = tempSaveJsonStaging.stream()
                                         .filter(obj -> obj.getIdCantiere().equals(idWorksite))
@@ -80,7 +87,9 @@ public class AutomaticWeb5RO {
                                         .collect(Collectors.toList());
 
                                 //Invio di tutti i record del cantiere sulle servlet di Web5RO
-                                sendToWeb5RO(filteredTempSaveJsonStaging.get(0), filteredTempSaveLogStaging.get(0), filteredTempSaveImageStaging, filteredTempFinalizarActuacionStaging.get(0));
+                                if (!filteredTempSaveJsonStaging.isEmpty() && !filteredTempSaveLogStaging.isEmpty() && !filteredTempSaveImageStaging.isEmpty() && !filteredTempFinalizarActuacionStaging.isEmpty()) {
+                                    sendToWeb5RO(filteredTempSaveJsonStaging.get(0), filteredTempSaveLogStaging.get(0), filteredTempSaveImageStaging, filteredTempFinalizarActuacionStaging.get(0));
+                                }
                                 
                             } else {
                                 log.info("At least one of the staging tables is empty");

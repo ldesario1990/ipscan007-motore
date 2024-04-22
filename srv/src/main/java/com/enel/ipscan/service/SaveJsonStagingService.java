@@ -34,10 +34,19 @@ public class SaveJsonStagingService {
     }
 
     public static List<SaveJsonStaging> readSaveJsonStaging(String companyCode, ExpressionFluentHelper filterIdWorkJson) throws ODataException {
-        return new DefaultMesafwfactorsService().withServicePath("/mesafwsfactorsV2")
-                .getAllSaveJsonStaging()
-                .filter(SaveJsonStaging.COMPANY_CODE.eq(companyCode)).filter(filterIdWorkJson)
-                .execute(DestinationAccessor.getDestination(Constants.DEST_CAT_SERVICE_ANAG)
-                        .asHttp().decorate(DefaultErpHttpDestination::new));
+        List<SaveJsonStaging> saveJsonStagingList = new ArrayList<SaveJsonStaging>();
+        try {
+            saveJsonStagingList = new DefaultMesafwfactorsService().withServicePath("/mesafwsfactorsV2")
+                    .getAllSaveJsonStaging()
+                    .filter(SaveJsonStaging.COMPANY_CODE.eq(companyCode)).filter(filterIdWorkJson)
+                    .execute(DestinationAccessor.getDestination(Constants.DEST_CAT_SERVICE_ANAG)
+                            .asHttp().decorate(DefaultErpHttpDestination::new));
+        } catch (Exception e) {
+            log.info("Exception in retrieving Data in the db {} with message : {} ", e.getStackTrace(), e.getMessage());
+            saveJsonStagingList = new ArrayList<SaveJsonStaging>();
+            return saveJsonStagingList;
+        }
+
+        return saveJsonStagingList;
     }
 }
