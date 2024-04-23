@@ -30,7 +30,7 @@ public class SaveImageStagingService {
                             .add("nomPhoto", nomPhoto)
                             .add("picBase64", picBase64);
                     
-                    new Request5ROService().executeRequest(dto, idWorksite);
+                    new Request5ROService().executeRequest(dto, idWorksite, null);
                 }
             } else {
                 log.info("SaveImageStagingService.executeRequest - saveImages is empty");

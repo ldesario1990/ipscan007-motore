@@ -26,7 +26,7 @@ public class SaveJsonStagingService {
                     saveJson.getCompanyCode(), saveJson.getMkey(), saveJson.getMd5())
                     .add("info", infoString);
             
-            new Request5ROService().executeRequest(dto, idWorksite);
+            new Request5ROService().executeRequest(dto, idWorksite, null);
         } catch (Exception e) {
             log.info("SaveJsonStagingService.executeRequest - ERROR: {}", e.getMessage());
         }

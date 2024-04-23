@@ -1,6 +1,7 @@
 package com.enel.ipscan.service;
 
 import java.nio.charset.StandardCharsets;
+import java.util.*;
 
 import javax.servlet.http.HttpServletResponse;
 
@@ -21,11 +22,12 @@ import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
 import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
 import lombok.extern.slf4j.Slf4j;
+import vdm.namespaces.mesafwfactors.FinalizarActuacionStaging;
 
 @Slf4j
 public class Request5ROService {
     
-    public void executeRequest(PayloadDTO dto, String idWorksite) {
+    public void executeRequest(PayloadDTO dto, String idWorksite, FinalizarActuacionStaging finalizarActuacion) {
         log.info("Request5ROService.executeRequest - START");
         log.info("Request5ROService.executeRequest - idWorksite: {}", idWorksite);
 
@@ -62,11 +64,15 @@ public class Request5ROService {
                 log.info("Request5ROService.executeRequest - responseEntity: {}", entityContent);
                 Gson gsonEntity = new Gson();
                 JsonObject jsonObjectEntity = gsonEntity.fromJson(entityContent, JsonObject.class);
-                if (jsonObjectEntity.has("output") && jsonObjectEntity.getAsJsonObject("output").has("idActuaction")) {
+                if (jsonObjectEntity.has("output") && jsonObjectEntity.getAsJsonObject("output").has("idActuacion")) {
+                    log.info("Request5ROService.executeRequest - Response has output and idActuacion");
                     JsonObject outpuJsonObject = jsonObjectEntity.getAsJsonObject("output");
                     if (null != outpuJsonObject.get("idActuacion")) {
                         int idActuacion = outpuJsonObject.get("idActuacion").getAsInt();
                         log.info("Request5ROService.executeRequest - idWorksite: {} - idActuacion: {}", idWorksite, idActuacion);
+                        if (null != finalizarActuacion) {
+                            FinalizarActuacionStagingService.updateFinalizarActuacionStaging(finalizarActuacion);
+                        }
                     } else {
                         log.info("Request5ROService.executeRequest - idWorksite: {} - idActuacion is NULL", idWorksite);
                     }

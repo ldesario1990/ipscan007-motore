@@ -26,7 +26,7 @@ public class FinalizarActuacionStagingService {
                     finalizarActuacion.getCompanyCode(), finalizarActuacion.getMkey(), finalizarActuacion.getMd5())
                     .add("info", infoString);
             
-            new Request5ROService().executeRequest(dto, idWorksite);
+            new Request5ROService().executeRequest(dto, idWorksite, finalizarActuacion);
         } catch (Exception e) {
             log.info("FinalizarActuacionStagingService.executeRequest - ERROR: {}", e.getMessage());
         }
@@ -54,5 +54,17 @@ public class FinalizarActuacionStagingService {
             return finalizarActuacionStagingList;
         }
         return finalizarActuacionStagingList;
+    }
+
+    public static void updateFinalizarActuacionStaging(FinalizarActuacionStaging finalizarActuacion) throws ODataException {
+        finalizarActuacion.setSent("X");
+        try {
+            new DefaultMesafwfactorsService().withServicePath("/mesafwsfactorsV2")
+                .updateFinalizarActuacionStaging(finalizarActuacion)
+                .execute(DestinationAccessor.getDestination(Constants.DEST_CAT_SERVICE_ANAG)
+                        .asHttp().decorate(DefaultErpHttpDestination::new));
+        } catch (Exception e) {
+            log.info("Exception in update Data in the db {} with message : {} ", e.getStackTrace(), e.getMessage());
+        }
     }
 }

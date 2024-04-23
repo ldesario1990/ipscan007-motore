@@ -20,7 +20,6 @@ public class AutomaticWeb5RO {
         log.info("automaticDispatch5RO - companyCode: {}", companyCode);
         ExpressionFluentHelper<FinalizarActuacionStaging> totalFilter = FinalizarActuacionStaging.COMPANY_CODE.eq(companyCode);
         totalFilter = totalFilter.and(FinalizarActuacionStaging.SENT.eq(""));
-        totalFilter = totalFilter.and(FinalizarActuacionStaging.COMPANY_CODE.ne(""));
 
         log.info("automaticDispatch5RO - totalFilter: {}", totalFilter.toString());
 
