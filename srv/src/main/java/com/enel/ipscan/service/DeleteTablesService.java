@@ -32,7 +32,9 @@ public class DeleteTablesService {
 
         //Data di 60 giorni fa in formato '20231205'
         LocalDate today = LocalDate.now();
-        LocalDate sixtyDaysAgo = today.minusDays(60);
+        //Retrieve tha value & KOSTANT * 30 = num days to delete
+        int number_months = Integer.parseInt(System.getenv("NUM_MONTHS"));
+        LocalDate sixtyDaysAgo = today.minusDays(number_months * 30);
         DateTimeFormatter formato = DateTimeFormatter.ofPattern("yyyyMMdd");
         String formattedDate = sixtyDaysAgo.format(formato);
 
