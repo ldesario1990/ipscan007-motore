@@ -64,7 +64,7 @@ public class Request5ROService {
                 log.info("Request5ROService.executeRequest - responseEntity: {}", entityContent);
                 Gson gsonEntity = new Gson();
                 JsonObject jsonObjectEntity = gsonEntity.fromJson(entityContent, JsonObject.class);
-                if (jsonObjectEntity.has("output") && jsonObjectEntity.getAsJsonObject("output").has("idActuacion")) {
+                if (jsonObjectEntity.has("output") && endpoint.equals("/FinalizarActuacion") && jsonObjectEntity.getAsJsonObject("output").has("idActuacion")) {
                     log.info("Request5ROService.executeRequest - Response has output and idActuacion");
                     JsonObject outpuJsonObject = jsonObjectEntity.getAsJsonObject("output");
                     if (null != outpuJsonObject.get("idActuacion")) {
