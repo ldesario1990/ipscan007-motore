@@ -18,10 +18,17 @@ modules:
       - name: dest-ipscan-motore_scan-ba
       - name: job-ipscan-motorescan-ba
       - name: log-ipscan-motorescan-ba
+      - name: autoscaler-ipscan-motorescan-ba
+      - name: conn-ipscan-motorescan-ba
+        properties:
+          path: ./autoscaler.json
     properties:
       ALLOW_MOCKED_AUTH_HEADER: true
       NUM_MONTHS: 3
       SAP_JWT_TRUST_ACL: '[{"clientid" : "*", "identityzone" : "*"}]'
+      SET_LOGGING_LEVEL: '{ROOT: ERROR, com.sap.cloud.sdk: INFO, com.enel.ipscan: INFO}'
+      TOP_STAGING: 10
+      TOP_STAGING_IMAGE: 20
   - name: ipscan-motore_scan-ba-indice_nci-java
     type: java
     path: ipscan-motore_scan-ba-indice_nci-java
@@ -118,4 +125,9 @@ resources:
     parameters:
       path: ./autoscaler.json
       service: autoscaler
-      service-plan: standard  
+      service-plan: standard
+  - name: conn-ipscan-motorescan-ba
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: connectivity
+      service-plan: lite
