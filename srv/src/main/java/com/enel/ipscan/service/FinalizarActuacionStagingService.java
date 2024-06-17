@@ -6,6 +6,7 @@ import com.enel.ipscan.constant.Constants;
 import com.enel.ipscan.dto.PayloadDTO;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.datamodel.odata.helper.ExpressionFluentHelper;
+import com.sap.cloud.sdk.datamodel.odata.helper.Order;
 import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
@@ -44,7 +45,7 @@ public class FinalizarActuacionStagingService {
         List<FinalizarActuacionStaging> finalizarActuacionStagingList = new ArrayList<FinalizarActuacionStaging>();
         try {
             finalizarActuacionStagingList = new DefaultMesafwfactorsService().withServicePath("/mesafwsfactorsV2")
-                    .getAllFinalizarActuacionStaging()
+                    .getAllFinalizarActuacionStaging().orderBy(FinalizarActuacionStaging.DATA, Order.ASC)
                     .filter(totalFilter).skip(h * topQueriesStaging).top(topQueriesStaging)
                     .execute(DestinationAccessor.getDestination(Constants.DEST_CAT_SERVICE_ANAG)
                             .asHttp().decorate(DefaultErpHttpDestination::new));

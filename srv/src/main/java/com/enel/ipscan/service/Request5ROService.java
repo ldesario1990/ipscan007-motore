@@ -31,29 +31,33 @@ public class Request5ROService {
         log.info("Request5ROService.executeRequest - START");
         log.info("Request5ROService.executeRequest - idWorksite: {}", idWorksite);
 
-        try {
-            String token = new PlatformTokenService().getPlatformToken();
-            String endpoint = ((String)dto.get("endpoint"));
-            dto.remove("endpoint");
-            log.info("Request5ROService.executeRequest - endpoint: {}", endpoint);
-
-            Gson newGson = new Gson();
-
-            String newJson = newGson.toJson(dto.getPayload());
+        String token = new PlatformTokenService().getPlatformToken();
+        String endpoint = ((String)dto.get("endpoint"));
+        dto.remove("endpoint");
+        log.info("Request5ROService.executeRequest - endpoint: {}", endpoint);
+        
+        Gson newGson = new Gson();
+        
+        String newJson = newGson.toJson(dto.getPayload());
+        if (!endpoint.equals(Constants.SAVE_IMAGE_ENDPOINT)) {
             log.info("Request5ROService.executeRequest - newJson: {}", newJson);
+        }
+        
+        StringEntity entity = new StringEntity(newJson, StandardCharsets.UTF_8);
+        
+        HttpPost request = new HttpPost(endpoint);
+        request.setEntity(entity);
+        request.addHeader("Authorization", "Bearer ".concat(token));
+        request.addHeader("Accept", "*/*");
+        request.addHeader("Content-Type", "application/json");
+            
+        HttpDestination destination = DestinationAccessor.getDestination(Constants.DEST_WEB_5RO).asHttp()
+            .decorate(DefaultErpHttpDestination::new);
+        HttpClient client = HttpClientAccessor.getHttpClient(destination);
+        HttpResponse response = null;
 
-            StringEntity entity = new StringEntity(newJson, StandardCharsets.UTF_8);
-
-            HttpPost request = new HttpPost(endpoint);
-            request.setEntity(entity);
-            request.addHeader("Authorization", "Bearer ".concat(token));
-            request.addHeader("Accept", "*/*");
-            request.addHeader("Content-Type", "application/json");
-
-            HttpDestination destination = DestinationAccessor.getDestination(Constants.DEST_WEB_5RO).asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
-            HttpClient client = HttpClientAccessor.getHttpClient(destination);
-            HttpResponse response = client.execute(request);
+        try {
+            response = client.execute(request);
 
             int statusCode = response.getStatusLine().getStatusCode();
             log.info("Request5ROService.executeRequest - statusCode: {}", statusCode);
@@ -64,7 +68,7 @@ public class Request5ROService {
                 log.info("Request5ROService.executeRequest - responseEntity: {}", entityContent);
                 Gson gsonEntity = new Gson();
                 JsonObject jsonObjectEntity = gsonEntity.fromJson(entityContent, JsonObject.class);
-                if (jsonObjectEntity.has("output") && endpoint.equals("/FinalizarActuacion") && jsonObjectEntity.getAsJsonObject("output").has("idActuacion")) {
+                if (jsonObjectEntity.has("output") && endpoint.equals(Constants.FINALIZAR_ACTUATION_ENDPOINT) && jsonObjectEntity.getAsJsonObject("output").has("idActuacion")) {
                     log.info("Request5ROService.executeRequest - Response has output and idActuacion");
                     JsonObject outpuJsonObject = jsonObjectEntity.getAsJsonObject("output");
                     if (null != outpuJsonObject.get("idActuacion")) {
@@ -83,6 +87,24 @@ public class Request5ROService {
 
         } catch (Exception e) {
             log.info("Request5ROService.executeRequest - ERROR: {} - STACK_TRACE: {}", e.getMessage(), e.getStackTrace());
+        } finally {
+            if (response instanceof AutoCloseable) {
+                try {
+                    ((AutoCloseable) response).close();
+                    log.info("Request5ROService.executeRequest - Close Response");
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+
+            if (client instanceof AutoCloseable) {
+                try {
+                    ((AutoCloseable) client).close();
+                    log.info("Request5ROService.executeRequest - Close Client");
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
         }
 
         log.info("Request5ROService.executeRequest - END");

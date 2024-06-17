@@ -29,29 +29,27 @@ public class PlatformTokenService {
         log.info("PlatformTokenService.getPlatformToken - START");
 
         String token  = "";
+        
+        String userNameRap = System.getenv("userNameGridActivity");
+        String userPassRap = System.getenv("passwordGridActivity");
+        
+        HttpPost requestToken = new HttpPost();
+        requestToken.addHeader("content-type", "application/x-www-form-urlencoded");
+
+        ArrayList<NameValuePair> nameValuePairs = new ArrayList<NameValuePair>();
+        nameValuePairs.add(new BasicNameValuePair(Constants.USERNAME, userNameRap));
+        nameValuePairs.add(new BasicNameValuePair(Constants.PASSWORD, userPassRap));
+        nameValuePairs.add(new BasicNameValuePair("grant_type", Constants.PASSWORD));
+        
+        // Chiamata per il recupero del Token
+        HttpDestination destination = DestinationAccessor.getDestination(Constants.GRID_ACTIVITY_TOKEN).asHttp()
+            .decorate(DefaultErpHttpDestination::new);
+        HttpClient client = HttpClientAccessor.getHttpClient(destination);
+        HttpResponse response = null;
+        
         try {
-            //String clientId = System.getenv("CLIENT_ID");
-            //String clientSecret = System.getenv("CLIENT_SECRET");
-
-            String userNameRap = System.getenv("userNameGridActivity");
-            String userPassRap = System.getenv("passwordGridActivity");
-
-            HttpPost requestToken = new HttpPost();
-            requestToken.addHeader("content-type", "application/x-www-form-urlencoded");
-            //post.addHeader("Authorization", getBasicAuthenticationHeader(clientId, clientSecret));
-
-            ArrayList<NameValuePair> nameValuePairs = new ArrayList<NameValuePair>();
-            nameValuePairs.add(new BasicNameValuePair(Constants.USERNAME, userNameRap));
-            nameValuePairs.add(new BasicNameValuePair(Constants.PASSWORD, userPassRap));
-            nameValuePairs.add(new BasicNameValuePair("grant_type", Constants.PASSWORD));
-            //nameValuePairs.add(new BasicNameValuePair("scope", "pod_" + UUID.randomUUID()));
             requestToken.setEntity(new UrlEncodedFormEntity(nameValuePairs));
-
-            // Chiamata per il recupero del Token
-            HttpDestination destination = DestinationAccessor.getDestination(Constants.GRID_ACTIVITY_TOKEN).asHttp()
-                    .decorate(DefaultErpHttpDestination::new);
-            HttpClient client = HttpClientAccessor.getHttpClient(destination);
-            HttpResponse response = client.execute(requestToken);
+            response = client.execute(requestToken);
 
             int statusCode = response.getStatusLine().getStatusCode();
             log.info("ApplicationService.getPlatformToken - statusCode: {}", statusCode);
@@ -62,6 +60,24 @@ public class PlatformTokenService {
             }
         } catch (Exception e) {
             log.info("PlatformTokenService.getPlatformToken - ERROR: {} - STACK_TRACE: {}", e.getMessage(), e.getStackTrace());
+        } finally {
+            if (response instanceof AutoCloseable) {
+                try {
+                    ((AutoCloseable) response).close();
+                    log.info("PlatformTokenService.getPlatformToken - Close Response");
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+
+            if (client instanceof AutoCloseable) {
+                try {
+                    ((AutoCloseable) client).close();
+                    log.info("PlatformTokenService.getPlatformToken - Close Client");
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
         }
         log.info("PlatformTokenService.getPlatformToken - END");
         return token;
