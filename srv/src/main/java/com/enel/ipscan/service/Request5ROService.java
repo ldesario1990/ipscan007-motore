@@ -5,17 +5,14 @@ import java.util.*;
 
 import javax.servlet.http.HttpServletResponse;
 
-import org.apache.http.HttpEntity;
 import org.apache.http.HttpResponse;
 import org.apache.http.client.HttpClient;
 import org.apache.http.client.methods.HttpPost;
 import org.apache.http.entity.StringEntity;
-import org.apache.http.util.EntityUtils;
 
 import com.enel.ipscan.constant.Constants;
 import com.enel.ipscan.dto.PayloadDTO;
 import com.google.gson.Gson;
-import com.google.gson.JsonObject;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpClientAccessor;
 import com.sap.cloud.sdk.cloudplatform.connectivity.HttpDestination;
@@ -60,26 +57,11 @@ public class Request5ROService {
             response = client.execute(request);
 
             int statusCode = response.getStatusLine().getStatusCode();
-            log.info("Request5ROService.executeRequest - statusCode: {}", statusCode);
+            log.info("Request5ROService.executeRequest - statusCode - endpoint: {}", statusCode, endpoint);
 
             if (statusCode == HttpServletResponse.SC_OK) {
-                HttpEntity responseEntity = response.getEntity();
-                String entityContent = EntityUtils.toString(responseEntity);
-                log.info("Request5ROService.executeRequest - responseEntity: {}", entityContent);
-                Gson gsonEntity = new Gson();
-                JsonObject jsonObjectEntity = gsonEntity.fromJson(entityContent, JsonObject.class);
-                if (jsonObjectEntity.has("output") && endpoint.equals(Constants.FINALIZAR_ACTUATION_ENDPOINT) && jsonObjectEntity.getAsJsonObject("output").has("idActuacion")) {
-                    log.info("Request5ROService.executeRequest - Response has output and idActuacion");
-                    JsonObject outpuJsonObject = jsonObjectEntity.getAsJsonObject("output");
-                    if (null != outpuJsonObject.get("idActuacion")) {
-                        int idActuacion = outpuJsonObject.get("idActuacion").getAsInt();
-                        log.info("Request5ROService.executeRequest - idWorksite: {} - idActuacion: {}", idWorksite, idActuacion);
-                        if (null != finalizarActuacion) {
-                            FinalizarActuacionStagingService.updateFinalizarActuacionStaging(finalizarActuacion);
-                        }
-                    } else {
-                        log.info("Request5ROService.executeRequest - idWorksite: {} - idActuacion is NULL", idWorksite);
-                    }
+                if (endpoint.equals(Constants.FINALIZAR_ACTUATION_ENDPOINT)) {
+                    FinalizarActuacionStagingService.updateFinalizarActuacionStaging(finalizarActuacion);
                 }
             } else {
                 log.info("Request5ROService.executeRequest - idWorksite: {} - Request5RO Error", idWorksite);
