@@ -47,8 +47,13 @@ public class Request5ROService {
         request.addHeader("Authorization", "Bearer ".concat(token));
         request.addHeader("Accept", "*/*");
         request.addHeader("Content-Type", "application/json");
+
+        String destination5RO = Constants.DEST_WEB_5RO;
+        if (endpoint.equals(Constants.FINALIZAR_ACTUATION_ENDPOINT)) {
+            destination5RO = Constants.DEST_WEB_5RO_V2;
+        }
             
-        HttpDestination destination = DestinationAccessor.getDestination(Constants.DEST_WEB_5RO).asHttp()
+        HttpDestination destination = DestinationAccessor.getDestination(destination5RO).asHttp()
             .decorate(DefaultErpHttpDestination::new);
         HttpClient client = HttpClientAccessor.getHttpClient(destination);
         HttpResponse response = null;
@@ -64,7 +69,7 @@ public class Request5ROService {
                     FinalizarActuacionStagingService.updateFinalizarActuacionStaging(finalizarActuacion);
                 }
             } else {
-                log.info("Request5ROService.executeRequest - idWorksite: {} - Request5RO Error", idWorksite);
+                log.info("Request5ROService.executeRequest - idWorksite: {} - statusCode: {} - Request5RO Error", idWorksite, statusCode);
             }
 
         } catch (Exception e) {
