@@ -252,6 +252,7 @@
                 <Key>
                     <PropertyRef Name="id_Tab"/>
                     <PropertyRef Name="id_Coeff"/>
+                    <PropertyRef Name="companyCode"/>
                 </Key>
                 <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
                 <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
@@ -259,6 +260,7 @@
                 <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
                 <Property Name="id_Tab" Type="Edm.String" MaxLength="10" Nullable="false"/>
                 <Property Name="id_Coeff" Type="Edm.String" MaxLength="20" Nullable="false"/>
+                <Property Name="companyCode" Type="Edm.String" MaxLength="4" Nullable="false"/>
                 <Property Name="descrizione" Type="Edm.String" MaxLength="100"/>
                 <Property Name="language_key" Type="Edm.String" MaxLength="2"/>
             </EntityType>
@@ -410,6 +412,7 @@
                 <Property Name="user" Type="Edm.String" MaxLength="15"/>
                 <Property Name="data" Type="Edm.String" MaxLength="8"/>
                 <Property Name="sent" Type="Edm.String" MaxLength="1"/>
+                <Property Name="vatNumber" Type="Edm.String" MaxLength="50"/>
                 <Property Name="mkey" Type="Edm.String" MaxLength="80"/>
                 <Property Name="md5" Type="Edm.String" MaxLength="32"/>
                 <Property Name="info" Type="Edm.Binary"/>
@@ -471,6 +474,8 @@
                 <Property Name="user" Type="Edm.String" MaxLength="15"/>
                 <Property Name="data" Type="Edm.String" MaxLength="8"/>
                 <Property Name="sent" Type="Edm.String" MaxLength="1"/>
+                <Property Name="vatNumber" Type="Edm.String" MaxLength="50"/>
+                <Property Name="cui" Type="Edm.String" MaxLength="10"/>
                 <Property Name="mkey" Type="Edm.String" MaxLength="80"/>
                 <Property Name="md5" Type="Edm.String" MaxLength="32"/>
                 <Property Name="info" Type="Edm.Binary"/>
@@ -542,12 +547,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Rischio/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Rischio/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -555,11 +562,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Rischio/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Rischio/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
@@ -583,12 +592,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Descr_Rischio/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Descr_Rischio/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -596,11 +607,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Descr_Rischio/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Descr_Rischio/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
@@ -641,12 +654,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.StoricoRischio/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.StoricoRischio/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -654,11 +669,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.StoricoRischio/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.StoricoRischio/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
@@ -682,12 +699,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Attivita/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Attivita/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -695,11 +714,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Attivita/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Attivita/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
@@ -723,12 +744,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.AttivitaRischio/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.AttivitaRischio/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -736,11 +759,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.AttivitaRischio/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.AttivitaRischio/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
@@ -764,12 +789,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.StoricoAttivitaRischio/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.StoricoAttivitaRischio/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -777,11 +804,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.StoricoAttivitaRischio/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.StoricoAttivitaRischio/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
@@ -805,12 +834,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Impianto/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Impianto/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -818,11 +849,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Impianto/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Impianto/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
@@ -846,12 +879,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.StoricoImpianto/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.StoricoImpianto/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -859,11 +894,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.StoricoImpianto/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.StoricoImpianto/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
@@ -938,12 +975,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Coefficienti/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Coefficienti/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -951,11 +990,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Coefficienti/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Coefficienti/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
@@ -979,12 +1020,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Descr_Coefficienti/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Descr_Coefficienti/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -992,11 +1035,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Descr_Coefficienti/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.Descr_Coefficienti/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
@@ -1037,12 +1082,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.CoefficientiUnitaOperativa/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.CoefficientiUnitaOperativa/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -1050,11 +1097,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.CoefficientiUnitaOperativa/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.CoefficientiUnitaOperativa/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
@@ -1078,12 +1127,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.FrequenzaCalcoloCSI/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.FrequenzaCalcoloCSI/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -1091,11 +1142,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.FrequenzaCalcoloCSI/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.FrequenzaCalcoloCSI/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
@@ -1119,12 +1172,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.CoefficientiCorrettivi/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.CoefficientiCorrettivi/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -1132,11 +1187,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.CoefficientiCorrettivi/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.CoefficientiCorrettivi/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
@@ -1160,12 +1217,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.StoricoCoefficientiCorrettivi/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.StoricoCoefficientiCorrettivi/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -1173,11 +1232,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.StoricoCoefficientiCorrettivi/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.StoricoCoefficientiCorrettivi/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
@@ -1201,12 +1262,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.SaveJsonStaging/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.SaveJsonStaging/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -1214,11 +1277,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.SaveJsonStaging/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.SaveJsonStaging/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
@@ -1242,12 +1307,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.SaveLogStaging/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.SaveLogStaging/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -1255,11 +1322,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.SaveLogStaging/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.SaveLogStaging/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
@@ -1283,12 +1352,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.SaveImageStaging/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.SaveImageStaging/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -1296,11 +1367,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.SaveImageStaging/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.SaveImageStaging/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>
@@ -1324,12 +1397,14 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.FinalizarActuacionStaging/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>CreatedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.FinalizarActuacionStaging/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Immutable" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
@@ -1337,11 +1412,13 @@
             </Annotations>
             <Annotations Target="CatalogServiceCIR.FinalizarActuacionStaging/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedAt}"/>
             </Annotations>
             <Annotations Target="CatalogServiceCIR.FinalizarActuacionStaging/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
                 <Annotation Term="Core.Computed" Bool="true"/>
                 <Annotation Term="Core.Description" String="{i18n>UserID.Description}"/>
                 <Annotation Term="Common.Label" String="{i18n>ChangedBy}"/>

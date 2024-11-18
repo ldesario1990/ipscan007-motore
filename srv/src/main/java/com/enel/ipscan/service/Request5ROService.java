@@ -24,7 +24,7 @@ import vdm.namespaces.mesafwfactors.FinalizarActuacionStaging;
 @Slf4j
 public class Request5ROService {
     
-    public void executeRequest(PayloadDTO dto, String idWorksite, FinalizarActuacionStaging finalizarActuacion) {
+    public void executeRequest(PayloadDTO dto, String idWorksite, FinalizarActuacionStaging finalizarActuacion, String newCui) {
         log.info("Request5ROService.executeRequest - START");
         log.info("Request5ROService.executeRequest - idWorksite: {}", idWorksite);
 
@@ -66,7 +66,7 @@ public class Request5ROService {
 
             if (statusCode == HttpServletResponse.SC_OK) {
                 if (endpoint.equals(Constants.FINALIZAR_ACTUATION_ENDPOINT)) {
-                    FinalizarActuacionStagingService.updateFinalizarActuacionStaging(finalizarActuacion);
+                    FinalizarActuacionStagingService.updateFinalizarActuacionStaging(finalizarActuacion, newCui);
                 }
             } else {
                 log.info("Request5ROService.executeRequest - idWorksite: {} - statusCode: {} - Request5RO Error", idWorksite, statusCode);

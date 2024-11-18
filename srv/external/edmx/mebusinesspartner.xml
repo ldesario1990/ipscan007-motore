@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="CatalogServiceSuppliers" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityContainer Name="EntityContainer" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="SuppliersEmails" EntityType="CatalogServiceSuppliers.SuppliersEmails"/>
+                <EntitySet Name="SuppliersHeader" EntityType="CatalogServiceSuppliers.SuppliersHeader"/>
+                <AssociationSet Name="SuppliersEmails_SUPPLIERS_HEADER" Association="CatalogServiceSuppliers.SuppliersEmails_SUPPLIERS_HEADER">
+                    <End Role="SuppliersEmails" EntitySet="SuppliersEmails"/>
+                    <End Role="SuppliersHeader" EntitySet="SuppliersHeader"/>
+                </AssociationSet>
+                <AssociationSet Name="SuppliersHeader_SUPPLIERS_EMAILSSet" Association="CatalogServiceSuppliers.SuppliersHeader_SUPPLIERS_EMAILSSet">
+                    <End Role="SuppliersHeader" EntitySet="SuppliersHeader"/>
+                    <End Role="SuppliersEmails" EntitySet="SuppliersEmails"/>
+                </AssociationSet>
+            </EntityContainer>
+            <EntityType Name="SuppliersEmails">
+                <Key>
+                    <PropertyRef Name="COMPANY_CODE"/>
+                    <PropertyRef Name="ADDRESS_NUMBER"/>
+                </Key>
+                <Property Name="COMPANY_CODE" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="ADDRESS_NUMBER" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="VENDOR_NUMBER" Type="Edm.String" MaxLength="10"/>
+                <Property Name="PERSON_NUMBER" Type="Edm.String" MaxLength="10"/>
+                <Property Name="VALID_FROM_DATE" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="SEQUENCE_NUMBER" Type="Edm.String" MaxLength="3"/>
+                <Property Name="FLAG_DEFAULT_ADDRESS" Type="Edm.String" MaxLength="1"/>
+                <Property Name="FLAG_NOT_USED" Type="Edm.String" MaxLength="1"/>
+                <Property Name="ADDRESS_IN_COMMUNICATION_TYPE_MAIL" Type="Edm.String" MaxLength="1"/>
+                <Property Name="EMAIL_ADDRESS" Type="Edm.String" MaxLength="241"/>
+                <Property Name="EMAIL_ADDRESS_SEARCH_FIELD" Type="Edm.String" MaxLength="20"/>
+                <Property Name="FLAG_STANDARD_RECIPIENT_FOR_ADDRESS" Type="Edm.String" MaxLength="1"/>
+                <Property Name="FLAG_CONNECTED_TO_AN_SAP_SYSTEM" Type="Edm.String" MaxLength="1"/>
+                <Property Name="DESIRED_DATA_CODING_EMAIL" Type="Edm.String" MaxLength="1"/>
+                <Property Name="FLAG_CAN_RECEIVE_TNEF_CODING_VIA_SMTP" Type="Edm.String" MaxLength="1"/>
+                <Property Name="COMMUNICATION_DATA_VALID_FROM" Type="Edm.String" MaxLength="14"/>
+                <NavigationProperty Name="SUPPLIERS_HEADER" Relationship="CatalogServiceSuppliers.SuppliersEmails_SUPPLIERS_HEADER" FromRole="SuppliersEmails" ToRole="SuppliersHeader"/>
+            </EntityType>
+            <EntityType Name="SuppliersHeader">
+                <Key>
+                    <PropertyRef Name="COMPANY_CODE"/>
+                    <PropertyRef Name="VENDOR_NUMBER"/>
+                </Key>
+                <Property Name="COMPANY_CODE" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="VENDOR_NUMBER" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="COUNTRY_KEY" Type="Edm.String" MaxLength="3"/>
+                <Property Name="NAME_1" Type="Edm.String" MaxLength="35"/>
+                <Property Name="NAME_2" Type="Edm.String" MaxLength="35"/>
+                <Property Name="NAME_3" Type="Edm.String" MaxLength="35"/>
+                <Property Name="NAME_4" Type="Edm.String" MaxLength="35"/>
+                <Property Name="CITY" Type="Edm.String" MaxLength="35"/>
+                <Property Name="DISTRICT" Type="Edm.String" MaxLength="35"/>
+                <Property Name="PO_BOX" Type="Edm.String" MaxLength="10"/>
+                <Property Name="PO_BOX_POSTAL_CODE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="POSTAL_CODE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="REGION_STATE_PROVINCE_COUNTY" Type="Edm.String" MaxLength="3"/>
+                <Property Name="REGION_DESCRIPTION" Type="Edm.String" MaxLength="20"/>
+                <Property Name="SORT_FIELD" Type="Edm.String" MaxLength="10"/>
+                <Property Name="HOUSE_NUMBER_AND_STREET" Type="Edm.String" MaxLength="35"/>
+                <Property Name="ADDRESS" Type="Edm.String" MaxLength="10"/>
+                <Property Name="SEARCH_TERM_FOR_MATCHCODE_SEARCH_1" Type="Edm.String" MaxLength="25"/>
+                <Property Name="SEARCH_TERM_FOR_MATCHCODE_SEARCH_2" Type="Edm.String" MaxLength="25"/>
+                <Property Name="SEARCH_TERM_FOR_MATCHCODE_SEARCH_3" Type="Edm.String" MaxLength="25"/>
+                <Property Name="TITLE" Type="Edm.String" MaxLength="15"/>
+                <Property Name="TRAIN_STATION" Type="Edm.String" MaxLength="25"/>
+                <Property Name="INTERNATIONAL_LOCATION_NUMBER_1" Type="Edm.String" MaxLength="7"/>
+                <Property Name="INTERNATIONAL_LOCATION_NUMBER_2" Type="Edm.String" MaxLength="5"/>
+                <Property Name="AUTHORIZATION_GROUP" Type="Edm.String" MaxLength="4"/>
+                <Property Name="INDUSTRY_KEY" Type="Edm.String" MaxLength="4"/>
+                <Property Name="INDUSTRY_KEY_DESCRIPTION" Type="Edm.String" MaxLength="20"/>
+                <Property Name="INTERNATIONAL_LOCATION_NUMBER" Type="Edm.String" MaxLength="1"/>
+                <Property Name="DATA_COMMUNICATION_LINE_NO" Type="Edm.String" MaxLength="14"/>
+                <Property Name="INDICATOR_FOR_DATA_MEDIUM_EXCHANGE" Type="Edm.String" MaxLength="1"/>
+                <Property Name="KEY_FOR_DATA_MEDIUM_EXCHANGE" Type="Edm.String" MaxLength="2"/>
+                <Property Name="DATE_ON_WHICH_THE_RECORD_WAS_CREATED" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="NAME_OF_PERSON_WHO_CREATED_THE_OBJECT" Type="Edm.String" MaxLength="12"/>
+                <Property Name="ISR_SUBSCRIBER_NUMBER" Type="Edm.String" MaxLength="11"/>
+                <Property Name="GROUP_KEY" Type="Edm.String" MaxLength="10"/>
+                <Property Name="VENDOR_ACCOUNT_GROUP" Type="Edm.String" MaxLength="4"/>
+                <Property Name="CUSTOMER_NUMBER" Type="Edm.String" MaxLength="10"/>
+                <Property Name="ACCOUNT_NUMBER_OF_THE_ALTERNATIVE_PAYEE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CENTRAL_DELETION_FLAG_FOR_MASTER_RECORD" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CENTRAL_POSTING_BLOCK" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CENTRALLY_IMPOSED_PURCHASING_BLOCK" Type="Edm.String" MaxLength="1"/>
+                <Property Name="LANGUAGE_KEY" Type="Edm.String" MaxLength="2"/>
+                <Property Name="TAX_NUMBER_1" Type="Edm.String" MaxLength="16"/>
+                <Property Name="TAX_NUMBER_2" Type="Edm.String" MaxLength="11"/>
+                <Property Name="INDICATOR_SUBJECT_EQUALIZATION_TAX" Type="Edm.String" MaxLength="1"/>
+                <Property Name="LIABLE_FOR_VAT" Type="Edm.String" MaxLength="1"/>
+                <Property Name="TELEBOX_NUMBER" Type="Edm.String" MaxLength="15"/>
+                <Property Name="FIRST_TELEPHONE_NUMBER" Type="Edm.String" MaxLength="30"/>
+                <Property Name="TELEPHONE_NUMBER_EXTENSION" Type="Edm.String" MaxLength="10"/>
+                <Property Name="FAX_NUMBER" Type="Edm.String" MaxLength="30"/>
+                <Property Name="SECOND_TELEPHONE_NUMBER" Type="Edm.String" MaxLength="16"/>
+                <Property Name="TELEX_NUMBER" Type="Edm.String" MaxLength="30"/>
+                <Property Name="INDICATOR_ONE_TIME_ACCOUNT" Type="Edm.String" MaxLength="1"/>
+                <Property Name="INDICATOR_ALTERNATIVE_PAYEE_ALLOWED" Type="Edm.String" MaxLength="1"/>
+                <Property Name="COMPANY_ID_OF_TRADING_PARTNER" Type="Edm.String" MaxLength="6"/>
+                <Property Name="ACCOUNT_NR_RECORD_WITH_FISCAL_ADDRESS" Type="Edm.String" MaxLength="10"/>
+                <Property Name="VAT_REGISTRATION_NUMBER" Type="Edm.String" MaxLength="20"/>
+                <Property Name="NATURAL_PERSON" Type="Edm.String" MaxLength="1"/>
+                <Property Name="FUNCTION_THAT_WILL_BE_BLOCKED" Type="Edm.String" MaxLength="2"/>
+                <Property Name="BIRTHPLACE_SUBJECT_WITHHOLDING_TAX" Type="Edm.String" MaxLength="25"/>
+                <Property Name="BIRTHDATE_OF_SUBJECT_WITHHOLDING_TAX" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="SEX_OF_SUBJECT_TO_WITHHOLDING_TAX" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CREDIT_INFORMATION_NUMBER" Type="Edm.String" MaxLength="11"/>
+                <Property Name="LAST_REVIEW_EXTERNAL" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="VENDORS_QM_SYSTEM" Type="Edm.String" MaxLength="4"/>
+                <Property Name="ACCOUNT_GROUP_FOR_ONE_TIME_VENDOR" Type="Edm.String" MaxLength="4"/>
+                <Property Name="PO_BOX_CITY" Type="Edm.String" MaxLength="35"/>
+                <Property Name="PLANT_OWN_OR_EXTERNAL" Type="Edm.String" MaxLength="4"/>
+                <Property Name="INDICATOR_VENDOR_SUBRANGE_RELEVANT" Type="Edm.String" MaxLength="1"/>
+                <Property Name="INDICATOR_PLANT_LEVEL_RELEVANT" Type="Edm.String" MaxLength="1"/>
+                <Property Name="FACTORY_CALENDAR_KEY" Type="Edm.String" MaxLength="2"/>
+                <Property Name="DATA_TRANSFER_INTO_SUBSEQUENT_RELEASE" Type="Edm.String" MaxLength="1"/>
+                <Property Name="TAX_JURISDICTION" Type="Edm.String" MaxLength="15"/>
+                <Property Name="PAYMENT_BLOCK" Type="Edm.String" MaxLength="1"/>
+                <Property Name="STANDARD_CARRIER_ACCESS_CODE" Type="Edm.String" MaxLength="4"/>
+                <Property Name="FORWARDING_AGENT_FREIGHT_GROUP" Type="Edm.String" MaxLength="4"/>
+                <Property Name="TRANSPORTATION_ZONE_TO_DELIVERY_ZONE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="INDICATOR_ALTERNATIVE_PAYEE" Type="Edm.String" MaxLength="1"/>
+                <Property Name="SERVICE_AGENT_PROCEDURE_GROUP" Type="Edm.String" MaxLength="4"/>
+                <Property Name="TAX_TYPE" Type="Edm.String" MaxLength="2"/>
+                <Property Name="TAX_NUMBER_TYPE" Type="Edm.String" MaxLength="2"/>
+                <Property Name="REGISTERED_FOR_SOCIAL_INSURANCE" Type="Edm.String" MaxLength="1"/>
+                <Property Name="ACTIVITY_CODE_FOR_SOCIAL_INSURANCE" Type="Edm.String" MaxLength="3"/>
+                <Property Name="TAX_NUMBER_3" Type="Edm.String" MaxLength="18"/>
+                <Property Name="TAX_NUMBER_4" Type="Edm.String" MaxLength="18"/>
+                <Property Name="TAX_NUMBER_5" Type="Edm.String" MaxLength="60"/>
+                <Property Name="TAX_SPLIT" Type="Edm.String" MaxLength="1"/>
+                <Property Name="TAX_BASE_IN_PERCENTAGE" Type="Edm.String" MaxLength="1"/>
+                <Property Name="PROFESSION" Type="Edm.String" MaxLength="30"/>
+                <Property Name="SHIPMENT_STAT_GROUP_TRANSPORT_AGENT" Type="Edm.String" MaxLength="2"/>
+                <Property Name="EXTERNAL_MANUFACTURER_CODE_NAME_OR_NR" Type="Edm.String" MaxLength="10"/>
+                <Property Name="UNIFORM_RESOURCE_LOCATOR" Type="Edm.String" MaxLength="132"/>
+                <Property Name="NAME_OF_REPRESENTATIVE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="TYPE_OF_BUSINESS" Type="Edm.String" MaxLength="30"/>
+                <Property Name="TYPE_OF_INDUSTRY" Type="Edm.String" MaxLength="30"/>
+                <Property Name="STATUS_OF_CHANGE_AUTHORIZATION_CENTRAL" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CHANGES_CONFIRMED_DATE" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="TIME_OF_LAST_CHANGE_CONFIRMATION" Type="Edm.Time"/>
+                <Property Name="CENTRAL_DELETION_BLOCK" Type="Edm.String" MaxLength="1"/>
+                <Property Name="VALIDITY_DATE_OF_CERTIFICATION" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="RELEVANT_FOR_PROOF_OF_DELIVERY" Type="Edm.String" MaxLength="1"/>
+                <Property Name="ACCOUNT_NR_OF_TAX_OFFICE_RESPONSIBLE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="TAX_NUMBER_AT_RESPONSIBLE_TAX_AUTHORITY" Type="Edm.String" MaxLength="18"/>
+                <Property Name="CARRIER_CONFIRMATION_IS_EXPECTED" Type="Edm.String" MaxLength="1"/>
+                <Property Name="MICRO_COMPANY_INDICATOR" Type="Edm.String" MaxLength="1"/>
+                <Property Name="TERMS_OF_LIABILITY" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CRC_NUMBER" Type="Edm.String" MaxLength="25"/>
+                <Property Name="BUSINESS_PURPOSE_COMPLETED_FLAG" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CAPITAL_AMOUNT" Type="Edm.Decimal" Scale="3" Precision="16"/>
+                <Property Name="CURRENCY" Type="Edm.String" MaxLength="5"/>
+                <Property Name="AGENCY_LOCATION_CODE" Type="Edm.String" MaxLength="8"/>
+                <Property Name="PAYMENT_OFFICE" Type="Edm.String" MaxLength="5"/>
+                <Property Name="PROCESSOR_GROUP" Type="Edm.String" MaxLength="10"/>
+                <Property Name="SUBLEDGER_ACCT_PREPROCESSING_PROCEDURE" Type="Edm.String" MaxLength="20"/>
+                <Property Name="TRANSPORTATION_CHAIN" Type="Edm.String" MaxLength="10"/>
+                <Property Name="STAGING_TIME_IN_DAYS" Type="Edm.Decimal" Scale="3" Precision="6"/>
+                <Property Name="SCHEDULING_PROCEDURE" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CROSS_DOCKING_RELEVANT" Type="Edm.String" MaxLength="1"/>
+                <Property Name="VENDOR_MASTER_DATA_CODE" Type="Edm.String" MaxLength="10"/>
+                <Property Name="GLOBAL_SUPPLIER" Type="Edm.String" MaxLength="1"/>
+                <Property Name="SUPPLIER_CONFIRMED" Type="Edm.String" MaxLength="1"/>
+                <Property Name="START_VALIDITY_DATE" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="END_OF_VALIDITY_DATE" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="VAT_GROUP" Type="Edm.String" MaxLength="20"/>
+                <Property Name="INDICATOR_GLOBAL_VENDOR" Type="Edm.String" MaxLength="1"/>
+                <Property Name="ZSTREET" Type="Edm.String" MaxLength="30"/>
+                <NavigationProperty Name="SUPPLIERS_EMAILSSet" Relationship="CatalogServiceSuppliers.SuppliersHeader_SUPPLIERS_EMAILSSet" FromRole="SuppliersHeader" ToRole="SuppliersEmails"/>
+            </EntityType>
+            <Association Name="SuppliersEmails_SUPPLIERS_HEADER">
+                <End Role="SuppliersEmails" Type="CatalogServiceSuppliers.SuppliersEmails" Multiplicity="*"/>
+                <End Role="SuppliersHeader" Type="CatalogServiceSuppliers.SuppliersHeader" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="SuppliersHeader">
+                        <PropertyRef Name="COMPANY_CODE"/>
+                        <PropertyRef Name="VENDOR_NUMBER"/>
+                    </Principal>
+                    <Dependent Role="SuppliersEmails">
+                        <PropertyRef Name="COMPANY_CODE"/>
+                        <PropertyRef Name="VENDOR_NUMBER"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="SuppliersHeader_SUPPLIERS_EMAILSSet">
+                <End Role="SuppliersHeader" Type="CatalogServiceSuppliers.SuppliersHeader" Multiplicity="*"/>
+                <End Role="SuppliersEmails" Type="CatalogServiceSuppliers.SuppliersEmails" Multiplicity="*"/>
+            </Association>
+            <Annotations Target="CatalogServiceSuppliers.SuppliersEmails" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceSuppliers.EntityContainer/SuppliersEmails" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceSuppliers.SuppliersHeader" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CatalogServiceSuppliers.EntityContainer/SuppliersHeader" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
