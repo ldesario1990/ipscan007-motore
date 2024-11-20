@@ -16,6 +16,7 @@ import vdm.services.DefaultMebusinesspartnerService;
 public class SuppliersHeaderService {
     
     public static List<SuppliersHeader> readSuppliersHeader(String companyCode, ExpressionFluentHelper<SuppliersHeader> totalFilter) throws ODataException {
+        log.info("readSuppliersHeader - totalFilter: {}", totalFilter.toString());
         List<SuppliersHeader> suppliersHeaderList = new ArrayList<SuppliersHeader>();
         try {
             suppliersHeaderList = new DefaultMebusinesspartnerService().withServicePath("/v2/odata/v4/CatalogServiceSuppliers")

@@ -76,36 +76,44 @@ public class AutomaticWeb5RO {
 
                     if (null != filterIdMKeyJson && null != filterIdMKeyLog && null != filterIdMKeyImage) {
                         List<SaveJsonStaging> tempSaveJsonStaging = SaveJsonStagingService.readSaveJsonStaging(companyCode, filterIdMKeyJson);
+                        log.info("automaticDispatch5RO - tempSaveJsonStaging.size(): {}", tempSaveJsonStaging.size());
                         List<SaveLogStaging> tempSaveLogStaging = SaveLogStagingService.readSaveLogStaging(companyCode, filterIdMKeyLog);
+                        log.info("automaticDispatch5RO - tempSaveLogStaging.size(): {}", tempSaveLogStaging.size());
                         Long countTempSaveImageStaging = SaveImageStagingService.readSaveImageStagingCount(companyCode, filterIdMKeyImage);
+                        log.info("automaticDispatch5RO - countTempSaveImageStaging: {}", countTempSaveImageStaging);
                         List<SaveImageStaging> tempSaveImageStaging = SaveImageStagingService.readSaveImageStaging(companyCode, filterIdMKeyImage, countTempSaveImageStaging);
+                        log.info("automaticDispatch5RO - tempSaveImageStaging.size(): {}", tempSaveImageStaging.size());
+                        
                         List<SuppliersHeader> tempSuppliersHeader = new ArrayList<SuppliersHeader>();
                         if (null != filterIdVat) {
                             tempSuppliersHeader = SuppliersHeaderService.readSuppliersHeader(companyCode, filterIdVat);
+                            log.info("automaticDispatch5RO - tempSuppliersHeader.size(): {}", tempSuppliersHeader.size());
                         }
 
                         for (String idMKey : listIdMKeys) {
                             //Raggruppamento Record in base all'IdCantiere
                             if (!tempSaveJsonStaging.isEmpty() && !tempSaveLogStaging.isEmpty() && !tempSaveImageStaging.isEmpty()) {
                                 List<SaveJsonStaging> filteredTempSaveJsonStaging = tempSaveJsonStaging.stream()
-                                        .filter(obj -> obj.getIdCantiere().equals(idMKey))
+                                        .filter(obj -> obj.getMkey().equals(idMKey))
                                         .collect(Collectors.toList());
 
                                 List<SaveLogStaging> filteredTempSaveLogStaging = tempSaveLogStaging.stream()
-                                        .filter(obj -> obj.getIdCantiere().equals(idMKey))
+                                        .filter(obj -> obj.getMkey().equals(idMKey))
                                         .collect(Collectors.toList());
 
                                 List<SaveImageStaging> filteredTempSaveImageStaging = tempSaveImageStaging.stream()
-                                        .filter(obj -> obj.getIdCantiere().equals(idMKey))
+                                        .filter(obj -> obj.getMkey().equals(idMKey))
                                         .collect(Collectors.toList());
 
                                 List<FinalizarActuacionStaging> filteredTempFinalizarActuacionStaging = tempFinalizarActuacionStaging.stream()
-                                        .filter(obj -> obj.getIdCantiere().equals(idMKey))
+                                        .filter(obj -> obj.getMkey().equals(idMKey))
                                         .collect(Collectors.toList());
 
                                 //Invio di tutti i record del cantiere sulle servlet di Web5RO
                                 if (!filteredTempSaveJsonStaging.isEmpty() && !filteredTempSaveLogStaging.isEmpty() && !filteredTempSaveImageStaging.isEmpty() && !filteredTempFinalizarActuacionStaging.isEmpty()) {
                                     sendToWeb5RO(filteredTempSaveJsonStaging.get(0), filteredTempSaveLogStaging.get(0), filteredTempSaveImageStaging, filteredTempFinalizarActuacionStaging.get(0), tempSuppliersHeader);
+                                } else {
+                                    log.info("At least one of the tables for the MKey is empty");
                                 }
                                 
                             } else {

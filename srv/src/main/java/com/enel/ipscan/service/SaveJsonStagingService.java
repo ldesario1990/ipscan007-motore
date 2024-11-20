@@ -55,6 +55,7 @@ public class SaveJsonStagingService {
     }
 
     public static List<SaveJsonStaging> readSaveJsonStaging(String companyCode, ExpressionFluentHelper filterIdWorkJson) throws ODataException {
+        log.info("readSaveJsonStaging - filterIdWorkJson: {}", filterIdWorkJson.toString());
         List<SaveJsonStaging> saveJsonStagingList = new ArrayList<SaveJsonStaging>();
         try {
             saveJsonStagingList = new DefaultMesafwfactorsService().withServicePath("/mesafwsfactorsV2")
