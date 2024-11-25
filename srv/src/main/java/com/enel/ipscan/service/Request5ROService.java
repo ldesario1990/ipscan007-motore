@@ -57,7 +57,7 @@ public class Request5ROService {
             response = client.execute(request);
 
             int statusCode = response.getStatusLine().getStatusCode();
-            log.info("Request5ROService.executeRequest - statusCode - endpoint: {}", statusCode, endpoint);
+            log.info("Request5ROService.executeRequest - statusCode: {} - endpoint: {}", statusCode, endpoint);
 
             if (statusCode == HttpServletResponse.SC_OK) {
                 if (endpoint.equals(Constants.FINALIZAR_ACTUATION_ENDPOINT)) {

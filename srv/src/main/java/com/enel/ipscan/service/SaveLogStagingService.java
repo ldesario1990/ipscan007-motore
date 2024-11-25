@@ -34,6 +34,7 @@ public class SaveLogStagingService {
     }
 
     public static List<SaveLogStaging> readSaveLogStaging(String companyCode, ExpressionFluentHelper filterIdWorkLog) throws ODataException {
+        log.info("readSaveLogStaging - filterIdWorkLog: {}", filterIdWorkLog.toString());
         List<SaveLogStaging> saveLogStagingList = new ArrayList<SaveLogStaging>();
         try {
             saveLogStagingList = new DefaultMesafwfactorsService().withServicePath("/mesafwsfactorsV2")

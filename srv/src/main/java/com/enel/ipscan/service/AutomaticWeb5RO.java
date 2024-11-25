@@ -41,53 +41,59 @@ public class AutomaticWeb5RO {
                 log.info("automaticDispatch5RO - tempFinalizarActuacionStaging.size(): {}", tempFinalizarActuacionStaging.size());
                 
                 if (!tempFinalizarActuacionStaging.isEmpty()) {
-                    List<String> listIdWorksitesTemp = new ArrayList<String>();
+                    List<String> listIdMKeysTemp = new ArrayList<String>();
                     for (FinalizarActuacionStaging singleActuacion : tempFinalizarActuacionStaging) {
-                        String idWorksiteActuacion = singleActuacion.getIdCantiere();
-                        listIdWorksitesTemp.add(idWorksiteActuacion);
+                        String idMKeyActuacion = singleActuacion.getMkey();
+                        listIdMKeysTemp.add(idMKeyActuacion);
                     }
                     //Rimozione duplicati
-                    List<String> listIdWorksites = new ArrayList<String>();
-                    listIdWorksites.addAll(new LinkedHashSet<String>(listIdWorksitesTemp));
+                    List<String> listIdMKeys = new ArrayList<String>();
+                    listIdMKeys.addAll(new LinkedHashSet<String>(listIdMKeysTemp));
                     //Costruzione Filtri
-                    Optional<ExpressionFluentHelper<SaveJsonStaging>> optValueJson = listIdWorksites.stream()
-                            .map(idWork -> SaveJsonStaging.ID_CANTIERE.eq(idWork)).reduce(ExpressionFluentHelper::or);
-                    Optional<ExpressionFluentHelper<SaveLogStaging>> optValueLog = listIdWorksites.stream()
-                            .map(idWork -> SaveLogStaging.ID_CANTIERE.eq(idWork)).reduce(ExpressionFluentHelper::or);
-                    Optional<ExpressionFluentHelper<SaveImageStaging>> optValueImage = listIdWorksites.stream()
-                            .map(idWork -> SaveImageStaging.ID_CANTIERE.eq(idWork)).reduce(ExpressionFluentHelper::or);
-                    ExpressionFluentHelper<SaveJsonStaging> filterIdWorkJson = optValueJson.isPresent() ? optValueJson.get() : null;
-                    ExpressionFluentHelper<SaveLogStaging> filterIdWorkLog = optValueLog.isPresent() ? optValueLog.get() : null;
-                    ExpressionFluentHelper<SaveImageStaging> filterIdWorkImage = optValueImage.isPresent() ? optValueImage.get() : null;
+                    Optional<ExpressionFluentHelper<SaveJsonStaging>> optValueJson = listIdMKeys.stream()
+                            .map(idMKey -> SaveJsonStaging.MKEY.eq(idMKey)).reduce(ExpressionFluentHelper::or);
+                    Optional<ExpressionFluentHelper<SaveLogStaging>> optValueLog = listIdMKeys.stream()
+                            .map(idMKey -> SaveLogStaging.MKEY.eq(idMKey)).reduce(ExpressionFluentHelper::or);
+                    Optional<ExpressionFluentHelper<SaveImageStaging>> optValueImage = listIdMKeys.stream()
+                            .map(idMKey -> SaveImageStaging.MKEY.eq(idMKey)).reduce(ExpressionFluentHelper::or);
+                    ExpressionFluentHelper<SaveJsonStaging> filterIdMKeyJson = optValueJson.isPresent() ? optValueJson.get() : null;
+                    ExpressionFluentHelper<SaveLogStaging> filterIdMKeyLog = optValueLog.isPresent() ? optValueLog.get() : null;
+                    ExpressionFluentHelper<SaveImageStaging> filterIdMKeyImage = optValueImage.isPresent() ? optValueImage.get() : null;
 
-                    if (null != filterIdWorkJson && null != filterIdWorkLog && null != filterIdWorkImage) {
-                        List<SaveJsonStaging> tempSaveJsonStaging = SaveJsonStagingService.readSaveJsonStaging(companyCode, filterIdWorkJson);
-                        List<SaveLogStaging> tempSaveLogStaging = SaveLogStagingService.readSaveLogStaging(companyCode, filterIdWorkLog);
-                        Long countTempSaveImageStaging = SaveImageStagingService.readSaveImageStagingCount(companyCode, filterIdWorkImage);
-                        List<SaveImageStaging> tempSaveImageStaging = SaveImageStagingService.readSaveImageStaging(companyCode, filterIdWorkImage, countTempSaveImageStaging);
+                    if (null != filterIdMKeyJson && null != filterIdMKeyLog && null != filterIdMKeyImage) {
+                        List<SaveJsonStaging> tempSaveJsonStaging = SaveJsonStagingService.readSaveJsonStaging(companyCode, filterIdMKeyJson);
+                        log.info("automaticDispatch5RO - tempSaveJsonStaging.size(): {}", tempSaveJsonStaging.size());
+                        List<SaveLogStaging> tempSaveLogStaging = SaveLogStagingService.readSaveLogStaging(companyCode, filterIdMKeyLog);
+                        log.info("automaticDispatch5RO - tempSaveLogStaging.size(): {}", tempSaveLogStaging.size());
+                        Long countTempSaveImageStaging = SaveImageStagingService.readSaveImageStagingCount(companyCode, filterIdMKeyImage);
+                        log.info("automaticDispatch5RO - countTempSaveImageStaging: {}", countTempSaveImageStaging);
+                        List<SaveImageStaging> tempSaveImageStaging = SaveImageStagingService.readSaveImageStaging(companyCode, filterIdMKeyImage, countTempSaveImageStaging);
+                        log.info("automaticDispatch5RO - tempSaveImageStaging.size(): {}", tempSaveImageStaging.size());
 
-                        for (String idWorksite : listIdWorksites) {
+                        for (String idMKey : listIdMKeys) {
                             //Raggruppamento Record in base all'IdCantiere
                             if (!tempSaveJsonStaging.isEmpty() && !tempSaveLogStaging.isEmpty() && !tempSaveImageStaging.isEmpty()) {
                                 List<SaveJsonStaging> filteredTempSaveJsonStaging = tempSaveJsonStaging.stream()
-                                        .filter(obj -> obj.getIdCantiere().equals(idWorksite))
+                                        .filter(obj -> obj.getMkey().equals(idMKey))
                                         .collect(Collectors.toList());
 
                                 List<SaveLogStaging> filteredTempSaveLogStaging = tempSaveLogStaging.stream()
-                                        .filter(obj -> obj.getIdCantiere().equals(idWorksite))
+                                        .filter(obj -> obj.getMkey().equals(idMKey))
                                         .collect(Collectors.toList());
 
                                 List<SaveImageStaging> filteredTempSaveImageStaging = tempSaveImageStaging.stream()
-                                        .filter(obj -> obj.getIdCantiere().equals(idWorksite))
+                                        .filter(obj -> obj.getMkey().equals(idMKey))
                                         .collect(Collectors.toList());
 
                                 List<FinalizarActuacionStaging> filteredTempFinalizarActuacionStaging = tempFinalizarActuacionStaging.stream()
-                                        .filter(obj -> obj.getIdCantiere().equals(idWorksite))
+                                        .filter(obj -> obj.getMkey().equals(idMKey))
                                         .collect(Collectors.toList());
 
                                 //Invio di tutti i record del cantiere sulle servlet di Web5RO
                                 if (!filteredTempSaveJsonStaging.isEmpty() && !filteredTempSaveLogStaging.isEmpty() && !filteredTempSaveImageStaging.isEmpty() && !filteredTempFinalizarActuacionStaging.isEmpty()) {
                                     sendToWeb5RO(filteredTempSaveJsonStaging.get(0), filteredTempSaveLogStaging.get(0), filteredTempSaveImageStaging, filteredTempFinalizarActuacionStaging.get(0));
+                                } else {
+                                    log.info("At least one of the tables for the MKey is empty");
                                 }
                                 
                             } else {
