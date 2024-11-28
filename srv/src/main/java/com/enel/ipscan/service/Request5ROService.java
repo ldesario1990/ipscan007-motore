@@ -68,12 +68,13 @@ public class Request5ROService {
 
             if (statusCode == HttpServletResponse.SC_OK) {
                 if (endpoint.equals(Constants.FINALIZAR_ACTUATION_ENDPOINT)) {
-                    FinalizarActuacionStagingService.updateFinalizarActuacionStaging(finalizarActuacion, newCui);
+                    FinalizarActuacionStagingService.updateFinalizarActuacionStaging(finalizarActuacion, null, newCui);
                 }
             } else if (statusCode == HttpServletResponse.SC_INTERNAL_SERVER_ERROR) {
                 HttpEntity httpEntity = response.getEntity();
                 if (null != httpEntity) {
                     String responseBody = EntityUtils.toString(httpEntity);
+                    FinalizarActuacionStagingService.updateFinalizarActuacionStaging(finalizarActuacion, responseBody, null);
                     log.info("Request5ROService.executeRequest - idWorksite: {} - statusCode: {} - responseBody: {} - Request5RO Error", idWorksite, statusCode, responseBody);
                 } else {
                     log.info("Request5ROService.executeRequest - idWorksite: {} - statusCode: {} - Request5RO Error", idWorksite, statusCode);

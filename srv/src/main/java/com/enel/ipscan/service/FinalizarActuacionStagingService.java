@@ -78,13 +78,17 @@ public class FinalizarActuacionStagingService {
         return finalizarActuacionStagingList;
     }
 
-    public static void updateFinalizarActuacionStaging(FinalizarActuacionStaging finalizarActuacion, String newCui) throws ODataException {
-        finalizarActuacion.setSent("X");
-        log.info("newCui finalizarActuacion: {}", newCui);
-        if (null != newCui && !newCui.equals("")) {
-            finalizarActuacion.setCui(newCui);
+    public static void updateFinalizarActuacionStaging(FinalizarActuacionStaging finalizarActuacion, String responseBody, String newCui) throws ODataException {
+        if (null != responseBody) {
+            finalizarActuacion.setSent("X");
+            log.info("newCui finalizarActuacion: {}", newCui);
+            if (null != newCui && !newCui.equals("")) {
+                finalizarActuacion.setCui(newCui);
+            } else {
+                finalizarActuacion.setCui(Constants.NA);
+            }
         } else {
-            finalizarActuacion.setCui(Constants.NA);
+            finalizarActuacion.setErrormsg(responseBody);
         }
         try {
             new DefaultMesafwfactorsService().withServicePath("/mesafwsfactorsV2")
