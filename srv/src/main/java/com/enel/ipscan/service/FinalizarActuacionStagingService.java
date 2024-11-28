@@ -57,8 +57,12 @@ public class FinalizarActuacionStagingService {
         return finalizarActuacionStagingList;
     }
 
-    public static void updateFinalizarActuacionStaging(FinalizarActuacionStaging finalizarActuacion) throws ODataException {
-        finalizarActuacion.setSent("X");
+    public static void updateFinalizarActuacionStaging(FinalizarActuacionStaging finalizarActuacion, String responseBody) throws ODataException {
+        if (null != responseBody) {
+            finalizarActuacion.setSent("X");
+        } else {
+            finalizarActuacion.setErrormsg(responseBody);
+        }
         try {
             new DefaultMesafwfactorsService().withServicePath("/mesafwsfactorsV2")
                 .updateFinalizarActuacionStaging(finalizarActuacion)
