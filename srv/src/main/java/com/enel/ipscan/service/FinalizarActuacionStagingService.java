@@ -79,7 +79,7 @@ public class FinalizarActuacionStagingService {
     }
 
     public static void updateFinalizarActuacionStaging(FinalizarActuacionStaging finalizarActuacion, String responseBody, String newCui) throws ODataException {
-        if (null != responseBody) {
+        if (null == responseBody) {
             finalizarActuacion.setSent("X");
             log.info("newCui finalizarActuacion: {}", newCui);
             if (null != newCui && !newCui.equals("")) {
