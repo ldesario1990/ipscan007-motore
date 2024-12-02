@@ -58,7 +58,7 @@ public class FinalizarActuacionStagingService {
     }
 
     public static void updateFinalizarActuacionStaging(FinalizarActuacionStaging finalizarActuacion, String responseBody) throws ODataException {
-        if (null != responseBody) {
+        if (null == responseBody) {
             finalizarActuacion.setSent("X");
         } else {
             finalizarActuacion.setErrormsg(responseBody);
