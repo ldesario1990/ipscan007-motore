@@ -1,9 +1,13 @@
 package com.enel.ipscan.service;
 
+import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.stream.Collectors;
 
 import com.enel.ipscan.constant.Constants;
 import com.enel.ipscan.dto.PayloadDTO;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.sap.cloud.sdk.cloudplatform.connectivity.DestinationAccessor;
 import com.sap.cloud.sdk.datamodel.odata.helper.ExpressionFluentHelper;
 import com.sap.cloud.sdk.datamodel.odata.helper.Order;
@@ -11,23 +15,40 @@ import com.sap.cloud.sdk.odatav2.connectivity.ODataException;
 import com.sap.cloud.sdk.s4hana.connectivity.DefaultErpHttpDestination;
 
 import lombok.extern.slf4j.Slf4j;
+import vdm.namespaces.mebusinesspartner.SuppliersHeader;
 import vdm.namespaces.mesafwfactors.FinalizarActuacionStaging;
 import vdm.services.DefaultMesafwfactorsService;
 
 @Slf4j
 public class FinalizarActuacionStagingService {
     
-    public static void executeRequest(FinalizarActuacionStaging finalizarActuacion) {
+    public static void executeRequest(FinalizarActuacionStaging finalizarActuacion, List<SuppliersHeader> suppliersHeader) {
         log.info("FinalizarActuacionStagingService.executeRequest - START");
         try {
-            String infoString = new String(finalizarActuacion.getInfo(), "UTF-8");
-            String idWorksite = finalizarActuacion.getIdCantiere();
+            String newCui = null;
+            if (!suppliersHeader.isEmpty() && null != finalizarActuacion.getVatNumber() && !finalizarActuacion.getVatNumber().equals("")) {
+                List<SuppliersHeader> filteredTempSuppliersHeader = suppliersHeader.stream()
+                        .filter(obj -> obj.getTAX_NUMBER_1().equals(finalizarActuacion.getVatNumber()))
+                        .collect(Collectors.toList());
+                if (!filteredTempSuppliersHeader.isEmpty()) {
+                    SuppliersHeader suppliersHeaderFiltered = filteredTempSuppliersHeader.get(0);
+                    newCui = suppliersHeaderFiltered.getVENDOR_MASTER_DATA_CODE();
+                }
+            }
+            String infoString = new String(finalizarActuacion.getInfo(), StandardCharsets.UTF_8);
             log.info("infoString finalizarActuacion: {}", infoString);
+            JsonObject jsonObjectInfo = JsonParser.parseString(infoString).getAsJsonObject();
+            jsonObjectInfo.addProperty(Constants.CUI, newCui);
+            String infoStringModifiedTemp = jsonObjectInfo.toString();
+            byte[] utf8Bytes = infoStringModifiedTemp.getBytes(StandardCharsets.UTF_8);
+            String infoStringModified = new String(utf8Bytes, StandardCharsets.UTF_8);
+            log.info("infoStringModified finalizarActuacion: {}", infoStringModified);
+            String idWorksite = finalizarActuacion.getIdCantiere();
             PayloadDTO dto = new PayloadDTO(Constants.FINALIZAR_ACTUATION_ENDPOINT,
                     finalizarActuacion.getCompanyCode(), finalizarActuacion.getMkey(), finalizarActuacion.getMd5())
-                    .add("info", infoString);
+                    .add("info", infoStringModified);
             
-            new Request5ROService().executeRequest(dto, idWorksite, finalizarActuacion);
+            new Request5ROService().executeRequest(dto, idWorksite, finalizarActuacion, newCui);
         } catch (Exception e) {
             log.info("FinalizarActuacionStagingService.executeRequest - ERROR: {}", e.getMessage());
         }
@@ -57,8 +78,18 @@ public class FinalizarActuacionStagingService {
         return finalizarActuacionStagingList;
     }
 
-    public static void updateFinalizarActuacionStaging(FinalizarActuacionStaging finalizarActuacion) throws ODataException {
-        finalizarActuacion.setSent("X");
+    public static void updateFinalizarActuacionStaging(FinalizarActuacionStaging finalizarActuacion, String responseBody, String newCui) throws ODataException {
+        if (null == responseBody) {
+            finalizarActuacion.setSent("X");
+            log.info("newCui finalizarActuacion: {}", newCui);
+            if (null != newCui && !newCui.equals("")) {
+                finalizarActuacion.setCui(newCui);
+            } else {
+                finalizarActuacion.setCui(Constants.NA);
+            }
+        } else {
+            finalizarActuacion.setErrormsg(responseBody);
+        }
         try {
             new DefaultMesafwfactorsService().withServicePath("/mesafwsfactorsV2")
                 .updateFinalizarActuacionStaging(finalizarActuacion)

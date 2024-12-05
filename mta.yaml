@@ -2,13 +2,13 @@ ID: IPSCAN-MOTORE_SCAN-BA
 _schema-version: 3.2.0
 parameters:
   enable-parallel-deployments: true
-version: 1.4.3
+version: 1.5.0
 modules:
   - name: ipscan-motore_scan-ba-srv
     type: java
     path: srv
     parameters:
-      memory: 1024M
+      memory: 2048M
     provides:
       - name: srv_api
         properties:
@@ -28,7 +28,7 @@ modules:
       SAP_JWT_TRUST_ACL: '[{"clientid" : "*", "identityzone" : "*"}]'
       SET_LOGGING_LEVEL: '{ROOT: ERROR, com.sap.cloud.sdk: INFO, com.enel.ipscan: INFO}'
       TOP_STAGING: 10
-      TOP_STAGING_IMAGE: 20
+      TOP_STAGING_IMAGE: 10
   - name: ipscan-motore_scan-ba-indice_nci-java
     type: java
     path: ipscan-motore_scan-ba-indice_nci-java

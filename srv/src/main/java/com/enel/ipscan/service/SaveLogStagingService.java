@@ -26,7 +26,7 @@ public class SaveLogStagingService {
             saveLog.getCompanyCode(), saveLog.getMkey(), saveLog.getMd5())
                     .add("logAccion", logAccion);
             
-            new Request5ROService().executeRequest(dto, idWorksite, null);
+            new Request5ROService().executeRequest(dto, idWorksite, null, null);
         } catch (Exception e) {
             log.info("SaveLogStagingService.executeRequest - ERROR: {}", e.getMessage());
         }
