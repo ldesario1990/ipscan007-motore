@@ -66,7 +66,7 @@ public class FinalizarActuacionStagingService {
         List<FinalizarActuacionStaging> finalizarActuacionStagingList = new ArrayList<FinalizarActuacionStaging>();
         try {
             finalizarActuacionStagingList = new DefaultMesafwfactorsService().withServicePath("/mesafwsfactorsV2")
-                    .getAllFinalizarActuacionStaging().orderBy(FinalizarActuacionStaging.DATA, Order.ASC)
+                    .getAllFinalizarActuacionStaging().orderBy(FinalizarActuacionStaging.DATA, Order.DESC)
                     .filter(totalFilter).skip(h * topQueriesStaging).top(topQueriesStaging)
                     .execute(DestinationAccessor.getDestination(Constants.DEST_CAT_SERVICE_ANAG)
                             .asHttp().decorate(DefaultErpHttpDestination::new));
@@ -88,6 +88,7 @@ public class FinalizarActuacionStagingService {
                 finalizarActuacion.setCui(Constants.NA);
             }
         } else {
+            finalizarActuacion.setSent("N");
             finalizarActuacion.setErrormsg(responseBody);
         }
         try {

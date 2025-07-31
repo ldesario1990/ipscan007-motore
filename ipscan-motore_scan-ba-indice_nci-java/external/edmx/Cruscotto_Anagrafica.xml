@@ -1,0 +1,997 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" Version="1.0" xmlns:sap="http://www.sap.com/Protocols/SAPData" xmlns:ux="http://www.sap.com/Protocols/OData4SAP/UX" xmlns:gp="http://www.sap.com/Protocols/SAPData/GenericPlayer">
+    <edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+        <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+    </edmx:Reference>
+    <edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata">
+        <Schema Namespace="CatalogServiceAnaSol" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="CONTROL_AUTH_RULE">
+                <Key>
+                    <PropertyRef Name="COMPANYCODE"/>
+                    <PropertyRef Name="CONTROL_TYPE"/>
+                    <PropertyRef Name="RULE"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="COMPANYCODE" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="CONTROL_TYPE" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="RULE" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Property Name="VALUE" Type="Edm.Boolean"/>
+                <NavigationProperty Name="CONTROL_AUTH_RULE_DESC" Relationship="CatalogServiceAnaSol.CONTROL_AUTH_RULE_CONTROL_AUTH_RULE_DESC" FromRole="CONTROL_AUTH_RULE" ToRole="CONTROL_AUTH_RULE_DESC"/>
+            </EntityType>
+            <EntityType Name="CONTROL_AUTH_RULE_DESC">
+                <Key>
+                    <PropertyRef Name="COMPANYCODE"/>
+                    <PropertyRef Name="RULE"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="COMPANYCODE" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="RULE" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Property Name="DESCRIPTION" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="DAYS_CLOSING_WORKSITES">
+                <Key>
+                    <PropertyRef Name="COMPANYCODE"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="COMPANYCODE" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="N_DAYS" Type="Edm.Int32"/>
+            </EntityType>
+            <EntityType Name="Descr_Parte">
+                <Key>
+                    <PropertyRef Name="language_key"/>
+                    <PropertyRef Name="parte"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="language_key" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="parte" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="descrParte" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="Descr_Sezione">
+                <Key>
+                    <PropertyRef Name="language_key"/>
+                    <PropertyRef Name="sezione"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="language_key" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="sezione" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="descrSezione" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="Descr_Tipologia">
+                <Key>
+                    <PropertyRef Name="language_key"/>
+                    <PropertyRef Name="tipologiaImpianto"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="language_key" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="tipologiaImpianto" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="descrTipologia" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="EXTERNAL_SYSTEMS">
+                <Key>
+                    <PropertyRef Name="COMPANYCODE"/>
+                    <PropertyRef Name="ID_EXT_SYST"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="COMPANYCODE" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="ID_EXT_SYST" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="DESC_EXT_SYST" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="FUNCTIONALITIES">
+                <Key>
+                    <PropertyRef Name="COMPANYCODE"/>
+                    <PropertyRef Name="IDFUNCTIONALITY"/>
+                    <PropertyRef Name="UI"/>
+                    <PropertyRef Name="FIELD"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="COMPANYCODE" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="IDFUNCTIONALITY" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="UI" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Property Name="FIELD" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Property Name="ACTIVE" Type="Edm.String" MaxLength="1"/>
+            </EntityType>
+            <EntityType Name="FUNCTIONALITIES_DESC">
+                <Key>
+                    <PropertyRef Name="IDFUNCTIONALITY"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="IDFUNCTIONALITY" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="DESCRIPTION" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="NAVIGATION_ROUTES">
+                <Key>
+                    <PropertyRef Name="UI"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="UI" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Property Name="LINK" Type="Edm.String" MaxLength="250"/>
+            </EntityType>
+            <EntityType Name="PARAM_IODA">
+                <Key>
+                    <PropertyRef Name="COMPANYCODE"/>
+                    <PropertyRef Name="TEMPLATE"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="COMPANYCODE" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="TEMPLATE" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Property Name="IDTEMPLATE" Type="Edm.String" MaxLength="100"/>
+                <Property Name="DEST" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="Ro_zone">
+                <Key>
+                    <PropertyRef Name="ga_re"/>
+                    <PropertyRef Name="ro_zona"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ga_re" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="ro_zona" Type="Edm.String" Nullable="false" MaxLength="3"/>
+            </EntityType>
+            <EntityType Name="SPECIAL_CONDITION_HEADER">
+                <Key>
+                    <PropertyRef Name="COMPANYCODE"/>
+                    <PropertyRef Name="ID_CONDITION"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="COMPANYCODE" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="ID_CONDITION" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="CONDITION_DESC" Type="Edm.String" MaxLength="100"/>
+                <Property Name="LANGUAGE_KEY" Type="Edm.String" MaxLength="2"/>
+                <Property Name="VALIDITY_DATE" Type="Edm.String" MaxLength="8"/>
+                <Property Name="ACTIVE_FLAG" Type="Edm.String" MaxLength="1"/>
+                <NavigationProperty Name="SPECIAL_CONDITION_VALUE" Relationship="CatalogServiceAnaSol.SPECIAL_CONDITION_HEADER_SPECIAL_CONDITION_VALUE" FromRole="SPECIAL_CONDITION_HEADER" ToRole="SPECIAL_CONDITION_VALUE"/>
+            </EntityType>
+            <EntityType Name="SPECIAL_CONDITION_VALUE">
+                <Key>
+                    <PropertyRef Name="COMPANYCODE"/>
+                    <PropertyRef Name="ID_CONDITION"/>
+                    <PropertyRef Name="SEVERITY"/>
+                    <PropertyRef Name="CHECKLIST_TYPE"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="COMPANYCODE" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="ID_CONDITION" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="SEVERITY" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="CHECKLIST_TYPE" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="VALUE" Type="Edm.Decimal"/>
+            </EntityType>
+            <EntityType Name="VIEW_SPECIAL_CONDITION">
+                <Key>
+                    <PropertyRef Name="COMPANYCODE"/>
+                    <PropertyRef Name="ID_CONDITION"/>
+                    <PropertyRef Name="SEVERITY"/>
+                    <PropertyRef Name="CHECKLIST_TYPE"/>
+                </Key>
+                <Property Name="COMPANYCODE" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="ID_CONDITION" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="SEVERITY" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="CHECKLIST_TYPE" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="VALUE" Type="Edm.Decimal"/>
+                <Property Name="CONDITION_DESC" Type="Edm.String" MaxLength="100"/>
+                <Property Name="LANGUAGE_KEY" Type="Edm.String" MaxLength="2"/>
+                <Property Name="VALIDITY_DATE" Type="Edm.String" MaxLength="8"/>
+                <Property Name="ACTIVE_FLAG" Type="Edm.String" MaxLength="1"/>
+            </EntityType>
+            <EntityType Name="WORKSITE_SETTINGS">
+                <Key>
+                    <PropertyRef Name="COMPANYCODE"/>
+                    <PropertyRef Name="SETTING"/>
+                    <PropertyRef Name="WORKSITE_TYPE"/>
+                    <PropertyRef Name="START_DATE"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="COMPANYCODE" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="SETTING" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Property Name="WORKSITE_TYPE" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="START_DATE" Type="Edm.String" Nullable="false" MaxLength="8"/>
+                <Property Name="END_DATE" Type="Edm.String" MaxLength="8"/>
+                <Property Name="ORDER_SETTING" Type="Edm.Int32"/>
+                <Property Name="VALUE" Type="Edm.Boolean"/>
+                <NavigationProperty Name="WORKSITE_SETTINGS_DESC" Relationship="CatalogServiceAnaSol.WORKSITE_SETTINGS_WORKSITE_SETTINGS_DESC" FromRole="WORKSITE_SETTINGS" ToRole="WORKSITE_SETTINGS_DESC"/>
+            </EntityType>
+            <EntityType Name="WORKSITE_SETTINGS_DESC">
+                <Key>
+                    <PropertyRef Name="COMPANYCODE"/>
+                    <PropertyRef Name="SETTING"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="COMPANYCODE" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="SETTING" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Property Name="DESCRIPTION" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <Association Name="CONTROL_AUTH_RULE_CONTROL_AUTH_RULE_DESC">
+                <End Type="CatalogServiceAnaSol.CONTROL_AUTH_RULE" Multiplicity="*" Role="CONTROL_AUTH_RULE"/>
+                <End Type="CatalogServiceAnaSol.CONTROL_AUTH_RULE_DESC" Multiplicity="*" Role="CONTROL_AUTH_RULE_DESC">
+                    <OnDelete Action="Cascade"/>
+                </End>
+            </Association>
+            <Association Name="SPECIAL_CONDITION_HEADER_SPECIAL_CONDITION_VALUE">
+                <End Type="CatalogServiceAnaSol.SPECIAL_CONDITION_HEADER" Multiplicity="*" Role="SPECIAL_CONDITION_HEADER"/>
+                <End Type="CatalogServiceAnaSol.SPECIAL_CONDITION_VALUE" Multiplicity="*" Role="SPECIAL_CONDITION_VALUE">
+                    <OnDelete Action="Cascade"/>
+                </End>
+            </Association>
+            <Association Name="WORKSITE_SETTINGS_WORKSITE_SETTINGS_DESC">
+                <End Type="CatalogServiceAnaSol.WORKSITE_SETTINGS" Multiplicity="*" Role="WORKSITE_SETTINGS"/>
+                <End Type="CatalogServiceAnaSol.WORKSITE_SETTINGS_DESC" Multiplicity="*" Role="WORKSITE_SETTINGS_DESC">
+                    <OnDelete Action="Cascade"/>
+                </End>
+            </Association>
+            <EntityContainer Name="EntityContainer" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="CONTROL_AUTH_RULE" EntityType="CatalogServiceAnaSol.CONTROL_AUTH_RULE"/>
+                <EntitySet Name="CONTROL_AUTH_RULE_DESC" EntityType="CatalogServiceAnaSol.CONTROL_AUTH_RULE_DESC"/>
+                <EntitySet Name="DAYS_CLOSING_WORKSITES" EntityType="CatalogServiceAnaSol.DAYS_CLOSING_WORKSITES"/>
+                <EntitySet Name="Descr_Parte" EntityType="CatalogServiceAnaSol.Descr_Parte"/>
+                <EntitySet Name="Descr_Sezione" EntityType="CatalogServiceAnaSol.Descr_Sezione"/>
+                <EntitySet Name="Descr_Tipologia" EntityType="CatalogServiceAnaSol.Descr_Tipologia"/>
+                <EntitySet Name="EXTERNAL_SYSTEMS" EntityType="CatalogServiceAnaSol.EXTERNAL_SYSTEMS"/>
+                <EntitySet Name="FUNCTIONALITIES" EntityType="CatalogServiceAnaSol.FUNCTIONALITIES"/>
+                <EntitySet Name="FUNCTIONALITIES_DESC" EntityType="CatalogServiceAnaSol.FUNCTIONALITIES_DESC"/>
+                <EntitySet Name="NAVIGATION_ROUTES" EntityType="CatalogServiceAnaSol.NAVIGATION_ROUTES"/>
+                <EntitySet Name="PARAM_IODA" EntityType="CatalogServiceAnaSol.PARAM_IODA"/>
+                <EntitySet Name="Ro_zone" EntityType="CatalogServiceAnaSol.Ro_zone"/>
+                <EntitySet Name="SPECIAL_CONDITION_HEADER" EntityType="CatalogServiceAnaSol.SPECIAL_CONDITION_HEADER"/>
+                <EntitySet Name="SPECIAL_CONDITION_VALUE" EntityType="CatalogServiceAnaSol.SPECIAL_CONDITION_VALUE"/>
+                <EntitySet Name="VIEW_SPECIAL_CONDITION" EntityType="CatalogServiceAnaSol.VIEW_SPECIAL_CONDITION"/>
+                <EntitySet Name="WORKSITE_SETTINGS" EntityType="CatalogServiceAnaSol.WORKSITE_SETTINGS"/>
+                <EntitySet Name="WORKSITE_SETTINGS_DESC" EntityType="CatalogServiceAnaSol.WORKSITE_SETTINGS_DESC"/>
+                <AssociationSet Name="CONTROL_AUTH_RULE_CONTROL_AUTH_RULE_DESC" Association="CatalogServiceAnaSol.CONTROL_AUTH_RULE_CONTROL_AUTH_RULE_DESC">
+                    <End EntitySet="CONTROL_AUTH_RULE" Role="CONTROL_AUTH_RULE"/>
+                    <End EntitySet="CONTROL_AUTH_RULE_DESC" Role="CONTROL_AUTH_RULE_DESC"/>
+                </AssociationSet>
+                <AssociationSet Name="SPECIAL_CONDITION_HEADER_SPECIAL_CONDITION_VALUE" Association="CatalogServiceAnaSol.SPECIAL_CONDITION_HEADER_SPECIAL_CONDITION_VALUE">
+                    <End EntitySet="SPECIAL_CONDITION_HEADER" Role="SPECIAL_CONDITION_HEADER"/>
+                    <End EntitySet="SPECIAL_CONDITION_VALUE" Role="SPECIAL_CONDITION_VALUE"/>
+                </AssociationSet>
+                <AssociationSet Name="WORKSITE_SETTINGS_WORKSITE_SETTINGS_DESC" Association="CatalogServiceAnaSol.WORKSITE_SETTINGS_WORKSITE_SETTINGS_DESC">
+                    <End EntitySet="WORKSITE_SETTINGS" Role="WORKSITE_SETTINGS"/>
+                    <End EntitySet="WORKSITE_SETTINGS_DESC" Role="WORKSITE_SETTINGS_DESC"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EntityContainer/CONTROL_AUTH_RULE">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.CONTROL_AUTH_RULE/createdAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.CONTROL_AUTH_RULE/createdBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.CONTROL_AUTH_RULE/modifiedAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.CONTROL_AUTH_RULE/modifiedBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EntityContainer/CONTROL_AUTH_RULE_DESC">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.CONTROL_AUTH_RULE_DESC/createdAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.CONTROL_AUTH_RULE_DESC/createdBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.CONTROL_AUTH_RULE_DESC/modifiedAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.CONTROL_AUTH_RULE_DESC/modifiedBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EntityContainer/DAYS_CLOSING_WORKSITES">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.DAYS_CLOSING_WORKSITES/createdAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.DAYS_CLOSING_WORKSITES/createdBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.DAYS_CLOSING_WORKSITES/modifiedAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.DAYS_CLOSING_WORKSITES/modifiedBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EntityContainer/Descr_Parte">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.ReadRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.ReadRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Readable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.Descr_Parte/createdAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.Descr_Parte/createdBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.Descr_Parte/modifiedAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.Descr_Parte/modifiedBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EntityContainer/Descr_Sezione">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.ReadRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.ReadRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Readable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.Descr_Sezione/createdAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.Descr_Sezione/createdBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.Descr_Sezione/modifiedAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.Descr_Sezione/modifiedBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EntityContainer/Descr_Tipologia">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.ReadRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.ReadRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Readable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.Descr_Tipologia/createdAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.Descr_Tipologia/createdBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.Descr_Tipologia/modifiedAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.Descr_Tipologia/modifiedBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EntityContainer/EXTERNAL_SYSTEMS">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EXTERNAL_SYSTEMS/createdAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EXTERNAL_SYSTEMS/createdBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EXTERNAL_SYSTEMS/modifiedAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EXTERNAL_SYSTEMS/modifiedBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EntityContainer/FUNCTIONALITIES">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.FUNCTIONALITIES/createdAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.FUNCTIONALITIES/createdBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.FUNCTIONALITIES/modifiedAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.FUNCTIONALITIES/modifiedBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EntityContainer/FUNCTIONALITIES_DESC">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.FUNCTIONALITIES_DESC/createdAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.FUNCTIONALITIES_DESC/createdBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.FUNCTIONALITIES_DESC/modifiedAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.FUNCTIONALITIES_DESC/modifiedBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EntityContainer/NAVIGATION_ROUTES">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.NAVIGATION_ROUTES/createdAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.NAVIGATION_ROUTES/createdBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.NAVIGATION_ROUTES/modifiedAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.NAVIGATION_ROUTES/modifiedBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EntityContainer/PARAM_IODA">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.PARAM_IODA/createdAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.PARAM_IODA/createdBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.PARAM_IODA/modifiedAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.PARAM_IODA/modifiedBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EntityContainer/Ro_zone">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.Ro_zone/createdAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.Ro_zone/createdBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.Ro_zone/modifiedAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.Ro_zone/modifiedBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EntityContainer/SPECIAL_CONDITION_HEADER">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.SPECIAL_CONDITION_HEADER/createdAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.SPECIAL_CONDITION_HEADER/createdBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.SPECIAL_CONDITION_HEADER/modifiedAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.SPECIAL_CONDITION_HEADER/modifiedBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EntityContainer/SPECIAL_CONDITION_VALUE">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.SPECIAL_CONDITION_VALUE/createdAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.SPECIAL_CONDITION_VALUE/createdBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.SPECIAL_CONDITION_VALUE/modifiedAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.SPECIAL_CONDITION_VALUE/modifiedBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EntityContainer/VIEW_SPECIAL_CONDITION">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EntityContainer/WORKSITE_SETTINGS">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.WORKSITE_SETTINGS/createdAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.WORKSITE_SETTINGS/createdBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.WORKSITE_SETTINGS/modifiedAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.WORKSITE_SETTINGS/modifiedBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.EntityContainer/WORKSITE_SETTINGS_DESC">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.DeleteRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.InsertRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Insertable" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Capabilities.UpdateRestrictions">
+                    <Record xmlns="http://docs.oasis-open.org/odata/ns/edm" Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue xmlns="http://docs.oasis-open.org/odata/ns/edm" Property="Updatable" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.WORKSITE_SETTINGS_DESC/createdAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.WORKSITE_SETTINGS_DESC/createdBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Created By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Immutable" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.WORKSITE_SETTINGS_DESC/modifiedAt">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed On"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+            <Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="CatalogServiceAnaSol.WORKSITE_SETTINGS_DESC/modifiedBy">
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Common.Label" String="Changed By"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Computed" Bool="true"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.Description" String="A user's unique ID"/>
+                <Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="UI.HiddenFilter" Bool="true"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
